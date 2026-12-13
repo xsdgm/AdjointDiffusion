@@ -1,0 +1,570 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        4
+      ]
+    ],
+    "date-time": "2026-09-04T05:34:19Z",
+    "timestamp": 1788500059255,
+    "version": "build-2803163510"
+  },
+  "reference-count": 26,
+  "publisher": "Springer Science and Business Media LLC",
+  "issue": "1",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2019,
+            6,
+            21
+          ]
+        ],
+        "date-time": "2019-06-21T00:00:00Z",
+        "timestamp": 1561075200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2019,
+            6,
+            21
+          ]
+        ],
+        "date-time": "2019-06-21T00:00:00Z",
+        "timestamp": 1561075200000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0"
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "link.springer.com"
+    ],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "Sci Rep"
+  ],
+  "abstract": "<jats:title>Abstract</jats:title><jats:p>Inverse design methods produce nanophotonic devices with arbitrary geometries that show high efficiencies as well as novel functionalities. Ensuring fabricability during optimization of these unrestricted device geometries is a major challenge for these design methods. In this work, we construct a fabrication constraint penalty function for level set geometry representations of these devices. This analytical penalty function limits both the gap size and boundary curvature of a device. We incorporate this penalty in a fully automated optical design flow using a quasi-Newton optimization method. The performance of our design method is evaluated by designing a series of waveguide demultiplexers (WDM) and mode converters with various footprints and minimum feature sizes. Finally, we design and experimentally characterize three WDMs with a 80 nm, 120 nm and 160 nm feature size.</jats:p>",
+  "DOI": "10.1038/s41598-019-45026-0",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2019,
+        6,
+        21
+      ]
+    ],
+    "date-time": "2019-06-21T10:02:56Z",
+    "timestamp": 1561111376000
+  },
+  "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 118,
+  "title": [
+    "Analytical level set fabrication constraints for inverse design"
+  ],
+  "prefix": "10.1038",
+  "volume": "9",
+  "author": [
+    {
+      "given": "Dries",
+      "family": "Vercruysse",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Neil V.",
+      "family": "Sapra",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Logan",
+      "family": "Su",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Rahul",
+      "family": "Trivedi",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Jelena",
+      "family": "Vučković",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "297",
+  "published-online": {
+    "date-parts": [
+      [
+        2019,
+        6,
+        21
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "issue": "11",
+      "key": "45026_CR1",
+      "doi-asserted-by": "publisher",
+      "first-page": "659",
+      "DOI": "10.1038/s41566-018-0246-9",
+      "volume": "12",
+      "author": "Sean Molesky",
+      "year": "2018",
+      "unstructured": "Molesky, S. et al. Outlook for inverse design in nanophotonics. Nature Photonics 12, 659–670, http://arxiv.org/abs/1801.06715, https://doi.org/10.1038/s41566-018-0246-9, 1801.06715.",
+      "journal-title": "Nature Photonics"
+    },
+    {
+      "issue": "11",
+      "key": "45026_CR2",
+      "doi-asserted-by": "publisher",
+      "first-page": "13351",
+      "DOI": "10.1364/OE.21.013351",
+      "volume": "21",
+      "author": "Jesse Lu",
+      "year": "2013",
+      "unstructured": "Lu, J. & Vuckovic, J. Nanophotonic Computational Design. Optics Express 21, 7748–7759, http://arxiv.org/abs/1303.5823{%}0A, https://doi.org/10.1364/OE.21.013351, 1303.5823 (2013).",
+      "journal-title": "Optics Express"
+    },
+    {
+      "key": "45026_CR3",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Lalau-Keraly, C. M., Bhargava, S., Miller, O. D. & Yablonovitch, E. Adjoint shape optimization applied to electromagnetic design. Optics Express 21, 21693–21701.",
+      "DOI": "10.1364/OE.21.021693"
+    },
+    {
+      "key": "45026_CR4",
+      "doi-asserted-by": "publisher",
+      "first-page": "308",
+      "DOI": "10.1002/lpor.201000014",
+      "volume": "5",
+      "author": "JS Jensen",
+      "year": "2011",
+      "unstructured": "Jensen, J. S. & Sigmund, O. Topology optimization for nano-photonics. Laser and Photonics Reviews 5, 308–321, https://doi.org/10.1002/lpor.201000014 (2011).",
+      "journal-title": "Laser and Photonics Reviews"
+    },
+    {
+      "issue": "22",
+      "key": "45026_CR5",
+      "doi-asserted-by": "publisher",
+      "first-page": "27175",
+      "DOI": "10.1364/OE.22.027175",
+      "volume": "22",
+      "author": "Bing Shen",
+      "year": "2014",
+      "unstructured": "Shen, B., Wang, P., Polson, R. & Menon, R. Integrated metamaterials for efficient and compact free-space-to-waveguide coupling. Optics Express 22, 27175–27182, https://www.osapublishing.org/abstract.cfm?URI=oe-22-22-27175, https://doi.org/10.1364/OE.22.027175 (2014).",
+      "journal-title": "Optics Express"
+    },
+    {
+      "issue": "6",
+      "key": "45026_CR6",
+      "doi-asserted-by": "publisher",
+      "first-page": "374",
+      "DOI": "10.1038/nphoton.2015.69",
+      "volume": "9",
+      "author": "Alexander Y. Piggott",
+      "year": "2015",
+      "unstructured": "Piggott, A. Y. et al. Inverse design and demonstration of a compact and broadband on-chip wavelength demultiplexer. Nature Photonics 9, 374–377, https://doi.org/10.1038/nphoton.2015.69, 1504.00095 (2015).",
+      "journal-title": "Nature Photonics"
+    },
+    {
+      "key": "45026_CR7",
+      "doi-asserted-by": "publisher",
+      "first-page": "378",
+      "DOI": "10.1038/nphoton.2015.80",
+      "volume": "9",
+      "author": "B Shen",
+      "year": "2015",
+      "unstructured": "Shen, B., Wang, P., Polson, R. & Menon, R. An integrated-nanophotonics polarization beamsplitter with 2.4 × 2.4 μm2 footprint. Nature Photonics 9, 378–382, https://doi.org/10.1038/nphoton.2015.80 (2015).",
+      "journal-title": "Nature Photonics"
+    },
+    {
+      "issue": "3",
+      "key": "45026_CR8",
+      "doi-asserted-by": "publisher",
+      "first-page": "233",
+      "DOI": "10.1364/OPTICA.3.000233",
+      "volume": "3",
+      "author": "Zin Lin",
+      "year": "2016",
+      "unstructured": "Zin, L., Liang, X., Lončar, M., Johnson, S. G. & Rodriguez, A. W. Cavity-enhanced second-harmonic generation via nonlinear-overlap optimization. Optica 3, 233–238, https://doi.org/10.1364/OPTICA.3.000233, 1505.02880 (2016).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "45026_CR9",
+      "doi-asserted-by": "publisher",
+      "first-page": "3752",
+      "DOI": "10.1021/acs.nanolett.7b01082",
+      "volume": "17",
+      "author": "D Sell",
+      "year": "2017",
+      "unstructured": "Sell, D., Yang, J., Doshay, S., Yang, R. & Fan, J. A. Large-Angle, Multifunctional Metagratings Based on Freeform Multimode Geometries. Nano Letters 17, 3752–3757, https://doi.org/10.1021/acs.nanolett.7b01082 (2017).",
+      "journal-title": "Nano Letters"
+    },
+    {
+      "issue": "6",
+      "key": "45026_CR10",
+      "doi-asserted-by": "publisher",
+      "first-page": "B15",
+      "DOI": "10.1364/PRJ.5.000B15",
+      "volume": "5",
+      "author": "Zejie Yu",
+      "year": "2017",
+      "unstructured": "Yu, Z., Cui, H. & Sun, X. Genetically optimized on-chip wideband ultracompact reflectors and Fabry–Perot cavities. Photonics Research 5, B15–B19, https://www.osapublishing.org/abstract.cfm?URI=prj-5-6-B15, https://doi.org/10.1364/PRJ.5.000B15 (2017).",
+      "journal-title": "Photonics Research"
+    },
+    {
+      "issue": "2",
+      "key": "45026_CR11",
+      "doi-asserted-by": "publisher",
+      "first-page": "301",
+      "DOI": "10.1021/acsphotonics.7b00987",
+      "volume": "5",
+      "author": "Logan Su",
+      "year": "2017",
+      "unstructured": "Su, L., Piggott, A. Y., Sapra, N. V., Petykiewicz, J. & Vučković, J. Inverse Design and Demonstration of a Compact on-Chip Narrowband Three-Channel Wavelength Demultiplexer. ACS Photonics 5, 301–305, https://doi.org/10.1021/acsphotonics.7b00987, 1709.08809 (2018).",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "45026_CR12",
+      "doi-asserted-by": "publisher",
+      "first-page": "82",
+      "DOI": "10.1364/PRJ.6.000B82",
+      "volume": "6",
+      "author": "C Sitawarin",
+      "year": "2018",
+      "unstructured": "Sitawarin, C., Jin, W., Lin, Z. & Rodriguez, A. W. Inverse-designed photonic fibers and metasurfaces for nonlinear frequency conversion. Photonics Research 6, 82–89 (2018).",
+      "journal-title": "Photonics Research"
+    },
+    {
+      "issue": "26",
+      "key": "45026_CR13",
+      "doi-asserted-by": "publisher",
+      "first-page": "33732",
+      "DOI": "10.1364/OE.26.033732",
+      "volume": "26",
+      "author": "Raphaël Pestourie",
+      "year": "2018",
+      "unstructured": "Pestourie, R. et al. Inverse design of large-area metasurfaces. Optics Express 26, 33732–33747, http://arxiv.org/abs/1808.04215, arXiv:1808.04215v2, 1808.04215 (2018).",
+      "journal-title": "Optics Express"
+    },
+    {
+      "issue": "3",
+      "key": "45026_CR14",
+      "doi-asserted-by": "publisher",
+      "first-page": "3236",
+      "DOI": "10.1364/OE.26.003236",
+      "volume": "26",
+      "author": "Jiahui Wang",
+      "year": "2018",
+      "unstructured": "Wang, J., Shi, Y., Hughes, T., Zhao, Z. & Fan, S. Adjoint-based optimization of active nanophotonic devices. Optics Express 26, 3236–3248, https://www.osapublishing.org/abstract.cfm?URI=oe-26-3-3236, https://doi.org/10.1364/OE.26.003236 (2018).",
+      "journal-title": "Optics Express"
+    },
+    {
+      "key": "45026_CR15",
+      "doi-asserted-by": "publisher",
+      "first-page": "1",
+      "DOI": "10.1109/JPHOT.2018.2863122",
+      "volume": "10",
+      "author": "H Xie",
+      "year": "2018",
+      "unstructured": "Xie, H. et al. Inversely designed 1 × 4 power splitter with arbitrary ratios at 2-μm spectral band. IEEE Photonics Journal 10, 1–6, https://doi.org/10.1109/JPHOT.2018.2863122 (2018).",
+      "journal-title": "IEEE Photonics Journal"
+    },
+    {
+      "issue": "17",
+      "key": "45026_CR16",
+      "doi-asserted-by": "publisher",
+      "first-page": "19721",
+      "DOI": "10.1364/OE.25.019721",
+      "volume": "25",
+      "author": "Apratim Majumder",
+      "year": "2017",
+      "unstructured": "Majumder, A., Shen, B., Polson, R. & Menon, R. Ultra-compact polarization rotation in integrated silicon photonics using digital metamaterials. Optics Express 25, 19721–19731, https://www.osapublishing.org/abstract.cfm?URI=oe-25-17-19721, https://doi.org/10.1364/OE.25.019721 (2017).",
+      "journal-title": "Optics Express"
+    },
+    {
+      "issue": "1",
+      "key": "45026_CR17",
+      "doi-asserted-by": "publisher",
+      "first-page": "77",
+      "DOI": "10.1364/OL.32.000077",
+      "volume": "32",
+      "author": "W. R. Frei",
+      "year": "2006",
+      "unstructured": "Frei, W. R., Tortorelli, D. A. & Johnson, H. T. Geometry projection method for optimizing photonic nanostructures. Optics Letters 32, 77–79, https://www.osapublishing.org/abstract.cfm?URI=ol-32-1-77, https://doi.org/10.1364/OL.32.000077 (2007).",
+      "journal-title": "Optics Letters"
+    },
+    {
+      "key": "45026_CR18",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Piggott, A. Y., Petykiewicz, J., Su, L. & Vučković, J. Fabrication-constrained nanophotonic inverse design. Scientific Reports 7, 1–7, https://doi.org/10.1038/s41598-017-01939-2, 1612.03222 (2017).",
+      "DOI": "10.1038/s41598-017-01939-2"
+    },
+    {
+      "key": "45026_CR19",
+      "doi-asserted-by": "publisher",
+      "first-page": "227",
+      "DOI": "10.1007/s10409-009-0240-z",
+      "volume": "25",
+      "author": "O Sigmund",
+      "year": "2009",
+      "unstructured": "Sigmund, O. Manufacturing tolerant topology optimization. Acta Mechanica Sinica/Lixue Xuebao 25, 227–239, https://doi.org/10.1007/s10409-009-0240-z (2009).",
+      "journal-title": "Acta Mechanica Sinica/Lixue Xuebao"
+    },
+    {
+      "key": "45026_CR20",
+      "doi-asserted-by": "publisher",
+      "first-page": "387",
+      "DOI": "10.1364/JOSAB.28.000387",
+      "volume": "28",
+      "author": "F Wang",
+      "year": "2011",
+      "unstructured": "Wang, F., Jensen, J. S. & Sigmund, O. Robust topology optimization of photonic crystal waveguides with tailored dispersion properties. Journal of the Optical Society of America B 28, 387–397, https://doi.org/10.1364/JOSAB.28.000387 (2011).",
+      "journal-title": "Journal of the Optical Society of America B"
+    },
+    {
+      "key": "45026_CR21",
+      "doi-asserted-by": "publisher",
+      "first-page": "266",
+      "DOI": "10.1016/j.cma.2015.05.003",
+      "volume": "293",
+      "author": "M Zhou",
+      "year": "2015",
+      "unstructured": "Zhou, M., Lazarov, B. S., Wang, F. & Sigmund, O. Minimum length scale in topology optimization by geometric constraints. Computer Methods in Applied Mechanics and Engineering 293, 266–282, https://doi.org/10.1016/j.cma.2015.05.003 (2015).",
+      "journal-title": "Computer Methods in Applied Mechanics and Engineering"
+    },
+    {
+      "key": "45026_CR22",
+      "doi-asserted-by": "publisher",
+      "first-page": "1775",
+      "DOI": "10.1007/s00158-018-2162-5",
+      "volume": "59",
+      "author": "M Jansen",
+      "year": "2018",
+      "unstructured": "Jansen, M. Explicit level set and density methods for topology optimization with equivalent minimum length scale constraints. Structural and Multidisciplinary Optimization 59, 1775–1788, https://doi.org/10.1007/s00158-018-2162-5 (2018).",
+      "journal-title": "Structural and Multidisciplinary Optimization"
+    },
+    {
+      "key": "45026_CR23",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Augenstein, Y. et al. Inverse photonic design of functional elements that focus Bloch surface waves. Light: Science & Applications 7, 104, http://www.nature.com/articles/s41377-018-0106-x, https://doi.org/10.1038/s41377-018-0106-x (2018).",
+      "DOI": "10.1038/s41377-018-0106-x"
+    },
+    {
+      "issue": "24",
+      "key": "45026_CR24",
+      "doi-asserted-by": "publisher",
+      "first-page": "31717",
+      "DOI": "10.1364/OE.26.031717",
+      "volume": "26",
+      "author": "Andrew Michaels",
+      "year": "2018",
+      "unstructured": "Michaels, A. & Yablonovitch, E. Leveraging Continuous Material Averaging for Inverse Electromagnetic Design. Optics express 26, 31717–31737, http://arxiv.org/abs/1705.07188, https://doi.org/10.1364/OE.26.031717, 1705.07188 (2017).",
+      "journal-title": "Optics Express"
+    },
+    {
+      "key": "45026_CR25",
+      "doi-asserted-by": "publisher",
+      "first-page": "25",
+      "DOI": "10.1016/S0040-4020(01)92489-5",
+      "volume": "1",
+      "author": "T Sasaki",
+      "year": "2004",
+      "unstructured": "Sasaki, T., Eguchi, S. & Kiriyama, T. A Survey on Multiple Level Set Methods with Application for Identifying Piecewise Constant Functions. International Journal of Numerical Analysis and Modeling 1, 25–47, https://doi.org/10.1016/S0040-4020(01)92489-5 (2004).",
+      "journal-title": "International Journal of Numerical Analysis and Modeling"
+    },
+    {
+      "key": "45026_CR26",
+      "doi-asserted-by": "publisher",
+      "first-page": "117",
+      "DOI": "10.1023/A:1008097225773",
+      "volume": "30",
+      "author": "T Lindeberg",
+      "year": "1998",
+      "unstructured": "Lindeberg, T. Edge detection and ridge detection with automatic scale selection. International Journal of Computer Vision 30, 117–156, https://doi.org/10.1023/A:1008097225773 (1998).",
+      "journal-title": "International Journal of Computer Vision"
+    }
+  ],
+  "container-title": [
+    "Scientific Reports"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://www.nature.com/articles/s41598-019-45026-0.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://www.nature.com/articles/s41598-019-45026-0",
+      "content-type": "text/html",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://www.nature.com/articles/s41598-019-45026-0.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2022,
+        12,
+        17
+      ]
+    ],
+    "date-time": "2022-12-17T10:43:48Z",
+    "timestamp": 1671273828000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://www.nature.com/articles/s41598-019-45026-0"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2019,
+        6,
+        21
+      ]
+    ]
+  },
+  "references-count": 26,
+  "journal-issue": {
+    "issue": "1",
+    "published-online": {
+      "date-parts": [
+        [
+          2019,
+          12
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "45026"
+  ],
+  "URL": "https://doi.org/10.1038/s41598-019-45026-0",
+  "relation": {},
+  "ISSN": [
+    "2045-2322"
+  ],
+  "issn-type": [
+    {
+      "value": "2045-2322",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2019,
+        6,
+        21
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "27 February 2019",
+      "order": 1,
+      "name": "received",
+      "label": "Received",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "22 May 2019",
+      "order": 2,
+      "name": "accepted",
+      "label": "Accepted",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "21 June 2019",
+      "order": 3,
+      "name": "first_online",
+      "label": "First Online",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "The authors declare no competing interests.",
+      "order": 1,
+      "name": "Ethics",
+      "group": {
+        "name": "EthicsHeading",
+        "label": "Competing Interests"
+      }
+    }
+  ],
+  "article-number": "8999"
+}

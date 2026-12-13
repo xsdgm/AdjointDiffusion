@@ -1,0 +1,723 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        7,
+        13
+      ]
+    ],
+    "date-time": "2026-07-13T18:42:28Z",
+    "timestamp": 1783968148376,
+    "version": "3.55.0"
+  },
+  "reference-count": 28,
+  "publisher": "Elsevier BV",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2025-12-01T00:00:00Z",
+        "timestamp": 1764547200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2025-12-01T00:00:00Z",
+        "timestamp": 1764547200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/legal/tdmrep-license"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2025-12-01T00:00:00Z",
+        "timestamp": 1764547200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-017"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2025-12-01T00:00:00Z",
+        "timestamp": 1764547200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-037"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2025-12-01T00:00:00Z",
+        "timestamp": 1764547200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-012"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2025-12-01T00:00:00Z",
+        "timestamp": 1764547200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-029"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2025-12-01T00:00:00Z",
+        "timestamp": 1764547200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-004"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100012166",
+      "name": "National Key Research and Development Program of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "2022YFB2803500"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "2022YFB2803500"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100012166",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "62275245"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "62275245"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100019065",
+      "name": "Tianjin Municipal Science and Technology Program",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "24YFYSHZ00250"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "24YFYSHZ00250"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100019065",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "elsevier.com",
+      "sciencedirect.com"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Optics Communications"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2025,
+        12
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.optcom.2025.132506",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2025,
+        9,
+        24
+      ]
+    ],
+    "date-time": "2025-09-24T04:03:48Z",
+    "timestamp": 1758686628000
+  },
+  "page": "132506",
+  "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 2,
+  "special_numbering": "C",
+  "title": [
+    "A fabrication-aware inverse design method for thin-film lithium niobate photonic devices"
+  ],
+  "prefix": "10.1016",
+  "volume": "596",
+  "author": [
+    {
+      "given": "Yiman",
+      "family": "Qiao",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-7918-2975",
+      "authenticated-orcid": false,
+      "given": "Cheng",
+      "family": "Qiu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-1989-8634",
+      "authenticated-orcid": false,
+      "given": "Yongyi",
+      "family": "Chen",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Li",
+      "family": "Qin",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Lijun",
+      "family": "Wang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "78",
+  "reference": [
+    {
+      "issue": "22",
+      "key": "10.1016/j.optcom.2025.132506_bib1",
+      "article-title": "Lithium niobate on insulator: an emerging platform for integrated quantum photonics",
+      "volume": "9",
+      "author": "Saravi",
+      "year": "2021"
+    },
+    {
+      "issue": "9",
+      "key": "10.1016/j.optcom.2025.132506_bib2",
+      "article-title": "Rejuvenating a versatile photonic material: thin-film lithium niobate",
+      "volume": "14",
+      "author": "Honardoost",
+      "year": "2020"
+    },
+    {
+      "issue": "10",
+      "key": "10.1016/j.optcom.2025.132506_bib3",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1088/2040-8978/18/10/104001",
+      "article-title": "Quantum photonics at telecom wavelengths based on lithium niobate waveguides",
+      "volume": "18",
+      "author": "Alibart",
+      "year": "2016",
+      "journal-title": "J. Opt."
+    },
+    {
+      "issue": "6",
+      "key": "10.1016/j.optcom.2025.132506_bib4",
+      "doi-asserted-by": "crossref",
+      "first-page": "1223",
+      "DOI": "10.1121/1.1910709",
+      "article-title": "Determination of elastic and piezoelectric constants for crystals in class (3m)",
+      "volume": "42",
+      "author": "Warner",
+      "year": "1967",
+      "journal-title": "J. Acoust. Soc. Am."
+    },
+    {
+      "issue": "11",
+      "key": "10.1016/j.optcom.2025.132506_bib5",
+      "doi-asserted-by": "crossref",
+      "first-page": "303",
+      "DOI": "10.1063/1.1754449",
+      "article-title": "HIGH‐FREQUENCY electro‐optic coefficients of lithium niobate",
+      "volume": "8",
+      "author": "Turner",
+      "year": "1966",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.optcom.2025.132506_bib6",
+      "doi-asserted-by": "crossref",
+      "first-page": "191",
+      "DOI": "10.1007/BF00614817",
+      "article-title": "Lithium niobate: summary of physical properties and crystal structure",
+      "volume": "37",
+      "author": "Weis",
+      "year": "1985",
+      "journal-title": "Appl. Phys. A"
+    },
+    {
+      "issue": "7",
+      "key": "10.1016/j.optcom.2025.132506_bib7",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1364/OPTICA.481385",
+      "article-title": "Nonlinear integrated quantum photonics with AlGaAs",
+      "volume": "10",
+      "author": "Baboux",
+      "year": "2023",
+      "journal-title": "Optica"
+    },
+    {
+      "issue": "12",
+      "key": "10.1016/j.optcom.2025.132506_bib8",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1063/5.0028776",
+      "article-title": "Generation of 280 THz-spanning near-ultraviolet light in lithium niobate-on-insulator waveguides with sub-100 pJ pulses",
+      "volume": "5",
+      "author": "Reig Escalé",
+      "year": "2020",
+      "journal-title": "APL Photonics"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.optcom.2025.132506_bib9",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevLett.94.043602",
+      "article-title": "Nonlinear interactions with an ultrahigh flux of broadband entangled photons",
+      "volume": "94",
+      "author": "Dayan",
+      "year": "2005",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "issue": "18",
+      "key": "10.1016/j.optcom.2025.132506_bib10",
+      "doi-asserted-by": "crossref",
+      "first-page": "21693",
+      "DOI": "10.1364/OE.21.021693",
+      "article-title": "Adjoint shape optimization applied to electromagnetic design",
+      "volume": "21",
+      "author": "Lalau-Keraly",
+      "year": "2013",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.optcom.2025.132506_bib11",
+      "doi-asserted-by": "crossref",
+      "first-page": "11221",
+      "DOI": "10.1364/OE.547934",
+      "article-title": "Inverse design of high-efficiency lithium-niobate-on-insulator grating couplers with user-defined apodization",
+      "volume": "33",
+      "author": "Zhan",
+      "year": "2025",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "10.1016/j.optcom.2025.132506_bib12",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.optcom.2022.127920",
+      "article-title": "A general machine learning-based approach for inverse design of one-dimensional photonic crystals toward targeted visible light reflection spectrum",
+      "volume": "510",
+      "author": "Zhan",
+      "year": "2022",
+      "journal-title": "Opt. Commun."
+    },
+    {
+      "issue": "8",
+      "key": "10.1016/j.optcom.2025.132506_bib13",
+      "doi-asserted-by": "crossref",
+      "first-page": "2309",
+      "DOI": "10.1021/acsphotonics.0c01067",
+      "article-title": "Elucidating the behavior of nanophotonic structures through explainable machine learning algorithms",
+      "volume": "7",
+      "author": "Yeung",
+      "year": "2020",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "10.1016/j.optcom.2025.132506_bib14",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.optcom.2020.126641",
+      "article-title": "Simultaneous inverse design continuous and discrete parameters of nanophotonic structures via back-propagation inverse neural network",
+      "volume": "483",
+      "author": "Qiu",
+      "year": "2021",
+      "journal-title": "Opt. Commun."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.optcom.2025.132506_bib15",
+      "doi-asserted-by": "crossref",
+      "first-page": "2521",
+      "DOI": "10.1364/OE.413079",
+      "article-title": "Neural network enabled metasurface design for phase manipulation",
+      "volume": "29",
+      "author": "Jiang",
+      "year": "2021",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.optcom.2025.132506_bib16",
+      "first-page": "993",
+      "article-title": "Inverse design of nonlinear polaritonic metasurfaces for second harmonic generation",
+      "volume": "10",
+      "author": "Mann",
+      "year": "2023",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.optcom.2025.132506_bib17",
+      "doi-asserted-by": "crossref",
+      "first-page": "7620",
+      "DOI": "10.1364/OE.541243",
+      "article-title": "Ultra-low-loss polarization-splitting grating coupler based on inverse-design",
+      "volume": "33",
+      "author": "Wu",
+      "year": "2025",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "issue": "7",
+      "key": "10.1016/j.optcom.2025.132506_bib18",
+      "doi-asserted-by": "crossref",
+      "first-page": "864",
+      "DOI": "10.1364/OPTICA.5.000864",
+      "article-title": "Training of photonic neural networks through in situ backpropagation and gradient measurement",
+      "volume": "5",
+      "author": "Hughes",
+      "year": "2018",
+      "journal-title": "Optica"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.optcom.2025.132506_bib19",
+      "doi-asserted-by": "crossref",
+      "first-page": "1786",
+      "DOI": "10.1038/s41598-017-01939-2",
+      "article-title": "Fabrication-constrained nanophotonic inverse design",
+      "volume": "7",
+      "author": "Piggott",
+      "year": "2017",
+      "journal-title": "Sci. Rep."
+    },
+    {
+      "issue": "23",
+      "key": "10.1016/j.optcom.2025.132506_bib20",
+      "article-title": "Periodic dielectric metasurfaces with high-efficiency",
+      "volume": "5",
+      "author": "Sell",
+      "year": "2017",
+      "journal-title": "Multiwavelength Funct."
+    },
+    {
+      "issue": "7",
+      "key": "10.1016/j.optcom.2025.132506_bib21",
+      "doi-asserted-by": "crossref",
+      "first-page": "1787",
+      "DOI": "10.1364/PRJ.457066",
+      "article-title": "Experimental demonstration of robust nanophotonic devices optimized by topological inverse design with energy constraint",
+      "volume": "10",
+      "author": "Zhang",
+      "year": "2022",
+      "journal-title": "Photon. Res."
+    },
+    {
+      "issue": "25",
+      "key": "10.1016/j.optcom.2025.132506_bib22",
+      "doi-asserted-by": "crossref",
+      "first-page": "32452",
+      "DOI": "10.1364/OE.23.032452",
+      "article-title": "Mode hybridization and conversion in silicon-on-insulator nanowires with angled sidewalls",
+      "volume": "23",
+      "author": "Dai",
+      "year": "2015",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.optcom.2025.132506_bib23",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1038/s41598-020-73936-x",
+      "article-title": "Mode hybridization analysis in thin film lithium niobate strip multimode waveguides",
+      "volume": "10",
+      "author": "Kaushalram",
+      "year": "2020",
+      "journal-title": "Sci. Rep."
+    },
+    {
+      "key": "10.1016/j.optcom.2025.132506_bib24",
+      "doi-asserted-by": "crossref",
+      "first-page": "169",
+      "DOI": "10.1016/j.optmat.2016.05.003",
+      "article-title": "Femtosecond laser written optical waveguides in z-cut MgO:LiNbO3 crystal: fabrication and optical damage investigation",
+      "volume": "57",
+      "author": "Lv",
+      "year": "2016",
+      "journal-title": "Opt. Mater."
+    },
+    {
+      "issue": "7",
+      "key": "10.1016/j.optcom.2025.132506_bib25",
+      "doi-asserted-by": "crossref",
+      "first-page": "1083",
+      "DOI": "10.1109/JQE.1982.1071659",
+      "article-title": "The effective index method and its application to semiconductor lasers",
+      "volume": "18",
+      "author": "Buus",
+      "year": "1982",
+      "journal-title": "IEEE J. Quant. Electron."
+    },
+    {
+      "key": "10.1016/j.optcom.2025.132506_bib26",
+      "doi-asserted-by": "crossref",
+      "first-page": "1553",
+      "DOI": "10.1364/OL.22.001553",
+      "article-title": "Temperature-dependent Sellmeier equation for the index of refraction, n e , in congruent lithium niobate",
+      "volume": "22",
+      "author": "Jundt",
+      "year": "1997",
+      "journal-title": "Opt Lett."
+    },
+    {
+      "issue": "15",
+      "key": "10.1016/j.optcom.2025.132506_bib27",
+      "doi-asserted-by": "crossref",
+      "first-page": "23916",
+      "DOI": "10.1364/OE.431188",
+      "article-title": "Photonic topology optimization with semiconductor-foundry design-rule constraints",
+      "volume": "29",
+      "author": "Hammond",
+      "year": "2021",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.optcom.2025.132506_bib28",
+      "doi-asserted-by": "crossref",
+      "first-page": "569",
+      "DOI": "10.1021/acsphotonics.9b01540",
+      "article-title": "Inverse-designed photonics for semiconductor foundries",
+      "volume": "7",
+      "author": "Piggott",
+      "year": "2020",
+      "journal-title": "ACS Photonics"
+    }
+  ],
+  "container-title": [
+    "Optics Communications"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S003040182501034X?httpAccept=text/xml",
+      "content-type": "text/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S003040182501034X?httpAccept=text/plain",
+      "content-type": "text/plain",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        3,
+        10
+      ]
+    ],
+    "date-time": "2026-03-10T06:27:13Z",
+    "timestamp": 1773124033000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://linkinghub.elsevier.com/retrieve/pii/S003040182501034X"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2025,
+        12
+      ]
+    ]
+  },
+  "references-count": 28,
+  "alternative-id": [
+    "S003040182501034X"
+  ],
+  "URL": "https://doi.org/10.1016/j.optcom.2025.132506",
+  "relation": {},
+  "ISSN": [
+    "0030-4018"
+  ],
+  "issn-type": [
+    {
+      "value": "0030-4018",
+      "type": "print"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2025,
+        12
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "Elsevier",
+      "name": "publisher",
+      "label": "This article is maintained by"
+    },
+    {
+      "value": "A fabrication-aware inverse design method for thin-film lithium niobate photonic devices",
+      "name": "articletitle",
+      "label": "Article Title"
+    },
+    {
+      "value": "Optics Communications",
+      "name": "journaltitle",
+      "label": "Journal Title"
+    },
+    {
+      "value": "https://doi.org/10.1016/j.optcom.2025.132506",
+      "name": "articlelink",
+      "label": "CrossRef DOI link to publisher maintained version"
+    },
+    {
+      "value": "article",
+      "name": "content_type",
+      "label": "Content Type"
+    },
+    {
+      "value": "© 2025 Elsevier B.V. All rights are reserved, including those for text and data mining, AI training, and similar technologies.",
+      "name": "copyright",
+      "label": "Copyright"
+    }
+  ],
+  "article-number": "132506"
+}

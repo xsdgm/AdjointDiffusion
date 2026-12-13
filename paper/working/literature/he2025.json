@@ -1,0 +1,651 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        17
+      ]
+    ],
+    "date-time": "2026-08-17T21:57:17Z",
+    "timestamp": 1787003837341,
+    "version": "build-2736575974"
+  },
+  "reference-count": 37,
+  "publisher": "Springer Science and Business Media LLC",
+  "issue": "1",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            11,
+            7
+          ]
+        ],
+        "date-time": "2025-11-07T00:00:00Z",
+        "timestamp": 1762473600000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            11,
+            7
+          ]
+        ],
+        "date-time": "2025-11-07T00:00:00Z",
+        "timestamp": 1762473600000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "link.springer.com"
+    ],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "npj Nanophoton."
+  ],
+  "DOI": "10.1038/s44310-025-00094-1",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2025,
+        11,
+        7
+      ]
+    ],
+    "date-time": "2025-11-07T06:43:43Z",
+    "timestamp": 1762497823000
+  },
+  "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 3,
+  "title": [
+    "Broadband, high-efficient and compact inverse-designed crossing on thin-film lithium niobate platform"
+  ],
+  "prefix": "10.1038",
+  "volume": "2",
+  "author": [
+    {
+      "given": "Linye",
+      "family": "He",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Houling",
+      "family": "Ji",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Fuyong",
+      "family": "Yue",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Xiaoyan",
+      "family": "Zhang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Lei",
+      "family": "Wang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Feng",
+      "family": "Gao",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "297",
+  "published-online": {
+    "date-parts": [
+      [
+        2025,
+        11,
+        7
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "94_CR1",
+      "doi-asserted-by": "publisher",
+      "first-page": "488",
+      "DOI": "10.1002/lpor.201100035",
+      "volume": "6",
+      "author": "G Poberaj",
+      "year": "2012",
+      "unstructured": "Poberaj, G., Hu, H., Sohler, W. & Guenter, P. Lithium niobate on insulator (LNOI) for micro-photonic devices. Laser photonics Rev. 6, 488–503 (2012).",
+      "journal-title": "Laser photonics Rev."
+    },
+    {
+      "key": "94_CR2",
+      "doi-asserted-by": "publisher",
+      "first-page": "3253",
+      "DOI": "10.1515/nanoph-2024-0149",
+      "volume": "13",
+      "author": "W Geng",
+      "year": "2024",
+      "unstructured": "Geng, W. et al. Nonlinear photonics on integrated platforms. Nanophotonics 13, 3253–3278 (2024).",
+      "journal-title": "Nanophotonics"
+    },
+    {
+      "key": "94_CR3",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Thomaschewski, M. & Bozhevolnyi, S. Pockels modulation in integrated nanophotonics. Appl. Phys. Rev. 9 (2022).",
+      "DOI": "10.1063/5.0083083"
+    },
+    {
+      "key": "94_CR4",
+      "doi-asserted-by": "publisher",
+      "first-page": "034001",
+      "DOI": "10.1117/1.AP.4.3.034001",
+      "volume": "4",
+      "author": "MG Vazimali",
+      "year": "2022",
+      "unstructured": "Vazimali, M. G. & Fathpour, S. Applications of thin-film lithium niobate in nonlinear integrated photonics. Adv. Photonics 4, 034001–034001 (2022).",
+      "journal-title": "Adv. Photonics"
+    },
+    {
+      "key": "94_CR5",
+      "doi-asserted-by": "publisher",
+      "first-page": "083001",
+      "DOI": "10.1088/1361-6463/acb4a4",
+      "volume": "56",
+      "author": "Z Wang",
+      "year": "2023",
+      "unstructured": "Wang, Z., Wang, C. & Yu, H. Advances in nonlinear photonic devices based on lithium niobate waveguides. J. Phys. D: Appl. Phys. 56, 083001 (2023).",
+      "journal-title": "J. Phys. D: Appl. Phys."
+    },
+    {
+      "key": "94_CR6",
+      "doi-asserted-by": "publisher",
+      "first-page": "191",
+      "DOI": "10.1007/BF00614817",
+      "volume": "37",
+      "author": "R Weis",
+      "year": "1985",
+      "unstructured": "Weis, R. & Gaylord, T. Lithium niobate: Summary of physical properties and crystal structure. Appl. Phys. A 37, 191–203 (1985).",
+      "journal-title": "Appl. Phys. A"
+    },
+    {
+      "key": "94_CR7",
+      "doi-asserted-by": "publisher",
+      "first-page": "101",
+      "DOI": "10.1038/s41586-018-0551-y",
+      "volume": "562",
+      "author": "C Wang",
+      "year": "2018",
+      "unstructured": "Wang, C. et al. Integrated lithium niobate electro-optic modulators operating at CMOS-compatible voltages. Nature 562, 101–104 (2018).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "94_CR8",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-020-17806-0",
+      "volume": "11",
+      "author": "M Xu",
+      "year": "2020",
+      "unstructured": "Xu, M. et al. High-performance coherent optical modulators based on thin-film lithium niobate platform. Nat. Commun. 11, 3911 (2020).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "94_CR9",
+      "doi-asserted-by": "publisher",
+      "first-page": "2366",
+      "DOI": "10.1364/PRJ.464650",
+      "volume": "10",
+      "author": "H Feng",
+      "year": "2022",
+      "unstructured": "Feng, H. et al. Ultra-high-linearity integrated lithium niobate electro-optic modulators. Photonics Res. 10, 2366–2373 (2022).",
+      "journal-title": "Photonics Res."
+    },
+    {
+      "key": "94_CR10",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Dutt, A., Mohanty, A., Gaeta, A. L. & Lipson, M. Nonlinear and quantum photonics using integrated optical materials. Nat. Rev. Mater. 1–26 (2024).",
+      "DOI": "10.1038/s41578-024-00668-z"
+    },
+    {
+      "key": "94_CR11",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Han, H., Ruan, S. & Xiang, B. Heterogeneously integrated photonics based on thin film lithium niobate platform. Laser Photonics Rev. 2400649 (2024).",
+      "DOI": "10.1002/lpor.202400649"
+    },
+    {
+      "key": "94_CR12",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Zhang, Y., Hosseini, A., Xu, X., Kwong, D. & Chen, R. T. Multimode interference based ultra-low loss silicon waveguide crossing. In 2014 Optical Interconnects Conference, 137–138 (IEEE, 2014).",
+      "DOI": "10.1109/OIC.2014.6886117"
+    },
+    {
+      "key": "94_CR13",
+      "doi-asserted-by": "publisher",
+      "first-page": "6738",
+      "DOI": "10.1364/OE.451104",
+      "volume": "30",
+      "author": "L Han",
+      "year": "2022",
+      "unstructured": "Han, L., Ruan, X., Tang, W. & Chu, T. Ultralow-loss waveguide crossing for photonic integrated circuits by using inverted tapers. Opt. Express 30, 6738–6745 (2022).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "94_CR14",
+      "doi-asserted-by": "publisher",
+      "first-page": "16146",
+      "DOI": "10.1364/OE.18.016146",
+      "volume": "18",
+      "author": "PJ Bock",
+      "year": "2010",
+      "unstructured": "Bock, P. J. et al. Subwavelength grating crossings for silicon wire waveguides. Opt. express 18, 16146–16155 (2010).",
+      "journal-title": "Opt. express"
+    },
+    {
+      "key": "94_CR15",
+      "doi-asserted-by": "publisher",
+      "first-page": "25602",
+      "DOI": "10.1364/OE.26.025602",
+      "volume": "26",
+      "author": "H-L Han",
+      "year": "2018",
+      "unstructured": "Han, H.-L. et al. High performance ultra-compact SOI waveguide crossing. Opt. Express 26, 25602–25610 (2018).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "94_CR16",
+      "doi-asserted-by": "publisher",
+      "first-page": "25308",
+      "DOI": "10.1364/OE.458431",
+      "volume": "30",
+      "author": "G Chen",
+      "year": "2022",
+      "unstructured": "Chen, G. et al. Compact 100 Gbaud driverless thin-film lithium niobate modulator on a silicon substrate. Opt. Express 30, 25308–25317 (2022).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "94_CR17",
+      "doi-asserted-by": "publisher",
+      "first-page": "2218",
+      "DOI": "10.1364/OL.485780",
+      "volume": "48",
+      "author": "Y Chen",
+      "year": "2023",
+      "unstructured": "Chen, Y., Zhang, K., Feng, H., Sun, W. & Wang, C. Design and resonator-assisted characterization of high-performance lithium niobate waveguide crossings. Opt. Lett. 48, 2218–2221 (2023).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "94_CR18",
+      "doi-asserted-by": "publisher",
+      "first-page": "422",
+      "DOI": "10.1109/LPT.2013.2241049",
+      "volume": "25",
+      "author": "Y Zhang",
+      "year": "2013",
+      "unstructured": "Zhang, Y. et al. A CMOS-compatible, low-loss, and low-crosstalk silicon waveguide crossing. IEEE Photonics Technol. Lett. 25, 422–425 (2013).",
+      "journal-title": "IEEE Photonics Technol. Lett."
+    },
+    {
+      "key": "94_CR19",
+      "doi-asserted-by": "publisher",
+      "first-page": "77",
+      "DOI": "10.1364/OL.44.000077",
+      "volume": "44",
+      "author": "Z Yu",
+      "year": "2018",
+      "unstructured": "Yu, Z., Feng, A., Xi, X. & Sun, X. Inverse-designed low-loss and wideband polarization-insensitive silicon waveguide crossing. Opt. Lett. 44, 77–80 (2018).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "94_CR20",
+      "doi-asserted-by": "publisher",
+      "first-page": "29374",
+      "DOI": "10.1364/OE.21.029374",
+      "volume": "21",
+      "author": "Y Ma",
+      "year": "2013",
+      "unstructured": "Ma, Y. et al. Ultralow loss single layer submicron silicon waveguide crossing for SOI optical interconnect. Opt. express 21, 29374–29382 (2013).",
+      "journal-title": "Opt. express"
+    },
+    {
+      "key": "94_CR21",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Ning, N. et al. Inverse design of high extinction ration narrow-band filters based on silicon nitride multimode waveguide Bragg gratings. In AOPC 2023: AI in Optics and Photonics, vol. 12966, 491–494 (SPIE, 2023).",
+      "DOI": "10.1117/12.3009299"
+    },
+    {
+      "key": "94_CR22",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Yang, J., Yang, K. Y., Guidry, M. A., Lukin, D. M. & Vuckovic, J. Inverse-designed silicon carbide nanoresonators. In 2022 Conference on Lasers and Electro-Optics (CLEO), 1–2 (IEEE, 2022).",
+      "DOI": "10.1364/CLEO_SI.2022.STh4F.4"
+    },
+    {
+      "key": "94_CR23",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-019-11343-1",
+      "volume": "10",
+      "author": "C Dory",
+      "year": "2019",
+      "unstructured": "Dory, C. et al. Inverse-designed diamond photonics. Nat. Commun. 10, 3309 (2019).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "94_CR24",
+      "doi-asserted-by": "publisher",
+      "first-page": "21693",
+      "DOI": "10.1364/OE.21.021693",
+      "volume": "21",
+      "author": "CM Lalau-Keraly",
+      "year": "2013",
+      "unstructured": "Lalau-Keraly, C. M., Bhargava, S., Miller, O. D. & Yablonovitch, E. Adjoint shape optimization applied to electromagnetic design. Opt. express 21, 21693–21701 (2013).",
+      "journal-title": "Opt. express"
+    },
+    {
+      "key": "94_CR25",
+      "doi-asserted-by": "crossref",
+      "unstructured": "França-Vieira, L., Rodríguez-Esquerre, V. & Rubio-Mercedes, C. Waveguide crossing design using particle optimization algorithm. In Nanoengineering: Fabrication, Properties, Optics, Thin Films, and Devices XVII, vol. 11467, 188–191 (SPIE, 2020).",
+      "DOI": "10.1117/12.2568948"
+    },
+    {
+      "key": "94_CR26",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Goudarzi, K. & Lee, M. Inverse design of a binary waveguide crossing by the particle swarm optimization algorithm. Results Phys. 34, 105268 (2022).",
+      "DOI": "10.1016/j.rinp.2022.105268"
+    },
+    {
+      "key": "94_CR27",
+      "doi-asserted-by": "publisher",
+      "first-page": "127458",
+      "DOI": "10.1016/j.optcom.2021.127458",
+      "volume": "503",
+      "author": "X Yuan",
+      "year": "2022",
+      "unstructured": "Yuan, X., Yang, Y., Yan, X., Zhang, Y. & Zhang, X. Ultra-compact multichannel optical waveguide crossings designed by a particle swarm optimized method. Opt. Commun. 503, 127458 (2022).",
+      "journal-title": "Opt. Commun."
+    },
+    {
+      "key": "94_CR28",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Zhang, J., Li, W., Wei, Z. & Plant, D. V. Enhanced broadband silicon waveguide crossing based on pso-processed swg cladding. In 2024 IEEE Silicon Photonics Conference (SiPhotonics), 1–2 (IEEE, 2024).",
+      "DOI": "10.1109/SiPhotonics60897.2024.10543365"
+    },
+    {
+      "key": "94_CR29",
+      "doi-asserted-by": "publisher",
+      "first-page": "12",
+      "DOI": "10.1016/0021-9991(88)90002-2",
+      "volume": "79",
+      "author": "S Osher",
+      "year": "1988",
+      "unstructured": "Osher, S. & Sethian, J. A. Fronts propagating with curvature-dependent speed: Algorithms based on hamilton-jacobi formulations. J. Comput. Phys. 79, 12–49 (1988).",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "94_CR30",
+      "doi-asserted-by": "publisher",
+      "first-page": "18977",
+      "DOI": "10.1364/OE.20.018977",
+      "volume": "20",
+      "author": "L Chen",
+      "year": "2012",
+      "unstructured": "Chen, L. & Chen, Y.-k Compact, low-loss and low-power 8 × 8 broadband silicon optical switch. Opt. Express 20, 18977–18985 (2012).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "94_CR31",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Palik, E. D.Handbook of optical constants of solids, vol. 3 (Academic Press, 1998).",
+      "DOI": "10.1016/B978-0-08-055630-7.50004-3"
+    },
+    {
+      "key": "94_CR32",
+      "doi-asserted-by": "publisher",
+      "first-page": "343",
+      "DOI": "10.1007/s00340-008-2998-2",
+      "volume": "91",
+      "author": "O Gayer",
+      "year": "2008",
+      "unstructured": "Gayer, O., Sacks, Z., Galun, E. & Arie, A. Temperature and wavelength dependent refractive index equations for mgo-doped congruent and stoichiometric linbo 3. Appl. Phys. B 91, 343–348 (2008).",
+      "journal-title": "Appl. Phys. B"
+    },
+    {
+      "key": "94_CR33",
+      "doi-asserted-by": "publisher",
+      "first-page": "12498",
+      "DOI": "10.1364/OE.381304",
+      "volume": "28",
+      "author": "M Johnson",
+      "year": "2020",
+      "unstructured": "Johnson, M., Thompson, M. G. & Sahin, D. Low-loss, low-crosstalk waveguide crossing for scalable integrated silicon photonics applications. Opt. Express 28, 12498–12507 (2020).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "94_CR34",
+      "doi-asserted-by": "publisher",
+      "first-page": "2760",
+      "DOI": "10.1364/OL.34.002760",
+      "volume": "34",
+      "author": "P Sanchis",
+      "year": "2009",
+      "unstructured": "Sanchis, P. et al. Highly efficient crossing structure for silicon-on-insulator waveguides. Opt. Lett. 34, 2760–2762 (2009).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "94_CR35",
+      "first-page": "1",
+      "volume": "16",
+      "author": "Z Lu",
+      "year": "2024",
+      "unstructured": "Lu, Z., Li, J., Chen, H., Yang, S. & Chen, M. Low-loss waveguide crossing for complicated on-chip microwave photonic processor. IEEE Photonics J. 16, 1–5 (2024).",
+      "journal-title": "IEEE Photonics J."
+    },
+    {
+      "key": "94_CR36",
+      "doi-asserted-by": "publisher",
+      "first-page": "28",
+      "DOI": "10.1016/j.optcom.2019.05.052",
+      "volume": "450",
+      "author": "H Yang",
+      "year": "2019",
+      "unstructured": "Yang, H. et al. A broadband, low-crosstalk and low polarization-dependent silicon nitride waveguide crossing based on the multimode-interference. Opt. Commun. 450, 28–33 (2019).",
+      "journal-title": "Opt. Commun."
+    },
+    {
+      "key": "94_CR37",
+      "doi-asserted-by": "crossref",
+      "first-page": "1019",
+      "DOI": "10.1021/acsphotonics.2c01541",
+      "volume": "10",
+      "author": "C Shang",
+      "year": "2023",
+      "unstructured": "Shang, C. et al. Inverse-designed lithium niobate nanophotonics. ACS Photonics 10, 1019–1026 (2023).",
+      "journal-title": "ACS Photonics"
+    }
+  ],
+  "container-title": [
+    "npj Nanophotonics"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://www.nature.com/articles/s44310-025-00094-1.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://www.nature.com/articles/s44310-025-00094-1",
+      "content-type": "text/html",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://www.nature.com/articles/s44310-025-00094-1.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        11,
+        7
+      ]
+    ],
+    "date-time": "2025-11-07T06:43:45Z",
+    "timestamp": 1762497825000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://www.nature.com/articles/s44310-025-00094-1"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2025,
+        11,
+        7
+      ]
+    ]
+  },
+  "references-count": 37,
+  "journal-issue": {
+    "issue": "1",
+    "published-online": {
+      "date-parts": [
+        [
+          2025,
+          12
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "94"
+  ],
+  "URL": "https://doi.org/10.1038/s44310-025-00094-1",
+  "relation": {},
+  "ISSN": [
+    "2948-216X"
+  ],
+  "issn-type": [
+    {
+      "value": "2948-216X",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2025,
+        11,
+        7
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "22 February 2025",
+      "order": 1,
+      "name": "received",
+      "label": "Received",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "12 October 2025",
+      "order": 2,
+      "name": "accepted",
+      "label": "Accepted",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "7 November 2025",
+      "order": 3,
+      "name": "first_online",
+      "label": "First Online",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "The authors declare no competing interests.",
+      "order": 1,
+      "name": "Ethics",
+      "group": {
+        "name": "EthicsHeading",
+        "label": "Competing interests"
+      }
+    }
+  ],
+  "article-number": "43"
+}

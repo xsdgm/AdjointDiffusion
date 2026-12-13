@@ -1,0 +1,194 @@
+[
+  {
+    "iteration": 1,
+    "trial": 0,
+    "step_nm": 25.0,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2148,
+        1919
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.017045454545454586
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 1,
+    "trial": 1,
+    "step_nm": 12.5,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2147,
+        1897
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.007211538461538436
+    },
+    "accepted": true,
+    "score": 0.26824215104570803,
+    "gain": 0.004548376969904178,
+    "ports_ok": true
+  },
+  {
+    "iteration": 2,
+    "trial": 0,
+    "step_nm": 15.625,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2150,
+        1905
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.02055855550834984
+    },
+    "accepted": true,
+    "score": 0.27431874370176446,
+    "gain": 0.006076592656056423,
+    "ports_ok": true
+  },
+  {
+    "iteration": 3,
+    "trial": 0,
+    "step_nm": 19.53125,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2131,
+        1923
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.04369603008343814
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 3,
+    "trial": 1,
+    "step_nm": 9.765625,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2134,
+        1937
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.029209704737879427
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 3,
+    "trial": 2,
+    "step_nm": 4.8828125,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2147,
+        1919
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.024904210127393966
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 3,
+    "trial": 3,
+    "step_nm": 2.44140625,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2148,
+        1914
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.02273643785572821
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 3,
+    "trial": 4,
+    "step_nm": 1.220703125,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2147,
+        1907
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.021648764856804892
+    },
+    "accepted": true,
+    "score": 0.274828911258065,
+    "gain": 0.000510167556300567,
+    "ports_ok": true
+  },
+  {
+    "iteration": 4,
+    "trial": 0,
+    "step_nm": 1.52587890625,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2148,
+        1910
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.023008873929648566
+    },
+    "accepted": true,
+    "score": 0.2754618608952246,
+    "gain": 0.0006329496371595966,
+    "ports_ok": true
+  },
+  {
+    "iteration": 5,
+    "trial": 0,
+    "step_nm": 1.9073486328125,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2146,
+        1923
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.024704752958834675
+    },
+    "accepted": false
+  }
+]

@@ -1,0 +1,447 @@
+IEEE TRANSACTIONS ON COMPUTER-AIDED DESIGN OF INTEGRATED CIRCUITS AND SYSTEMS, VOL. 45, NO. 8, AUGUST 2026                                           3551
+
+
+
+
+    Wideband and Low Insertion Loss Microwave
+   Bandpass Filter Inverse Design Method Based on
+     Convolutional Neural Network Fitting Model
+                and Genetic Algorithm
+                       Xing Quan , Member, IEEE, Shancheng Luan, Yinghao Yang , Yuqin Huang,
+                                Bo Li , Zhen Li , Member, IEEE, and Jinsong Zhan
+
+    Abstract— To overcome the limitations of traditional bandpass              constrained by the topology of a conventional passive network,
+filter design methods, which heavily rely on designer expertise                leading to a limited solution space and a strong dependence
+and predefined topology, this article proposes an inverse design               on designer expertise. Therefore, developing design method-
+methodology for microwave bandpass filters based on deep
+learning and genetic algorithms (GAs). The filter structures                   ologies that offer a larger solution space and improve design
+are encoded as 2-D pixelated matrices, and a database is                       automation is critical for advancing microwave filter design.
+constructed through electromagnetic (EM) simulations. To reduce                   Artificial neural networks (ANNs) have been extensively
+the computational cost of EM simulation, the dataset is further                employed to learn the mapping between electromagnetic (EM)
+expanded using symmetry, mirroring, and rotation techniques.                   responses and structural parameters in microwave circuit
+A convolutional neural network (CNN) is trained to model
+the mapping between S-parameters and arbitrary pixelated                       design [15], [16]. Compared to traditional shallow neural
+structural matrices, thereby broadening the design space. Sub-                 networks, deep neural networks (DNNs) exhibit superior
+sequently, an improved GA is employed to synthesize a filter                   nonlinear modeling capabilities and improved generalization
+structure that meets a specific frequency response requirement.                performance, making them more suitable for addressing com-
+A filter operating within 0.5–2.08 GHz is successfully synthesized,            plex microwave modeling tasks. A deep convolutional neural
+fabricated, and measured. The experimental results demonstrate
+that the proposed filter achieves a wide bandwidth, low insertion              network (CNN) is employed as a surrogate model to efficiently
+losses, and good spurious rejection (20 dB at 5.03 f 0 ), benefiting           and accurately predict the scattering parameters of arbitrary
+from the removal of constraints imposed by predefined topology.                planar EM structures [17], [18], [19], [20], [21]. Furthermore,
+    Index Terms— Convolutional neural network (CNN), genetic                   this method expands the accessible design space and holds the
+algorithm (GA), inverse design method, microwave bandpass                      potential to deliver superior design outcomes.
+filter.                                                                           Intelligent optimization algorithms are modern heuristic
+                                                                               methods known for their global search capability and suitabil-
+                         I. I NTRODUCTION                                      ity for parallel processing. The particle swarm optimization
+                                                                               (PSO) algorithm offers advantages such as simple imple-
+M       ICROWAVE filter is an essential component in
+        microwave transceivers, radar systems, wireless com-
+munication systems, and electronic measurement instru-
+                                                                               mentation and low computational cost in filter synthesis and
+                                                                               tuning [22], [23]. However, PSO is susceptible to premature
+ments [1], [2], [3], [4], [5], [6], [7], [8], [9], [10].                       convergence and may become trapped in local optima. In con-
+   Traditional microwave filter design methods can be mainly                   trast, the genetic algorithm (GA) demonstrates stronger global
+classified into optimization-based synthesis [11], [12] and                    search capabilities and has been shown to produce solutions
+direct synthesis approaches [13], [14]. Both approaches are                    with superior performance in complex optimization tasks [24],
+                                                                               [25], [26], [27].
+  Received 7 August 2025; revised 6 November 2025 and 8 December 2025;            To overcome the limitations of conventional microwave
+accepted 11 December 2025. Date of publication 18 December 2025; date          bandpass filter design methods, which heavily rely on empir-
+of current version 20 July 2026. This work was supported in part by the
+National Natural Science Foundation of China under Grant 62504189 and in       ical knowledge and predefined topology, this article proposes
+part by the National Key R&D Program of China for the Ultra-wideband           an inverse design approach based on deep learning and GA to
+High-Performance Noise Factor Analyzer under Grant 2023YFF0718204.             overcome the limitations of predefined topological structures.
+This article was recommended by Associate Editor B. Liu. (Corresponding
+author: Jinsong Zhan.)                                                         In this method, the filter structure is represented by a 2-D
+  Xing Quan, Yinghao Yang, Yuqin Huang, and Jinsong Zhan are with the          pixelated matrix, and a database is constructed through EM
+School of Mechano-Electronic Engineering, Xidian University, Xi’an 710071,     simulations. The dataset is further augmented using symmetry,
+China (e-mail: xingquan89@163.com; zjs8012@126.com).
+  Shancheng Luan was with the School of Mechano-Electronic Engineering,        mirroring, and rotation techniques, effectively reducing the
+Xidian University, Xi’an 710071, China. He is now with the Department of       overall EM simulation time. A CNN is employed to model
+Precision Instrument, Tsinghua University, Beijing 100084, China.              the mapping between EM responses and arbitrary pixelated
+  Bo Li and Zhen Li are with the School of Electronics and Information,
+Northwestern Polytechnical University, Xi’an 710072, China.                    structures. Subsequently, an improved GA is applied to the
+  Digital Object Identifier 10.1109/TCAD.2025.3645216                          trained surrogate model to synthesize filter designs. Moreover,
+               1937-4151 © 2025 IEEE. All rights reserved, including rights for text and data mining, and training of artificial intelligence
+                     and similar technologies. Personal use is permitted, but republication/redistribution requires IEEE permission.
+                                     See https://www.ieee.org/publications/rights/index.html for more information.
+     Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on September 11,2026 at 07:47:10 UTC from IEEE Xplore. Restrictions apply.
+3552                         IEEE TRANSACTIONS ON COMPUTER-AIDED DESIGN OF INTEGRATED CIRCUITS AND SYSTEMS, VOL. 45, NO. 8, AUGUST 2026
+
+
+
+
+Fig. 1.   Proposed microwave bandpass filter inverse design method.
+                                                                               Fig. 2.   Filter encoding scheme. (a) Matrix. (b) Structure.
+
+during the GA process, arbitrary pixelated 2-D structures can                      Training a CNN model generally requires a substantial
+be generated, potentially leading to improved performance. A                   amount of data. To meet this demand, a batch generation
+0.5–2.08-GHz bandpass filter is synthesized, fabricated, and                   of pixelated structural data is achieved through an automated
+measured. The experimental results demonstrate that the pro-                   workflow. In this work, the MATLAB API is employed to
+posed filter achieves a wide bandwidth, low insertion losses,                  interface with HFSS, facilitating automated modeling, simu-
+and good spurious rejection due to the absence of constraints                  lation, and data collection. A customized MATLAB script is
+imposed by specific topological structures.                                    developed to control HFSS, enabling automatic generation of
+   The remainder of this article is organized as follows.                      filter geometries, assignment of material properties, definition
+Section II details the inverse design method, including data                   of dielectric layers, application of excitation signals, and
+dataset construction and augmentation, the CNN fitting model,                  configuration of boundary conditions. EM simulations are
+and the improved GA for filter synthesis. Section III presents                 conducted over a frequency range from 1 to 8 GHz with a
+the measured results. Section IV concludes this article.                       step size of 0.2 GHz, resulting in 36 frequency points per
+                       II. P ROPOSED M ETHOD                                   sample.
+A. Overview of the Proposed Scheme
+                                                                               C. Dataset Augmentation
+   The proposed microwave bandpass filter comprises two
+primary modules, as shown in Fig. 1. A CNN-based fitting                          To enhance the generalization capability of the model and
+model is trained using data obtained from EM simulations,                      reduce the computational cost associated with EM simula-
+enabling rapid and efficient prediction of the S-parameters                    tions, several data augmentation techniques are employed,
+for arbitrary 2-D planar structures. This model significantly                  as illustrated in Fig. 3. These techniques include geometric
+expands the design space and accelerates the S-parameter                       transformations such as symmetry, mirroring, and rotation,
+estimation process for microwave filter design. A GA is                        which preserve the physical properties of the filter struc-
+then employed to perform global optimization on the CNN                        tures while significantly increasing the size and diversity of
+model based on the specified design objectives, yielding filter                the dataset. In the EM simulations, each filter structure is
+structures that meet the desired performance criteria.                         modeled as a four-port component. By randomly selecting
+                                                                               pairs of ports from the original configuration, six distinct
+B. Dataset Construction                                                        two-port configurations can be derived for each structure.
+                                                                               This comprehensive augmentation strategy not only reduces
+   The filter is fabricated using a single-layer Teflon-based
+                                                                               the overall EM simulation workload but also improves the
+PCB process, where the M1 layer acts as the ground plane
+                                                                               CNN’s ability to learn spatial features and structural variations
+and the M2 layer functions as the signal layer. The filter
+                                                                               across an expanded design space. In total, 17 500 four-
+geometry on the M2 layer is encoded as a 2-D binary matrix
+                                                                               port filter structures are simulated, yielding 105 000 two-port
+composed of multiple pixel elements, with each pixel corre-
+                                                                               S-parameter samples used for training, validation, and testing
+sponding to either a metallic or nonmetallic (dielectric) region,
+                                                                               of the CNN model.
+as illustrated in Fig. 2. A value of 0 represents a nonmetallic
+region (white), while a value of 1 denotes a metallic region
+(gray). The entire structure is defined by an 18 × 18 matrix,                  D. CNN Architecture
+where a central 16 × 16 submatrix specifies the internal                          The mapping between the S-parameters and their struc-
+geometry responsible for signal transmission, and the outer                    ture parameters is highly nonlinear. To model this complex
+frame designates the input and output ports. The design area                   relationship, a CNN is employed to serve as a predictive
+is 3 × 3 cm2 , with each pixel occupying 2.5 × 2.5 mm2 and                     surrogate model. As illustrated in Fig. 4, the CNN archi-
+an overlap of 0.67 mm between adjacent pixels in the same                      tecture comprises 12 convolutional layers followed by five
+row or column. This matrix representation can be directly input                fully connected layers. Batch normalization (BN) is commonly
+into a neural network, enabling the construction of a surrogate                incorporated into each convolutional and fully connected layer
+model that maps the physical structure to its corresponding                    to reduce internal covariate shift, improve training stability,
+S-parameters.                                                                  and accelerate convergence in DNNs. Each convolutional
+
+       Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on September 11,2026 at 07:47:10 UTC from IEEE Xplore. Restrictions apply.
+QUAN et al.: WIDEBAND AND LOW INSERTION LOSS MICROWAVE BANDPASS FILTER INVERSE DESIGN METHOD                                                          3553
+
+
+
+
+Fig. 3.   Dataset augmentation scheme.
+
+
+                                                                                                            TABLE I
+                                                                                             D ETAILS OF CNN C ONVOLUTIONAL L AYERS
+
+
+
+
+Fig. 4.   Details of the CNN architecture.
+
+
+layer contains 216 kernels, with kernel sizes progressively
+decreasing in deeper layers to effectively capture both local
+and global spatial features of the input structure, as detailed
+in Tables I and II. The input to the CNN is an 18 ×
+18 binary matrix representing the filter geometry, and the
+output consists of the real and imaginary components of the
+two-port S-parameters across 36 frequency points. Considering
+the reciprocity condition S21 = S12 , the output layer contains
+216 elements. BN is applied after each convolutional and
+fully connected layer to accelerate convergence and improve
+generalization. The rectified linear unit (ReLU) activation
+function is used throughout the network. In addition, dropout
+layers are inserted after each fully connected layer to mitigate
+overfitting and enhance model robustness.
+
+E. CNN Training
+   Following the construction of the CNN model, hyperparam-                      The CNN model is implemented and trained using the
+eter optimization and effective training are essential to ensure              PyTorch framework. The initial learning rate is set to 0.0001,
+accurate and efficient prediction of the EM behavior of the                   with a batch size of 200 and a total of 100 training epochs.
+microwave bandpass filter. The training process includes data                 The AdamW optimizer is adopted for parameter updates,
+input, forward propagation, loss function evaluation, backprop-               combining the advantages of Adam with decoupled weight
+agation, and parameter updates. Key hyperparameters—such                      decay to improve generalization. To further enhance training
+as learning rate, batch size, and number of training epochs—                  efficiency and convergence speed, a cyclical learning rate
+play a pivotal role in determining the convergence speed and                  (CyclicLR) scheduler is employed (base_lr = 0.00005, max_lr
+predictive accuracy of the model and thus must be carefully                   = 0.00035, step_size_up = 50, step_size_down = 50, and
+selected to optimize overall performance.                                     mode = “triangular2”).
+
+      Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on September 11,2026 at 07:47:10 UTC from IEEE Xplore. Restrictions apply.
+3554                         IEEE TRANSACTIONS ON COMPUTER-AIDED DESIGN OF INTEGRATED CIRCUITS AND SYSTEMS, VOL. 45, NO. 8, AUGUST 2026
+
+
+
+                                 TABLE II
+                        F ULLY C ONNECTED L AYERS
+
+
+
+
+   To prevent overfitting, L2 regularization is applied with
+a weight decay coefficient of 0.00001. In addition, dropout
+                                                                               Fig. 5. Errors between the CNN-predicted S-parameterss and ground truth
+layers with a dropout probability of 0.2 are inserted after                    S-parameters. (a) S11 , (b) S22 , (c) S12 , and (d) S21 .
+each fully connected layer to further improve generalization
+capability. The mean absolute error (MAE) is used as the loss
+function, as it directly quantifies the average deviation between
+the predicted and actual S-parameter values. MAE is chosen
+for its robustness to outliers and its suitability in bounded
+amplitude scenarios such as S-parameters, whose magnitudes
+are typically less than one. Furthermore, MAE provides a more
+interpretable and stable metric for evaluating the performance
+of neural network models in microwave filter prediction tasks.
+   The dataset is partitioned into training, validation, and test
+sets in a ratio of 80%, 10%, and 10%, respectively. This
+division ensures that the model can effectively learn structural
+patterns from the training set, while the validation set is
+used to monitor performance and mitigate overfitting, thereby
+improving generalization. After approximately 50 epochs, the
+model enters a relatively stable phase, with errors converging                 Fig. 6.   Improved GA employed in microwave filter inverse design.
+toward 30 and a noticeable reduction in the rate of decline.
+By the 100th epoch, the error further decreases to around                      predictions for diverse filter geometries. These results confirm
+25, indicating that the model has approached a near-optimal                    the effectiveness and practicality of the proposed CNN-based
+solution. During this phase, the training error stabilizes, while              prediction framework for modeling the EM behavior of
+the testing error exhibits only minor fluctuations within an                   microwave bandpass filters.
+acceptable range. Upon completion of training, the overall
+error stabilizes at approximately 23, which corresponds to
+an average prediction error of about 0.1 per frequency point                   F. Improved GA for Filter Synthesis
+across 216 points. These results demonstrate that the trained                     In this work, the GA is employed to optimize the structure
+CNN model can accurately capture the nonlinear mapping                         of a microwave bandpass filter in accordance with speci-
+between the binary pixelated structure and the corresponding                   fied performance objectives. The improved GA utilized in
+S-parameters.                                                                  this work is illustrated in Fig. 6. The algorithm begins by
+   The trained CNN is evaluated on the test dataset by pre-                    initializing a population of individuals, each representing a
+dicting the corresponding S-parameters. The predicted results                  candidate solution. These individuals encode the design vari-
+are compared with the ground truth S-parameters, and the                       ables, typically in the form of binary strings or real-valued
+prediction error distribution is illustrated in Fig. 5. This                   vectors that represent structural parameters. In each iteration
+distribution provides a visual and intuitive assessment of                     or generation, individuals are evaluated based on a prede-
+the model’s generalization capability on previously unseen                     fined fitness function, and those with superior fitness are
+pixelated structures. It also reflects the overall training quality            preferentially selected for reproduction. Selected individuals
+and predictive performance of the CNN fitting model.                           undergo crossover operations that simulate biological recom-
+   As shown in the error distribution, the majority of the                     bination by exchanging segments of their encoded parameters
+absolute prediction errors are below 0.1, demonstrating that                   to produce offspring. Compared to the classical GA, the
+the trained network can effectively extract spatial features                   16 best-performing individuals from the previous generation
+from the binary structural matrices and deliver high-accuracy                  are directly passed to the offspring. This approach ensures
+
+       Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on September 11,2026 at 07:47:10 UTC from IEEE Xplore. Restrictions apply.
+QUAN et al.: WIDEBAND AND LOW INSERTION LOSS MICROWAVE BANDPASS FILTER INVERSE DESIGN METHOD                                                         3555
+
+
+
+                                                                      TABLE III
+                                               C OMPARISON W ITH OTHER S TATE - OF - THE -A RT W ORKS
+
+
+
+
+the retention of top-performing individuals in each generation,
+which enhances the algorithm’s convergence and facilitates the
+rapid acquisition of filter structures with minimal target error.
+Mutation operations are also applied, introducing random
+perturbations to the offspring to maintain genetic diversity and
+avoid premature convergence to local optima.
+   The cost function employed in the GA is defined as follows:
+  X m h
+        a1 (i) × [1 − |S11 (i)|]2 + a1 (i) × [1 − |S22 (i)|]2
+  i=1
+                                        i
+                 + a2 (i) × |S21 (i)|                                        Fig. 7.    Random mutation-based offspring recombination strategy.
+          n
+          X h
+     +       a1 (i) × [|S11 (i)|]2 + a1 (i) × [|S22 (i)|]2                   introduces greater flexibility and stochasticity in matrix recom-
+         i=m+1                                                               bination. As a result, it promotes higher offspring diversity and
+                                                                             significantly improves the overall optimization performance of
+                                              i
+                  + a2 (i) × |1 − S21 (i)|
+                                                                             the GA.
+         N h
+         X                                                                      The convergence behavior of the improved GA is com-
+     +      a1 (i) × [|1 − S11 (i)|]2 + a1 (i)                               pared with that of the classical GA, as shown in Fig. 8.
+         i=n+1                                                               It is evident that both the best individual’s cost function
+                                                         i
+                  × [1 − |S22 (i)|]2 + a2 (i) × |S21 (i)|             (1)    value and the average cost function value of the population
+                                                                             decrease steadily as the number of generations increases.
+where the summation is performed over N = 36 discrete                        In contrast, the classical GA exhibits pronounced fluctuations,
+frequency points (across 1–8 GHz) weighted by a1 (i) and                     and its cost values remain relatively high across generations.
+a2 (i). Frequency points from 1 to m and from n + 1 to N                     Since the design space contains an extremely large number
+correspond to the stopband (out-of-band) regions, while points               of possible structures, represented as 2-D binary matrices,
+from m + 1 to n represent the filter passband. Since the S-                  random mutation alone is not effective for locating high-
+parameters are complex numbers with magnitudes less than                     quality solutions. In the improved GA, two elite individuals
+one, the absolute error function produces larger values than the             are selected as parents, and the controlled mutation operation
+mean square error function under the same conditions, making                 promotes the generation of superior offspring, resulting in
+it more conducive to achieving lower insertion loss. Therefore,              better convergence performance.
+the absolute error function (|1 − S21 (i)|]) is employed to min-
+imize insertion loss across the passband. However, a tradeoff
+                                                                                       III. E XPERIMENTAL R ESULTS AND D ISCUSSION
+exists between reflection and insertion loss. To maintain a
+balance between these two indicators, the weighting factors                     To validate the adaptability and effectiveness of the pro-
+(a1 (i) and a2 (i)) are optimized accordingly.                               posed inverse design approach, a bandpass filter is synthesized
+   To further improve population diversity and enhance global                with a target operating band of 1–2 GHz. The PCB is fabri-
+search capabilities, an improved random mutation-based off-                  cated using Teflon substrates, featuring a relative permittivity
+spring recombination strategy is adopted. Specifically, two                  of 2.1 and a dielectric loss tangent of 0.0002. The fabricated
+elite individuals are chosen as parents, and 16 random cutting               PCB is shown in Fig. 9(a), and the corresponding simulated
+points are generated within their pixelated matrices to segment              and measured results are presented in Fig. 9(b). The proposed
+them into multiple parts. The offspring are then constructed                 bandpass filter achieves a 3-dB bandwidth of 0.50–2.08 GHz,
+by randomly recombining these segments from both parents,                    corresponding to a relative bandwidth of 122.5%, with a
+as depicted in Fig. 7. Unlike conventional crossover methods                 minimum insertion loss of 0.09 dB at 0.93 GHz. The center
+that rely on fixed or evenly spaced segmentation, this approach              frequency is 1.29 GHz, with an insertion loss of 0.30 dB.
+
+     Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on September 11,2026 at 07:47:10 UTC from IEEE Xplore. Restrictions apply.
+3556                         IEEE TRANSACTIONS ON COMPUTER-AIDED DESIGN OF INTEGRATED CIRCUITS AND SYSTEMS, VOL. 45, NO. 8, AUGUST 2026
+
+
+
+                                                                                 [3] L. Chen, D. Ding, and X. Y. Zhang, “Design of single-cavity dual-band
+                                                                                     filter based on stepped impedance resonators,” IEEE Trans. Circuits Syst.
+                                                                                     II, Exp. Briefs, vol. 71, no. 2, pp. 587–591, Feb. 2024.
+                                                                                 [4] J.-X. Chen, Y. Xue, X. Shi, W. Qin, and Y.-J. Yang, “Analysis and design
+                                                                                     of compact ridge waveguide bandpass filter and filtering balun with
+                                                                                     improved upper stopband performance,” IEEE Trans. Microw. Theory
+                                                                                     Techn., vol. 73, no. 7, pp. 3977–3986, Jul. 2025.
+                                                                                 [5] Y. Du, K. Yang, G.-F. Li, N. Chen, and S. Liu, “Single antenna
+                                                                                     and no circulator full-duplex with 52 dB wideband self-interference
+                                                                                     suppression,” IEEE Trans. Circuits Syst. I, Reg. Papers, vol. 70, no. 9,
+                                                                                     pp. 3451–3460, Sep. 2023.
+                                                                                 [6] W. Xu, K. Ma, and Y. Guo, “Design of miniaturized 5G SISL BPFs
+Fig. 8.   Convergence behavior comparison of improved GA with classical              with wide stopband using differential drive inductor resonators,” IEEE
+GA.                                                                                  Trans. Microw. Theory Techn., vol. 70, no. 6, pp. 3115–3124, Jun. 2022.
+                                                                                 [7] R. Zhang and D. Peroulis, “Mixed lumped and distributed circuits in
+                                                                                     wideband bandpass filter application for spurious-response suppression,”
+                                                                                     IEEE Microw. Wireless Compon. Lett., vol. 28, no. 11, pp. 978–980,
+                                                                                     Nov. 2018.
+                                                                                 [8] V. B. Narayane and G. Kumar, “A selective wideband bandpass filter
+                                                                                     with wide stopband using mixed lumped-distributed circuits,” IEEE
+                                                                                     Trans. Circuits Syst. II, Exp. Briefs, vol. 69, no. 9, pp. 3764–3768,
+                                                                                     Sep. 2022.
+                                                                                 [9] P. Chen, X. Wang, L. Zhu, and G. Lu, “Design of wideband band-
+                                                                                     pass filters based on three types of coupled stub-loaded resonators,”
+                                                                                     IEEE Trans. Microw. Theory Techn., early access, Sep. 23, 2025, doi:
+                                                                                     10.1109/TMTT.2025.3610037.
+                                                                                [10] C. Yi, Y. Ning, X. Luo, B. Liu, P.-L. Chi, and T. Yang, “Novel synthesis
+                                                                                     method for wideband BPF with additional insertion phase shift and
+Fig. 9.   Fabricated bandpass filter and measured results. (a) PCB and               true time delay,” IEEE Trans. Microw. Theory Techn., early access,
+(b) measured results.                                                                Aug. 13, 2025, doi: 10.1109/TMTT.2025.3596712.
+                                                                                [11] G. Basavarajappa and R. R. Mansour, “An efficient EM-based synthe-
+                                                                                     sis technique for single-band and dual-band waveguide filters,” IEEE
+The filter exhibits steeper transition characteristics and good                      Trans. Comput.-Aided Design Integr. Circuits Syst., vol. 41, no. 6,
+spurious rejection with a rejection level of 20 dB at 6.49 GHz                       pp. 1687–1692, Jun. 2022.
+(approximately 5.03 f 0 ).                                                      [12] J. E. Rayas-Sánchez et al., “Microwave modeling and design optimiza-
+                                                                                     tion: The legacy of John Bandler,” IEEE Trans. Microw. Theory Techn.,
+  The measured results of the synthesized filter are compared                        vol. 73, no. 1, pp. 87–101, Jan. 2025.
+with other state-of-the-art works in Table III. The comparison                  [13] E. Musonda and M. S. Bakr, “The singlet: Direct synthesis of pseudo-
+confirms that the proposed filter achieves with wide band-                           elliptic inline filters with frequency variant couplings,” IEEE Trans.
+                                                                                     Microw. Theory Techn., vol. 71, no. 11, pp. 4969–4981, Nov. 2023.
+width, low insertion losses, and good spurious rejection.
+                                                                                [14] P. Zhao and Z.-A. Xiong, “Fast synthesis of elliptic prototype filters,”
+                                                                                     IEEE Microw. Wireless Technol. Lett., vol. 33, no. 8, pp. 1127–1130,
+                           IV. C ONCLUSION                                           Aug. 2023.
+   This article addresses the limitations of the traditional filter             [15] L. Ma, J. Jin, X. Li, W. Liu, K. Ma, and Q.-J. Zhang, “Advanced
+                                                                                     surrogate-based EM optimization using complex frequency domain EM
+design method, which heavily relies on designer expertise                            simulation-based neuro-TF model for microwave components,” IEEE
+and suffers from predefined topology, and proposes an inverse                        Trans. Microw. Theory Techn., vol. 73, no. 4, pp. 2309–2319, Apr. 2025.
+design methodology for a microwave bandpass filter based on                     [16] J. Wei et al., “Highly efficient automatic synthesis of a millimeter-wave
+                                                                                     on-chip deformable spiral inductor using a hybrid knowledge-guided
+deep learning and GA. A CNN architecture is developed to                             and data-driven technique,” IEEE Trans. Comput.-Aided Design Integr.
+construct a fitting model that maps EM structural parameters                         Circuits Syst., vol. 42, no. 12, pp. 4413–4422, Dec. 2023.
+to corresponding S-parameters, enabling accurate prediction                     [17] E. A. Karahan, Z. Liu, and K. Sengupta, “Deep-learning-based inverse-
+of S-parameters for arbitrary pixelated matrix filter structures.                    designed millimeter-wave passives and power amplifiers,” IEEE J. Solid-
+                                                                                     State Circuits, vol. 58, no. 11, pp. 3074–3088, Nov. 2023.
+In addition, an improved GA is designed to synthesize filter                    [18] E. A. Karahan et al., “Deep-learning enabled generalized inverse design
+structures that satisfy specified bandpass frequency response                        of multi-port radio-frequency and sub-terahertz passives and integrated
+requirements. The synthesized filter is fabricated on a PCB and                      circuits,” Nature Commun., vol. 15, no. 1, Dec. 2024, Art. no. 10734.
+experimentally tested, effectively validating the proposed deep                 [19] J. Zhou, E. A. Karahan, S. Ghozzy, Z. Liu, H. Jalili, and K. Sengupta,
+                                                                                     “25.3 AI-enabled design space discovery and end-to-end synthesis for
+learning-based inverse design methodology for microwave                              RFICs with reinforcement learning and inverse methods demonstrating
+bandpass filters. This work paves the way for efficient and                          mm-Wave/sub-THz PAs between 30 and 120 GHz,” in IEEE Int. Solid-
+intelligent microwave filter design.                                                 State Circuits Conf. (ISSCC) Dig. Tech. Papers, San Francisco, CA,
+                                                                                     USA, Feb. 2025, pp. 1–3.
+                                                                                [20] J. Ma, S. Dang, P. Li, G. Watkins, K. Morris, and M. Beach, “Trans-
+                              R EFERENCES                                            fer learning for the behavior prediction of microwave structures,”
+ [1] K. Xu et al., “Flexible inverse design of microwave filter customized on        IEEE Microw. Wireless Technol. Lett., vol. 33, no. 2, pp. 126–129,
+     demand with wavelet transform deep learning,” IEEE Trans. Comput.-              Feb. 2023.
+     Aided Design Integr. Circuits Syst., vol. 44, no. 3, pp. 806–817,          [21] Q. Wang, Z. Pang, D. Gao, P. Liu, X. Pang, and X. Yin, “Machine
+     Mar. 2025.                                                                      learning-assisted quasi-bisection method for pixelated patch antenna
+ [2] J. Wei et al., “Microwave network-assisted analysis and machine                 bandwidth optimization,” IEEE Antennas Wireless Propag. Lett., vol. 23,
+     learning-assisted synthesis of arbitrarily tapped coils and its appli-          no. 12, pp. 4807–4811, Dec. 2024.
+     cation to on-chip ultrawideband ESD protection circuits,” IEEE             [22] X. Luo, B. Yang, and H. J. Qian, “Adaptive synthesis for resonator-
+     Trans. Comput.-Aided Design Integr. Circuits Syst., vol. 43, no. 12,            coupled filters based on particle swarm optimization,” IEEE Trans.
+     pp. 4386–4397, Dec. 2024.                                                       Microw. Theory Techn., vol. 67, no. 2, pp. 712–725, Feb. 2019.
+
+       Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on September 11,2026 at 07:47:10 UTC from IEEE Xplore. Restrictions apply.
+QUAN et al.: WIDEBAND AND LOW INSERTION LOSS MICROWAVE BANDPASS FILTER INVERSE DESIGN METHOD                                                                3557
+
+
+
+[23] Y. Li and X. Luo, “Adaptive synthesis using hybrid genetic algorithm                                Yuqin Huang was born in Yulin, Guangxi, China,
+     and particle swarm optimization for reflectionless filter with lumped                               in 2002. He received the B.S. degree from Guilin
+     elements,” IEEE Trans. Microw. Theory Techn., vol. 71, no. 12,                                      University of Electronic Technology, Guilin, China,
+     pp. 5317–5334, Dec. 2023.                                                                           in 2025. He is currently pursuing the M.S. degree
+[24] E. Alaybeyoglu and F. Ugranli, “Analog building blocks optimization                                 with the School of Mechano-Electronic Engineering,
+     for low-pass filter of IEEE 802.11n wireless LAN: OTA and CCII,”                                    Xidian University, Xi’an, China.
+     IEEE Trans. Comput.-Aided Design Integr. Circuits Syst., vol. 40, no. 11,                             His research interests include artificial intelligence
+     pp. 2199–2210, Nov. 2021.                                                                           (AI)-assisted radio frequency (RF) circuit design.
+[25] R. Zhou, P. Poechmueller, and Y. Wang, “An analog circuit design
+     and optimization system with rule-guided genetic algorithm,” IEEE
+     Trans. Comput.-Aided Design Integr. Circuits Syst., vol. 41, no. 12,
+     pp. 5182–5192, Dec. 2022.
+[26] P. Terway and N. K. Jha, “INFORM: Inverse design methodology for
+     constrained multiobjective optimization,” IEEE Trans. Comput.-Aided
+     Design Integr. Circuits Syst., vol. 42, no. 7, pp. 2200–2213, Jul. 2022.
+[27] W. Wang et al., “Flexible automatic design of GaN PA based on
+     Gaussian process-assisted non-dominated sorting genetic algorithm,”                                   Bo Li received the B.E. and Ph.D. degrees
+     IEEE Trans. Comput.-Aided Design Integr. Circuits Syst., early access,                                from Northwestern Polytechnical University (NPU),
+     Jul. 1, 2025, doi: 10.1109/TCAD.2025.3584848.                                                         Xi’an, China, in 2011 and 2018, respectively.
+                                                                                                             He is currently an Associate Research Scientist
+                                                                                                           with the School of Electronics and Information,
+                                                                                                           NPU. He has authored or co-authored more than
+                        Xing Quan (Member, IEEE) was born in Shiyan,                                       30 papers in the top conferences and journals,
+                        Hubei, China, in 1989. He received the B.S. and                                    such as the IEEE Conference on Computer Vision
+                        Ph.D. degrees from Xidian University, Xi’an, China,                                and Pattern Recognition, IEEE T RANSACTIONS ON
+                        in 2012 and 2018, respectively.                                                    M ULTIMEDIA, Pattern Recognition, IEEE T RANS -
+                          From August 2016 to September 2017, he was                                       ACTIONS ON G EOSCIENCE AND R EMOTE S ENS -
+                        with VIRTUS, IC Design Center of Excellence,             ING , and International Conference on Image Processing. His research
+                        School of Electrical and Electronics Engineering,        interests include multiview geometry, deep learning, and hyperspectral image
+                        Nanyang Technological University, Singapore, as a        processing.
+                        Research Assistant. He is an Assistant Profes-
+                        sor with Xidian University. His research interests
+                        include radio frequency integrated design (RFIC),
+microwave components, and digital signal processing.
+  Dr. Quan serves as a reviewer for IEEE J OURNAL OF S OLID -S TATE C IR -
+CUITS , IEEE M ICROWAVE AND W IRELESS T ECHNOLOGY L ETTERS, IEEE
+T RANSACTIONS ON C IRCUITS AND S YSTEMS —II: E XPRESS B RIEFS, IET
+Microwaves, Antennas and Propagation, Microelectronics Journal, and                                      Zhen Li (Member, IEEE) received the B.S. and
+Microwave and Optical Technology Letters.                                                                Ph.D. degrees from the School of Microelectronics,
+                                                                                                         Xidian University, Xi’an, China, in 2018 and 2023,
+                                                                                                         respectively.
+                                                                                                           He is currently an Associate Professor with the
+                         Shancheng Luan was born in Yantai, Shandong,                                    School of Electronic and Information, Northwestern
+                         China, in 2002. He received the B.S. degree from                                Polytechnical University, Xi’an. His current research
+                         Xidian University, Xi’an, China, in 2025. He is                                 interests are in the field of radio frequency (RF),
+                         currently pursuing the M.S. degree with the Depart-                             millimeter-wave (MMW), and terahertz (THz) fre-
+                         ment of Precision Instrument, Tsinghua University,                              quency synthesizers and transceiver systems.
+                         Beijing, China.
+                           His research interests include measurement and
+                         deep learning.
+
+
+
+
+                         Yinghao Yang was born in Guiyang, Guizhou,                                      Jinsong Zhan was born in Guangdong, China,
+                         China, in 2002. He received the B.S. degree from                                in December 1980. He received the Ph.D. degree
+                         Xidian University, Xi’an, China, in 2024, where he is                           from Xidian University, Xi’an, China, in 2014.
+                         currently pursuing the M.S. degree with the School                                He is an Associate Professor with the School of
+                         of Mechano-Electronic Engineering.                                              Mechano-Electronic Engineering, Xidian University.
+                           His research interests include radio frequency (RF)                           His current research interests include communication
+                         circuit design automation and optimization.                                     test techniques and computer-aided design automa-
+                                                                                                         tion and instruments.
+
+
+
+
+      Authorized licensed use limited to: BEIHANG UNIVERSITY. Downloaded on September 11,2026 at 07:47:10 UTC from IEEE Xplore. Restrictions apply.
+

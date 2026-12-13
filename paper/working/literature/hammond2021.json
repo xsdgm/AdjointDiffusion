@@ -1,0 +1,836 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        3
+      ]
+    ],
+    "date-time": "2026-09-03T20:51:50Z",
+    "timestamp": 1788468710541,
+    "version": "build-2803163510"
+  },
+  "reference-count": 41,
+  "publisher": "Optica Publishing Group",
+  "issue": "15",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            7,
+            13
+          ]
+        ],
+        "date-time": "2021-07-13T00:00:00Z",
+        "timestamp": 1626134400000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.1364/OA_License_v1#VOR-OA"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            7,
+            13
+          ]
+        ],
+        "date-time": "2021-07-13T00:00:00Z",
+        "timestamp": 1626134400000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://opg.optica.org/policies/opg-tdm-policy.json"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/100006778",
+      "name": "Georgia Electronic Design Center at Georgia Institute of Technology",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/100006778",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100014037",
+      "name": "National Defense Science and Engineering Graduate",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/100014037",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100006370",
+      "name": "Small Business Innovation Research",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "1647206"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "1647206"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100006370",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100006370",
+      "name": "Small Business Innovation Research",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "1758596"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "1758596"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100006370",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000183",
+      "name": "Army Research Office",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "W911NF-18-2-0048"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "W911NF-18-2-0048"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000183",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "opg.optica.org"
+    ],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "Opt. Express"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2021,
+        7,
+        19
+      ]
+    ]
+  },
+  "abstract": "<jats:p>We present a unified density-based topology-optimization framework that yields integrated photonic designs optimized for manufacturing constraints including all those of commercial semiconductor foundries. We introduce a new method to impose minimum-area and minimum-enclosed-area constraints, and simultaneously adapt previous techniques for minimum linewidth, linespacing, and curvature, all of which are implemented without any additional re-parameterizations. Furthermore, we show how differentiable morphological transforms can be used to produce devices that are robust to over/under-etching while also satisfying manufacturing constraints. We demonstrate our methodology by designing three broadband silicon-photonics devices for nine different foundry-constraint combinations.</jats:p>",
+  "DOI": "10.1364/oe.431188",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2021,
+        6,
+        25
+      ]
+    ],
+    "date-time": "2021-06-25T13:00:07Z",
+    "timestamp": 1624626007000
+  },
+  "page": "23916",
+  "update-policy": "https://doi.org/10.1364/crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 145,
+  "title": [
+    "Photonic topology optimization with semiconductor-foundry design-rule constraints"
+  ],
+  "prefix": "10.1364",
+  "volume": "29",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-9505-3233",
+      "authenticated-orcid": true,
+      "given": "Alec M.",
+      "family": "Hammond",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Georgia Institute of Technology"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Ardavan",
+      "family": "Oskooi",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Simpetus, LLC"
+        },
+        {
+          "name": "the Moonshot Factory"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-7327-4967",
+      "authenticated-orcid": true,
+      "given": "Steven G.",
+      "family": "Johnson",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Massachusetts Institute of Technology"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Stephen E.",
+      "family": "Ralph",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Georgia Institute of Technology"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "285",
+  "published-online": {
+    "date-parts": [
+      [
+        2021,
+        7,
+        13
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "oe-29-15-23916-R1",
+      "doi-asserted-by": "publisher",
+      "first-page": "1786",
+      "DOI": "10.1038/s41598-017-01939-2",
+      "volume": "7",
+      "author": "Piggott",
+      "year": "2017",
+      "journal-title": "Sci. Rep."
+    },
+    {
+      "key": "oe-29-15-23916-R2",
+      "doi-asserted-by": "publisher",
+      "first-page": "4023",
+      "DOI": "10.1364/OE.26.004023",
+      "volume": "26",
+      "author": "Su",
+      "year": "2018",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "oe-29-15-23916-R3",
+      "doi-asserted-by": "publisher",
+      "first-page": "1",
+      "DOI": "10.1109/JSTQE.2019.2891402",
+      "volume": "25",
+      "author": "Sapra",
+      "year": "2019",
+      "journal-title": "IEEE J. Sel. Top. Quantum Electron."
+    },
+    {
+      "key": "oe-29-15-23916-R4",
+      "doi-asserted-by": "publisher",
+      "first-page": "3309",
+      "DOI": "10.1038/s41467-019-11343-1",
+      "volume": "10",
+      "author": "Dory",
+      "year": "2019",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "oe-29-15-23916-R5",
+      "doi-asserted-by": "publisher",
+      "first-page": "241101",
+      "DOI": "10.1063/1.5064468",
+      "volume": "113",
+      "author": "Wang",
+      "year": "2018",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "key": "oe-29-15-23916-R6",
+      "doi-asserted-by": "publisher",
+      "first-page": "374",
+      "DOI": "10.1038/nphoton.2015.69",
+      "volume": "9",
+      "author": "Piggott",
+      "year": "2015",
+      "journal-title": "Nat. Photonics"
+    },
+    {
+      "key": "oe-29-15-23916-R7",
+      "doi-asserted-by": "publisher",
+      "first-page": "301",
+      "DOI": "10.1021/acsphotonics.7b00987",
+      "volume": "5",
+      "author": "Su",
+      "year": "2018",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "oe-29-15-23916-R8",
+      "doi-asserted-by": "publisher",
+      "first-page": "369",
+      "DOI": "10.1038/s41566-020-0606-0",
+      "volume": "14",
+      "author": "Yang",
+      "year": "2020",
+      "journal-title": "Nat. Photonics"
+    },
+    {
+      "key": "oe-29-15-23916-R9",
+      "doi-asserted-by": "publisher",
+      "first-page": "4781",
+      "DOI": "10.1021/acsphotonics.8b01522",
+      "volume": "5",
+      "author": "Hughes",
+      "year": "2018",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "oe-29-15-23916-R10",
+      "doi-asserted-by": "publisher",
+      "first-page": "33854",
+      "DOI": "10.1364/OE.403192",
+      "volume": "28",
+      "author": "Christiansen",
+      "year": "2020",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "oe-29-15-23916-R11",
+      "doi-asserted-by": "publisher",
+      "first-page": "4444",
+      "DOI": "10.1364/OE.28.004444",
+      "volume": "28",
+      "author": "Christiansen",
+      "year": "2020",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "oe-29-15-23916-R12",
+      "doi-asserted-by": "publisher",
+      "first-page": "8999",
+      "DOI": "10.1038/s41598-019-45026-0",
+      "volume": "9",
+      "author": "Vercruysse",
+      "year": "2019",
+      "journal-title": "Sci. Rep."
+    },
+    {
+      "key": "oe-29-15-23916-R13",
+      "doi-asserted-by": "publisher",
+      "first-page": "266",
+      "DOI": "10.1016/j.cma.2015.05.003",
+      "volume": "293",
+      "author": "Zhou",
+      "year": "2015",
+      "journal-title": "Comput. Method Appl. M"
+    },
+    {
+      "key": "oe-29-15-23916-R14",
+      "doi-asserted-by": "publisher",
+      "first-page": "387",
+      "DOI": "10.1364/JOSAB.28.000387",
+      "volume": "28",
+      "author": "Wang",
+      "year": "2011",
+      "journal-title": "J. Opt. Soc. Am. B"
+    },
+    {
+      "key": "oe-29-15-23916-R15",
+      "doi-asserted-by": "publisher",
+      "first-page": "737",
+      "DOI": "10.1007/s00158-015-1265-5",
+      "volume": "52",
+      "author": "Christiansen",
+      "year": "2015",
+      "journal-title": "Struct. Multidisc Optim."
+    },
+    {
+      "key": "oe-29-15-23916-R16",
+      "volume-title": "",
+      "author": "Chrostowski",
+      "year": "2015"
+    },
+    {
+      "key": "oe-29-15-23916-R17",
+      "doi-asserted-by": "publisher",
+      "first-page": "1700237",
+      "DOI": "10.1002/lpor.201700237",
+      "volume": "12",
+      "author": "Bogaerts",
+      "year": "2018",
+      "journal-title": "Laser Photonics Rev."
+    },
+    {
+      "key": "oe-29-15-23916-R18",
+      "doi-asserted-by": "publisher",
+      "first-page": "1015",
+      "DOI": "10.1007/s00158-018-1944-0",
+      "volume": "58",
+      "author": "Hägg",
+      "year": "2018",
+      "journal-title": "Struct. Multidisc Optim."
+    },
+    {
+      "key": "oe-29-15-23916-R19",
+      "first-page": "143",
+      "article-title": "Foundry capabilities for photonic integrated circuits",
+      "volume-title": "",
+      "author": "Liehr",
+      "year": "2020"
+    },
+    {
+      "key": "oe-29-15-23916-R20",
+      "doi-asserted-by": "publisher",
+      "first-page": "1031",
+      "DOI": "10.1007/s00158-013-0978-6",
+      "volume": "48",
+      "author": "Sigmund",
+      "year": "2013",
+      "journal-title": "Struct. Multidisc Optim."
+    },
+    {
+      "key": "oe-29-15-23916-R21",
+      "doi-asserted-by": "publisher",
+      "first-page": "7060",
+      "DOI": "10.1364/OE.384438",
+      "volume": "28",
+      "author": "Khoram",
+      "year": "2020",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "oe-29-15-23916-R22",
+      "doi-asserted-by": "publisher",
+      "first-page": "15",
+      "DOI": "10.1016/j.cma.2013.06.001",
+      "volume": "265",
+      "author": "Qian",
+      "year": "2013",
+      "journal-title": "Comput. Method Appl. M"
+    },
+    {
+      "key": "oe-29-15-23916-R24",
+      "doi-asserted-by": "publisher",
+      "first-page": "3141",
+      "DOI": "10.1021/acsphotonics.0c01202",
+      "volume": "7",
+      "author": "Chen",
+      "year": "2020",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "oe-29-15-23916-R25",
+      "doi-asserted-by": "publisher",
+      "first-page": "469",
+      "DOI": "10.1364/OME.9.000469",
+      "volume": "9",
+      "author": "Wang",
+      "year": "2019",
+      "journal-title": "Opt. Mater. Express"
+    },
+    {
+      "key": "oe-29-15-23916-R26",
+      "doi-asserted-by": "publisher",
+      "first-page": "237",
+      "DOI": "10.1016/j.cma.2012.08.020",
+      "volume": "253",
+      "author": "Qian",
+      "year": "2013",
+      "journal-title": "Comput. Method Appl. M"
+    },
+    {
+      "key": "oe-29-15-23916-R27",
+      "doi-asserted-by": "publisher",
+      "first-page": "21693",
+      "DOI": "10.1364/OE.21.021693",
+      "volume": "21",
+      "author": "Lalau-Keraly",
+      "year": "2013",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "oe-29-15-23916-R29",
+      "doi-asserted-by": "publisher",
+      "first-page": "687",
+      "DOI": "10.1016/j.cpc.2009.11.008",
+      "volume": "181",
+      "author": "Oskooi",
+      "year": "2010",
+      "journal-title": "Comput. Phys. Commun."
+    },
+    {
+      "key": "oe-29-15-23916-R30",
+      "doi-asserted-by": "publisher",
+      "first-page": "189",
+      "DOI": "10.1007/s00419-015-1106-4",
+      "volume": "86",
+      "author": "Lazarov",
+      "year": "2016",
+      "journal-title": "Arch. Appl. Mech."
+    },
+    {
+      "key": "oe-29-15-23916-R31",
+      "doi-asserted-by": "publisher",
+      "first-page": "1076",
+      "DOI": "10.1137/S1064827501380630",
+      "volume": "24",
+      "author": "Cao",
+      "year": "2003",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "key": "oe-29-15-23916-R32",
+      "doi-asserted-by": "publisher",
+      "first-page": "011407",
+      "DOI": "10.1063/1.5131263",
+      "volume": "7",
+      "author": "Su",
+      "year": "2020",
+      "journal-title": "Appl. Phys. Rev."
+    },
+    {
+      "key": "oe-29-15-23916-R33",
+      "doi-asserted-by": "publisher",
+      "first-page": "163",
+      "DOI": "10.1049/iet-opt.2015.0003",
+      "volume": "9",
+      "author": "Alloatti",
+      "year": "2015",
+      "journal-title": "IET Optoelectron."
+    },
+    {
+      "key": "oe-29-15-23916-R34",
+      "doi-asserted-by": "publisher",
+      "first-page": "3613",
+      "DOI": "10.1016/j.cma.2011.08.006",
+      "volume": "200",
+      "author": "Schevenels",
+      "year": "2011",
+      "journal-title": "Comput. Method Appl. M"
+    },
+    {
+      "key": "oe-29-15-23916-R35",
+      "doi-asserted-by": "publisher",
+      "first-page": "555",
+      "DOI": "10.1137/S1052623499362822",
+      "volume": "12",
+      "author": "Svanberg",
+      "year": "2002",
+      "journal-title": "SIAM J. Optim."
+    },
+    {
+      "key": "oe-29-15-23916-R36",
+      "doi-asserted-by": "publisher",
+      "first-page": "767",
+      "DOI": "10.1007/s00158-010-0602-y",
+      "volume": "43",
+      "author": "Wang",
+      "year": "2011",
+      "journal-title": "Struct. Multidisc Optim."
+    },
+    {
+      "key": "oe-29-15-23916-R37",
+      "doi-asserted-by": "publisher",
+      "first-page": "859",
+      "DOI": "10.1007/s00158-013-0938-1",
+      "volume": "48",
+      "author": "Svanberg",
+      "year": "2013",
+      "journal-title": "Struct. Multidisc Optim."
+    },
+    {
+      "key": "oe-29-15-23916-R38",
+      "doi-asserted-by": "publisher",
+      "first-page": "163",
+      "DOI": "10.1145/37402.37422",
+      "volume": "21",
+      "author": "Lorensen",
+      "year": "1987",
+      "journal-title": "SIGGRAPH Comput. Graph."
+    },
+    {
+      "key": "oe-29-15-23916-R39",
+      "doi-asserted-by": "publisher",
+      "first-page": "e453",
+      "DOI": "10.7717/peerj.453",
+      "volume": "2",
+      "author": "Van der Walt",
+      "year": "2014",
+      "journal-title": "PeerJ"
+    },
+    {
+      "key": "oe-29-15-23916-R40",
+      "doi-asserted-by": "publisher",
+      "first-page": "261",
+      "DOI": "10.1038/s41592-019-0686-2",
+      "volume": "17",
+      "author": "Virtanen",
+      "year": "2020",
+      "journal-title": "Nat. Methods"
+    },
+    {
+      "key": "oe-29-15-23916-R41",
+      "doi-asserted-by": "publisher",
+      "first-page": "365",
+      "DOI": "10.1080/03052150802576797",
+      "volume": "41",
+      "author": "Mutapcic",
+      "year": "2009",
+      "journal-title": "Eng. Optim."
+    },
+    {
+      "key": "oe-29-15-23916-R43",
+      "doi-asserted-by": "publisher",
+      "first-page": "2720",
+      "DOI": "10.1364/AO.53.002720",
+      "volume": "53",
+      "author": "Zhou",
+      "year": "2014",
+      "journal-title": "Appl. Opt."
+    },
+    {
+      "key": "oe-29-15-23916-R44",
+      "doi-asserted-by": "publisher",
+      "first-page": "631",
+      "DOI": "10.1002/nme.5299",
+      "volume": "109",
+      "author": "Zhou",
+      "year": "2017",
+      "journal-title": "Int. J. Numer. Meth. Engng"
+    }
+  ],
+  "container-title": [
+    "Optics Express"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://opg.optica.org/viewmedia.cfm?URI=oe-29-15-23916",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "syndication"
+    },
+    {
+      "URL": "https://opg.optica.org/viewmedia.cfm?URI=oe-29-15-23916&seq=0",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2024,
+        8,
+        6
+      ]
+    ],
+    "date-time": "2024-08-06T15:28:23Z",
+    "timestamp": 1722958103000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://opg.optica.org/abstract.cfm?URI=oe-29-15-23916"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2021,
+        7,
+        13
+      ]
+    ]
+  },
+  "references-count": 41,
+  "journal-issue": {
+    "issue": "15",
+    "published-online": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1364/oe.431188",
+  "relation": {},
+  "ISSN": [
+    "1094-4087"
+  ],
+  "issn-type": [
+    {
+      "value": "1094-4087",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2021,
+        7,
+        13
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "Optica Publishing Group",
+      "name": "publisher",
+      "label": "This article is maintained by"
+    },
+    {
+      "value": "https://doi.org/10.1364/OE.431188",
+      "name": "articlelink",
+      "label": "Crossref DOI link to publisher maintained version"
+    },
+    {
+      "value": "research-article",
+      "name": "content_type",
+      "label": "Article type"
+    },
+    {
+      "value": "Screened by Similarity Check",
+      "name": "cross_check",
+      "label": "Similarity check"
+    },
+    {
+      "value": "Yes",
+      "order": 0,
+      "name": "peer_reviewed",
+      "label": "Peer reviewed",
+      "group": {
+        "name": "peer_review",
+        "label": "Peer review"
+      }
+    },
+    {
+      "value": "Single blind",
+      "order": 1,
+      "name": "review_process",
+      "label": "Review process",
+      "group": {
+        "name": "peer_review",
+        "label": "Peer review"
+      }
+    },
+    {
+      "value": "13 May 2021",
+      "order": 0,
+      "name": "received",
+      "label": "Received",
+      "group": {
+        "name": "publication_history",
+        "label": "Publication History"
+      }
+    },
+    {
+      "value": "25 June 2021",
+      "order": 1,
+      "name": "accepted",
+      "label": "Accepted",
+      "group": {
+        "name": "publication_history",
+        "label": "Publication History"
+      }
+    },
+    {
+      "value": "13 July 2021",
+      "order": 2,
+      "name": "published",
+      "label": "Published",
+      "group": {
+        "name": "publication_history",
+        "label": "Publication History"
+      }
+    },
+    {
+      "value": "© 2021 Optical Society of America under the terms of the OSA Open Access Publishing Agreement",
+      "name": "copyright",
+      "label": "Copyright"
+    }
+  ]
+}

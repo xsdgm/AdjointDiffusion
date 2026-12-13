@@ -1,0 +1,395 @@
+% !TEX program = xelatex
+% 中文工作稿：所有待补项均须根据真实配置和仿真记录更新。
+\documentclass[journal,onecolumn,12pt,a4paper]{IEEEtran}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,bm,booktabs,array,graphicx,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\todo}[1]{\textcolor{blue!65!black}{【待补：#1】}}
+\newcommand{\note}[1]{\par\smallskip\noindent\textcolor{blue!65!black}{\textbf{草稿说明：}#1}\par\smallskip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\boldsymbol{\varepsilon}}
+\newcommand{\blankresult}[1]{\par\noindent\fbox{\parbox[c][13mm][c]{0.92\columnwidth}{\centering\color{gray}#1\\仿真进行中，结果暂空}}\par\medskip}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\IEEEkeywordsname}{关键词}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\hypersetup{pdftitle={伴随扩散与双折射有效折射率模型协同的薄膜铌酸锂波分解复用器逆向设计},pdfauthor={作者待补}}
+\begin{document}
+\title{伴随扩散与双折射有效折射率模型协同的\\薄膜铌酸锂波分解复用器逆向设计}
+\author{作者及单位待补}
+\maketitle
+\begin{abstract}
+薄膜铌酸锂光子器件的自由形态逆向设计同时受到非凸优化、各向异性电磁仿真开销和刻蚀几何约束的制约。针对这些问题，本文构建一种结合伴随扩散、双折射有效折射率模型与分阶段伴随优化的设计流程，并将其应用于中心波长为1550~nm和1310~nm的双通道波分解复用器。首先，利用几何先验驱动的扩散模型生成候选拓扑，在反向去噪过程中通过双折射有效折射率模型计算电磁响应与伴随梯度，引导生成过程朝目标波长路由方向演化。随后，将生成结构作为伴随优化初值，继续改善目标端口透射并抑制非目标端口泄漏；在伴随优化的最后100步引入150~nm最小刻蚀间距约束，以协调性能调整与几何可行性。该流程将候选结构生成、各向异性降维求解和末阶段约束优化连接到统一设计变量与评价指标下。本文以数值仿真为验证手段，拟从器件光谱、初始化效果、计算成本及几何约束满足情况评价其有效性。\todo{补入关键仿真结果及相对基线的定量结论。}
+\end{abstract}
+\begin{IEEEkeywords}
+光子设计自动化，伴随扩散，薄膜铌酸锂，波分解复用，双折射有效折射率，拓扑优化，制造约束。
+\end{IEEEkeywords}
+
+\note{本文为面向IEEE TCAD的中文方法草稿，尚无本研究的性能数据。已确认薄膜总厚度300~nm、残余slab厚度150~nm、刻蚀深度150~nm及最小刻蚀间距150~nm。X切薄膜和TE样输入暂沿用第二篇论文的建模语境，须与实际仿真配置核对。下文的目标函数、约束接口及评价协议是可核对的草拟表述，不代表已经确认的代码实现。蓝色内容为待补信息；第VI节仅保留结果位置。}
+
+\section{引言}
+集成光子系统中的波分复用器承担不同光谱通道的合并与分离，其设计质量影响片上光路的传输效率、通道隔离和集成面积。对于1550~nm与1310~nm双波长系统，器件需要在同一设计区域内形成不同的散射与干涉响应，并将两个输入频率分别耦合至指定输出模式。薄膜铌酸锂兼具光学导波和电光功能，为集成光子系统提供了材料基础；与此同时，其晶体各向异性和倾斜刻蚀侧壁使自由形态器件的自动设计面临更复杂的物理与几何条件\cite{kim2026}。
+
+光子逆向设计通过在麦克斯韦方程约束下更新材料分布，将端口功能指标转化为结构优化问题\cite{molesky2018,piggott2015}。伴随方法能够以较少的电磁求解获得大量设计变量的灵敏度，因此适合高维拓扑优化\cite{lalau2013}。然而，梯度信息刻画的是当前结构附近的局部变化方向，有限预算下的最终解仍可能受初始拓扑影响。多次随机重启可以扩大探索范围，但也增加正向与伴随求解开销。在需要考虑薄膜垂直约束和材料双折射的场景中，将全三维仿真嵌入每次更新会进一步放大这一成本。
+
+生成式方法为构造初始结构提供了另一条路径。扩散模型能够从几何样本中学习结构分布，通过逐步去噪产生多样化候选。纯几何先验并不直接保证目标端口的光学性能，因此需要电磁反馈校正生成轨迹。已有AdjointDiffusion研究将伴随灵敏度引入扩散采样\cite{seo2026}；本团队前期工作将相关思想用于硅基偏振分束器，并结合后处理与水平集边界再优化\cite{zhangpbs}。该思路为物理引导初始化提供了基础，但其物理反馈仍包含重复的仿真开销，且偏振分束与双波长路由具有不同的目标定义和材料响应。
+
+对于铌酸锂，普通标量有效折射率近似难以表达面内不同方向的光学响应。Kim等提出双折射有效折射率方法（birefringent effective-index，BEI），通过偏振相关的薄膜有效折射率构造各向异性二维模型，并以刻蚀区域中间截面近似倾斜侧壁\cite{kim2026}。该方法为降低重复优化中的求解成本提供了途径，但降维模型本身不负责生成初始拓扑，也不能消除局部优化对初值的依赖。因此，值得研究的问题是：能否以BEI模型承担伴随扩散及后续优化中的重复电磁计算，并使生成先验的收益在最终约束结构上得到保留？
+
+本文围绕上述问题，建立面向1550/1310~nm薄膜铌酸锂波分解复用器的分阶段设计流程。第一阶段在扩散去噪中加入由BEI模型得到的物理梯度，形成性能导向的初始结构；第二阶段以该结构启动伴随局部优化；第三阶段在同一伴随优化过程的最后100步激活最小刻蚀特征约束。本文拟检验的贡献包括：其一，在共享材料张量与设计映射下实现生成初始化和局部优化的衔接；其二，明确光学性能、末阶段几何约束与倾斜侧壁表达之间的关系；其三，在包含生成开销的统一预算下评价初始化策略的收益。上述贡献的有效性须由后续仿真支持，不预设其优于传统伴随优化。
+
+\section{相关工作与方法定位}
+\subsection{伴随优化与物理引导生成}
+传统伴随拓扑优化利用连续材料插值，使离散几何设计转化为可微问题；密度滤波、投影及几何约束用于逐步获得二值结构\cite{hammond2021}。这一过程具有较高的梯度计算效率，但探索范围受初始化、投影日程及可用预算共同影响。扩散模型提供不同于单一起点局部下降的结构生成机制，而伴随反馈为生成轨迹提供与目标器件相关的物理方向。两者的结合并不意味着获得全局最优，也不意味着采样全过程的性能单调改善。
+
+前期偏振分束器工作在预测的清洁结构上评估电磁响应，再将梯度映射回含噪变量；其后续优化主要用于补偿二值化、平滑和孤岛处理造成的性能变化\cite{zhangpbs}。本文保留这一物理引导机制，但将任务改为薄膜铌酸锂双波长路由，并将独立伴随优化及最后100步约束调整作为明确的流程阶段。扩散模型的生成能力与伴随精修的作用需分别评价，不能将全部性能变化归因于扩散初始化。
+
+\subsection{各向异性降维建模与几何约束}
+BEI方法通过分别提取普通轴与非普通轴响应对应的薄膜有效折射率，在二维设计域内保留各向异性材料表达\cite{kim2026}。这一方法属于近似物理模型，仍存在垂直辐射、窄特征及三维侧壁引起的误差。本文采用BEI作为重复优化的求解模型，而将其与三维参考模型之间的一致性作为需要验证的独立问题。
+
+此外，最小线宽、最小间距与最小面积是不同的几何规则\cite{hammond2021}。第二篇论文已在最终100次迭代中加入最小线宽与最小间距约束\cite{kim2026}。因此，本文借鉴这一约束安排，不将其视为独立原创算法。本文与两项基础工作的区别在于伴随扩散初始化、BEI物理反馈与后续约束优化的联合使用及其评价，而非仅改变波长或增加一个末阶段开关。
+
+\section{器件模型与优化问题}
+\subsection{双波长路由及材料参数化}
+采用一个输入端口与两个输出端口的波分解复用结构。令端口1为公共输入，端口2为1550~nm目标输出，端口3为1310~nm目标输出。该端口分配仅为编号约定。对于线性互易介质，反向传播对应波长合波功能；本文的直接评价采用解复用方向，不将互易性替代为已完成的反向激励验证。
+
+用$\rho\in[0,1]^{N_D}$表示离散设计变量，其中$\rho=1$对应未刻蚀铌酸锂区域，$\rho=0$对应刻蚀后残余薄膜区域。二维设计域记为$\Omega_D$，薄膜总厚度为$h=300~\mathrm{nm}$，刻蚀深度为$d=150~\mathrm{nm}$，残余slab厚度为$h-d=150~\mathrm{nm}$。固定端口及接入波导不参与优化。刻蚀区域是局部薄膜厚度变化，不应直接等同于完全去除铌酸锂后留下的空气区域。
+
+本文暂采用X切薄膜、面内TE样输入的坐标约定：$z$为薄膜法向，$y$沿光轴，$x$为输入传播方向。这里的仿真坐标不等同于晶体轴命名；在该约定下，体材料相对介电常数为
+\begin{equation}
+\eps_{\mathrm{LN}}(\lambda)=\operatorname{diag}
+\big[n_o^2(\lambda),n_e^2(\lambda),n_o^2(\lambda)\big].
+\end{equation}
+实际晶向或传播方向若不同，应对张量作坐标旋转。已确认的厚度参数及尚待补充的侧壁角、包层、器件尺寸与端口宽度见表\ref{tab:params}的待补项。
+
+\begin{table}[t]
+\caption{本研究已确定的条件与待补参数}
+\label{tab:params}\centering\small
+\begin{tabular}{p{0.38\columnwidth}p{0.51\columnwidth}}
+\toprule 参数 & 设置或状态\\\midrule
+中心波长 & 1550~nm、1310~nm\\
+研究证据 & 数值仿真，无实物测试\\
+初始化与优化 & 伴随扩散后接伴随优化\\
+显式刻蚀约束 & 伴随优化最后100步\\
+重复物理求解 & BEI降维模型\\
+晶向及输入模式 & X切、TE样，待核对\\
+薄膜总厚度 & 300~nm\\
+残余slab／刻蚀深度 & 150~nm／150~nm\\
+包层、材料色散与侧壁角 & \todo{模型、来源、$\theta$}\\
+设计区及端口尺寸 & \todo{$L_x,L_y$及波导参数}\\
+设计网格与FDTD网格 & \todo{分别填写}\\
+最小刻蚀间距 & 150~nm，参考截面待核对\\
+采样及伴随优化预算 & \todo{$T_s,N_A$与真实调用数}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{双折射有效折射率模型}
+遵循BEI建模思想\cite{kim2026}，在未刻蚀厚度$h$与残余厚度$h-d$下分别求解薄膜导模。对于每个目标波长，提取普通和非普通响应对应的有效折射率$n_{m,o}^{\mathrm{eff}}(\lambda)$及$n_{m,e}^{\mathrm{eff}}(\lambda)$，其中$m\in\{\mathrm{str},\mathrm{sub}\}$分别表示未刻蚀结构与残余薄膜。相应二维材料张量为
+\begin{equation}
+\eps_m^{\mathrm{BEI}}(\lambda)=\operatorname{diag}\!\left[
+ (n_{m,o}^{\mathrm{eff}})^2,(n_{m,e}^{\mathrm{eff}})^2,
+ (n_{m,o}^{\mathrm{eff}})^2\right].
+\label{eq:tensor}
+\end{equation}
+这里省略了右侧有效折射率的波长自变量。用于物理求解的是折射率平方构成的介电张量。对于所选二维TE样子系统，主要参与响应的是面内电场分量。
+
+令$\bar\rho=\mathcal P(\rho)$为用于求解的物理密度，则
+\begin{equation}
+\eps^{\mathrm{BEI}}(\bar\rho,\lambda)
+=\eps_{\mathrm{sub}}^{\mathrm{BEI}}(\lambda)
++\bar\rho\,\Delta\eps^{\mathrm{BEI}}(\lambda),
+\label{eq:interp}
+\end{equation}
+其中$\Delta\eps^{\mathrm{BEI}}=\eps_{\mathrm{str}}^{\mathrm{BEI}}-\eps_{\mathrm{sub}}^{\mathrm{BEI}}$。该插值是优化中的连续松弛，最终器件采用二值几何。两个波长共享同一结构变量，使用各自材料张量。
+
+1310~nm处的体材料色散和有效折射率须重新计算。即使1550~nm与参考文献相同，也只有在厚度、刻蚀深度及包层均一致时才可复用参数。对于多波长带宽优化，应逐频率提取有效折射率，或给出分频带近似的误差检查；不能将一套不含色散的张量直接用于整个1310--1550~nm范围而不作验证。
+
+BEI二维几何定义于刻蚀层的中间截面。设侧壁角$\theta$从水平面量起，则中间截面到顶面或底面的单侧横向位移为$(d/2)\cot\theta$。若目标工艺要求限制截面的最小线性尺寸为$w_{\min}$，其对应中间截面尺寸满足
+\begin{equation}
+w_{\mathrm{mid}}\geq w_{\min}+d\cot\theta.
+\label{eq:sidewall}
+\end{equation}
+保留材料的最窄位置通常在顶部，刻蚀间隙的最窄位置通常在底部，因而需分别检查。式\eqref{eq:sidewall}描述平行倾斜侧壁的线性尺寸换算；任意自由形态结构仍需重建截面进行几何验证。
+
+\subsection{目标函数和评价量}
+以功率归一化模式分解定义目标输出透射率
+\begin{equation}
+T_{p,q}=|S_{p1}(\lambda_q)|^2,
+\end{equation}
+其中$q$标记波长样本，$p\in\{2,3\}$。目标模式功率与输出面的总通量分别记录，以区分高阶模转换与真正的目标模式传输。令$p^\star(q)$为目标端口，$\bar p(q)$为非目标端口，定义
+\begin{equation}
+T_q^{\mathrm{tar}}=T_{p^\star(q),q},\qquad
+T_q^{\mathrm{ct}}=T_{\bar p(q),q}.
+\end{equation}
+为衔接第一篇论文的加权目标，本文暂采用下列损失表达：
+\begin{equation}
+\mathcal L_{\mathrm{opt}}(\rho)=
+\sum_{q\in\mathcal Q}a_q
+\left[1-T_q^{\mathrm{tar}}(\rho)+\gamma T_q^{\mathrm{ct}}(\rho)\right],
+\label{eq:loss}
+\end{equation}
+其中$a_q>0$、$\sum_q a_q=1$，$\gamma\geq0$为串扰权重。当前已确定$\mathcal Q=\{1550,1310\}\,\mathrm{nm}$的中心波长任务；若实际还优化相邻波长，应补入采样范围和权重。式\eqref{eq:loss}中的权重待与代码核对，不能自动沿用硅基偏振分束器参数。如果实际使用第二篇论文的minimax目标，应同步替换三个阶段的目标函数及其梯度，而不是混用两种优化口径。
+
+最终评价量为
+\begin{align}
+\mathrm{IL}_q&=-10\log_{10}T_q^{\mathrm{tar}},\\
+\mathrm{ER}_q&=10\log_{10}\frac{T_q^{\mathrm{tar}}}{T_q^{\mathrm{ct}}},\\
+\mathrm{XT}_q&=10\log_{10}\frac{T_q^{\mathrm{ct}}}{T_q^{\mathrm{tar}}}.
+\end{align}
+因此本稿的相对串扰$\mathrm{XT}_q=-\mathrm{ER}_q$；相对输入功率的泄漏量则为$10\log_{10}T_q^{\mathrm{ct}}$，两者不可混称。低于仿真数值底噪的泄漏应报告界限，而非以人为截断值产生无限消光比。分别在两个中心波长附近定义同时满足插损与消光比阈值的连续工作带宽，阈值与扫描步长待补；两个中心点的优化不能直接证明宽带性能。
+
+\section{伴随扩散与分阶段优化流程}
+\subsection{总体流程}
+图\ref{fig:flow}给出方法结构。离线扩散训练学习几何先验；在线设计在两个目标波长的BEI模型中计算损失和灵敏度。生成结束后，将同一候选映射到伴随优化设计空间，并在最后100次伴随迭代中加入显式刻蚀约束。这里的100步仅指伴随优化末段，不包含扩散去噪步数，也不表示总伴随优化预算固定为100。
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+ node distance=4mm,
+ box/.style={draw=black!65,rounded corners=2pt,fill=blue!4,text width=0.85\columnwidth,align=center,inner sep=5pt,font=\small},
+ arr/.style={-{Stealth[length=2mm]},thick}]
+\node[box] (a) {几何掩膜先验与扩散模型\\离线训练／已有权重核对};
+\node[box,below=of a] (b) {阶段I：伴随梯度引导扩散\\清洁结构估计 $\rightarrow$ BEI求解 $\rightarrow$ 梯度回传};
+\node[box,below=of b] (c) {初值交接\\共享网格、材料张量、端口与目标函数};
+\node[box,below=of c] (d) {阶段II：伴随性能优化\\$k=1,\ldots,N_A-100$};
+\node[box,below=of d] (e) {阶段III：刻蚀约束下的伴随优化\\$k=N_A-99,\ldots,N_A$，共100步};
+\node[box,below=of e] (f) {最终二值几何与独立仿真评价\\光谱、几何规则、计算预算及三维一致性};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);\draw[arr] (d)--(e);\draw[arr] (e)--(f);
+\end{tikzpicture}
+\caption{本文拟采用的设计流程。图为方法示意，不表示已经完成性能验证。}
+\label{fig:flow}
+\end{figure}
+
+\subsection{几何先验与清洁结构估计}
+令$x_0$表示归一化后的几何掩膜，以区别于实际介电常数。扩散模型的前向过程为\cite{ho2020}
+\begin{equation}
+x_t=\sqrt{\bar\alpha_t}x_0+
+\sqrt{1-\bar\alpha_t}\,z,\quad z\sim\mathcal N(0,I),
+\end{equation}
+其中$\alpha_t=1-\beta_t$，$\bar\alpha_t=\prod_{s=1}^t\alpha_s$。噪声预测网络$z_\vartheta(x_t,t,c)$以几何条件$c$调节生成分布。其中$\vartheta$为可训练网络参数。训练损失可写为
+\begin{equation}
+\mathcal L_{\mathrm{diff}}=
+\mathbb E_{x_0,t,z,c}\|z-z_\vartheta(x_t,t,c)\|_2^2.
+\end{equation}
+采用前期工作的几何先验思路时，训练不需要每个掩膜的电磁性能标签，但仍有数据构建和网络训练成本。第一篇论文的样本数、网络宽度、方差设置及采样日程不自动构成本研究的配置。\todo{模型权重来源、训练／复用方式、掩膜物理像素尺寸、网络及采样参数。}
+
+在去噪步$t$中，清洁结构估计为
+\begin{equation}
+\hat x_0(x_t)=\frac{x_t-\sqrt{1-\bar\alpha_t}\,
+z_\vartheta(x_t,t,c)}{\sqrt{\bar\alpha_t}}.
+\label{eq:clean}
+\end{equation}
+通过映射$\bar\rho_t=\mathcal M(\hat x_0)$完成掩膜范围变换、设计网格适配和固定端口嵌入，并将其代入式\eqref{eq:interp}。$\mathcal M$应明确哪些操作可微；硬阈值、孤岛删除等离散操作不能在未说明梯度近似的情况下直接用于反向传播。清洁结构估计是物理评估代理，不是严格等于真实无噪结构的后验均值，也不保证自身满足全部几何规则。
+
+\subsection{BEI物理梯度与扩散引导}
+对任一波长$q$，离散麦克斯韦方程记为
+\begin{equation}
+A_q(\bar\rho)E_q=b_q.
+\end{equation}
+采用如下复变量导数约定：损失微分关于场的部分为$2\operatorname{Re}(r_q^H\mathrm d E_q)$。对应伴随场满足
+\begin{equation}
+A_q^H v_q=r_q,
+\end{equation}
+从而对第$i$个物理密度变量有
+\begin{equation}
+\frac{\mathrm d\mathcal L_{\mathrm{opt}}}{\mathrm d\bar\rho_i}
+=\left.\frac{\partial\mathcal L_{\mathrm{opt}}}{\partial\bar\rho_i}\right|_E
+-2\operatorname{Re}\sum_q
+v_q^H\frac{\partial A_q}{\partial\bar\rho_i}E_q.
+\label{eq:adj}
+\end{equation}
+假设源和归一化参考不随设计变化。若求解器使用不同谐波或伴随约定，应采用其一致的符号与比例，而不能仅复制一个不含材料导数的场内积。BEI下$\partial A_q/\partial\bar\rho_i$必须包含$\Delta\eps^{\mathrm{BEI}}(\lambda_q)$及各张量分量的实际离散贡献。
+
+进一步通过链式法则得到含噪变量梯度
+\begin{equation}
+g_t=\left(\frac{\partial\hat x_0}{\partial x_t}\right)^T
+\left(\frac{\partial\mathcal M}{\partial\hat x_0}\right)^T
+\nabla_{\bar\rho}\mathcal L_{\mathrm{opt}}.
+\label{eq:chain}
+\end{equation}
+式\eqref{eq:chain}可用向量--雅可比积实现。若冻结噪声预测网络输出而忽略其对$x_t$的导数，得到的是停止梯度近似；本研究是否采用这一近似需依据代码补充。几何像素尺度、滤波器和材料插值改变时，均应纳入梯度链路。
+
+以$\mu_\vartheta(x_t,t,c)$表示基础反向采样均值，物理引导更新写为
+\begin{equation}
+x_{t-1}=\mu_\vartheta(x_t,t,c)+\sigma_t z_t
+-s_t\frac{g_t}{\|g_t\|_\infty+\epsilon_g},
+\label{eq:guided}
+\end{equation}
+其中$s_t\geq0$为引导强度，$\epsilon_g>0$用于避免零除。本文统一最小化损失，故使用负梯度方向。标准终止步不再注入随机噪声；实际采样器及方差日程待补。归一化限制单步引导的幅度，不保证统计采样精确性、性能单调性或全局收敛。
+
+若生成$M$个候选，以相同的BEI模型与评价条件计算其损失，并选择用于后续优化的初值。$M=1$时无额外候选筛选。所有候选的生成和评估都计入预算，以避免只统计最佳候选的成本。\todo{$M$、物理引导步集合、随机种子及候选选择准则。}
+
+\subsection{初值交接与伴随性能优化}
+生成结构到设计变量的交接可能引入滤波和投影误差。为避免将这种变化误认为算法收益，在同一求解器中记录交接前后的几何与损失，并定义
+\begin{equation}
+\Delta\mathcal L_{\mathrm{handoff}}
+=\mathcal L_{\mathrm{opt}}(\bar\rho^{\mathrm{adj}}_0)
+-\mathcal L_{\mathrm{opt}}(\bar\rho^{\mathrm{gen}}_0).
+\end{equation}
+特别地，将一个已经成形的物理掩膜直接作为原始密度后再次滤波，可能平滑其关键特征；实际交接映射应据此明确。此项是流程一致性检查，不预设必须增加额外优化算法。
+
+伴随阶段采用连续密度表达。若实现沿用BEI参考工作的锥形滤波和双曲正切投影，可写为
+\begin{align}
+\tilde\rho_i&=\frac{\sum_jw_{ij}\rho_j}{\sum_jw_{ij}},
+\quad w_{ij}=\max(0,R-\|r_i-r_j\|),\\
+\bar\rho_i&=\frac{\tanh(\kappa\eta)+\tanh[\kappa(\tilde\rho_i-\eta)]}
+{\tanh(\kappa\eta)+\tanh[\kappa(1-\eta)]}.
+\label{eq:projection}
+\end{align}
+其中$R$为滤波半径，$\eta$为阈值，$\kappa$为投影陡度。用$\kappa$区分投影日程与扩散噪声$\beta_t$。更新原始密度时，必须反传滤波及投影的导数。
+
+设总伴随优化次数为$N_A>100$。前$N_A-100$次优化式\eqref{eq:loss}，并保留变量边界、固定端口以及实际使用的基础滤波和二值化操作。连续更新可概括为
+\begin{equation}
+\rho^{k+1}=\mathcal U_k(\rho^k,
+\nabla_\rho\mathcal L_{\mathrm{opt}}),
+\end{equation}
+其中$\mathcal U_k$表示实际优化器的一次更新；若使用MMA，其渐近线与子问题求解不等同于简单固定步长梯度下降。\todo{优化器、投影日程、步长／移动限值及$N_A$。}
+
+\subsection{最后100步的刻蚀特征约束}
+定义激活标志
+\begin{equation}
+\chi_k=\begin{cases}
+0,&1\leq k\leq N_A-100,\\
+1,&N_A-99\leq k\leq N_A.
+\end{cases}
+\end{equation}
+末阶段继续优化光学损失，同时激活几何约束。本文将最小刻蚀区域要求明确为刻蚀空隙的最小局部间距$w_{\mathrm v}=150~\mathrm{nm}$，不是刻蚀连通区域面积。参考几何约束方法\cite{hammond2021,kim2026}，令
+\begin{align}
+I_i^{\mathrm v}&=(1-\bar\rho_i)
+\exp\big[-c_g\|\nabla\tilde\rho_i\|^2\big],\\
+g_{\mathrm v}(\rho)&=\frac{1}{N_D}\sum_i I_i^{\mathrm v}
+\big[\max(\tilde\rho_i-\eta_d,0)\big]^2.
+\label{eq:void}
+\end{align}
+其中$\eta_d$为膨胀阈值，$c_g$控制界面梯度的权重。末阶段约束为$g_{\mathrm v}\leq\delta_{\mathrm v}$，$\delta_{\mathrm v}$表示优化器容差；理想形式取零。阈值、滤波半径及空间导数单位共同决定其尺度含义，需要校准至$w_{\mathrm v}$；不能仅以设置某个滤波半径作为满足最小间距的证明。
+
+若实际还限制保留材料的最小线宽，则增加
+\begin{align}
+I_i^{\mathrm s}&=\bar\rho_i
+\exp\big[-c_g\|\nabla\tilde\rho_i\|^2\big],\\
+g_{\mathrm s}(\rho)&=\frac{1}{N_D}\sum_i I_i^{\mathrm s}
+\big[\max(\eta_e-\tilde\rho_i,0)\big]^2
+\leq\delta_{\mathrm s}.
+\end{align}
+该固体线宽约束为可选项，不能在未使用时写成已实现。约束下的优化问题为
+\begin{equation}
+\begin{aligned}
+\min_{\rho}\quad&\mathcal L_{\mathrm{opt}}(\rho),\\
+\text{s.t.}\quad&A_q(\bar\rho)E_q=b_q,\quad q\in\mathcal Q,\\
+&0\leq\rho\leq1,\quad\rho|_{\Omega_{\mathrm{fixed}}}=\rho_{\mathrm{fixed}},\\
+&g_{\mathrm v}(\rho)\leq\delta_{\mathrm v}\quad(\chi_k=1).
+\end{aligned}
+\label{eq:constrained}
+\end{equation}
+若实现使用罚函数，须给出罚项和权重日程；小罚值不等价于硬约束已满足。激活几何约束后，可行域收缩可能暂时降低性能，因此记录约束开启前、开启后和最终结构，而非只展示平滑处理前的最佳连续结果。100步是当前设计安排，不是保证进入可行域的理论界限。
+
+对于本研究$d=150~\mathrm{nm}$的刻蚀深度，若150~nm是三维刻蚀底部的目标最小间距，则二维中间截面的约束应为
+\begin{equation}
+w_{\mathrm{v,mid}}\geq150~\mathrm{nm}
++150~\mathrm{nm}\cot\theta.
+\end{equation}
+若150~nm是当前代码直接施加于二维中间截面的数值，则须另外报告底部最小间距，不能据此声称三维底部已满足150~nm。\todo{150~nm间距的参考截面、侧壁角及约束数值换算。}
+
+最终结构按实际阈值二值化，在倾斜侧壁重建的限制截面检查刻蚀规则，再重新计算光谱。任何孤岛删除、轮廓平滑或网格转换之后都需重新检查，因为这些操作可能改变光学性能或制造约束。若最终结构仍违规，应如实报告违反量，不称其为可制造解。
+
+\section{仿真设置与评价方案}
+本节给出待执行或待核对的评价协议，具体结果保留于第VI节。所有比较均针对数值仿真，不使用“实测”“流片验证”或“实验证明”等措辞。
+
+\subsection{数值设置与BEI一致性检查}
+\todo{填写电磁求解器及版本、薄膜模态求解器、设计网格、仿真分辨率、PML厚度、源与监视器位置、源带宽、停止准则、材料色散、硬件与并行设置。}
+
+首先在1550~nm与1310~nm分别检查薄膜模式提取以及端口模式归一化。随后以不同网格评估中心波长及相邻光谱，区分设计像素分辨率与电磁网格误差。伴随梯度采用随机方向有限差分核对，其核心条件为
+\begin{equation}
+\frac{\mathcal L(\rho+h_{\mathrm{FD}}u)-\mathcal L(\rho-h_{\mathrm{FD}}u)}{2h_{\mathrm{FD}}}
+\approx\nabla_\rho\mathcal L(\rho)^Tu,
+\end{equation}
+其中$u$为可行小扰动方向，$h_{\mathrm{FD}}$需选择多个尺度，以区分离散误差和数值噪声。
+
+为验证BEI在本结构中的适用性，建议将最终二值几何按真实厚度和侧壁角重建为三维模型，并比较目标透射、非目标泄漏与光谱偏移。三维验证属于仿真实验，不属于实物实验，也不意味着在每次优化中使用三维求解。如果目前仅有BEI结果，结论应限定为二维近似模型中的设计效果，三维性能另留待验证。第二篇论文中已有降维与三维光谱偏移的现象，不能假定本研究的偏移为零。
+
+\subsection{基线、消融与随机性}
+为区分初始化收益与额外预算收益，拟设置表\ref{tab:ablation}中的比较。所有组使用相同的材料、端口、网格、最终目标与几何评价；匹配在线时间预算时，基线应获得与生成阶段相当的额外优化或重启预算。固定迭代数比较可作为补充，但不能代替成本匹配。各组采用预先确定的多组随机种子，报告样本数、中心统计量与离散程度；若仅有单次设计，则明确作为案例，避免声称统计稳定性。
+
+\begin{table}[t]
+\caption{建议的仿真对照与消融组，结果尚未填写}
+\label{tab:ablation}\centering\small
+\begin{tabular}{p{0.26\columnwidth}p{0.63\columnwidth}}
+\toprule 组别 & 主要评价目的\\\midrule
+常规初值+伴随 & 建立同一BEI模型下的优化基线\\
+随机多起点+伴随 & 区分生成先验与重启次数的作用\\
+无引导扩散+伴随 & 分离几何先验与物理引导的收益\\
+伴随扩散直接输出 & 评价后续伴随精修的增益\\
+本文完整流程 & 评价最终约束结构及总在线成本\\
+全程／末段／无约束 & 评价激活时机；无约束组仅作诊断\\
+标量EIM与BEI & 评价各向异性表达的影响，可选\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+约束时机比较中，全程与末段约束组使用相同的最终几何规则。记录激活前后的透射率、损失和违规量，可以判断后100步究竟恢复了多少性能、是否仍留有细小刻蚀区域，以及前期性能优势是否在可行域内保留。训练先验符合几何统计规律不能代替这项检查。
+
+\subsection{计算成本的统一统计}
+扩散去噪步数、梯度评估次数和电磁求解次数分别统计。一个梯度评估可能包含多个波长、端口或源条件；宽带时域求解又可能一次提取多个频率，因此不能统一假定每一步恰好只调用两次仿真。定义
+\begin{equation}
+N_{\mathrm{solve}}=\sum_{e\in\mathcal E}
+\left(n_e^{\mathrm{fwd}}+n_e^{\mathrm{adj}}\right)
++N_{\mathrm{screen}}+N_{\mathrm{norm}},
+\end{equation}
+其中$\mathcal E$包含全部候选的物理引导及后续优化评估，筛选和归一化求解另行计入且避免重复。验证求解次数单独列示。
+
+在线时间拆分为生成网络推理、电磁求解、优化器、数据交换及筛选等互不重复部分；多任务部署时可另给出摊销成本
+\begin{equation}
+t_{\mathrm{amortized}}=
+\frac{t_{\mathrm{data}}+t_{\mathrm{train}}}{N_{\mathrm{tasks}}}
++t_{\mathrm{online}}.
+\end{equation}
+BEI的单次正向求解加速比$t_{\mathrm{3D,fwd}}/t_{\mathrm{BEI,fwd}}$与端到端设计加速比是不同指标。公平计时需匹配硬件、并行资源和精度要求，同时报告峰值内存。不能将第二篇论文的加速倍数写成本研究结果，也不能仅比较两组不同长度的“迭代曲线”来证明效率提升。
+
+\subsection{几何可行性与工艺扰动}
+最终评价同时保留连续密度与二值几何，报告灰度比例、最小间距、违规数量或面积及几何检查采用的网格精度。针对倾斜侧壁，还需区分二维中间截面的规则与顶底截面的真实最小尺寸。可在标称结构附近施加横向边界偏移、刻蚀深度和侧壁角扰动，检查插损、串扰与工作带宽的变化；扰动范围应来自实际工艺假设，不自动沿用硅基论文的数值。该分析表征模型化工艺敏感性，不直接等同于实测制造良率。
+
+\section{仿真结果}
+\label{sec:results}
+\subsection{最终结构与双波长场分布}
+\blankresult{最终二值结构、1550~nm与1310~nm场分布}
+\subsection{传输光谱、插入损耗与串扰}
+\blankresult{目标／非目标端口光谱与性能汇总}
+\subsection{初始化与后续伴随优化的贡献}
+\blankresult{阶段性能演化、基线比较与多随机种子结果}
+\subsection{最后100步刻蚀约束的影响}
+\blankresult{约束激活前后结构、违规量与性能变化}
+\subsection{BEI精度与计算成本}
+\blankresult{降维／三维比较、计时、调用次数及内存}
+\subsection{工艺扰动敏感性}
+\blankresult{边界偏移、刻蚀深度及侧壁角扰动}
+
+\section{讨论}
+该流程将几何先验与电磁目标分别置于生成分布和伴随反馈中，随后通过局部优化调整同一结构。其预期作用是以具有任务相关性的候选替代缺少物理引导的初值，但生成阶段也引入额外求解和神经网络计算。只有在匹配总预算后，最终可行结构仍表现出更高性能或更高成功率，才能支持初始化策略具有实际设计价值。若优势仅存在于无约束阶段，而在刻蚀约束激活后消失，则需要重新评价先验尺度和约束安排。
+
+BEI的作用在于降低每次物理反馈的成本，而非改变非凸优化问题的性质。降维误差还可能使候选在二维目标上获得改善，却在三维结构中发生光谱偏移或额外泄漏。因而应将优化误差、降维误差与制造几何误差分开讨论。三维评价未完成前，本文不对真实器件性能作超出BEI模型的推断。
+
+末阶段激活约束保留了前期的设计自由度，但也可能要求已经形成的细小通道发生较大变化。最后100步的安排是否充分，取决于初始几何、约束尺度和优化器收敛情况。与全程约束的比较有助于判断这一安排是否在探索与可行性之间取得合适平衡。关于可扩展性，当前工作仅针对两个波长的器件案例；对其他晶向、尺寸或更多通道的适用性仍需另外验证。
+
+\todo{获得仿真结果后，以具体数据替换本节的条件性讨论，说明有效范围、失败情形及与相关工作的差异。}
+
+\section{结论}
+本文构建了面向1550/1310~nm薄膜铌酸锂波分解复用器的伴随扩散与BEI协同逆向设计流程。该流程先利用伴随梯度引导扩散生成初始结构，再通过伴随优化改善双波长路由，并在最后100步引入显式刻蚀特征约束。共享的材料张量、设计映射和评价指标为比较各阶段的作用提供了统一基础。\todo{补入最终器件性能、相对基线的预算收益、几何满足情况及BEI验证结论。}当前稿件尚不据此宣称性能优势、加速倍数或实物制造可行性。
+
+\section*{致谢与生成式人工智能使用说明}
+\todo{作者、基金及其他致谢信息。}本中文初稿使用OpenAI Codex辅助梳理所提供论文、组织全文结构、草拟文字与公式并生成LaTeX排版。实际研究方案、仿真执行和数据由作者提供；本文未生成或代填仿真结果。\todo{投稿前按实际保留的AI辅助内容更新说明，并完成作者对技术、引文与表述的核验。}
+
+\begin{thebibliography}{99}
+\bibitem{zhangpbs} 章启凌等, “基于物理引导扩散模型拓扑优化的片上偏振分束器逆向设计,” 作者提供的修改稿，发表状态、年份及正式书目信息待确认.
+\bibitem{kim2026} C. Kim, M. Bae, M. Choi, H. Kwon, and H. Chung, “Inverse-designed lithium niobate wavelength demultiplexer via birefringent effective index approximation,” arXiv:2608.12902, 2026. [Online]. Available: \url{https://arxiv.org/abs/2608.12902}
+\bibitem{molesky2018} S. Molesky, Z. Lin, A. Y. Piggott, W. Jin, J. Vučković, and A. W. Rodriguez, “Inverse design in nanophotonics,” \emph{Nature Photonics}, vol. 12, pp. 659--670, 2018.
+\bibitem{piggott2015} A. Y. Piggott, J. Lu, K. G. Lagoudakis, J. Petykiewicz, T. M. Babinec, and J. Vučković, “Inverse design and demonstration of a compact and broadband on-chip wavelength demultiplexer,” \emph{Nature Photonics}, vol. 9, pp. 374--377, 2015.
+\bibitem{lalau2013} C. M. Lalau-Keraly, S. Bhargava, O. D. Miller, and E. Yablonovitch, “Adjoint shape optimization applied to electromagnetic design,” \emph{Optics Express}, vol. 21, no. 18, pp. 21693--21701, 2013.
+\bibitem{seo2026} D. Seo, S. Um, S. Lee, J. C. Ye, and H. Chung, “Physics-guided and fabrication-aware inverse design of photonic devices using diffusion models,” \emph{ACS Photonics}, vol. 13, no. 2, pp. 363--372, 2026, doi: 10.1021/acsphotonics.5c00993.
+\bibitem{hammond2021} A. M. Hammond, A. Oskooi, S. G. Johnson, and S. E. Ralph, “Photonic topology optimization with semiconductor-foundry design-rule constraints,” \emph{Optics Express}, vol. 29, pp. 23916--23938, 2021, doi: 10.1364/OE.431188.
+\bibitem{ho2020} J. Ho, A. Jain, and P. Abbeel, “Denoising diffusion probabilistic models,” in \emph{Advances in Neural Information Processing Systems}, vol. 33, pp. 6840--6851, 2020.
+\end{thebibliography}
+\end{document}

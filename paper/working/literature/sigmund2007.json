@@ -1,0 +1,1180 @@
+{
+  "facets": {},
+  "total-results": 7905138,
+  "items": [
+    {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            9,
+            7
+          ]
+        ],
+        "date-time": "2026-09-07T02:42:12Z",
+        "timestamp": 1788748932600,
+        "version": "build-2803163510"
+      },
+      "reference-count": 38,
+      "publisher": "Springer Science and Business Media LLC",
+      "issue": "4-5",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2007,
+                1,
+                20
+              ]
+            ],
+            "date-time": "2007-01-20T00:00:00Z",
+            "timestamp": 1169251200000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "http://www.springer.com/tdm"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "Struct Multidisc Optim"
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            2007,
+            2,
+            26
+          ]
+        ]
+      },
+      "DOI": "10.1007/s00158-006-0087-x",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2007,
+            1,
+            19
+          ]
+        ],
+        "date-time": "2007-01-19T08:21:16Z",
+        "timestamp": 1169194876000
+      },
+      "page": "401-424",
+      "source": "Crossref",
+      "is-referenced-by-count": 1555,
+      "title": [
+        "Morphology-based black and white filters for topology optimization"
+      ],
+      "prefix": "10.1007",
+      "volume": "33",
+      "author": [
+        {
+          "given": "Ole",
+          "family": "Sigmund",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "297",
+      "published-online": {
+        "date-parts": [
+          [
+            2007,
+            1,
+            20
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "issue": "1",
+          "key": "87_CR1",
+          "doi-asserted-by": "crossref",
+          "first-page": "363",
+          "DOI": "10.1016/j.jcp.2003.09.032",
+          "volume": "194",
+          "author": "G Allaire",
+          "year": "2004",
+          "unstructured": "Allaire G, Jouve F, Toader AM (2004) Structural optimization using sensitivity analysis and a level-set method. J Comput Phys 194(1):363–393",
+          "journal-title": "J Comput Phys"
+        },
+        {
+          "key": "87_CR2",
+          "doi-asserted-by": "crossref",
+          "first-page": "55",
+          "DOI": "10.1007/BF02163264",
+          "volume": "1",
+          "author": "L Ambrosio",
+          "year": "1993",
+          "unstructured": "Ambrosio L, Buttazzo G (1993) An optimal design problem with perimeter penalization. Calc Var 1:55–69",
+          "journal-title": "Calc Var"
+        },
+        {
+          "key": "87_CR3",
+          "doi-asserted-by": "crossref",
+          "first-page": "193",
+          "DOI": "10.1007/BF01650949",
+          "volume": "1",
+          "author": "M Bendsøe",
+          "year": "1989",
+          "unstructured": "Bendsøe MP (1989) Optimal shape design as a material distribution problem. Struct Optim 1:193–202",
+          "journal-title": "Struct Optim"
+        },
+        {
+          "key": "87_CR4",
+          "doi-asserted-by": "crossref",
+          "DOI": "10.1007/978-3-662-03115-5",
+          "volume-title": "Optimization of structural topology, shape and material",
+          "author": "M Bendsøe",
+          "year": "1995",
+          "unstructured": "Bendsøe MP (1995) Optimization of structural topology, shape and material. Springer, Berlin Heidelberg New York"
+        },
+        {
+          "key": "87_CR5",
+          "first-page": "XIV+370",
+          "volume-title": "Topology optimization—theory, methods and applications",
+          "author": "O Sigmund",
+          "year": "2003",
+          "unstructured": "Bendsøe MP, Sigmund O (2003) Topology optimization—theory, methods and applications. Springer, Berlin Heidelberg New York, XIV+370 pp."
+        },
+        {
+          "issue": "2",
+          "key": "87_CR6",
+          "doi-asserted-by": "crossref",
+          "first-page": "69",
+          "DOI": "10.1049/el:20057717",
+          "volume": "41",
+          "author": "PI Borel",
+          "year": "2005",
+          "unstructured": "Borel PI, Frandsen LH, Harpøth A, Kristensen M, Jensen JS, Sigmund O (2005) Topology optimised broadband photonic crystal Y-splitter. Electron Lett 41(2):69–71",
+          "journal-title": "Electron Lett"
+        },
+        {
+          "issue": "4",
+          "key": "87_CR7",
+          "doi-asserted-by": "crossref",
+          "first-page": "351",
+          "DOI": "10.1007/BF02743737",
+          "volume": "8",
+          "author": "T Borrvall",
+          "year": "2001",
+          "unstructured": "Borrvall T (2001) Topology optimization of elastic continua using restriction. Arch Comput Methods Eng 8(4):351–385",
+          "journal-title": "Arch Comput Methods Eng"
+        },
+        {
+          "key": "87_CR8",
+          "doi-asserted-by": "crossref",
+          "first-page": "4911",
+          "DOI": "10.1016/S0045-7825(00)00356-X",
+          "volume": "190",
+          "author": "T Borrvall",
+          "year": "2001",
+          "unstructured": "Borrvall T, Petersson J (2001) Topology optimization using regularized intermediate density control. Comput Methods Appl Mech Eng 190:4911–4928",
+          "journal-title": "Comput Methods Appl Mech Eng"
+        },
+        {
+          "issue": "9",
+          "key": "87_CR9",
+          "doi-asserted-by": "crossref",
+          "first-page": "2143",
+          "DOI": "10.1002/nme.116",
+          "volume": "50",
+          "author": "B Bourdin",
+          "year": "2001",
+          "unstructured": "Bourdin B (2001) Filters in topology optimization. Int J Numer Methods Eng 50(9):2143–2158",
+          "journal-title": "Int J Numer Methods Eng"
+        },
+        {
+          "key": "87_CR10",
+          "doi-asserted-by": "crossref",
+          "first-page": "19",
+          "DOI": "10.1051/cocv:2002070",
+          "volume": "9",
+          "author": "B Bourdin",
+          "year": "2003",
+          "unstructured": "Bourdin B, Chambolle A (2003) Design-dependent loads in topology optimization. ESAIM COCV Abr 9:19–48",
+          "journal-title": "ESAIM COCV Abr"
+        },
+        {
+          "issue": "26-27",
+          "key": "87_CR11",
+          "doi-asserted-by": "crossref",
+          "first-page": "3443",
+          "DOI": "10.1016/S0045-7825(00)00278-4",
+          "volume": "190",
+          "author": "TE Bruns",
+          "year": "2001",
+          "unstructured": "Bruns TE, Tortorelli DA (2001) Topology optimization of non-linear elastic structures and compliant mechanisms. Comput Methods Appl Mech Eng 190(26-27):3443–3459",
+          "journal-title": "Comput Methods Appl Mech Eng"
+        },
+        {
+          "issue": "10",
+          "key": "87_CR12",
+          "doi-asserted-by": "crossref",
+          "first-page": "1413",
+          "DOI": "10.1002/nme.783",
+          "volume": "57",
+          "author": "TE Bruns",
+          "year": "2003",
+          "unstructured": "Bruns TE, Tortorelli DA (2003) An element removal and reintroduction strategy for the topology optimization of structures and compliant mechanisms. Int J Numer Methods Eng 57(10):1413–1430",
+          "journal-title": "Int J Numer Methods Eng"
+        },
+        {
+          "key": "87_CR13",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Cardoso EL, Fonseca JSO (2003) Complexity control in the topology optimization of continuum structures. J Braz Soc Mech Sci Eng (3):293–301",
+          "DOI": "10.1590/S1678-58782003000300012"
+        },
+        {
+          "issue": "2",
+          "key": "87_CR14",
+          "doi-asserted-by": "crossref",
+          "first-page": "238",
+          "DOI": "10.1002/nme.1064",
+          "volume": "61",
+          "author": "J Guest",
+          "year": "2004",
+          "unstructured": "Guest J, Prevost J, Belytschko T (2004) Achieving minimum length scale in topology optimization using nodal design variables and projection functions. Int J Numer Methods Eng 61(2):238–254",
+          "journal-title": "Int J Numer Methods Eng"
+        },
+        {
+          "issue": "1",
+          "key": "87_CR15",
+          "first-page": "9",
+          "volume": "21",
+          "author": "X Guo",
+          "year": "2004",
+          "unstructured": "Guo X, Gu YX (2004) A new density-stiffness interpolation scheme for topology optimization of continuum structures. Eng Comput Int J Comput Aided Eng 21(1):9–22",
+          "journal-title": "Eng Comput Int J Comput Aided Eng"
+        },
+        {
+          "key": "87_CR16",
+          "first-page": "261",
+          "volume-title": "Advances in design automation, vol DE 69-2",
+          "author": "RB Haber",
+          "year": "1994",
+          "unstructured": "Haber RB, Jog CS, Bendsøe MP (1994) Variable-topology shape optimization with a constraint on perimeter. In: Gilmore B, et al. (eds) Advances in design automation, vol DE 69-2. ASME, New York, pp 261–272"
+        },
+        {
+          "issue": "12",
+          "key": "87_CR17",
+          "doi-asserted-by": "crossref",
+          "first-page": "2022",
+          "DOI": "10.1063/1.1688450",
+          "volume": "84",
+          "author": "JS Jensen",
+          "year": "2004",
+          "unstructured": "Jensen JS, Sigmund O (2004) Systematic design of photonic crystal structures using topology optimization: low-loss waveguide bends. Appl Phys Lett 84(12):2022–2024",
+          "journal-title": "Appl Phys Lett"
+        },
+        {
+          "issue": "6",
+          "key": "87_CR18",
+          "doi-asserted-by": "crossref",
+          "first-page": "1191",
+          "DOI": "10.1364/JOSAB.22.001191",
+          "volume": "22",
+          "author": "JS Jensen",
+          "year": "2005",
+          "unstructured": "Jensen JS, Sigmund O (2005) Topology optimization of photonic crystal structures: a high-bandwidth low-loss T-junction waveguide. J Opt Soc Am B: Opt Phys 22(6):1191–1198",
+          "journal-title": "J Opt Soc Am B: Opt Phys"
+        },
+        {
+          "key": "87_CR19",
+          "doi-asserted-by": "crossref",
+          "first-page": "5529",
+          "DOI": "10.1016/S0020-7683(99)00251-6",
+          "volume": "37",
+          "author": "YY Kim",
+          "year": "2000",
+          "unstructured": "Kim YY, Yoon GH (2000) Multi-resolution multi-scale topology optimization—a new paradigm. Int J Solids Struct 37:5529–5559",
+          "journal-title": "Int J Solids Struct"
+        },
+        {
+          "issue": "2",
+          "key": "87_CR20",
+          "doi-asserted-by": "crossref",
+          "first-page": "251",
+          "DOI": "10.1080/00207179.1983.9753066",
+          "volume": "37",
+          "author": "G Kreisselmeier",
+          "year": "1983",
+          "unstructured": "Kreisselmeier G, Steinhauser R (1983) Application of vector performance optimization to a robust control loop design for a fighter aircraft. Int J Control 37(2):251–84",
+          "journal-title": "Int J Control"
+        },
+        {
+          "key": "87_CR21",
+          "doi-asserted-by": "crossref",
+          "first-page": "141",
+          "DOI": "10.1016/0020-7683(83)90005-7",
+          "volume": "19",
+          "author": "FI Niordson",
+          "year": "1983",
+          "unstructured": "Niordson FI (1983) Optimal design of plates with a constraint on the slope of the thickness function. Int J Solids Struct 19:141–151",
+          "journal-title": "Int J Solids Struct"
+        },
+        {
+          "issue": "8",
+          "key": "87_CR22",
+          "doi-asserted-by": "crossref",
+          "first-page": "1417",
+          "DOI": "10.1002/(SICI)1097-0207(19980430)41:8<1417::AID-NME344>3.0.CO;2-N",
+          "volume": "41",
+          "author": "J Petersson",
+          "year": "1998",
+          "unstructured": "Petersson J, Sigmund O (1998) Slope constrained topology optimization. Int J Numer Methods Eng 41(8):1417– 1434",
+          "journal-title": "Int J Numer Methods Eng"
+        },
+        {
+          "key": "87_CR23",
+          "doi-asserted-by": "crossref",
+          "first-page": "567",
+          "DOI": "10.1002/nme.285",
+          "volume": "53",
+          "author": "TA Poulsen",
+          "year": "2002",
+          "unstructured": "Poulsen TA (2002) Topology optimization in wavelet space. Int J Numer Methods Eng 53:567–582",
+          "journal-title": "Int J Numer Methods Eng"
+        },
+        {
+          "issue": "6",
+          "key": "87_CR24",
+          "doi-asserted-by": "crossref",
+          "first-page": "741",
+          "DOI": "10.1002/nme.694",
+          "volume": "57",
+          "author": "TA Poulsen",
+          "year": "2003",
+          "unstructured": "Poulsen TA (2003) A new scheme for imposing a minimum length scale in topology optimization. Int J Numer Methods Eng 57(6):741–760",
+          "journal-title": "Int J Numer Methods Eng"
+        },
+        {
+          "key": "87_CR25",
+          "volume-title": "Digital image processing",
+          "author": "WK Pratt",
+          "year": "1991",
+          "unstructured": "Pratt WK (1991) Digital image processing. Wiley, New York"
+        },
+        {
+          "issue": "2",
+          "key": "87_CR26",
+          "doi-asserted-by": "crossref",
+          "first-page": "489",
+          "DOI": "10.1006/jcph.2000.6581",
+          "volume": "163",
+          "author": "JA Sethian",
+          "year": "2000",
+          "unstructured": "Sethian JA, Wiegmann A (2000) Structural boundary design via level set and immersed interface methods. J Comput Phys 163(2):489–528",
+          "journal-title": "J Comput Phys"
+        },
+        {
+          "key": "87_CR27",
+          "unstructured": "Sigmund O (1994) Design of material structures using topology optimization. PhD thesis, Department of Solid Mechanics, Technical University of Denmark, DK-2800 Lyngby, the Danish Center for Applied Mathematics and Mechanics, DCAMM Special Report No. S69"
+        },
+        {
+          "issue": "4",
+          "key": "87_CR28",
+          "doi-asserted-by": "crossref",
+          "first-page": "493",
+          "DOI": "10.1080/08905459708945415",
+          "volume": "25",
+          "author": "O Sigmund",
+          "year": "1997",
+          "unstructured": "Sigmund O (1997) On the design of compliant mechanisms using topology optimization. Mechan Struct Mach 25(4):493– 524",
+          "journal-title": "Mechan Struct Mach"
+        },
+        {
+          "issue": "1765",
+          "key": "87_CR29",
+          "doi-asserted-by": "crossref",
+          "first-page": "211",
+          "DOI": "10.1098/rsta.2000.0528",
+          "volume": "358",
+          "author": "O Sigmund",
+          "year": "2000",
+          "unstructured": "Sigmund O (2000) Topology optimization: a tool for the tailoring of structures and materials. Philos Trans R Soc Math Phys Eng Sci 358(1765):211–228",
+          "journal-title": "Philos Trans R Soc Math Phys Eng Sci"
+        },
+        {
+          "key": "87_CR30",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Sigmund O (2001a) A 99 line topology optimization code written in MATLAB. Struct Multidisc Optim 21:120–127. DOI 10.1007/s001580050176 , MATLAB code available online at www.topopt.dtu.dk",
+          "DOI": "10.1007/s001580050176"
+        },
+        {
+          "key": "87_CR31",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Sigmund O (2001b) Design of multiphysics actuators using topology optimization - Part II: two-material structures. Comput Methods Appl Mech Eng 190(49-50):6605–6627. DOI 10.1016/S0045-7825(01)00252-3",
+          "DOI": "10.1016/S0045-7825(01)00252-3"
+        },
+        {
+          "key": "87_CR32",
+          "doi-asserted-by": "crossref",
+          "first-page": "1001",
+          "DOI": "10.1098/rsta.2003.1177",
+          "volume": "361",
+          "author": "O Sigmund",
+          "year": "2003",
+          "unstructured": "Sigmund O, Jensen JS (2003) Systematic design of phononic band gap materials and structures by topology optimization. Philos Trans R Soc A Math Phys Eng Sci 361:1001–1019",
+          "journal-title": "Philos Trans R Soc A Math Phys Eng Sci"
+        },
+        {
+          "issue": "1",
+          "key": "87_CR33",
+          "doi-asserted-by": "crossref",
+          "first-page": "68",
+          "DOI": "10.1007/BF01214002",
+          "volume": "16",
+          "author": "O Sigmund",
+          "year": "1998",
+          "unstructured": "Sigmund O, Petersson J (1998) Numerical instabilities in topology optimization: a survey on procedures dealing with checkerboards, mesh-dependencies and local minima. Struct Optim 16(1):68–75",
+          "journal-title": "Struct Optim"
+        },
+        {
+          "key": "87_CR34",
+          "doi-asserted-by": "crossref",
+          "first-page": "359",
+          "DOI": "10.1002/nme.1620240207",
+          "volume": "24",
+          "author": "K Svanberg",
+          "year": "1987",
+          "unstructured": "Svanberg K (1987) The method of moving asymptotes—a new method for structural optimization. Int J Numer Methods Eng 24:359–373",
+          "journal-title": "Int J Numer Methods Eng"
+        },
+        {
+          "issue": "6",
+          "key": "87_CR35",
+          "first-page": "547",
+          "volume": "6",
+          "author": "M Wang",
+          "year": "2004",
+          "unstructured": "Wang M, Zhou S (2004) Phase field: a variational method for structural topology optimization. Comput Model Eng Sci 6(6):547–566",
+          "journal-title": "Comput Model Eng Sci"
+        },
+        {
+          "issue": "1-2",
+          "key": "87_CR36",
+          "doi-asserted-by": "crossref",
+          "first-page": "227",
+          "DOI": "10.1016/S0045-7825(02)00559-5",
+          "volume": "192",
+          "author": "M Wang",
+          "year": "2003",
+          "unstructured": "Wang M, Wang X, Guo D (2003) A level set method for structural topology optimization. Comput Methods Appl Mech Eng 192(1-2):227–246",
+          "journal-title": "Comput Methods Appl Mech Eng"
+        },
+        {
+          "issue": "13",
+          "key": "87_CR37",
+          "doi-asserted-by": "crossref",
+          "first-page": "1911",
+          "DOI": "10.1002/nme.1347",
+          "volume": "63",
+          "author": "MY Wang",
+          "year": "2005",
+          "unstructured": "Wang MY, Wang S (2005) Bilateral filtering for structural topology optimization. Int J Numer Methods Eng 63(13):1911–1938",
+          "journal-title": "Int J Numer Methods Eng"
+        },
+        {
+          "key": "87_CR38",
+          "doi-asserted-by": "crossref",
+          "first-page": "152",
+          "DOI": "10.1007/s001580050179",
+          "volume": "21",
+          "author": "M Zhou",
+          "year": "2001",
+          "unstructured": "Zhou M, Shyy YK, Thomas HL (2001) Checkerboard and minimum member size control in topology optimization. Struct Multidisc Optim 21:152–158",
+          "journal-title": "Struct Multidisc Optim"
+        }
+      ],
+      "container-title": [
+        "Structural and Multidisciplinary Optimization"
+      ],
+      "language": "en",
+      "link": [
+        {
+          "URL": "http://link.springer.com/content/pdf/10.1007/s00158-006-0087-x.pdf",
+          "content-type": "application/pdf",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "http://link.springer.com/article/10.1007/s00158-006-0087-x/fulltext.html",
+          "content-type": "text/html",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "http://link.springer.com/content/pdf/10.1007/s00158-006-0087-x",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2019,
+            5,
+            23
+          ]
+        ],
+        "date-time": "2019-05-23T15:42:01Z",
+        "timestamp": 1558626121000
+      },
+      "score": 47.43231,
+      "resource": {
+        "primary": {
+          "URL": "http://link.springer.com/10.1007/s00158-006-0087-x"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            2007,
+            1,
+            20
+          ]
+        ]
+      },
+      "references-count": 38,
+      "journal-issue": {
+        "issue": "4-5",
+        "published-print": {
+          "date-parts": [
+            [
+              2007,
+              2,
+              26
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "87"
+      ],
+      "URL": "https://doi.org/10.1007/s00158-006-0087-x",
+      "ISSN": [
+        "1615-147X",
+        "1615-1488"
+      ],
+      "issn-type": [
+        {
+          "value": "1615-147X",
+          "type": "print"
+        },
+        {
+          "value": "1615-1488",
+          "type": "electronic"
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2007,
+            1,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "indexed": {
+        "date-parts": [
+          [
+            2025,
+            11,
+            8
+          ]
+        ],
+        "date-time": "2025-11-08T13:10:57Z",
+        "timestamp": 1762607457766
+      },
+      "reference-count": 12,
+      "publisher": "IOP Publishing",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2019,
+                2,
+                18
+              ]
+            ],
+            "date-time": "2019-02-18T00:00:00Z",
+            "timestamp": 1550448000000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "http://iopscience.iop.org/info/page/text-and-data-mining"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2019,
+                2,
+                18
+              ]
+            ],
+            "date-time": "2019-02-18T00:00:00Z",
+            "timestamp": 1550448000000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "http://creativecommons.org/licenses/by/3.0/"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "IOP Conf. Ser.: Mater. Sci. Eng."
+      ],
+      "DOI": "10.1088/1757-899x/472/1/012034",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2019,
+            2,
+            18
+          ]
+        ],
+        "date-time": "2019-02-18T14:17:33Z",
+        "timestamp": 1550499453000
+      },
+      "page": "012034",
+      "source": "Crossref",
+      "is-referenced-by-count": 9,
+      "title": [
+        "Heaviside-Based Morphological Filters for Topology Optimization"
+      ],
+      "prefix": "10.1088",
+      "volume": "472",
+      "author": [
+        {
+          "given": "Longfei",
+          "family": "Qie",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Shikai",
+          "family": "Jing",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Ruichao",
+          "family": "Lian",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "member": "266",
+      "published-online": {
+        "date-parts": [
+          [
+            2019,
+            2,
+            18
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s00158-007-0217-0"
+        },
+        {
+          "key": "2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/j.advengsoft.2016.07.017"
+        },
+        {
+          "key": "3",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s00158-018-1994-3"
+        },
+        {
+          "key": "4",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s00158-011-0632-0"
+        },
+        {
+          "key": "5",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s00158-013-0978-6"
+        },
+        {
+          "key": "6",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/S0045-7825(00)00278-4"
+        },
+        {
+          "key": "7",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s00158-006-0087-x"
+        },
+        {
+          "key": "8",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s00158-015-1393-y"
+        },
+        {
+          "key": "9",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s10409-009-0240-z"
+        },
+        {
+          "key": "10",
+          "first-page": "1",
+          "author": "Hägg L.",
+          "year": "2018",
+          "journal-title": "Structural and Multidisciplinary Optimization"
+        },
+        {
+          "key": "11",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1002/nme.1064"
+        },
+        {
+          "key": "12",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/j.engstruct.2014.10.052"
+        }
+      ],
+      "container-title": [
+        "IOP Conference Series: Materials Science and Engineering"
+      ],
+      "link": [
+        {
+          "URL": "http://stacks.iop.org/1757-899X/472/i=1/a=012034/pdf",
+          "content-type": "application/pdf",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "http://stacks.iop.org/1757-899X/472/i=1/a=012034?key=crossref.d797cf48f2191c44832c29aaf9fad4d8",
+          "content-type": "text/html",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "http://stacks.iop.org/1757-899X/472/i=1/a=012034/pdf",
+          "content-type": "application/pdf",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        },
+        {
+          "URL": "http://stacks.iop.org/1757-899X/472/i=1/a=012034?key=crossref.d797cf48f2191c44832c29aaf9fad4d8",
+          "content-type": "text/html",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2020,
+            4,
+            10
+          ]
+        ],
+        "date-time": "2020-04-10T21:15:28Z",
+        "timestamp": 1586553328000
+      },
+      "score": 28.471006,
+      "resource": {
+        "primary": {
+          "URL": "https://iopscience.iop.org/article/10.1088/1757-899X/472/1/012034"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            2019,
+            2,
+            18
+          ]
+        ]
+      },
+      "references-count": 12,
+      "URL": "https://doi.org/10.1088/1757-899x/472/1/012034",
+      "ISSN": [
+        "1757-899X"
+      ],
+      "issn-type": [
+        {
+          "value": "1757-899X",
+          "type": "electronic"
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2019,
+            2,
+            18
+          ]
+        ]
+      }
+    },
+    {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            9,
+            4
+          ]
+        ],
+        "date-time": "2026-09-04T09:47:59Z",
+        "timestamp": 1788515279969,
+        "version": "build-2803163510"
+      },
+      "reference-count": 23,
+      "publisher": "Wiley",
+      "issue": "9",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2001,
+                2,
+                14
+              ]
+            ],
+            "date-time": "2001-02-14T00:00:00Z",
+            "timestamp": 982108800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "Numerical Meth Engineering"
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            2001,
+            3,
+            30
+          ]
+        ]
+      },
+      "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>\n                    In this article, a modified (‘filtered’) version of the minimum compliance topology optimization problem is studied. The direct dependence of the material properties on its pointwise density is replaced by a regularization of the density field by the mean of a convolution operator. In this setting it is possible to establish the existence of solutions. Moreover, convergence of an approximation by means of finite elements can be obtained. This is illustrated through some numerical experiments. The ‘filtering’ technique is also shown to cope with two important numerical problems in topology optimization,\n                    <jats:italic>checkerboards</jats:italic>\n                    and\n                    <jats:italic>mesh dependent</jats:italic>\n                    designs. Copyright © 2001 John Wiley &amp; Sons, Ltd.\n                  </jats:p>",
+      "DOI": "10.1002/nme.116",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2002,
+            8,
+            25
+          ]
+        ],
+        "date-time": "2002-08-25T14:04:33Z",
+        "timestamp": 1030284273000
+      },
+      "page": "2143-2158",
+      "source": "Crossref",
+      "is-referenced-by-count": 1092,
+      "title": [
+        "Filters in topology optimization"
+      ],
+      "prefix": "10.1002",
+      "volume": "50",
+      "author": [
+        {
+          "given": "Blaise",
+          "family": "Bourdin",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "311",
+      "published-online": {
+        "date-parts": [
+          [
+            2001,
+            2,
+            14
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "e_1_2_1_2_2",
+          "series-title": "Lectures Notes in Mathematics",
+          "first-page": "364",
+          "volume-title": "Estimation de Coefficients Homogénéisés",
+          "author": "Tartar L",
+          "year": "1977"
+        },
+        {
+          "key": "e_1_2_1_3_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/BF02413475"
+        },
+        {
+          "key": "e_1_2_1_4_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/BF00934953"
+        },
+        {
+          "key": "e_1_2_1_5_2",
+          "unstructured": "MuratF TartarL. Les méthodes de l'homogénéisation: théorie et applications en physique. Col. de la direction des Études et Recherches de Électricité de France Eyrolles Paris 1985;319–370."
+        },
+        {
+          "key": "e_1_2_1_6_2",
+          "first-page": "1",
+          "article-title": "Optimal design and relaxation of variational problems",
+          "volume": "39",
+          "author": "Kohn RV",
+          "year": "1986",
+          "journal-title": "Communications in Pure and Applied Mathematics"
+        },
+        {
+          "key": "e_1_2_1_7_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/0045-7825(88)90086-2"
+        },
+        {
+          "key": "e_1_2_1_8_2",
+          "doi-asserted-by": "crossref",
+          "first-page": "27",
+          "DOI": "10.1007/s002110050253",
+          "article-title": "Shape optimization by the homogenization method",
+          "volume": "76",
+          "author": "Allaire G",
+          "year": "1997",
+          "journal-title": "Numerische Mathematik"
+        },
+        {
+          "key": "e_1_2_1_9_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/BF02163264"
+        },
+        {
+          "key": "e_1_2_1_10_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/BF01197709"
+        },
+        {
+          "key": "e_1_2_1_11_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s004190050248"
+        },
+        {
+          "key": "e_1_2_1_12_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/S0045-7825(98)00248-5"
+        },
+        {
+          "key": "e_1_2_1_13_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/BF01279647"
+        },
+        {
+          "key": "e_1_2_1_14_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1002/(SICI)1097-0207(19980430)41:8<1417::AID-NME344>3.0.CO;2-N"
+        },
+        {
+          "key": "e_1_2_1_15_2",
+          "unstructured": "SigmundO.Design of material structures using topology optimization. PhD Thesis DCAMM Technical University of Denmark December1994."
+        },
+        {
+          "key": "e_1_2_1_16_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1080/08905459708945415"
+        },
+        {
+          "key": "e_1_2_1_17_2",
+          "doi-asserted-by": "crossref",
+          "unstructured": "BrunsTE.TortorelliDA.Topology optimization of geometrically nonlinear structures and compliant mechanisms. Proceedings 7th AIAA/USAF/NASA/ISSMO Symposium on Multidisciplinary Analysis and Optimization St. Louis MI 2–4 September1998;1874–1882.",
+          "DOI": "10.2514/6.1998-4950"
+        },
+        {
+          "key": "e_1_2_1_18_2",
+          "volume-title": "Sobolev spaces",
+          "author": "Adams RA",
+          "year": "1975"
+        },
+        {
+          "key": "e_1_2_1_19_2",
+          "volume-title": "Collection Mathématiques Appliquées pour la Maîtrise",
+          "author": "Brezis H",
+          "year": "1992"
+        },
+        {
+          "key": "e_1_2_1_20_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/978-3-662-03115-5"
+        },
+        {
+          "key": "e_1_2_1_21_2",
+          "series-title": "Studies in Mathematics and its Applications",
+          "volume-title": "The Finite Element Method for Elliptic Problems",
+          "author": "Ciarlet PG",
+          "year": "1987"
+        },
+        {
+          "key": "e_1_2_1_22_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/BF01743693"
+        },
+        {
+          "key": "e_1_2_1_23_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/BF01214002"
+        },
+        {
+          "key": "e_1_2_1_24_2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/BF01210686"
+        }
+      ],
+      "container-title": [
+        "International Journal for Numerical Methods in Engineering"
+      ],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fnme.116",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/nme.116",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2023,
+            11,
+            19
+          ]
+        ],
+        "date-time": "2023-11-19T05:14:22Z",
+        "timestamp": 1700370862000
+      },
+      "score": 28.132893,
+      "resource": {
+        "primary": {
+          "URL": "https://onlinelibrary.wiley.com/doi/10.1002/nme.116"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            2001,
+            2,
+            14
+          ]
+        ]
+      },
+      "references-count": 23,
+      "journal-issue": {
+        "issue": "9",
+        "published-print": {
+          "date-parts": [
+            [
+              2001,
+              3,
+              30
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "10.1002/nme.116"
+      ],
+      "URL": "https://doi.org/10.1002/nme.116",
+      "archive": [
+        "Portico"
+      ],
+      "ISSN": [
+        "0029-5981",
+        "1097-0207"
+      ],
+      "issn-type": [
+        {
+          "value": "0029-5981",
+          "type": "print"
+        },
+        {
+          "value": "1097-0207",
+          "type": "electronic"
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2001,
+            2,
+            14
+          ]
+        ]
+      }
+    }
+  ],
+  "items-per-page": 3,
+  "query": {
+    "start-index": 0,
+    "search-terms": null
+  }
+}

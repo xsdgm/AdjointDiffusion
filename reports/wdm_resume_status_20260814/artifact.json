@@ -1,0 +1,231 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "WDM 扩散续跑状态与提升潜力",
+    "description": "截至第24个完整扩散步，检查运行健康度、目标趋势、双波长瓶颈与后续提升潜力。",
+    "generatedAt": "2026-08-14T15:36:26+08:00",
+    "cards": [
+      {
+        "id": "progress",
+        "description": "已原子写入检查点和逐步指标的完整扩散步数。",
+        "dataset": "summary",
+        "sourceId": "current_metrics",
+        "metrics": [
+          {"label": "已完成步数", "field": "completed_steps", "format": "number"},
+          {"label": "计划进度", "field": "plan_progress", "format": "percent"}
+        ]
+      },
+      {
+        "id": "total_fom",
+        "description": "固定双波长标量目标之和；允许步骤间随机回撤。",
+        "dataset": "summary",
+        "sourceId": "current_metrics",
+        "metrics": [
+          {"label": "第24步总FOM", "field": "latest_fom", "format": "number", "signed": true},
+          {"label": "第1步", "field": "first_fom", "format": "number", "signed": true}
+        ]
+      },
+      {
+        "id": "worst_branch",
+        "description": "两个波长分支中较差者，更能代表均衡分波质量。",
+        "dataset": "summary",
+        "sourceId": "current_metrics",
+        "metrics": [
+          {"label": "第24步最差分支FOM", "field": "latest_selection", "format": "number", "signed": true},
+          {"label": "历史最佳（第23步）", "field": "best_selection", "format": "number", "signed": true}
+        ]
+      },
+      {
+        "id": "gradient",
+        "description": "非零梯度说明尚未数值停滞；负余弦表示两波长目标存在冲突。",
+        "dataset": "summary",
+        "sourceId": "gradient_metrics",
+        "metrics": [
+          {"label": "第24步合成梯度范数", "field": "latest_grad_norm", "format": "number"},
+          {"label": "双分支梯度余弦", "field": "latest_grad_cosine", "format": "number", "signed": true}
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "fom_trend",
+        "title": "总FOM与最差分支FOM",
+        "subtitle": "第1–24个完整步；两条曲线均为固定定义，无跨阶段口径变化。",
+        "type": "line",
+        "intent": "trend",
+        "question": "当前扩散是否仍在改善固定优化目标？",
+        "rationale": "24个有序观测足以显示总体上升、局部回撤和近期平台化程度。",
+        "comparisonContext": {
+          "baseline": "FOM等于0",
+          "grain": "完整扩散步",
+          "normalization": "输入TE0模态功率归一化",
+          "semanticFamily": "fixed WDM objective",
+          "unit": "dimensionless FOM"
+        },
+        "dataset": "fom_trend",
+        "sourceId": "current_metrics",
+        "encodings": {
+          "x": {"field": "step", "type": "ordinal", "label": "扩散步"},
+          "y": {"field": "value", "type": "quantitative", "label": "FOM", "format": "number"},
+          "color": {"field": "series", "type": "nominal", "label": "指标"},
+          "tooltip": [
+            {"field": "short_fom", "type": "quantitative", "label": "1310 nm分支FOM", "format": "number"},
+            {"field": "long_fom", "type": "quantitative", "label": "1550 nm分支FOM", "format": "number"},
+            {"field": "adjgrad_norm", "type": "quantitative", "label": "合成梯度范数", "format": "number"}
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full",
+        "palette": {"kind": "categorical", "name": "blue-orange"},
+        "legend": {"position": "bottom", "sort": "spec", "title": "指标"},
+        "labels": {"values": "auto"},
+        "referenceLines": [
+          {"axis": "y", "value": 0, "label": "零线", "color": "neutral", "lineStyle": "dashed"}
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "id": "branch_status",
+        "title": "第24步双波长表现",
+        "subtitle": "目标端口、错误端口与消光比均按各波长输入TE0功率归一化。",
+        "dataset": "branches",
+        "sourceId": "current_metrics",
+        "defaultSort": {"field": "wavelength_nm", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "wavelength_nm", "label": "波长", "format": "number", "unit": "nm"},
+          {"field": "branch_fom", "label": "分支FOM", "format": "number"},
+          {"field": "desired", "label": "目标端口TE0", "format": "percent"},
+          {"field": "cross", "label": "错误端口TE0", "format": "percent"},
+          {"field": "er_db", "label": "消光比", "format": "number", "unit": "dB"},
+          {"field": "higher_mode", "label": "输出高阶模", "format": "percent"}
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "current_metrics",
+        "label": "当前WDM逐步指标",
+        "path": "logs/sim-guided/wdm_tfln_70_xcut_zprop_img=64_tsr=100_class=0_eta=0.5_wdm_splitter_env_6x6_xcut_zprop_70deg_res21_official_class0_fixed_fom_mpi8_pilot1_20260812_220521/intermediate_steps.csv"
+      },
+      {
+        "id": "gradient_metrics",
+        "label": "当前WDM梯度诊断",
+        "path": "logs/sim-guided/wdm_tfln_70_xcut_zprop_img=64_tsr=100_class=0_eta=0.5_wdm_splitter_env_6x6_xcut_zprop_70deg_res21_official_class0_fixed_fom_mpi8_pilot1_20260812_220521/wdm_gradient_diagnostics.csv"
+      },
+      {
+        "id": "launcher_log",
+        "label": "MPI与Meep运行日志",
+        "path": "logs/sim-guided/wdm_tfln_70_xcut_zprop_img=64_tsr=100_class=0_eta=0.5_wdm_splitter_env_6x6_xcut_zprop_70deg_res21_official_class0_fixed_fom_mpi8_pilot1_20260812_220521/launcher.out"
+      }
+    ],
+    "blocks": [
+      {"id": "title", "type": "markdown", "body": "# WDM 扩散续跑状态与提升潜力"},
+      {
+        "id": "technical_summary",
+        "type": "markdown",
+        "sourceId": "current_metrics",
+        "body": "## 技术结论\n\n- **扩散运行正常。** 8个MPI rank持续计算，日志没有Traceback、NaN、OOM或退出；当前从`pos=24/100`恢复并正在计算第25步。\n- **固定优化目标仍有上升潜力。** 总FOM从第1步−0.2331升至第24步0.2556并刷新历史最高；最差分支FOM从−0.3757升至0.1000，最近10步线性斜率仍为每步+0.00585。\n- **但均衡性能已开始受到梯度冲突限制。** 第23步最差分支FOM 0.10176仍略高于第24步0.10003；第24步双分支梯度余弦为−0.848，合成方向提升短波分支、局部牺牲长波分支。\n- **继续跑是合理的，但不能只看总FOM。** 当前目标没有绝对吞吐奖励，FOM可以在降低串扰的同时牺牲目标通光；应同时监控最差分支FOM、两路目标通光率和消光比。"
+      },
+      {"id": "metrics", "type": "metric-strip", "cardIds": ["progress", "total_fom", "worst_branch", "gradient"]},
+      {
+        "id": "trend_finding",
+        "type": "markdown",
+        "sourceId": "current_metrics",
+        "body": "## 最近阶段仍在改善，但并非单调\n\n第1–8、9–16、17–24步的平均总FOM分别为−0.1064、0.0355和0.2051；对应最差分支FOM均值为−0.1186、−0.0311和0.08225。最近8步最差分支FOM全部为正，且总FOM出现5次历史新高，说明不是偶然单点反弹。与此同时，第20–24步最差分支FOM均值约0.0821，历史最佳只在第23步达到0.10176，显示均衡指标已有短平台，后续提升速度大概率低于前24步。"
+      },
+      {"id": "trend_chart", "type": "chart", "chartId": "fom_trend", "layout": "full"},
+      {
+        "id": "branch_finding",
+        "type": "markdown",
+        "sourceId": "current_metrics",
+        "body": "## 当前瓶颈是1550 nm长波分支\n\n第24步短波/长波分支FOM分别为0.15553和0.10003，因此最差分支由1550 nm决定。两路消光比分别达到8.74 dB和9.62 dB，均明显好于第1步；但平均目标通光从第1步19.0%降到第24步16.6%。这说明优化确实改善了路由选择性，却没有同步提高绝对吞吐。"
+      },
+      {"id": "branch_table", "type": "table", "tableId": "branch_status", "layout": "full"},
+      {
+        "id": "gradient_finding",
+        "type": "markdown",
+        "sourceId": "gradient_metrics",
+        "body": "## 非零梯度保留提升空间，强冲突限制均衡改善\n\n第24步合成梯度范数0.0592，最近10步没有向零衰减的趋势，因此尚未数值收敛或失去引导信号。风险在于两路原始梯度余弦−0.848：短波方向局部进展点积为+0.00478，长波为−0.00128。固定`sum`合成正在用部分长波性能换取更大的短波收益，这与第23→24步总FOM上升、最差分支略降完全一致。"
+      },
+      {
+        "id": "definitions",
+        "type": "markdown",
+        "body": "## 范围与指标口径\n\n快照覆盖第1–24个完整写入步骤；第25步仍在运行，不纳入趋势。总FOM是1310 nm与1550 nm固定分支目标之和；`selection_fom`是两分支较小值。各分支奖励目标端口TE0功率，并惩罚错误端口、反射和输出高阶模。所有模态功率按对应输入TE0功率归一化。"
+      },
+      {
+        "id": "methodology",
+        "type": "markdown",
+        "body": "## 诊断方法\n\n运行健康度由MPI进程树、CPU活动、日志持续写入和错误关键词检查确认。趋势使用完整逐步CSV复算首末值、历史最佳、分段均值以及最近5/10步普通最小二乘斜率；梯度冲突使用逐步梯度诊断中的范数、余弦和两分支方向点积。这里只做描述性诊断，不把短期斜率外推为最终结果。"
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "body": "## 不确定性与稳健性限制\n\n当前只有24/100步，后76步的扩散噪声尺度与结构二值化程度会变化，近期斜率不能线性外推。总FOM和最差分支FOM都有明显单步回撤，因此单步新高不是收敛证据。目标函数的吞吐权重为0，故本诊断只能确认目标函数仍有提升潜力，不能保证绝对透射率会提高。第25步尚未完成，恢复后的物理结果还没有新数据点。"
+      },
+      {
+        "id": "next_steps",
+        "type": "markdown",
+        "body": "## 建议的继续运行与判定方式\n\n1. **保持当前任务继续跑。** 现阶段没有停止或回滚依据。\n2. **以5步窗口判断潜力。** 每完成5步检查最差分支FOM中位数是否超过0.10，以及两路desired是否至少不继续下降。\n3. **若连续10步最差分支不创新高，视为均衡平台。** 那时再考虑将梯度合成从固定求和改为面向最差分支的soft-min或冲突投影，而不是现在中断。\n4. **最终结构不要仅按总FOM选。** 当前应保留第23步结构作为最差分支历史最佳，并同时保存后续任何更高`selection_fom`候选。"
+      },
+      {
+        "id": "further_questions",
+        "type": "markdown",
+        "body": "## 后续关键问题\n\n- 第25–29步能否把1550 nm分支FOM稳定推过0.102，而不是只提高短波和总FOM？\n- 两路目标通光率能否在消光比继续提高时保持或回升？\n- 若强负梯度余弦持续，改用最差分支加权后是否能提升均衡指标而不过度损害总FOM？"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-14T15:36:26+08:00",
+    "status": "ready",
+    "datasets": {
+      "summary": [{
+        "completed_steps": 24,
+        "plan_progress": 0.24,
+        "latest_fom": 0.255563549,
+        "first_fom": -0.233135027,
+        "latest_selection": 0.100029598,
+        "best_selection": 0.101760198,
+        "latest_grad_norm": 0.059214056,
+        "latest_grad_cosine": -0.848235960
+      }],
+      "branches": [
+        {"wavelength_nm": 1310, "branch_fom": 0.155533951, "desired": 0.205000301, "cross": 0.027431409, "er_db": 8.735064, "higher_mode": 0.030520469},
+        {"wavelength_nm": 1550, "branch_fom": 0.100029598, "desired": 0.127462844, "cross": 0.013916429, "er_db": 9.618558, "higher_mode": 0.022720067}
+      ],
+      "fom_trend": [
+        {"step":1,"series":"总FOM","value":-0.233135027,"short_fom":-0.375693798,"long_fom":0.142558771,"adjgrad_norm":0.099024400},
+        {"step":1,"series":"最差分支FOM","value":-0.375693798,"short_fom":-0.375693798,"long_fom":0.142558771,"adjgrad_norm":0.099024400},
+        {"step":3,"series":"总FOM","value":-0.119258111,"short_fom":-0.075168259,"long_fom":-0.044089852,"adjgrad_norm":0.068225704},
+        {"step":3,"series":"最差分支FOM","value":-0.075168259,"short_fom":-0.075168259,"long_fom":-0.044089852,"adjgrad_norm":0.068225704},
+        {"step":5,"series":"总FOM","value":-0.061462463,"short_fom":0.005021572,"long_fom":-0.066484036,"adjgrad_norm":0.054706976},
+        {"step":5,"series":"最差分支FOM","value":-0.066484036,"short_fom":0.005021572,"long_fom":-0.066484036,"adjgrad_norm":0.054706976},
+        {"step":7,"series":"总FOM","value":-0.089125765,"short_fom":-0.197220579,"long_fom":0.108094813,"adjgrad_norm":0.087358862},
+        {"step":7,"series":"最差分支FOM","value":-0.197220579,"short_fom":-0.197220579,"long_fom":0.108094813,"adjgrad_norm":0.087358862},
+        {"step":9,"series":"总FOM","value":0.000342821,"short_fom":-0.026655102,"long_fom":0.026997923,"adjgrad_norm":0.051533796},
+        {"step":9,"series":"最差分支FOM","value":-0.026655102,"short_fom":-0.026655102,"long_fom":0.026997923,"adjgrad_norm":0.051533796},
+        {"step":11,"series":"总FOM","value":-0.045754731,"short_fom":-0.189075902,"long_fom":0.143321171,"adjgrad_norm":0.067148983},
+        {"step":11,"series":"最差分支FOM","value":-0.189075902,"short_fom":-0.189075902,"long_fom":0.143321171,"adjgrad_norm":0.067148983},
+        {"step":13,"series":"总FOM","value":0.042177809,"short_fom":-0.061770670,"long_fom":0.103948479,"adjgrad_norm":0.049769457},
+        {"step":13,"series":"最差分支FOM","value":-0.061770670,"short_fom":-0.061770670,"long_fom":0.103948479,"adjgrad_norm":0.049769457},
+        {"step":15,"series":"总FOM","value":0.121958730,"short_fom":0.060594283,"long_fom":0.061364447,"adjgrad_norm":0.076508500},
+        {"step":15,"series":"最差分支FOM","value":0.060594283,"short_fom":0.060594283,"long_fom":0.061364447,"adjgrad_norm":0.076508500},
+        {"step":17,"series":"总FOM","value":0.163033497,"short_fom":0.077580779,"long_fom":0.085452718,"adjgrad_norm":0.047764760},
+        {"step":17,"series":"最差分支FOM","value":0.077580779,"short_fom":0.077580779,"long_fom":0.085452718,"adjgrad_norm":0.047764760},
+        {"step":19,"series":"总FOM","value":0.210992133,"short_fom":0.120310887,"long_fom":0.090681246,"adjgrad_norm":0.055041451},
+        {"step":19,"series":"最差分支FOM","value":0.090681246,"short_fom":0.120310887,"long_fom":0.090681246,"adjgrad_norm":0.055041451},
+        {"step":21,"series":"总FOM","value":0.238768735,"short_fom":0.160566572,"long_fom":0.078202162,"adjgrad_norm":0.057944361},
+        {"step":21,"series":"最差分支FOM","value":0.078202162,"short_fom":0.160566572,"long_fom":0.078202162,"adjgrad_norm":0.057944361},
+        {"step":23,"series":"总FOM","value":0.213252081,"short_fom":0.111491883,"long_fom":0.101760198,"adjgrad_norm":0.065507405},
+        {"step":23,"series":"最差分支FOM","value":0.101760198,"short_fom":0.111491883,"long_fom":0.101760198,"adjgrad_norm":0.065507405},
+        {"step":24,"series":"总FOM","value":0.255563549,"short_fom":0.155533951,"long_fom":0.100029598,"adjgrad_norm":0.059214056},
+        {"step":24,"series":"最差分支FOM","value":0.100029598,"short_fom":0.155533951,"long_fom":0.100029598,"adjgrad_norm":0.059214056}
+      ]
+    }
+  }
+}

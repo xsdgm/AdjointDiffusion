@@ -60,6 +60,8 @@ def run_pbs_eval(
                 sim,
                 cfg,
                 sim_data["parity"],
+                sim_data["pol"],
+                sim_data["fcen"],
             )
 
             def J_top(source_coef, top_coef, bottom_coef):

@@ -1,0 +1,29 @@
+{
+  "routing_note": "Corrected to optimization convention: 1310 nm -> bottom, 1550 nm -> top. The raw audit desired_port labels inherited the opposite platform default.",
+  "channels": {
+    "1.31": {
+      "desired_port": "bottom",
+      "desired": 0.290562119492495,
+      "cross": 0.06506636512468766,
+      "margin": 0.22549575436780733,
+      "extinction_ratio_db": 6.498824488624869,
+      "total_selected_te0": 0.35562848461718266,
+      "reflection": 0.0006751791202609316,
+      "full_plane_output": 0.6243264398758768,
+      "vertical_side_flux": 0.32778741185482974,
+      "lateral_side_flux": 0.03724706441477688
+    },
+    "1.55": {
+      "desired_port": "top",
+      "desired": 0.3098572272657078,
+      "cross": 0.049318706756435286,
+      "margin": 0.2605385205092725,
+      "extinction_ratio_db": 7.981499503778035,
+      "total_selected_te0": 0.3591759340221431,
+      "reflection": 0.0015670025732989383,
+      "full_plane_output": 0.7213877858613366,
+      "vertical_side_flux": 0.23621046318415562,
+      "lateral_side_flux": 0.04710112195114039
+    }
+  }
+}

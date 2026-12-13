@@ -1,0 +1,358 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "WDM FOM 提升缓慢诊断",
+    "description": "技术诊断：区分目标值振荡与单步墙钟耗时，并量化梯度冲突、步长放大和串行 FDTD 的影响。",
+    "generatedAt": "2026-07-21T14:44:43+08:00",
+    "cards": [
+      {
+        "id": "completed_steps",
+        "description": "截至报告快照已完整写入 CSV 与断点的扩散采样步数。",
+        "dataset": "summary",
+        "sourceId": "step_metrics",
+        "metrics": [
+          {"label": "已完成步数", "field": "completed_steps", "format": "number"}
+        ]
+      },
+      {
+        "id": "strict_best",
+        "description": "短、长波严格路由 margin 中较小者的历史最佳值。",
+        "dataset": "summary",
+        "sourceId": "step_metrics",
+        "metrics": [
+          {"label": "严格最佳 margin", "field": "strict_best", "format": "number"},
+          {"label": "第 14 步基线", "field": "strict_step14", "format": "number"},
+          {"label": "相对改善", "field": "strict_relative_gain", "format": "percent", "signed": true}
+        ]
+      },
+      {
+        "id": "gradient_conflict",
+        "description": "第 6–16 步短、长波梯度余弦均值；负值表示优化方向相互冲突。",
+        "dataset": "summary",
+        "sourceId": "gradient_metrics",
+        "metrics": [
+          {"label": "平均梯度余弦", "field": "mean_gradient_cosine", "format": "number"},
+          {"label": "合成梯度保留率", "field": "mean_cancellation_ratio", "format": "percent"}
+        ]
+      },
+      {
+        "id": "step_time",
+        "description": "VJP 修复前第 11–14 步与修复后第 15–16 步的平均单步耗时。",
+        "dataset": "summary",
+        "sourceId": "runtime_log",
+        "metrics": [
+          {"label": "VJP 后分钟/步", "field": "post_vjp_minutes", "format": "number"},
+          {"label": "VJP 前分钟/步", "field": "pre_vjp_minutes", "format": "number"},
+          {"label": "耗时改善", "field": "runtime_improvement", "format": "percent", "signed": true}
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "objective_trend_chart",
+        "title": "总体 FOM 与最差波长 margin",
+        "subtitle": "第 1–16 步；总体趋势向上，但最差波长在相邻步骤间明显反复。",
+        "type": "line",
+        "intent": "trend",
+        "question": "FOM 提升慢是没有趋势，还是被波长间振荡拖慢？",
+        "rationale": "16 个有序采样步足以显示总体趋势与逐步振荡。",
+        "comparisonContext": {
+          "baseline": "第 14 步严格正 margin 基线",
+          "grain": "扩散采样步",
+          "normalization": "无",
+          "semanticFamily": "WDM strict-routing objective",
+          "unit": "FOM / margin"
+        },
+        "dataset": "objective_trend",
+        "sourceId": "step_metrics",
+        "encodings": {
+          "x": {"field": "step", "type": "ordinal", "label": "采样步"},
+          "y": {"field": "value", "type": "quantitative", "label": "指标值", "format": "number"},
+          "color": {"field": "series", "type": "nominal", "label": "指标"},
+          "tooltip": [
+            {"field": "short_margin", "type": "quantitative", "label": "短波 margin", "format": "number"},
+            {"field": "long_margin", "type": "quantitative", "label": "长波 margin", "format": "number"},
+            {"field": "throughput_bonus", "type": "quantitative", "label": "吞吐奖励", "format": "number"}
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full",
+        "palette": {"kind": "categorical", "name": "blue-orange-neutral"},
+        "legend": {"position": "bottom", "sort": "spec", "title": "指标"},
+        "labels": {"values": "auto"},
+        "referenceLines": [
+          {"axis": "y", "value": 0, "label": "零 margin", "color": "neutral", "lineStyle": "dashed"}
+        ]
+      },
+      {
+        "id": "gradient_conflict_chart",
+        "title": "短、长波梯度方向一致性",
+        "subtitle": "第 6–16 步梯度余弦；全部低于 -0.75，表明持续的多目标冲突。",
+        "type": "line",
+        "intent": "trend",
+        "question": "两个波长的优化方向是否持续相互冲突？",
+        "rationale": "11 个连续步骤可检验负余弦是否只是单点异常。",
+        "comparisonContext": {
+          "baseline": "余弦 0 表示正交",
+          "grain": "扩散采样步",
+          "normalization": "L2 cosine",
+          "semanticFamily": "WDM branch-gradient diagnostics",
+          "unit": "cosine"
+        },
+        "dataset": "gradient_trend",
+        "sourceId": "gradient_metrics",
+        "encodings": {
+          "x": {"field": "step", "type": "ordinal", "label": "采样步"},
+          "y": {"field": "gradient_cosine", "type": "quantitative", "label": "梯度余弦", "format": "number"},
+          "tooltip": [
+            {"field": "short_weight", "type": "quantitative", "label": "短波 soft-min 权重", "format": "number"},
+            {"field": "long_weight", "type": "quantitative", "label": "长波 soft-min 权重", "format": "number"},
+            {"field": "cancellation_ratio", "type": "quantitative", "label": "合成梯度保留率", "format": "percent"},
+            {"field": "raw_xt_max", "type": "quantitative", "label": "原始 xt 梯度最大值", "format": "number"}
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full",
+        "palette": {"kind": "single", "name": "blue"},
+        "legend": {"position": "none"},
+        "labels": {"values": "auto"},
+        "referenceLines": [
+          {"axis": "y", "value": 0, "label": "无方向冲突", "color": "neutral", "lineStyle": "dashed"}
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "id": "recent_step_table",
+        "title": "第 14–16 步目标分解",
+        "subtitle": "VJP 切换前后的三个完整步骤；按采样步升序。",
+        "dataset": "recent_steps",
+        "sourceId": "step_metrics",
+        "defaultSort": {"field": "step", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "step", "label": "步", "format": "number"},
+          {"field": "fom", "label": "总体 FOM", "format": "number"},
+          {"field": "short_margin", "label": "短波 margin", "format": "number"},
+          {"field": "long_margin", "label": "长波 margin", "format": "number"},
+          {"field": "worst_margin", "label": "最差 margin", "format": "number"},
+          {"field": "throughput_bonus", "label": "吞吐奖励", "format": "number"},
+          {"field": "elapsed_minutes", "label": "分钟/步", "format": "number"}
+        ]
+      }
+    ],
+    "sources": [
+      {"id": "step_metrics", "label": "WDM 逐步目标指标", "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv"},
+      {"id": "gradient_metrics", "label": "WDM 分支梯度诊断", "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/wdm_gradient_diagnostics.csv"},
+      {"id": "runtime_log", "label": "WDM 采样运行日志", "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/launcher.out"},
+      {"id": "objective_code", "label": "WDM 目标函数实现", "path": "guided_diffusion/simulation.py"},
+      {"id": "guidance_code", "label": "DPS 引导与 VJP 实现", "path": "guided_diffusion/gaussian_diffusion.py"}
+    ],
+    "blocks": [
+      {"id": "title", "type": "markdown", "body": "# WDM FOM 提升缓慢诊断"},
+      {
+        "id": "technical_summary",
+        "type": "markdown",
+        "sourceId": "step_metrics",
+        "body": "## 技术结论：并非没有提升，而是被强冲突和大步长造成的来回摆动拖慢\n\n- **总体趋势在改善。** 第 14→16 步总体 FOM 从 0.004096 升至 0.006095（+48.8%），严格最差波长 margin 从 0.001025 升至 0.001299（+26.7%）。\n- **真正的数值瓶颈是波长梯度冲突。** 第 6–16 步短、长波梯度余弦均为负，均值 -0.817；两个目标经常要求像素向相反方向移动。\n- **当前步长会放大这种冲突。** 原始 xt 梯度最大值只有 0.0012–0.0037，但 max-normalization 后再乘 eta=0.5，使单像素引导增量上限固定为 0.5，导致最差分支在相邻步间切换。\n- **墙钟时间主要耗在串行 3D FDTD。** VJP 将最近两步均时从约 104.5 分钟降到 93.1 分钟（约 11%），但当前 Meep 构建只使用 1 个 MPI 进程，单步仍需两个波长各自完成前向和伴随求解。"
+      },
+      {"id": "metrics", "type": "metric-strip", "cardIds": ["completed_steps", "strict_best", "gradient_conflict", "step_time"]},
+      {
+        "id": "trajectory_finding",
+        "type": "markdown",
+        "sourceId": "step_metrics",
+        "body": "## 上升趋势存在，但最差分支不是单调改善\n\n第 14 步两个波长 margin 首次同时为正；第 15 步长波升到 0.014094、短波却跌到 -0.004087；第 16 步短波回升到 0.005351、长波又回落到 0.001299。这说明优化不是缺少梯度，而是在两个冲突目标之间来回修正。扩散采样本身还包含去噪均值和噪声项，因此不像标准线搜索优化器那样保证每一步 FOM 单调。"
+      },
+      {"id": "objective_chart", "type": "chart", "chartId": "objective_trend_chart", "layout": "full"},
+      {
+        "id": "conflict_finding",
+        "type": "markdown",
+        "sourceId": "gradient_metrics",
+        "body": "## 梯度冲突是持续现象，不是偶然坏点\n\n第 6–16 步梯度余弦范围为 -0.861 到 -0.759，11 个观测全部显著小于 0。合成梯度范数平均只保留两个分支范数之和的 40.7%，其余被方向抵消。soft-min 会把更大权重交给当前较差分支，但 eta 较大时容易一次越过平衡点，下一步再反向修正。"
+      },
+      {"id": "gradient_chart", "type": "chart", "chartId": "gradient_conflict_chart", "layout": "full"},
+      {
+        "id": "scope_definitions",
+        "type": "markdown",
+        "sourceId": "objective_code",
+        "body": "## 范围与指标定义\n\n报告使用截至 2026-07-21 14:44 已完整写入的第 1–16 步。单波长 margin = desired transmission − cross transmission − 0.2 × reflection；严格选择分数取两个波长 margin 的较小值。训练总体 FOM = soft-min(short margin, long margin; tau=0.01) + 0.1 × 两波长 desired transmission 之和。由于 soft-min 含约 -tau·log(2) 的平滑偏移，且第 16 步吞吐奖励 0.009905 大于总体 FOM 0.006095，总体 FOM 不应被直接解释为严格路由 margin。"
+      },
+      {"id": "recent_table", "type": "table", "tableId": "recent_step_table", "layout": "full"},
+      {
+        "id": "runtime_finding",
+        "type": "markdown",
+        "sourceId": "runtime_log",
+        "body": "## 单步约 90 分钟，主要不是 Jacobian\n\n第 11–14 步在完整 Jacobian 实现下平均 104.5 分钟/步；第 15–16 步切换 VJP 后平均 93.1 分钟/步。约 11% 的改善证明 VJP 有效，但也表明剩余时间主要来自 3D Meep。当前环境 `with_mpi=False`、`count_processors=1`；每一步需要两个波长的前向与伴随计算，因此 FOM 每产生一个新观测都很慢。"
+      },
+      {
+        "id": "methodology",
+        "type": "markdown",
+        "sourceId": "gradient_metrics",
+        "body": "## 诊断方法\n\n从逐步 CSV 重算总体 FOM、短波 margin、长波 margin 与 worst margin；从梯度诊断 CSV 检查分支余弦、soft-min 权重、原始 xt 梯度最大值及合成梯度保留率；从 launcher 日志提取每步 wall-clock elapsed。VJP 前后耗时比较是描述性结果，只包含修复后两个完整步骤，不能排除 FDTD 收敛时间自然波动。"
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "body": "## 限制与稳健性\n\n梯度冲突的结论有 11 个连续步骤支持，置信度较高；“eta 过大导致摆动”由固定 0.5 最大像素增量、分支权重切换和相邻步反转共同支持，但尚未用并行对照实验验证因果。VJP 耗时改善只有两个修复后样本，11% 应视为早期估计。第 17 步正在运行，本报告是静态快照。"
+      },
+      {
+        "id": "recommendation",
+        "type": "markdown",
+        "body": "## 建议：先稳住数值更新，再处理算力\n\n1. 在下一安全断点做单变量 pilot：把 eta 从 0.5 降至 0.1，保持其余目标参数不变；比较 3–5 步的 worst margin 中位数与分支切换频率。\n2. 将 max-normalization 改为显式 trust region，使每步最大像素引导增量不超过 0.05–0.1；避免原始梯度缩小时被反向放大。\n3. 若余弦仍长期低于 -0.7，引入冲突感知的梯度合成（如 min-norm/投影），而不是继续增大 eta。\n4. 若重点是缩短墙钟时间，使用 MPI-enabled Meep 或先以较低分辨率筛选参数、再用 resolution=20 复核；VJP 本身无法消除四次 FDTD 求解成本。"
+      },
+      {
+        "id": "further_questions",
+        "type": "markdown",
+        "body": "## 后续需要验证的问题\n\n- eta=0.1 是否能让两个波长连续 3–5 步同时保持正 margin？\n- 限制最大像素更新后，合成梯度保留率与结构饱和像素比例是否改善？\n- 当前 Meep 模型在 4–8 个 MPI rank 下的加速比和内存峰值是多少？"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-21T14:44:43+08:00",
+    "status": "ready",
+    "datasets": {
+      "summary": [{
+        "completed_steps": 16,
+        "strict_best": 0.00129874235691787,
+        "strict_step14": 0.0010252566796994465,
+        "strict_relative_gain": 0.266748487637533,
+        "mean_gradient_cosine": -0.817116247384092,
+        "mean_cancellation_ratio": 0.40718889141829145,
+        "pre_vjp_minutes": 104.5265,
+        "post_vjp_minutes": 93.07066666666667,
+        "runtime_improvement": 0.10959740671823258
+      }],
+      "objective_trend": [
+        {"step":1,"series":"总体 FOM","value":-0.0010367279301647797,"short_margin":-0.00531848981633651,"long_margin":0.0014111382733150613,"throughput_bonus":0.008404147892473977},
+        {"step":1,"series":"最差波长 margin","value":-0.00531848981633651,"short_margin":-0.00531848981633651,"long_margin":0.0014111382733150613,"throughput_bonus":0.008404147892473977},
+        {"step":2,"series":"总体 FOM","value":-0.0025653749965994926,"short_margin":-0.008910940533151751,"long_margin":0.0023565555918941064,"throughput_bonus":0.009152781691995666},
+        {"step":2,"series":"最差波长 margin","value":-0.008910940533151751,"short_margin":-0.008910940533151751,"long_margin":0.0023565555918941064,"throughput_bonus":0.009152781691995666},
+        {"step":3,"series":"总体 FOM","value":-0.001390361774354653,"short_margin":-0.007612435674374888,"long_margin":0.003694074380769609,"throughput_bonus":0.00901975500827056},
+        {"step":3,"series":"最差波长 margin","value":-0.007612435674374888,"short_margin":-0.007612435674374888,"long_margin":0.003694074380769609,"throughput_bonus":0.00901975500827056},
+        {"step":4,"series":"总体 FOM","value":-0.001681428470754167,"short_margin":-0.006329241776716661,"long_margin":0.00010141390415950179,"throughput_bonus":0.008872205258913577},
+        {"step":4,"series":"最差波长 margin","value":-0.006329241776716661,"short_margin":-0.006329241776716661,"long_margin":0.00010141390415950179,"throughput_bonus":0.008872205258913577},
+        {"step":5,"series":"总体 FOM","value":-0.0012517993327050853,"short_margin":-0.007445910437847144,"long_margin":0.003834110510531938,"throughput_bonus":0.00899826311630042},
+        {"step":5,"series":"最差波长 margin","value":-0.007445910437847144,"short_margin":-0.007445910437847144,"long_margin":0.003834110510531938,"throughput_bonus":0.00899826311630042},
+        {"step":6,"series":"总体 FOM","value":-0.002291490142267231,"short_margin":-0.004181861241200619,"long_margin":-0.003396773298316359,"throughput_bonus":0.008437001493715388},
+        {"step":6,"series":"最差波长 margin","value":-0.004181861241200619,"short_margin":-0.004181861241200619,"long_margin":-0.003396773298316359,"throughput_bonus":0.008437001493715388},
+        {"step":7,"series":"总体 FOM","value":-0.0013699047952682765,"short_margin":-0.003776434980271909,"long_margin":-0.0020448589396555254,"throughput_bonus":0.00850964668485771},
+        {"step":7,"series":"最差波长 margin","value":-0.003776434980271909,"short_margin":-0.003776434980271909,"long_margin":-0.0020448589396555254,"throughput_bonus":0.00850964668485771},
+        {"step":8,"series":"总体 FOM","value":-0.0025186207440814814,"short_margin":-0.009411468548059616,"long_margin":0.005481383084447861,"throughput_bonus":0.008926612991001132},
+        {"step":8,"series":"最差波长 margin","value":-0.009411468548059616,"short_margin":-0.009411468548059616,"long_margin":0.005481383084447861,"throughput_bonus":0.008926612991001132},
+        {"step":9,"series":"总体 FOM","value":0.0006888554392794465,"short_margin":-0.0015050922270443729,"long_margin":-0.00074326779767558,"throughput_bonus":0.008751760209323632},
+        {"step":9,"series":"最差波长 margin","value":-0.0015050922270443729,"short_margin":-0.0015050922270443729,"long_margin":-0.00074326779767558,"throughput_bonus":0.008751760209323632},
+        {"step":10,"series":"总体 FOM","value":0.0007224934599524262,"short_margin":-0.00222810601786107,"long_margin":0.00036546451050954926,"throughput_bonus":0.008669134008946353},
+        {"step":10,"series":"最差波长 margin","value":-0.00222810601786107,"short_margin":-0.00222810601786107,"long_margin":0.00036546451050954926,"throughput_bonus":0.008669134008946353},
+        {"step":11,"series":"总体 FOM","value":0.0016242675481958294,"short_margin":-0.003002290826395866,"long_margin":0.00297651331781637,"throughput_bonus":0.009008953637569747},
+        {"step":11,"series":"最差波长 margin","value":-0.003002290826395866,"short_margin":-0.003002290826395866,"long_margin":0.00297651331781637,"throughput_bonus":0.009008953637569747},
+        {"step":12,"series":"总体 FOM","value":0.0025438111699164125,"short_margin":0.0026094741611818253,"long_margin":-0.001414840285036271,"throughput_bonus":0.009079053392524792},
+        {"step":12,"series":"最差波长 margin","value":-0.001414840285036271,"short_margin":0.0026094741611818253,"long_margin":-0.001414840285036271,"throughput_bonus":0.009079053392524792},
+        {"step":13,"series":"总体 FOM","value":0.002892725840100617,"short_margin":-0.004466388352045436,"long_margin":0.010194585973110869,"throughput_bonus":0.009435957201693665},
+        {"step":13,"series":"最差波长 margin","value":-0.004466388352045436,"short_margin":-0.004466388352045436,"long_margin":0.010194585973110869,"throughput_bonus":0.009435957201693665},
+        {"step":14,"series":"总体 FOM","value":0.004096079473277118,"short_margin":0.0020222465539300647,"long_margin":0.0010252566796994465,"throughput_bonus":0.009516219379680743},
+        {"step":14,"series":"最差波长 margin","value":0.0010252566796994465,"short_margin":0.0020222465539300647,"long_margin":0.0010252566796994465,"throughput_bonus":0.009516219379680743},
+        {"step":15,"series":"总体 FOM","value":0.00450117153351971,"short_margin":-0.004086867812534216,"long_margin":0.01409356537014834,"throughput_bonus":0.010092418111831833},
+        {"step":15,"series":"最差波长 margin","value":-0.004086867812534216,"short_margin":-0.004086867812534216,"long_margin":0.01409356537014834,"throughput_bonus":0.010092418111831833},
+        {"step":16,"series":"总体 FOM","value":0.006094704246899054,"short_margin":0.005350604022281174,"long_margin":0.00129874235691787,"throughput_bonus":0.009905333987300244},
+        {"step":16,"series":"最差波长 margin","value":0.00129874235691787,"short_margin":0.005350604022281174,"long_margin":0.00129874235691787,"throughput_bonus":0.009905333987300244}
+      ],
+      "gradient_trend": [
+        {"step":6,"gradient_cosine":-0.791525282100032,"short_weight":0.5196171235481624,"long_weight":0.4803828764518377,"raw_xt_max":0.003428742988035083,"cancellation_ratio":0.3345196734545648},
+        {"step":7,"gradient_cosine":-0.7589335027756807,"short_weight":0.5431815601680109,"long_weight":0.45681843983198916,"raw_xt_max":0.0030350994784384966,"cancellation_ratio":0.3499997857025323},
+        {"step":8,"gradient_cosine":-0.7964422598450144,"short_weight":0.8159709552545582,"long_weight":0.1840290447454417,"raw_xt_max":0.0036717692855745554,"cancellation_ratio":0.5505825140550434},
+        {"step":9,"gradient_cosine":-0.8346587405963408,"short_weight":0.519036404723669,"long_weight":0.4809635952763311,"raw_xt_max":0.0017479286761954427,"cancellation_ratio":0.31642133131178646},
+        {"step":10,"gradient_cosine":-0.8010604484456684,"short_weight":0.5644782345861866,"long_weight":0.43552176541381327,"raw_xt_max":0.0017190005164593458,"cancellation_ratio":0.3188144068984057},
+        {"step":11,"gradient_cosine":-0.8054884511275722,"short_weight":0.6451712288722594,"long_weight":0.35482877112774064,"raw_xt_max":0.001755557837896049,"cancellation_ratio":0.3304158165222089},
+        {"step":12,"gradient_cosine":-0.8264884194488272,"short_weight":0.4007282996197695,"long_weight":0.5992717003802304,"raw_xt_max":0.0019997889176011086,"cancellation_ratio":0.43334833532758343},
+        {"step":13,"gradient_cosine":-0.8348325517776071,"short_weight":0.8124634901768922,"long_weight":0.1875365098231078,"raw_xt_max":0.0015984037891030312,"cancellation_ratio":0.50650370661659},
+        {"step":14,"gradient_cosine":-0.8614294783014945,"short_weight":0.47509587840940243,"long_weight":0.5249041215905975,"raw_xt_max":0.0012120037572458386,"cancellation_ratio":0.3280654651987848},
+        {"step":15,"gradient_cosine":-0.8246856898109842,"short_weight":0.8603311750641295,"long_weight":0.13966882493587046,"raw_xt_max":0.0019818574655801058,"cancellation_ratio":0.5976437694417434},
+        {"step":16,"gradient_cosine":-0.8527338969957913,"short_weight":0.4000669478442597,"long_weight":0.5999330521557402,"raw_xt_max":0.001366430544294417,"cancellation_ratio":0.4127630010719628}
+      ],
+      "recent_steps": [
+        {"step":14,"fom":0.004096079473277118,"short_margin":0.0020222465539300647,"long_margin":0.0010252566796994465,"worst_margin":0.0010252566796994465,"throughput_bonus":0.009516219379680743,"elapsed_minutes":106.25333333333333},
+        {"step":15,"fom":0.00450117153351971,"short_margin":-0.004086867812534216,"long_margin":0.01409356537014834,"worst_margin":-0.004086867812534216,"throughput_bonus":0.010092418111831833,"elapsed_minutes":95.44416666666666},
+        {"step":16,"fom":0.006094704246899054,"short_margin":0.005350604022281174,"long_margin":0.00129874235691787,"worst_margin":0.00129874235691787,"throughput_bonus":0.009905333987300244,"elapsed_minutes":90.69716666666666}
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "step_metrics",
+      "label": "WDM 逐步目标指标",
+      "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT step, fom, wdm_short_fom, wdm_long_fom, LEAST(wdm_short_fom, wdm_long_fom) AS worst_margin, wdm_throughput_bonus FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv') WHERE step <= 16 ORDER BY step",
+        "description": "读取前 16 个完整采样步，并计算 worst margin 与第 14–16 步变化。",
+        "executed_at": "2026-07-21T14:44:43+08:00",
+        "tables_used": ["intermediate_steps.csv"],
+        "filters": ["step <= 16", "仅使用完整写入 CSV 的行"],
+        "metric_definitions": [
+          "wavelength_margin = desired - cross - 0.2*reflection",
+          "worst_margin = min(short_margin, long_margin)",
+          "overall_fom = softmin(short_margin, long_margin; tau=0.01) + throughput_bonus"
+        ]
+      }
+    },
+    {
+      "id": "gradient_metrics",
+      "label": "WDM 分支梯度诊断",
+      "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/wdm_gradient_diagnostics.csv",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT step, wdm_grad_cosine AS gradient_cosine, wdm_short_branch_weight AS short_weight, wdm_long_branch_weight AS long_weight, xtgrad_max_abs AS raw_xt_max, wdm_combined_grad_norm / NULLIF(wdm_short_grad_norm + wdm_long_grad_norm, 0) AS cancellation_ratio FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/wdm_gradient_diagnostics.csv') WHERE step BETWEEN 6 AND 16 ORDER BY step",
+        "description": "读取第 6–16 步分支梯度范数、余弦、权重和 xt 梯度尺度。",
+        "executed_at": "2026-07-21T14:44:43+08:00",
+        "tables_used": ["wdm_gradient_diagnostics.csv"],
+        "filters": ["6 <= step <= 16"],
+        "metric_definitions": [
+          "gradient_cosine = dot(g_short,g_long)/(norm(g_short)*norm(g_long))",
+          "cancellation_ratio = norm(g_short+g_long)/(norm(g_short)+norm(g_long))"
+        ]
+      }
+    },
+    {
+      "id": "runtime_log",
+      "label": "WDM 采样运行日志",
+      "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/launcher.out",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "WITH lines AS (SELECT column0 AS line FROM read_csv('logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/launcher.out', delim='\\n', header=false, columns={'column0':'VARCHAR'}, ignore_errors=true)), parsed AS (SELECT CAST(regexp_extract(line, 'step=([0-9]+)', 1) AS INTEGER) AS step, CAST(regexp_extract(line, 'elapsed=([0-9.]+)s', 1) AS DOUBLE) / 60 AS elapsed_minutes FROM lines WHERE line LIKE '%[sampling] step=%') SELECT step, elapsed_minutes, CASE WHEN step <= 14 THEN '完整 Jacobian' ELSE 'VJP' END AS implementation FROM parsed WHERE step BETWEEN 5 AND 16 ORDER BY step",
+        "description": "提取 sampling status 中各步 elapsed 秒数，并比较 VJP 切换前后均值。",
+        "executed_at": "2026-07-21T14:44:43+08:00",
+        "filters": ["VJP 前：steps 11–14", "VJP 后：steps 15–16"],
+        "metric_definitions": ["elapsed_minutes = sampling elapsed seconds / 60"]
+      }
+    },
+    {
+      "id": "objective_code",
+      "label": "WDM 目标函数实现",
+      "path": "guided_diffusion/simulation.py",
+      "query": {
+        "engine": "filesystem",
+        "language": "python",
+        "description": "核对 soft-min、吞吐奖励、单波长 margin 和分支梯度的实现。",
+        "executed_at": "2026-07-21T14:44:43+08:00"
+      }
+    },
+    {
+      "id": "guidance_code",
+      "label": "DPS 引导与 VJP 实现",
+      "path": "guided_diffusion/gaussian_diffusion.py",
+      "query": {
+        "engine": "filesystem",
+        "language": "python",
+        "description": "核对 max-normalization、eta 更新、采样噪声和 VJP 链路。",
+        "executed_at": "2026-07-21T14:44:43+08:00"
+      }
+    }
+  ]
+}

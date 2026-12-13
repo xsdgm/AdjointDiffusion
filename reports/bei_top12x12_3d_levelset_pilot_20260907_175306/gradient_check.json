@@ -1,0 +1,7 @@
+{
+  "adjoint": 0.051698198769924014,
+  "central_difference": 0.050411303348080194,
+  "relative_error": 0.02489246148731366,
+  "passed": true,
+  "step_px": 0.01
+}

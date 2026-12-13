@@ -1,0 +1,3155 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        9
+      ]
+    ],
+    "date-time": "2026-09-09T00:35:22Z",
+    "timestamp": 1788914122556,
+    "version": "build-2803163510"
+  },
+  "reference-count": 254,
+  "publisher": "Springer Science and Business Media LLC",
+  "issue": "5",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            4,
+            25
+          ]
+        ],
+        "date-time": "2025-04-25T00:00:00Z",
+        "timestamp": 1745539200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            4,
+            25
+          ]
+        ],
+        "date-time": "2025-04-25T00:00:00Z",
+        "timestamp": 1745539200000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "link.springer.com"
+    ],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "Nat Rev Phys"
+  ],
+  "DOI": "10.1038/s42254-025-00825-5",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2025,
+        4,
+        25
+      ]
+    ],
+    "date-time": "2025-04-25T06:35:03Z",
+    "timestamp": 1745562903000
+  },
+  "page": "237-254",
+  "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 143,
+  "title": [
+    "Integrated electro-optics on thin-film lithium niobate"
+  ],
+  "prefix": "10.1038",
+  "volume": "7",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0002-0127-1959",
+      "authenticated-orcid": false,
+      "given": "Yaowen",
+      "family": "Hu",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-0210-1860",
+      "authenticated-orcid": false,
+      "given": "Di",
+      "family": "Zhu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Shengyuan",
+      "family": "Lu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Xinrui",
+      "family": "Zhu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-3879-4777",
+      "authenticated-orcid": false,
+      "given": "Yunxiang",
+      "family": "Song",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Dylan",
+      "family": "Renaud",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Daniel",
+      "family": "Assumpcao",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0007-8954-9495",
+      "authenticated-orcid": false,
+      "given": "Rebecca",
+      "family": "Cheng",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-9596-1407",
+      "authenticated-orcid": false,
+      "given": "C. J.",
+      "family": "Xin",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-8711-6505",
+      "authenticated-orcid": false,
+      "given": "Matthew",
+      "family": "Yeh",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-5068-2885",
+      "authenticated-orcid": false,
+      "given": "Hana",
+      "family": "Warner",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-2220-9097",
+      "authenticated-orcid": false,
+      "given": "Xiangwen",
+      "family": "Guo",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Amirhassan",
+      "family": "Shams-Ansari",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-5409-8512",
+      "authenticated-orcid": false,
+      "given": "David",
+      "family": "Barton",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Neil",
+      "family": "Sinclair",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Marko",
+      "family": "Loncar",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "297",
+  "published-online": {
+    "date-parts": [
+      [
+        2025,
+        4,
+        25
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "825_CR1",
+      "doi-asserted-by": "publisher",
+      "first-page": "101",
+      "DOI": "10.1038/s41586-018-0551-y",
+      "volume": "562",
+      "author": "C Wang",
+      "year": "2018",
+      "unstructured": "Wang, C. et al. Integrated lithium niobate electro-optic modulators operating at CMOS-compatible voltages. Nature 562, 101–104 (2018).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR2",
+      "doi-asserted-by": "publisher",
+      "first-page": "373",
+      "DOI": "10.1038/s41586-019-1008-7",
+      "volume": "568",
+      "author": "M Zhang",
+      "year": "2019",
+      "unstructured": "Zhang, M. et al. Broadband electro-optic frequency comb generation in a lithium niobate microring resonator. Nature 568, 373–377 (2019).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR3",
+      "doi-asserted-by": "publisher",
+      "first-page": "587",
+      "DOI": "10.1038/s41586-021-03999-x",
+      "volume": "599",
+      "author": "Y Hu",
+      "year": "2021",
+      "unstructured": "Hu, Y. et al. On-chip electro-optic frequency shifters and beam splitters. Nature 599, 587–593 (2021).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR4",
+      "doi-asserted-by": "publisher",
+      "first-page": "359",
+      "DOI": "10.1038/s41566-019-0378-6",
+      "volume": "13",
+      "author": "M He",
+      "year": "2019",
+      "unstructured": "He, M. et al. High-performance hybrid silicon and lithium niobate Mach–Zehnder modulators for 100 Gbit s−1 and beyond. Nat. Photon. 13, 359–364 (2019).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR5",
+      "doi-asserted-by": "publisher",
+      "first-page": "61",
+      "DOI": "10.1364/OPTICA.449691",
+      "volume": "9",
+      "author": "M Xu",
+      "year": "2022",
+      "unstructured": "Xu, M. et al. Dual-polarization thin-film lithium niobate in-phase quadrature modulators for terabit-per-second transmission. Optica 9, 61 (2022).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR6",
+      "doi-asserted-by": "publisher",
+      "first-page": "24",
+      "DOI": "10.1038/s41566-019-0529-9",
+      "volume": "14",
+      "author": "D Pohl",
+      "year": "2020",
+      "unstructured": "Pohl, D. et al. An integrated broadband spectrometer on thin-film lithium niobate. Nat. Photon. 14, 24–29 (2020).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR7",
+      "doi-asserted-by": "publisher",
+      "first-page": "679",
+      "DOI": "10.1038/s41566-022-01059-y",
+      "volume": "16",
+      "author": "Y Hu",
+      "year": "2022",
+      "unstructured": "Hu, Y. et al. High-efficiency and broadband on-chip electro-optic frequency comb generators. Nat. Photon. 16, 679–685 (2022).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR8",
+      "doi-asserted-by": "publisher",
+      "first-page": "411",
+      "DOI": "10.1038/s41586-023-05724-2",
+      "volume": "615",
+      "author": "V Snigirev",
+      "year": "2023",
+      "unstructured": "Snigirev, V. et al. Ultrafast tunable lasers using lithium niobate integrated photonics. Nature 615, 411–417 (2023).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR9",
+      "doi-asserted-by": "publisher",
+      "first-page": "708",
+      "DOI": "10.1126/science.adj5438",
+      "volume": "382",
+      "author": "Q Guo",
+      "year": "2023",
+      "unstructured": "Guo, Q. et al. Ultrafast mode-locked laser in nanophotonic lithium niobate. Science 382, 708–713 (2023).",
+      "journal-title": "Science"
+    },
+    {
+      "key": "825_CR10",
+      "doi-asserted-by": "publisher",
+      "first-page": "603",
+      "DOI": "10.1038/s41566-022-01026-7",
+      "volume": "16",
+      "author": "JF Herrmann",
+      "year": "2022",
+      "unstructured": "Herrmann, J. F. et al. Mirror symmetric on-chip frequency circulation of light. Nat. Photon. 16, 603–608 (2022).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR11",
+      "doi-asserted-by": "publisher",
+      "first-page": "36",
+      "DOI": "10.1038/s41566-018-0317-y",
+      "volume": "13",
+      "author": "M Zhang",
+      "year": "2019",
+      "unstructured": "Zhang, M. et al. Electronically programmable photonic molecule. Nat. Photon. 13, 36–40 (2019).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR12",
+      "doi-asserted-by": "publisher",
+      "first-page": "252",
+      "DOI": "10.1038/s41586-022-05345-1",
+      "volume": "612",
+      "author": "M Yu",
+      "year": "2022",
+      "unstructured": "Yu, M. et al. Integrated femtosecond pulse generator on thin-film lithium niobate. Nature 612, 252–258 (2022).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR13",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-023-36870-w",
+      "volume": "14",
+      "author": "D Renaud",
+      "year": "2023",
+      "unstructured": "Renaud, D. et al. Sub-1 volt and high-bandwidth visible to near-infrared electro-optic modulators. Nat. Commun. 14, 1496 (2023).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR14",
+      "doi-asserted-by": "publisher",
+      "first-page": "125",
+      "DOI": "10.1364/OPTICA.482667",
+      "volume": "10",
+      "author": "S Xue",
+      "year": "2023",
+      "unstructured": "Xue, S. et al. Full-spectrum visible electro-optic modulator. Optica 10, 125 (2023).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR15",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41377-022-01029-7",
+      "volume": "11",
+      "author": "D Zhu",
+      "year": "2022",
+      "unstructured": "Zhu, D. et al. Spectral control of nonclassical light pulses using an integrated thin-film lithium niobate modulator. Light Sci. Appl. 11, 327 (2022).",
+      "journal-title": "Light Sci. Appl."
+    },
+    {
+      "key": "825_CR16",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-024-46512-4",
+      "volume": "15",
+      "author": "G Finco",
+      "year": "2024",
+      "unstructured": "Finco, G. Monolithic thin-film lithium niobate broadband spectrometer with one nanometre resolution. Nat. Commun. 15, 2330 (2024).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR17",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-022-33529-w",
+      "volume": "13",
+      "author": "Y Hu",
+      "year": "2022",
+      "unstructured": "Hu, Y. et al. Mirror-induced reflection in the frequency domain. Nat. Commun. 13, 6293 (2022).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR18",
+      "doi-asserted-by": "publisher",
+      "first-page": "1189",
+      "DOI": "10.1364/OPTICA.395114",
+      "volume": "7",
+      "author": "Y Hu",
+      "year": "2020",
+      "unstructured": "Hu, Y. et al. Realization of high-dimensional frequency crystals in electro-optic microcombs. Optica 7, 1189–1194 (2020).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR19",
+      "doi-asserted-by": "publisher",
+      "first-page": "883",
+      "DOI": "10.1038/s41566-023-01236-7",
+      "volume": "17",
+      "author": "UA Javid",
+      "year": "2023",
+      "unstructured": "Javid, U. A. et al. Chip-scale simulations in a quantum-correlated synthetic space. Nat. Photon. 17, 883–890 (2023).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR20",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41377-022-00823-7",
+      "volume": "11",
+      "author": "J Wang",
+      "year": "2022",
+      "unstructured": "Wang, J. et al. Topologically tuned terahertz confinement in a nonlinear photonic chip. Light Sci. Appl. 11, 152 (2022).",
+      "journal-title": "Light Sci. Appl."
+    },
+    {
+      "key": "825_CR21",
+      "doi-asserted-by": "publisher",
+      "first-page": "1982",
+      "DOI": "10.1364/OL.485415",
+      "volume": "48",
+      "author": "AV Gorbach",
+      "year": "2023",
+      "unstructured": "Gorbach, A. V., Beer, J. & Souslov, A. Topological edge states in equidistant arrays of lithium niobate nano-waveguides. Opt. Lett. 48, 1982–1985 (2023).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR22",
+      "doi-asserted-by": "publisher",
+      "first-page": "1714",
+      "DOI": "10.1364/OPTICA.397513",
+      "volume": "7",
+      "author": "J Holzgrafe",
+      "year": "2020",
+      "unstructured": "Holzgrafe, J. et al. Cavity electro-optics in thin-film lithium niobate for efficient microwave-to-optical transduction. Optica 7, 1714–1720 (2020).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR23",
+      "doi-asserted-by": "publisher",
+      "first-page": "1737",
+      "DOI": "10.1364/OPTICA.397235",
+      "volume": "7",
+      "author": "TP McKenna",
+      "year": "2020",
+      "unstructured": "McKenna, T. P. et al. Cryogenic microwave-to-optical conversion using a triply resonant lithium-niobate-on-sapphire transducer. Optica 7, 1737–1745 (2020).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR24",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-021-24809-y",
+      "volume": "12",
+      "author": "Y Xu",
+      "year": "2021",
+      "unstructured": "Xu, Y. et al. Bidirectional interconversion of microwave and light with thin-film lithium niobate. Nat. Commun. 12, 4453 (2021).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR25",
+      "doi-asserted-by": "publisher",
+      "first-page": "955",
+      "DOI": "10.1109/50.511595",
+      "volume": "14",
+      "author": "SJB Yoo",
+      "year": "1996",
+      "unstructured": "Yoo, S. J. B. Wavelength conversion technologies for WDM network applications. J. Lightwave Technol. 14, 955–966 (1996).",
+      "journal-title": "J. Lightwave Technol."
+    },
+    {
+      "key": "825_CR26",
+      "doi-asserted-by": "publisher",
+      "first-page": "38",
+      "DOI": "10.1109/MCOMSTD.2017.1700017",
+      "volume": "1",
+      "author": "K Nakajima",
+      "year": "2017",
+      "unstructured": "Nakajima, K., Matsui, T., Saito, K., Sakamoto, T. & Araki, N. Multi-core fiber technology: next generation optical communication strategy. IEEE Commun. Stand. Mag. 1, 38–45 (2017).",
+      "journal-title": "IEEE Commun. Stand. Mag."
+    },
+    {
+      "key": "825_CR27",
+      "doi-asserted-by": "publisher",
+      "first-page": "57",
+      "DOI": "10.1109/COMST.2016.2603518",
+      "volume": "19",
+      "author": "H Kaushal",
+      "year": "2017",
+      "unstructured": "Kaushal, H. & Kaddoum, G. Optical communication in space: challenges and mitigation techniques. IEEE Commun. Surv. Tutor. 19, 57–96 (2017).",
+      "journal-title": "IEEE Commun. Surv. Tutor."
+    },
+    {
+      "key": "825_CR28",
+      "doi-asserted-by": "publisher",
+      "first-page": "1810",
+      "DOI": "10.1109/49.887904",
+      "volume": "18",
+      "author": "B Mukherjee",
+      "year": "2000",
+      "unstructured": "Mukherjee, B. WDM optical communication networks: progress and challenges. IEEE J. Sel. Areas Commun. 18, 1810–1824 (2000).",
+      "journal-title": "IEEE J. Sel. Areas Commun."
+    },
+    {
+      "key": "825_CR29",
+      "doi-asserted-by": "publisher",
+      "first-page": "157",
+      "DOI": "10.1109/JLT.2015.2463719",
+      "volume": "34",
+      "author": "K Kikuchi",
+      "year": "2016",
+      "unstructured": "Kikuchi, K. Fundamentals of coherent optical fiber communications. J. Lightwave Technol. 34, 157–179 (2016).",
+      "journal-title": "J. Lightwave Technol."
+    },
+    {
+      "key": "825_CR30",
+      "doi-asserted-by": "publisher",
+      "first-page": "164",
+      "DOI": "10.1038/s41586-020-2239-3",
+      "volume": "581",
+      "author": "J Riemensberger",
+      "year": "2020",
+      "unstructured": "Riemensberger, J. et al. Massively parallel coherent laser ranging using a soliton microcomb. Nature 581, 164–170 (2020).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR31",
+      "doi-asserted-by": "publisher",
+      "first-page": "253",
+      "DOI": "10.1038/s41586-022-04415-8",
+      "volume": "603",
+      "author": "X Zhang",
+      "year": "2022",
+      "unstructured": "Zhang, X., Kwon, K., Henriksson, J., Luo, J. & Wu, M. C. A large-scale microelectromechanical-systems-based silicon photonics lidar. Nature 603, 253–258 (2022).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR32",
+      "doi-asserted-by": "publisher",
+      "first-page": "1361",
+      "DOI": "10.1038/nbt892",
+      "volume": "21",
+      "author": "JG Fujimoto",
+      "year": "2003",
+      "unstructured": "Fujimoto, J. G. Optical coherence tomography for ultrahigh resolution in vivo imaging. Nat. Biotechnol. 21, 1361–1367 (2003).",
+      "journal-title": "Nat. Biotechnol."
+    },
+    {
+      "key": "825_CR33",
+      "doi-asserted-by": "publisher",
+      "first-page": "111",
+      "DOI": "10.1038/s41566-017-0088-x",
+      "volume": "12",
+      "author": "M Siddiqui",
+      "year": "2018",
+      "unstructured": "Siddiqui, M. et al. High-speed optical coherence tomography by circular interferometric ranging. Nat. Photon. 12, 111–116 (2018).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR34",
+      "doi-asserted-by": "publisher",
+      "first-page": "39",
+      "DOI": "10.1038/s41586-020-2973-6",
+      "volume": "588",
+      "author": "G Wetzstein",
+      "year": "2020",
+      "unstructured": "Wetzstein, G. et al. Inference in artificial intelligence with deep optics and photonics. Nature 588, 39–47 (2020).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR35",
+      "doi-asserted-by": "publisher",
+      "first-page": "102",
+      "DOI": "10.1038/s41566-020-00754-y",
+      "volume": "15",
+      "author": "BJ Shastri",
+      "year": "2021",
+      "unstructured": "Shastri, B. J. et al. Photonics for artificial intelligence and neuromorphic computing. Nat. Photon. 15, 102–114 (2021).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR36",
+      "doi-asserted-by": "publisher",
+      "first-page": "1",
+      "DOI": "10.1109/JSTQE.2019.2941485",
+      "volume": "26",
+      "author": "MA Nahmias",
+      "year": "2020",
+      "unstructured": "Nahmias, M. A. et al. Photonic multiply-accumulate operations for neural networks. IEEE J. Sel. Top. Quantum Electron. 26, 1–18 (2020).",
+      "journal-title": "IEEE J. Sel. Top. Quantum Electron."
+    },
+    {
+      "key": "825_CR37",
+      "doi-asserted-by": "publisher",
+      "first-page": "012002",
+      "DOI": "10.1088/1361-6528/aba70f",
+      "volume": "32",
+      "author": "K Berggren",
+      "year": "2021",
+      "unstructured": "Berggren, K. et al. Roadmap on emerging hardware and technology for machine learning. Nanotechnology 32, 012002 (2021).",
+      "journal-title": "Nanotechnology"
+    },
+    {
+      "key": "825_CR38",
+      "doi-asserted-by": "publisher",
+      "first-page": "717",
+      "DOI": "10.1038/s42254-023-00645-5",
+      "volume": "5",
+      "author": "PL McMahon",
+      "year": "2023",
+      "unstructured": "McMahon, P. L. The physics of optical computing. Nat. Rev. Phys. 5, 717–734 (2023).",
+      "journal-title": "Nat. Rev. Phys."
+    },
+    {
+      "key": "825_CR39",
+      "doi-asserted-by": "publisher",
+      "first-page": "80",
+      "DOI": "10.1038/s41566-018-0310-5",
+      "volume": "13",
+      "author": "D Marpaung",
+      "year": "2019",
+      "unstructured": "Marpaung, D., Yao, J. & Capmany, J. Integrated microwave photonics. Nat. Photon. 13, 80–90 (2019).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR40",
+      "doi-asserted-by": "publisher",
+      "first-page": "4628",
+      "DOI": "10.1109/JLT.2006.885787",
+      "volume": "24",
+      "author": "AJ Seeds",
+      "year": "2006",
+      "unstructured": "Seeds, A. J. & Williams, K. J. Microwave photonics. J. Lightwave Technol. 24, 4628–4641 (2006).",
+      "journal-title": "J. Lightwave Technol."
+    },
+    {
+      "key": "825_CR41",
+      "doi-asserted-by": "publisher",
+      "first-page": "314",
+      "DOI": "10.1109/JLT.2008.2009551",
+      "volume": "27",
+      "author": "J Yao",
+      "year": "2009",
+      "unstructured": "Yao, J. Microwave photonics. J. Lightwave Technol. 27, 314–335 (2009).",
+      "journal-title": "J. Lightwave Technol."
+    },
+    {
+      "key": "825_CR42",
+      "doi-asserted-by": "publisher",
+      "first-page": "319",
+      "DOI": "10.1038/nphoton.2007.89",
+      "volume": "1",
+      "author": "J Capmany",
+      "year": "2007",
+      "unstructured": "Capmany, J. & Novak, D. Microwave photonics combines two worlds. Nat. Photon. 1, 319–330 (2007).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR43",
+      "doi-asserted-by": "publisher",
+      "first-page": "664",
+      "DOI": "10.1038/s41566-019-0498-z",
+      "volume": "13",
+      "author": "BJ Eggleton",
+      "year": "2019",
+      "unstructured": "Eggleton, B. J. et al. Brillouin integrated photonics. Nat. Photon. 13, 664–677 (2019).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR44",
+      "doi-asserted-by": "publisher",
+      "first-page": "2293",
+      "DOI": "10.1063/1.121801",
+      "volume": "73",
+      "author": "M Levy",
+      "year": "1998",
+      "unstructured": "Levy, M. et al. Fabrication of single-crystal lithium niobate films by crystal ion slicing. Appl. Phys. Lett. 73, 2293–2295 (1998).",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "key": "825_CR45",
+      "unstructured": "Hu, H., Ricken, R. & Sohler, W. Large area, crystal-bonded LiNbO3 thin films and ridge waveguides of high refractive index contrast. In Proc. Topical Meeting “Photorefractive Materials, Effects, and Devices - Control of Light and Matter” (Universität Paderborn, 2009)."
+    },
+    {
+      "key": "825_CR46",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Hu, H., Gui, L., Ricken, R. & Sohler, W. Towards nonlinear photonic wires in lithium niobate. In Proc. Integrated Optics: Devices, Materials, and Technologies XIV (eds Broquin, J.-E. & Greiner, C. M.) 183–194 (SPIE, 2010).",
+      "DOI": "10.1117/12.842674"
+    },
+    {
+      "key": "825_CR47",
+      "doi-asserted-by": "publisher",
+      "first-page": "1",
+      "DOI": "10.1016/j.optmat.2015.12.040",
+      "volume": "53",
+      "author": "G Ulliac",
+      "year": "2016",
+      "unstructured": "Ulliac, G., Calero, V., Ndao, A., Baida, F. I. & Bernal, M.-P. Argon plasma inductively coupled plasma reactive ion etching study for smooth sidewall thin film lithium niobate waveguide application. Opt. Mater. 53, 1–5 (2016).",
+      "journal-title": "Opt. Mater."
+    },
+    {
+      "key": "825_CR48",
+      "doi-asserted-by": "publisher",
+      "first-page": "1536",
+      "DOI": "10.1364/OPTICA.4.001536",
+      "volume": "4",
+      "author": "M Zhang",
+      "year": "2017",
+      "unstructured": "Zhang, M., Wang, C., Cheng, R., Shams-Ansari, A. & Lončar, M. Monolithic ultra-high-Q lithium niobate microring resonator. Optica 4, 1536 (2017).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR49",
+      "doi-asserted-by": "publisher",
+      "first-page": "380",
+      "DOI": "10.1364/OPTICA.6.000380",
+      "volume": "6",
+      "author": "B Desiatov",
+      "year": "2019",
+      "unstructured": "Desiatov, B., Shams-Ansari, A., Zhang, M., Wang, C. & Lončar, M. Ultra-low-loss integrated visible photonics using thin-film lithium niobate. Optica 6, 380 (2019).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR50",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Kaufmann, F., Finco, G., Maeder, A. & Grange, R. Redeposition-free inductively-coupled plasma etching of thin-film lithium niobate on insulator. In Proc. 2023 Conference on Lasers and Electro-Optics Europe & European Quantum Electronics Conference (CLEO/Europe-EQEC) (IEEE, 2023).",
+      "DOI": "10.1109/CLEO/Europe-EQEC57999.2023.10232685"
+    },
+    {
+      "key": "825_CR51",
+      "doi-asserted-by": "publisher",
+      "first-page": "242",
+      "DOI": "10.1364/AOP.411024",
+      "volume": "13",
+      "author": "D Zhu",
+      "year": "2021",
+      "unstructured": "Zhu, D. et al. Integrated photonics on thin-film lithium niobate. Adv. Opt. Photonics 13, 242 (2021).",
+      "journal-title": "Adv. Opt. Photonics"
+    },
+    {
+      "key": "825_CR52",
+      "doi-asserted-by": "publisher",
+      "first-page": "eabj4396",
+      "DOI": "10.1126/science.abj4396",
+      "volume": "379",
+      "author": "A Boes",
+      "year": "2023",
+      "unstructured": "Boes, A. et al. Lithium niobate photonics: unlocking the electromagnetic spectrum. Science 379, eabj4396 (2023).",
+      "journal-title": "Science"
+    },
+    {
+      "key": "825_CR53",
+      "doi-asserted-by": "publisher",
+      "first-page": "034003",
+      "DOI": "10.1117/1.AP.4.3.034003",
+      "volume": "4",
+      "author": "G Chen",
+      "year": "2022",
+      "unstructured": "Chen, G. et al. Advances in lithium niobate photonics: development status and perspectives. Adv. Photonics 4, 034003 (2022).",
+      "journal-title": "Adv. Photonics"
+    },
+    {
+      "key": "825_CR54",
+      "doi-asserted-by": "publisher",
+      "first-page": "020601",
+      "DOI": "10.1063/5.0192018",
+      "volume": "12",
+      "author": "Y Wen",
+      "year": "2024",
+      "unstructured": "Wen, Y., Chen, H., Wu, Z., Li, W. & Zhang, Y. Fabrication and photonic applications of Si-integrated LiNbO3 and BaTiO3 ferroelectric thin films. APL Mater. 12, 020601 (2024).",
+      "journal-title": "APL Mater."
+    },
+    {
+      "key": "825_CR55",
+      "doi-asserted-by": "publisher",
+      "first-page": "889",
+      "DOI": "10.1109/LPT.2019.2911876",
+      "volume": "31",
+      "author": "T Ren",
+      "year": "2019",
+      "unstructured": "Ren, T. et al. An integrated low-voltage broadband lithium niobate phase modulator. IEEE Photonics Technol. Lett. 31, 889–892 (2019).",
+      "journal-title": "IEEE Photonics Technol. Lett."
+    },
+    {
+      "key": "825_CR56",
+      "doi-asserted-by": "publisher",
+      "first-page": "096107",
+      "DOI": "10.1063/5.0146238",
+      "volume": "8",
+      "author": "OE Örsel",
+      "year": "2023",
+      "unstructured": "Örsel, O. E. & Bahl, G. Electro-optic non-reciprocal polarization rotation in lithium niobate. APL Photonics 8, 096107 (2023).",
+      "journal-title": "APL Photonics"
+    },
+    {
+      "key": "825_CR57",
+      "doi-asserted-by": "publisher",
+      "first-page": "1176",
+      "DOI": "10.1126/science.aad8532",
+      "volume": "351",
+      "author": "C Reimer",
+      "year": "2016",
+      "unstructured": "Reimer, C. et al. Generation of multiphoton entangled quantum states by means of integrated frequency combs. Science 351, 1176–1180 (2016).",
+      "journal-title": "Science"
+    },
+    {
+      "key": "825_CR58",
+      "doi-asserted-by": "publisher",
+      "first-page": "91",
+      "DOI": "10.1038/nphoton.2008.273",
+      "volume": "3",
+      "author": "Z Yu",
+      "year": "2009",
+      "unstructured": "Yu, Z. & Fan, S. Complete optical isolation created by indirect interband photonic transitions. Nat. Photon. 3, 91–94 (2009).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR59",
+      "doi-asserted-by": "publisher",
+      "first-page": "357",
+      "DOI": "10.1364/OPTICA.416155",
+      "volume": "8",
+      "author": "P Kharel",
+      "year": "2021",
+      "unstructured": "Kharel, P., Reimer, C., Luke, K., He, L. & Zhang, M. Breaking voltage–bandwidth limits in integrated lithium niobate modulators using micro-structured electrodes. Optica 8, 357 (2021).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR60",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Vazimali, M. G. & Fathpour, S. Applications of thin-film lithium niobate in nonlinear integrated photonics. Adv. Photonics https://doi.org/10.1117/1.AP.4.3.034001 (2022).",
+      "DOI": "10.1117/1.AP.4.3.034001"
+    },
+    {
+      "key": "825_CR61",
+      "doi-asserted-by": "publisher",
+      "first-page": "010901",
+      "DOI": "10.1063/5.0048712",
+      "volume": "130",
+      "author": "G Sinatkas",
+      "year": "2021",
+      "unstructured": "Sinatkas, G., Christopoulos, T., Tsilipakos, O. & Kriezis, E. E. Electro-optic modulation in integrated photonics. J. Appl. Phys. 130, 010901 (2021).",
+      "journal-title": "J. Appl. Phys."
+    },
+    {
+      "key": "825_CR62",
+      "doi-asserted-by": "publisher",
+      "first-page": "652",
+      "DOI": "10.1364/OPTICA.415762",
+      "volume": "8",
+      "author": "M Zhang",
+      "year": "2021",
+      "unstructured": "Zhang, M., Wang, C., Kharel, P., Zhu, D. & Lončar, M. Integrated lithium niobate electro-optic modulators: when performance meets scalability. Optica 8, 652 (2021).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR63",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Chen, G., Gao, Y., Lin, H.-L. & Danner, A. J. Compact and efficient thin‐film lithium niobate modulators. Adv. Photonics Res. https://doi.org/10.1002/adpr.202300229 (2023).",
+      "DOI": "10.1002/adpr.202300229"
+    },
+    {
+      "key": "825_CR64",
+      "unstructured": "Boyd, R. W. Nonlinear Optics (Elsevier, 2008)."
+    },
+    {
+      "key": "825_CR65",
+      "unstructured": "Haus, H. A. Waves and Fields in Optoelectronics (Prentice-Hall, 1984)."
+    },
+    {
+      "key": "825_CR66",
+      "unstructured": "Yariv, A. & Yeh, P. Photonics: Optical Electronics in Modern Communications (Oxford Univ. Press, 2007)."
+    },
+    {
+      "key": "825_CR67",
+      "doi-asserted-by": "publisher",
+      "first-page": "3578",
+      "DOI": "10.1364/OL.42.003578",
+      "volume": "42",
+      "author": "J Schollhammer",
+      "year": "2017",
+      "unstructured": "Schollhammer, J., Baghban, M. A. & Gallo, K. Modal birefringence-free lithium niobate waveguides. Opt. Lett. 42, 3578 (2017).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR68",
+      "doi-asserted-by": "publisher",
+      "first-page": "40",
+      "DOI": "10.1016/j.optcom.2014.05.021",
+      "volume": "330",
+      "author": "L Cao",
+      "year": "2014",
+      "unstructured": "Cao, L., Aboketaf, A., Wang, Z. & Preble, S. Hybrid amorphous silicon (a-Si:H)–LiNbO3 electro-optic modulator. Opt. Commun. 330, 40–44 (2014).",
+      "journal-title": "Opt. Commun."
+    },
+    {
+      "key": "825_CR69",
+      "doi-asserted-by": "publisher",
+      "first-page": "4018",
+      "DOI": "10.1364/OME.7.004018",
+      "volume": "7",
+      "author": "Y Wang",
+      "year": "2017",
+      "unstructured": "Wang, Y. et al. Amorphous silicon-lithium niobate thin film strip-loaded waveguides. Opt. Mater. Express 7, 4018–4028 (2017).",
+      "journal-title": "Opt. Mater. Express"
+    },
+    {
+      "key": "825_CR70",
+      "doi-asserted-by": "publisher",
+      "first-page": "060017",
+      "DOI": "10.3788/COL202119.060017",
+      "volume": "19",
+      "author": "H Zhu",
+      "year": "2021",
+      "unstructured": "Zhu, H. et al. Hybrid mono-crystalline silicon and lithium niobate thin films [Invited]. Chin. Opt. Lett. 19, 060017 (2021).",
+      "journal-title": "Chin. Opt. Lett."
+    },
+    {
+      "key": "825_CR71",
+      "doi-asserted-by": "publisher",
+      "first-page": "1314",
+      "DOI": "10.1364/OME.452404",
+      "volume": "12",
+      "author": "Q Li",
+      "year": "2022",
+      "unstructured": "Li, Q., Zhu, H., Zhang, H., Cai, L. & Hu, H. Phase modulators in hybrid silicon and lithium niobate thin films. Opt. Mater. Express 12, 1314 (2022).",
+      "journal-title": "Opt. Mater. Express"
+    },
+    {
+      "key": "825_CR72",
+      "doi-asserted-by": "publisher",
+      "first-page": "531",
+      "DOI": "10.1364/OPTICA.3.000531",
+      "volume": "3",
+      "author": "L Chang",
+      "year": "2016",
+      "unstructured": "Chang, L. et al. Thin film wavelength converters for photonic integrated circuits. Optica 3, 531 (2016).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR73",
+      "doi-asserted-by": "publisher",
+      "first-page": "736",
+      "DOI": "10.1109/LPT.2015.2507136",
+      "volume": "28",
+      "author": "S Jin",
+      "year": "2016",
+      "unstructured": "Jin, S., Xu, L., Zhang, H. & Li, Y. LiNbO3 thin-film modulators using silicon nitride surface ridge waveguides. IEEE Photonics Technol. Lett. 28, 736–739 (2016).",
+      "journal-title": "IEEE Photonics Technol. Lett."
+    },
+    {
+      "key": "825_CR74",
+      "doi-asserted-by": "publisher",
+      "first-page": "5700",
+      "DOI": "10.1364/OL.41.005700",
+      "volume": "41",
+      "author": "A Rao",
+      "year": "2016",
+      "unstructured": "Rao, A. et al. High-performance and linear thin-film lithium niobate Mach–Zehnder modulators on silicon up to 50 GHz. Opt. Lett. 41, 5700 (2016).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR75",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Mehta, K. K., West, G. N. & Ram, R. J. SiN-on-LiNbO3 integrated optical modulation at visible wavelengths. In Proc. Conference on Lasers and Electro-Optics, paper STu3N.7 (Optica Publishing Group, 2017).",
+      "DOI": "10.1364/CLEO_SI.2017.STu3N.7"
+    },
+    {
+      "key": "825_CR76",
+      "first-page": "1",
+      "volume": "24",
+      "author": "A Rao",
+      "year": "2018",
+      "unstructured": "Rao, A. & Fathpour, S. Heterogeneous thin-film lithium niobate integrated photonics for electrooptics and nonlinear optics. IEEE J. Sel. Top. Quantum Electron. 24, 1–12 (2018).",
+      "journal-title": "IEEE J. Sel. Top. Quantum Electron."
+    },
+    {
+      "key": "825_CR77",
+      "doi-asserted-by": "publisher",
+      "first-page": "618",
+      "DOI": "10.1364/OL.44.000618",
+      "volume": "44",
+      "author": "ANR Ahmed",
+      "year": "2019",
+      "unstructured": "Ahmed, A. N. R., Shi, S., Zablocki, M., Yao, P. & Prather, D. W. Tunable hybrid silicon nitride and thin-film lithium niobate electro-optic microresonator. Opt. Lett. 44, 618–621 (2019).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR78",
+      "doi-asserted-by": "publisher",
+      "first-page": "29941",
+      "DOI": "10.1364/OE.24.029941",
+      "volume": "24",
+      "author": "A Rao",
+      "year": "2016",
+      "unstructured": "Rao, A. et al. Second-harmonic generation in periodically-poled thin film lithium niobate wafer-bonded on silicon. Opt. Express 24, 29941 (2016).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "825_CR79",
+      "doi-asserted-by": "publisher",
+      "first-page": "803",
+      "DOI": "10.1364/OL.42.000803",
+      "volume": "42",
+      "author": "L Chang",
+      "year": "2017",
+      "unstructured": "Chang, L. et al. Heterogeneous integration of lithium niobate and silicon nitride waveguides for wafer-scale photonic integrated circuits on silicon. Opt. Lett. 42, 803 (2017).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR80",
+      "doi-asserted-by": "publisher",
+      "first-page": "086102",
+      "DOI": "10.1063/5.0150878",
+      "volume": "8",
+      "author": "T Vanackere",
+      "year": "2023",
+      "unstructured": "Vanackere, T. et al. Heterogeneous integration of a high-speed lithium niobate modulator on silicon nitride using micro-transfer printing. APL Photonics 8, 086102 (2023).",
+      "journal-title": "APL Photonics"
+    },
+    {
+      "key": "825_CR81",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-023-39047-7",
+      "volume": "14",
+      "author": "M Churaev",
+      "year": "2023",
+      "unstructured": "Churaev, M. et al. A heterogeneously integrated lithium niobate-on-silicon nitride photonic platform. Nat. Commun. 14, 3499 (2023).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR82",
+      "doi-asserted-by": "publisher",
+      "first-page": "12005",
+      "DOI": "10.1364/OE.486944",
+      "volume": "31",
+      "author": "S Ghosh",
+      "year": "2023",
+      "unstructured": "Ghosh, S. et al. Wafer-scale heterogeneous integration of thin film lithium niobate on silicon-nitride photonic integrated circuits with low loss bonding interfaces. Opt. Express 31, 12005 (2023).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "825_CR83",
+      "doi-asserted-by": "publisher",
+      "first-page": "23728",
+      "DOI": "10.1364/OE.26.023728",
+      "volume": "26",
+      "author": "PO Weigel",
+      "year": "2018",
+      "unstructured": "Weigel, P. O. et al. Bonded thin film lithium niobate modulator on a silicon photonics platform exceeding 100 GHz 3-dB electrical modulation bandwidth. Opt. Express 26, 23728–23739 (2018).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "825_CR84",
+      "doi-asserted-by": "publisher",
+      "first-page": "1958",
+      "DOI": "10.1364/PRJ.403167",
+      "volume": "8",
+      "author": "S Sun",
+      "year": "2020",
+      "unstructured": "Sun, S. et al. Bias-drift-free Mach–Zehnder modulators based on a heterogeneous silicon and lithium niobate platform. Photonics Res. 8, 1958 (2020).",
+      "journal-title": "Photonics Res."
+    },
+    {
+      "key": "825_CR85",
+      "doi-asserted-by": "publisher",
+      "first-page": "2668",
+      "DOI": "10.1021/acsphotonics.2c00263",
+      "volume": "9",
+      "author": "Z Wang",
+      "year": "2022",
+      "unstructured": "Wang, Z. et al. Silicon–lithium niobate hybrid intensity and coherent modulators using a periodic capacitively loaded traveling-wave electrode. ACS Photonics 9, 2668–2675 (2022).",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "825_CR86",
+      "doi-asserted-by": "publisher",
+      "first-page": "120501",
+      "DOI": "10.1063/5.0142232",
+      "volume": "122",
+      "author": "S Mookherjea",
+      "year": "2023",
+      "unstructured": "Mookherjea, S., Mere, V. & Valdez, F. Thin-film lithium niobate electro-optic modulators: to etch or not to etch. Appl. Phys. Lett. 122, 120501 (2023).",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "key": "825_CR87",
+      "doi-asserted-by": "publisher",
+      "first-page": "15590",
+      "DOI": "10.1364/OE.24.015590",
+      "volume": "24",
+      "author": "AJ Mercante",
+      "year": "2016",
+      "unstructured": "Mercante, A. J. et al. 110 GHz CMOS compatible thin film LiNbO3 modulator on silicon. Opt. Express 24, 15590 (2016).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "825_CR88",
+      "doi-asserted-by": "publisher",
+      "first-page": "14810",
+      "DOI": "10.1364/OE.26.014810",
+      "volume": "26",
+      "author": "AJ Mercante",
+      "year": "2018",
+      "unstructured": "Mercante, A. J. et al. Thin film lithium niobate electro-optic modulator with terahertz operating bandwidth. Opt. Express 26, 14810 (2018).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "825_CR89",
+      "doi-asserted-by": "publisher",
+      "first-page": "026103",
+      "DOI": "10.1063/5.0077232",
+      "volume": "7",
+      "author": "G Chen",
+      "year": "2022",
+      "unstructured": "Chen, G. et al. High performance thin-film lithium niobate modulator on a silicon substrate using periodic capacitively loaded traveling-wave electrode. APL Photonics 7, 026103 (2022).",
+      "journal-title": "APL Photonics"
+    },
+    {
+      "key": "825_CR90",
+      "doi-asserted-by": "publisher",
+      "first-page": "981",
+      "DOI": "10.1109/LPT.2022.3197085",
+      "volume": "34",
+      "author": "SP Nelan",
+      "year": "2022",
+      "unstructured": "Nelan, S. P. et al. Integrated lithium niobate intensity modulator on a silicon handle with slow-wave electrodes. IEEE Photonics Technol. Lett. 34, 981–984 (2022).",
+      "journal-title": "IEEE Photonics Technol. Lett."
+    },
+    {
+      "key": "825_CR91",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41598-022-23403-6",
+      "volume": "12",
+      "author": "F Valdez",
+      "year": "2022",
+      "unstructured": "Valdez, F. et al. 110 GHz, 110 mW hybrid silicon–lithium niobate Mach–Zehnder modulator. Sci. Rep. 12, 18611 (2022).",
+      "journal-title": "Sci. Rep."
+    },
+    {
+      "key": "825_CR92",
+      "doi-asserted-by": "publisher",
+      "first-page": "093001",
+      "DOI": "10.1088/2040-8986/ad261f",
+      "volume": "26",
+      "author": "E Agrell",
+      "year": "2024",
+      "unstructured": "Agrell, E. et al. Roadmap on optical communications. J. Opt. 26, 093001 (2024).",
+      "journal-title": "J. Opt."
+    },
+    {
+      "key": "825_CR93",
+      "doi-asserted-by": "publisher",
+      "first-page": "3667",
+      "DOI": "10.1364/OME.503340",
+      "volume": "13",
+      "author": "JR Bankwitz",
+      "year": "2023",
+      "unstructured": "Bankwitz, J. R. et al. Towards ‘smart transceivers’ in FPGA-controlled lithium-niobate-on-insulator integrated circuits for edge computing applications [Invited]. Opt. Mater. Express 13, 3667 (2023).",
+      "journal-title": "Opt. Mater. Express"
+    },
+    {
+      "key": "825_CR94",
+      "unstructured": "Li, H. et al. 800G DR8 transceiver based on thin-film lithium niobate photonic integrated circuits. In Proc. European Conference on Optical Communication (ECOC) 2022, paper Th2F.4 (Optica Publishing Group, 2022)."
+    },
+    {
+      "key": "825_CR95",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Xie, X. et al. Ultrahigh-speed thin-film lithium niobate optical coherent receiver. Preprint at https://doi.org/10.48550/arXiv.2408.02878 (2024).",
+      "DOI": "10.48550/arXiv.2408.02878"
+    },
+    {
+      "key": "825_CR96",
+      "doi-asserted-by": "publisher",
+      "first-page": "2380",
+      "DOI": "10.1364/PRJ.468518",
+      "volume": "10",
+      "author": "Y Zhang",
+      "year": "2022",
+      "unstructured": "Zhang, Y. et al. Systematic investigation of millimeter-wave optic modulation performance in thin-film lithium niobate. Photonics Res. 10, 2380 (2022).",
+      "journal-title": "Photonics Res."
+    },
+    {
+      "key": "825_CR97",
+      "doi-asserted-by": "publisher",
+      "first-page": "2200216",
+      "DOI": "10.1002/adpr.202200216",
+      "volume": "4",
+      "author": "F Arab Juneghani",
+      "year": "2023",
+      "unstructured": "Arab Juneghani, F. et al. Thin‐film lithium niobate optical modulators with an extrapolated bandwidth of 170 GHz. Adv. Photonics Res. 4, 2200216 (2023).",
+      "journal-title": "Adv. Photonics Res."
+    },
+    {
+      "key": "825_CR98",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-020-17806-0",
+      "volume": "11",
+      "author": "M Xu",
+      "year": "2020",
+      "unstructured": "Xu, M. et al. High-performance coherent optical modulators based on thin-film lithium niobate platform. Nat. Commun. 11, 3911 (2020).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR99",
+      "doi-asserted-by": "publisher",
+      "first-page": "076101",
+      "DOI": "10.1063/5.0097296",
+      "volume": "7",
+      "author": "X Wang",
+      "year": "2022",
+      "unstructured": "Wang, X. et al. Thin-film lithium niobate dual-polarization IQ modulator on a silicon substrate for single-carrier 1.6 Tb/s transmission. APL Photonics 7, 076101 (2022).",
+      "journal-title": "APL Photonics"
+    },
+    {
+      "key": "825_CR100",
+      "doi-asserted-by": "publisher",
+      "first-page": "066104",
+      "DOI": "10.1063/5.0146987",
+      "volume": "8",
+      "author": "M Xu",
+      "year": "2023",
+      "unstructured": "Xu, M. et al. Attojoule/bit folded thin film lithium niobate coherent modulators using air-bridge structures. APL Photonics 8, 066104 (2023).",
+      "journal-title": "APL Photonics"
+    },
+    {
+      "key": "825_CR101",
+      "doi-asserted-by": "publisher",
+      "first-page": "424",
+      "DOI": "10.1109/LPT.2022.3164794",
+      "volume": "34",
+      "author": "X Liu",
+      "year": "2022",
+      "unstructured": "Liu, X. et al. Broadband meandered thin-film lithium niobate modulator with ultra-low half-wave voltage. IEEE Photonics Technol. Lett. 34, 424–427 (2022).",
+      "journal-title": "IEEE Photonics Technol. Lett."
+    },
+    {
+      "key": "825_CR102",
+      "doi-asserted-by": "publisher",
+      "first-page": "2366",
+      "DOI": "10.1364/PRJ.464650",
+      "volume": "10",
+      "author": "H Feng",
+      "year": "2022",
+      "unstructured": "Feng, H. et al. Ultra-high-linearity integrated lithium niobate electro-optic modulators. Photonics Res. 10, 2366 (2022).",
+      "journal-title": "Photonics Res."
+    },
+    {
+      "key": "825_CR103",
+      "doi-asserted-by": "publisher",
+      "first-page": "17",
+      "DOI": "10.1038/s42005-023-01137-9",
+      "volume": "6",
+      "author": "K Zhang",
+      "year": "2023",
+      "unstructured": "Zhang, K. et al. A power-efficient integrated lithium niobate electro-optic comb generator. Commun. Phys. 6, 17 (2023).",
+      "journal-title": "Commun. Phys."
+    },
+    {
+      "key": "825_CR104",
+      "unstructured": "Pohl, D. et al. High-bandwidth lithium niobate electro-optic modulator at visible-near-infrared wavelengths. In Proc. European Conference on Optical Communication (ECOC) 2022, paper Tu4E.1 (Optica Publishing Group, 2022)."
+    },
+    {
+      "key": "825_CR105",
+      "doi-asserted-by": "publisher",
+      "first-page": "3870",
+      "DOI": "10.1364/OL.525733",
+      "volume": "49",
+      "author": "A Sabatti",
+      "year": "2024",
+      "unstructured": "Sabatti, A. et al. Extremely high extinction ratio electro-optic modulator via frequency upconversion to visible wavelengths. Opt. Lett. 49, 3870 (2024).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR106",
+      "doi-asserted-by": "publisher",
+      "first-page": "eadg7268",
+      "DOI": "10.1126/sciadv.adg7268",
+      "volume": "9",
+      "author": "PI Sund",
+      "year": "2023",
+      "unstructured": "Sund, P. I. et al. High-speed thin-film lithium niobate quantum processor driven by a solid-state quantum emitter. Sci. Adv. 9, eadg7268 (2023).",
+      "journal-title": "Sci. Adv."
+    },
+    {
+      "key": "825_CR107",
+      "doi-asserted-by": "publisher",
+      "first-page": "82",
+      "DOI": "10.1038/s41467-024-55423-3",
+      "volume": "16",
+      "author": "I Christen",
+      "year": "2025",
+      "unstructured": "Christen, I. et al. An integrated photonic engine for programmable atomic control. Nat. Commun. 16, 82 (2025).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR108",
+      "doi-asserted-by": "publisher",
+      "first-page": "407",
+      "DOI": "10.1038/nphoton.2007.93",
+      "volume": "1",
+      "author": "A Guarino",
+      "year": "2007",
+      "unstructured": "Guarino, A., Poberaj, G., Rezzonico, D., Degl’Innocenti, R. & Günter, P. Electro-optically tunable microring resonators in lithium niobate. Nat. Photon. 1, 407–410 (2007).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR109",
+      "doi-asserted-by": "publisher",
+      "first-page": "1547",
+      "DOI": "10.1364/OE.26.001547",
+      "volume": "26",
+      "author": "C Wang",
+      "year": "2018",
+      "unstructured": "Wang, C., Zhang, M., Stern, B., Lipson, M. & Lončar, M. Nanophotonic lithium niobate electro-optic modulators. Opt. Express 26, 1547 (2018).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "825_CR110",
+      "doi-asserted-by": "publisher",
+      "first-page": "29644",
+      "DOI": "10.1364/OE.400413",
+      "volume": "28",
+      "author": "M Bahadori",
+      "year": "2020",
+      "unstructured": "Bahadori, M., Yang, Y., Hassanien, A. E., Goddard, L. L. & Gong, S. Ultra-efficient and fully isotropic monolithic microring modulators in a thin-film lithium niobate photonics platform. Opt. Express 28, 29644 (2020).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "825_CR111",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-020-17950-7",
+      "volume": "11",
+      "author": "M Li",
+      "year": "2020",
+      "unstructured": "Li, M. et al. Lithium niobate photonic-crystal electro-optic modulator. Nat. Commun. 11, 4123 (2020).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR112",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/srep46313",
+      "volume": "7",
+      "author": "JD Witmer",
+      "year": "2017",
+      "unstructured": "Witmer, J. D. et al. High-Q photonic resonators and electro-optic coupling using silicon-on-lithium-niobate. Sci. Rep. 7, 46313 (2017).",
+      "journal-title": "Sci. Rep."
+    },
+    {
+      "key": "825_CR113",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Xu, M. et al. Integrated lithium niobate modulator and frequency comb generator based on Fabry–Perot resonators. In Proc. Conference on Lasers and Electro-Optics, paper JTh2B.27 (Optica Publishing Group, 2020).",
+      "DOI": "10.1364/CLEO_AT.2020.JTh2B.27"
+    },
+    {
+      "key": "825_CR114",
+      "doi-asserted-by": "publisher",
+      "first-page": "697",
+      "DOI": "10.1364/PRJ.449172",
+      "volume": "10",
+      "author": "B Pan",
+      "year": "2022",
+      "unstructured": "Pan, B. et al. Compact electro-optic modulator on lithium niobate. Photonics Res. 10, 697 (2022).",
+      "journal-title": "Photonics Res."
+    },
+    {
+      "key": "825_CR115",
+      "doi-asserted-by": "publisher",
+      "first-page": "85",
+      "DOI": "10.1109/LPT.2020.3044648",
+      "volume": "33",
+      "author": "D Pohl",
+      "year": "2021",
+      "unstructured": "Pohl, D. et al. 100-GBd waveguide Bragg grating modulator in thin-film lithium niobate. IEEE Photonics Technol. Lett. 33, 85–88 (2021).",
+      "journal-title": "IEEE Photonics Technol. Lett."
+    },
+    {
+      "key": "825_CR116",
+      "doi-asserted-by": "publisher",
+      "first-page": "1131",
+      "DOI": "10.1364/OPTICA.470596",
+      "volume": "9",
+      "author": "Y Xue",
+      "year": "2022",
+      "unstructured": "Xue, Y. et al. Breaking the bandwidth limit of a high-quality-factor ring modulator based on thin-film lithium niobate. Optica 9, 1131 (2022).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR117",
+      "doi-asserted-by": "publisher",
+      "first-page": "100802",
+      "DOI": "10.1063/1.5115136",
+      "volume": "4",
+      "author": "M Xu",
+      "year": "2019",
+      "unstructured": "Xu, M. et al. Michelson interferometer modulator based on hybrid silicon and lithium niobate platform. APL Photonics 4, 100802 (2019).",
+      "journal-title": "APL Photonics"
+    },
+    {
+      "key": "825_CR118",
+      "doi-asserted-by": "publisher",
+      "first-page": "18731",
+      "DOI": "10.1364/OE.27.018731",
+      "volume": "27",
+      "author": "J Jian",
+      "year": "2019",
+      "unstructured": "Jian, J. et al. High modulation efficiency lithium niobate Michelson interferometer modulator. Opt. Express 27, 18731 (2019).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "825_CR119",
+      "doi-asserted-by": "publisher",
+      "first-page": "2811",
+      "DOI": "10.1364/OL.425181",
+      "volume": "46",
+      "author": "X Huang",
+      "year": "2021",
+      "unstructured": "Huang, X. et al. 40 GHz high-efficiency Michelson interferometer modulator on a silicon-rich nitride and thin-film lithium niobate hybrid platform. Opt. Lett. 46, 2811 (2021).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR120",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41377-022-00779-8",
+      "volume": "11",
+      "author": "Z Lin",
+      "year": "2022",
+      "unstructured": "Lin, Z. et al. High-performance polarization management devices based on thin-film lithium niobate. Light Sci. Appl. 11, 93 (2022).",
+      "journal-title": "Light Sci. Appl."
+    },
+    {
+      "key": "825_CR121",
+      "doi-asserted-by": "publisher",
+      "first-page": "1093",
+      "DOI": "10.1109/LPT.2021.3106642",
+      "volume": "33",
+      "author": "X Huang",
+      "year": "2021",
+      "unstructured": "Huang, X. et al. High-efficiency, slow-light modulator on hybrid thin-film lithium niobate platform. IEEE Photonics Technol. Lett. 33, 1093–1096 (2021) .",
+      "journal-title": "IEEE Photonics Technol. Lett."
+    },
+    {
+      "key": "825_CR122",
+      "doi-asserted-by": "publisher",
+      "first-page": "1614",
+      "DOI": "10.1364/OPTICA.537730",
+      "volume": "11",
+      "author": "C Wang",
+      "year": "2024",
+      "unstructured": "Wang, C. et al. Ultrabroadband thin-film lithium tantalate modulator for high-speed communications. Optica 11, 1614–1620 (2024).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR123",
+      "doi-asserted-by": "publisher",
+      "first-page": "44115",
+      "DOI": "10.1364/OE.538870",
+      "volume": "32",
+      "author": "K Powell",
+      "year": "2024",
+      "unstructured": "Powell, K. et al. DC-stable electro-optic modulators using thin-film lithium tantalate. Opt. Express 32, 44115 (2024).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "825_CR124",
+      "doi-asserted-by": "publisher",
+      "first-page": "5019",
+      "DOI": "10.1364/OL.531263",
+      "volume": "49",
+      "author": "H Wang",
+      "year": "2024",
+      "unstructured": "Wang, H. et al. Optical switch with an ultralow DC drift based on thin-film lithium tantalate. Opt. Lett. 49, 5019 (2024).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR125",
+      "doi-asserted-by": "publisher",
+      "first-page": "223",
+      "DOI": "10.1364/AOP.382052",
+      "volume": "12",
+      "author": "A Parriaux",
+      "year": "2020",
+      "unstructured": "Parriaux, A., Hammani, K. & Millot, G. Electro-optic frequency combs. Adv. Opt. Photonics 12, 223 (2020).",
+      "journal-title": "Adv. Opt. Photonics"
+    },
+    {
+      "key": "825_CR126",
+      "doi-asserted-by": "publisher",
+      "first-page": "406",
+      "DOI": "10.1364/OPTICA.4.000406",
+      "volume": "4",
+      "author": "K Beha",
+      "year": "2017",
+      "unstructured": "Beha, K. et al. Electronic synthesis of light. Optica 4, 406 (2017).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR127",
+      "doi-asserted-by": "publisher",
+      "first-page": "339",
+      "DOI": "10.1109/JLT.2021.3100254",
+      "volume": "40",
+      "author": "M Xu",
+      "year": "2022",
+      "unstructured": "Xu, M., He, M., Zhu, Y., Yu, S. & Cai, X. Flat optical frequency comb generator based on integrated lithium niobate modulators. J. Lightwave Technol. 40, 339–345 (2022).",
+      "journal-title": "J. Lightwave Technol."
+    },
+    {
+      "key": "825_CR128",
+      "doi-asserted-by": "publisher",
+      "first-page": "3504",
+      "DOI": "10.1364/OL.527659",
+      "volume": "49",
+      "author": "R Cheng",
+      "year": "2024",
+      "unstructured": "Cheng, R. et al. Single-drive electro-optic frequency comb source on a photonic-wire-bonded thin-film lithium niobate platform. Opt. Lett. 49, 3504 (2024).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR129",
+      "doi-asserted-by": "publisher",
+      "first-page": "053603",
+      "DOI": "10.1103/PhysRevLett.113.053603",
+      "volume": "113",
+      "author": "N Sinclair",
+      "year": "2014",
+      "unstructured": "Sinclair, N. et al. Spectral multiplexing for scalable quantum photonics using an atomic frequency comb quantum memory and feed-forward control. Phys. Rev. Lett. 113, 053603 (2014).",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "825_CR130",
+      "doi-asserted-by": "publisher",
+      "first-page": "109",
+      "DOI": "10.1109/50.3974",
+      "volume": "6",
+      "author": "LM Johnson",
+      "year": "1988",
+      "unstructured": "Johnson, L. M. & Cox, C. H. Serrodyne optical frequency translation with high sideband suppression. J. Lightwave Technol. 6, 109–112 (1988).",
+      "journal-title": "J. Lightwave Technol."
+    },
+    {
+      "key": "825_CR131",
+      "doi-asserted-by": "publisher",
+      "first-page": "023601",
+      "DOI": "10.1103/PhysRevLett.118.023601",
+      "volume": "118",
+      "author": "LJ Wright",
+      "year": "2017",
+      "unstructured": "Wright, L. J., Karpiński, M., Söller, C. & Smith, B. J. Spectral shearing of quantum light pulses by electro-optic phase modulation. Phys. Rev. Lett. 118, 023601 (2017).",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "825_CR132",
+      "doi-asserted-by": "publisher",
+      "first-page": "083601",
+      "DOI": "10.1103/PhysRevLett.119.083601",
+      "volume": "119",
+      "author": "M Grimau Puigibert",
+      "year": "2017",
+      "unstructured": "Grimau Puigibert, M. et al. Heralded single photons based on spectral multiplexing and feed-forward control. Phys. Rev. Lett. 119, 083601 (2017).",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "825_CR133",
+      "doi-asserted-by": "publisher",
+      "first-page": "1396",
+      "DOI": "10.1364/OPTICA.5.001396",
+      "volume": "5",
+      "author": "L Yuan",
+      "year": "2018",
+      "unstructured": "Yuan, L., Lin, Q., Xiao, M. & Fan, S. Synthetic dimension in photonics. Optica 5, 1396 (2018).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR134",
+      "doi-asserted-by": "publisher",
+      "first-page": "59",
+      "DOI": "10.1126/science.aaz3071",
+      "volume": "367",
+      "author": "A Dutt",
+      "year": "2020",
+      "unstructured": "Dutt, A. et al. A single photonic cavity with two independent physical synthetic dimensions. Science 367, 59–64 (2020).",
+      "journal-title": "Science"
+    },
+    {
+      "key": "825_CR135",
+      "doi-asserted-by": "publisher",
+      "first-page": "1240",
+      "DOI": "10.1126/science.abf6568",
+      "volume": "371",
+      "author": "K Wang",
+      "year": "2021",
+      "unstructured": "Wang, K. et al. Generating arbitrary topological windings of a non-Hermitian band. Science 371, 1240–1245 (2021).",
+      "journal-title": "Science"
+    },
+    {
+      "key": "825_CR136",
+      "doi-asserted-by": "publisher",
+      "first-page": "59",
+      "DOI": "10.1038/s41586-021-03848-x",
+      "volume": "598",
+      "author": "K Wang",
+      "year": "2021",
+      "unstructured": "Wang, K., Dutt, A., Wojcik, C. C. & Fan, S. Topological complex-energy braiding of non-Hermitian bands. Nature 598, 59–64 (2021).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR137",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-024-54065-9",
+      "volume": "15",
+      "author": "S Wu",
+      "year": "2024",
+      "unstructured": "Wu, S. et al. Approaching the adiabatic infimum of topological pumps on thin-film lithium niobate waveguides. Nat. Commun. 15, 9805 (2024).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR138",
+      "doi-asserted-by": "publisher",
+      "first-page": "256902",
+      "DOI": "10.1103/PhysRevLett.132.256902",
+      "volume": "132",
+      "author": "J Hou",
+      "year": "2024",
+      "unstructured": "Hou, J. et al. Enhanced frequency conversion in parity-time symmetry line. Phys. Rev. Lett. 132, 256902 (2024).",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "825_CR139",
+      "doi-asserted-by": "publisher",
+      "first-page": "2300306",
+      "DOI": "10.1002/lpor.202300306",
+      "volume": "17",
+      "author": "S Wu",
+      "year": "2023",
+      "unstructured": "Wu, S. et al. Broadband asymmetric light transport in compact lithium niobate waveguides. Laser Photon. Rev. 17, 2300306 (2023).",
+      "journal-title": "Laser Photon. Rev."
+    },
+    {
+      "key": "825_CR140",
+      "doi-asserted-by": "publisher",
+      "first-page": "054005",
+      "DOI": "10.1103/PhysRevApplied.20.054005",
+      "volume": "20",
+      "author": "Z Lin",
+      "year": "2023",
+      "unstructured": "Lin, Z. et al. Ultrabroadband low-crosstalk dense lithium niobate waveguides by Floquet engineering. Phys. Rev. Appl. 20, 054005 (2023).",
+      "journal-title": "Phys. Rev. Appl."
+    },
+    {
+      "key": "825_CR141",
+      "doi-asserted-by": "publisher",
+      "first-page": "043827",
+      "DOI": "10.1103/PhysRevA.93.043827",
+      "volume": "93",
+      "author": "T Ozawa",
+      "year": "2016",
+      "unstructured": "Ozawa, T., Price, H. M., Goldman, N., Zilberberg, O. & Carusotto, I. Synthetic dimensions in integrated photonics: from optical isolation to four-dimensional quantum Hall physics. Phys. Rev. A 93, 043827 (2016).",
+      "journal-title": "Phys. Rev. A"
+    },
+    {
+      "key": "825_CR142",
+      "doi-asserted-by": "publisher",
+      "first-page": "502",
+      "DOI": "10.1038/s41586-018-0478-3",
+      "volume": "561",
+      "author": "S Mittal",
+      "year": "2018",
+      "unstructured": "Mittal, S., Goldschmidt, E. A. & Hafezi, M. A topological source of quantum light. Nature 561, 502–506 (2018).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR143",
+      "doi-asserted-by": "publisher",
+      "first-page": "772",
+      "DOI": "10.1038/nature08293",
+      "volume": "461",
+      "author": "Z Wang",
+      "year": "2009",
+      "unstructured": "Wang, Z., Chong, Y., Joannopoulos, J. D. & Soljačić, M. Observation of unidirectional backscattering-immune topological electromagnetic states. Nature 461, 772–775 |(2009).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR144",
+      "doi-asserted-by": "publisher",
+      "first-page": "782",
+      "DOI": "10.1038/nphoton.2012.236",
+      "volume": "6",
+      "author": "K Fang",
+      "year": "2012",
+      "unstructured": "Fang, K., Yu, Z. & Fan, S. Realizing effective magnetic field for photons by controlling the phase of dynamic modulation. Nat. Photon. 6, 782–787 (2012).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR145",
+      "doi-asserted-by": "publisher",
+      "first-page": "eaar4005",
+      "DOI": "10.1126/science.aar4005",
+      "volume": "359",
+      "author": "MA Bandres",
+      "year": "2018",
+      "unstructured": "Bandres, M. A. et al. Topological insulator laser: experiments. Science 359, eaar4005 (2018).",
+      "journal-title": "Science"
+    },
+    {
+      "key": "825_CR146",
+      "doi-asserted-by": "publisher",
+      "first-page": "104105",
+      "DOI": "10.1103/PhysRevB.97.104105",
+      "volume": "97",
+      "author": "L Yuan",
+      "year": "2018",
+      "unstructured": "Yuan, L., Xiao, M., Lin, Q. & Fan, S. Synthetic space with arbitrary dimensions in a few rings undergoing dynamic modulation. Phys. Rev. B 97, 104105 (2018).",
+      "journal-title": "Phys. Rev. B"
+    },
+    {
+      "key": "825_CR147",
+      "doi-asserted-by": "publisher",
+      "first-page": "143801",
+      "DOI": "10.1103/PhysRevLett.130.143801",
+      "volume": "130",
+      "author": "D Yu",
+      "year": "2023",
+      "unstructured": "Yu, D. et al. Moiré lattice in one-dimensional synthetic frequency dimension. Phys. Rev. Lett. 130, 143801 (2023).",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "825_CR148",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41377-023-01196-1",
+      "volume": "12",
+      "author": "D Cheng",
+      "year": "2023",
+      "unstructured": "Cheng, D., Lustig, E., Wang, K. & Fan, S. Multi-dimensional band structure spectroscopy in the synthetic frequency dimension. Light Sci. Appl. 12, 158 (2023).",
+      "journal-title": "Light Sci. Appl."
+    },
+    {
+      "key": "825_CR149",
+      "doi-asserted-by": "publisher",
+      "first-page": "219",
+      "DOI": "10.1038/s42005-021-00719-9",
+      "volume": "4",
+      "author": "D Yu",
+      "year": "2021",
+      "unstructured": "Yu, D. et al. Simulating graphene dynamics in synthetic space with photonic rings. Commun. Phys. 4, 219 (2021).",
+      "journal-title": "Commun. Phys."
+    },
+    {
+      "key": "825_CR150",
+      "doi-asserted-by": "publisher",
+      "first-page": "378",
+      "DOI": "10.1038/s41586-019-1110-x",
+      "volume": "568",
+      "author": "A Rueda",
+      "year": "2019",
+      "unstructured": "Rueda, A., Sedlmeir, F., Kumari, M., Leuchs, G. & Schwefel, H. G. L. Resonant electro-optic frequency comb. Nature 568, 378–381 (2019).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR151",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Warner, H. K. et al. Coherent control of a superconducting qubit using light. Nat. Phys. https://doi.org/10.1038/s41567-025-02812-0 (2025).",
+      "DOI": "10.1038/s41567-025-02812-0"
+    },
+    {
+      "key": "825_CR152",
+      "doi-asserted-by": "publisher",
+      "first-page": "371",
+      "DOI": "10.1038/s41566-023-01370-2",
+      "volume": "18",
+      "author": "M Shen",
+      "year": "2024",
+      "unstructured": "Shen, M. et al. Photonic link from single-flux-quantum circuits to room temperature. Nat. Photon. 18, 371–378 (2024).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR153",
+      "doi-asserted-by": "publisher",
+      "first-page": "064045",
+      "DOI": "10.1103/PhysRevApplied.18.064045",
+      "volume": "18",
+      "author": "Y Xu",
+      "year": "2022",
+      "unstructured": "Xu, Y. et al. Light-induced dynamic frequency shifting of microwave photons in a superconducting electro-optic converter. Phys. Rev. Appl. 18, 064045 (2022).",
+      "journal-title": "Phys. Rev. Appl."
+    },
+    {
+      "key": "825_CR154",
+      "doi-asserted-by": "publisher",
+      "first-page": "040503",
+      "DOI": "10.1103/PhysRevLett.127.040503",
+      "volume": "127",
+      "author": "S Krastanov",
+      "year": "2021",
+      "unstructured": "Krastanov, S. et al. Optically heralded entanglement of superconducting systems in quantum networks. Phys. Rev. Lett. 127, 040503 (2021).",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "825_CR155",
+      "doi-asserted-by": "publisher",
+      "first-page": "1050",
+      "DOI": "10.1364/OPTICA.425414",
+      "volume": "8",
+      "author": "X Han",
+      "year": "2021",
+      "unstructured": "Han, X., Fu, W., Zou, C.-L., Jiang, L. & Tang, H. X. Microwave-optical quantum frequency conversion. Optica 8, 1050 (2021).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR156",
+      "doi-asserted-by": "publisher",
+      "first-page": "1678",
+      "DOI": "10.1109/JLT.2019.2953363",
+      "volume": "38",
+      "author": "JM Lukens",
+      "year": "2020",
+      "unstructured": "Lukens, J. M. et al. All-optical frequency processor for networking applications. J. Lightwave Technol. 38, 1678–1687 (2020).",
+      "journal-title": "J. Lightwave Technol."
+    },
+    {
+      "key": "825_CR157",
+      "doi-asserted-by": "publisher",
+      "first-page": "186",
+      "DOI": "10.1038/nphoton.2011.350",
+      "volume": "6",
+      "author": "VR Supradeepa",
+      "year": "2012",
+      "unstructured": "Supradeepa, V. R. et al. Comb-based radiofrequency photonic filters with rapid tunability and high selectivity. Nat. Photon. 6, 186–194 (2012).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR158",
+      "doi-asserted-by": "publisher",
+      "first-page": "124",
+      "DOI": "10.1038/nphoton.2016.233",
+      "volume": "11",
+      "author": "JS Fandiño",
+      "year": "2017",
+      "unstructured": "Fandiño, J. S., Muñoz, P., Doménech, D. & Capmany, J. A monolithic integrated photonic microwave filter. Nat. Photon. 11, 124–129 (2017).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR159",
+      "doi-asserted-by": "publisher",
+      "first-page": "281",
+      "DOI": "10.1364/OPTICA.411713",
+      "volume": "8",
+      "author": "X Zhu",
+      "year": "2021",
+      "unstructured": "Zhu, X. et al. Hypercubic cluster states in the phase-modulated quantum optical frequency comb. Optica 8, 281 (2021).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR160",
+      "doi-asserted-by": "publisher",
+      "first-page": "8",
+      "DOI": "10.1364/OPTICA.4.000008",
+      "volume": "4",
+      "author": "JM Lukens",
+      "year": "2017",
+      "unstructured": "Lukens, J. M. & Lougovski, P. Frequency-encoded photonic qubits for scalable quantum information processing. Optica 4, 8 (2017).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR161",
+      "doi-asserted-by": "publisher",
+      "first-page": "1455",
+      "DOI": "10.1364/OPTICA.5.001455",
+      "volume": "5",
+      "author": "H-H Lu",
+      "year": "2018",
+      "unstructured": "Lu, H.-H. et al. Quantum interference and correlation control of frequency-bin qubits. Optica 5, 1455 (2018).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR162",
+      "doi-asserted-by": "publisher",
+      "first-page": "170",
+      "DOI": "10.1038/s41566-019-0363-0",
+      "volume": "13",
+      "author": "M Kues",
+      "year": "2019",
+      "unstructured": "Kues, M. et al. Quantum optical microcombs. Nat. Photon. 13, 170–179 (2019).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR163",
+      "doi-asserted-by": "publisher",
+      "first-page": "130501",
+      "DOI": "10.1103/PhysRevLett.101.130501",
+      "volume": "101",
+      "author": "NC Menicucci",
+      "year": "2008",
+      "unstructured": "Menicucci, N. C., Flammia, S. T. & Pfister, O. One-way quantum computing in the optical frequency comb. Phys. Rev. Lett. 101, 130501 (2008).",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "825_CR164",
+      "doi-asserted-by": "publisher",
+      "first-page": "135",
+      "DOI": "10.1103/RevModPhys.79.135",
+      "volume": "79",
+      "author": "P Kok",
+      "year": "2007",
+      "unstructured": "Kok, P. et al. Linear optical quantum computing with photonic qubits. Rev. Mod. Phys. 79, 135–174 (2007).",
+      "journal-title": "Rev. Mod. Phys."
+    },
+    {
+      "key": "825_CR165",
+      "doi-asserted-by": "publisher",
+      "first-page": "326",
+      "DOI": "10.1038/s41928-021-00570-4",
+      "volume": "4",
+      "author": "A Youssefi",
+      "year": "2021",
+      "unstructured": "Youssefi, A. et al. A cryogenic electro-optic interconnect for superconducting devices. Nat. Electron. 4, 326–332 (2021).",
+      "journal-title": "Nat. Electron."
+    },
+    {
+      "key": "825_CR166",
+      "doi-asserted-by": "publisher",
+      "first-page": "063837",
+      "DOI": "10.1103/PhysRevA.81.063837",
+      "volume": "81",
+      "author": "M Tsang",
+      "year": "2010",
+      "unstructured": "Tsang, M. Cavity quantum electro-optics. Phys. Rev. A 81, 063837 (2010).",
+      "journal-title": "Phys. Rev. A"
+    },
+    {
+      "key": "825_CR167",
+      "doi-asserted-by": "publisher",
+      "first-page": "043845",
+      "DOI": "10.1103/PhysRevA.84.043845",
+      "volume": "84",
+      "author": "M Tsang",
+      "year": "2011",
+      "unstructured": "Tsang, M. Cavity quantum electro-optics. II. Input–output relations between traveling optical and microwave fields. Phys. Rev. A 84, 043845 (2011).",
+      "journal-title": "Phys. Rev. A"
+    },
+    {
+      "key": "825_CR168",
+      "doi-asserted-by": "publisher",
+      "first-page": "597",
+      "DOI": "10.1364/OPTICA.3.000597",
+      "volume": "3",
+      "author": "A Rueda",
+      "year": "2016",
+      "unstructured": "Rueda, A. et al. Efficient microwave to optical photon conversion: an electro-optical realization. Optica 3, 597 (2016).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR169",
+      "doi-asserted-by": "publisher",
+      "first-page": "053815",
+      "DOI": "10.1103/PhysRevA.94.053815",
+      "volume": "94",
+      "author": "C Javerzac-Galy",
+      "year": "2016",
+      "unstructured": "Javerzac-Galy, C. et al. On-chip microwave-to-optical quantum coherent converter based on a superconducting resonator coupled to an electro-optic microresonator. Phys. Rev. A 94, 053815 (2016).",
+      "journal-title": "Phys. Rev. A"
+    },
+    {
+      "key": "825_CR170",
+      "doi-asserted-by": "publisher",
+      "first-page": "1900077",
+      "DOI": "10.1002/qute.201900077",
+      "volume": "3",
+      "author": "NJ Lambert",
+      "year": "2020",
+      "unstructured": "Lambert, N. J., Rueda, A., Sedlmeir, F. & Schwefel, H. G. L. Coherent conversion between microwave and optical photons — an overview of physical implementations. Adv. Quantum Technol. 3, 1900077 (2020).",
+      "journal-title": "Adv. Quantum Technol."
+    },
+    {
+      "key": "825_CR171",
+      "doi-asserted-by": "publisher",
+      "first-page": "1033",
+      "DOI": "10.1515/nanoph-2021-0737",
+      "volume": "11",
+      "author": "Y Liang",
+      "year": "2022",
+      "unstructured": "Liang, Y. et al. A high-gain cladded waveguide amplifier on erbium doped thin-film lithium niobate fabricated using photolithography assisted chemo-mechanical etching. Nanophotonics 11, 1033–1040 (2022).",
+      "journal-title": "Nanophotonics"
+    },
+    {
+      "key": "825_CR172",
+      "doi-asserted-by": "publisher",
+      "first-page": "5599",
+      "DOI": "10.1364/OL.474906",
+      "volume": "47",
+      "author": "J Zhou",
+      "year": "2022",
+      "unstructured": "Zhou, J. et al. Laser diode-pumped compact hybrid lithium niobate microring laser. Opt. Lett. 47, 5599 (2022).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR173",
+      "doi-asserted-by": "publisher",
+      "first-page": "5413",
+      "DOI": "10.1364/OL.442281",
+      "volume": "46",
+      "author": "Y Han",
+      "year": "2021",
+      "unstructured": "Han, Y. et al. Electrically pumped widely tunable O-band hybrid lithium niobite/III–V laser. Opt. Lett. 46, 5413 (2021).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR174",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-022-33101-6",
+      "volume": "13",
+      "author": "M Li",
+      "year": "2022",
+      "unstructured": "Li, M. et al. Integrated Pockels laser. Nat. Commun. 13, 5344 (2022).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR175",
+      "doi-asserted-by": "publisher",
+      "first-page": "408",
+      "DOI": "10.1364/OPTICA.448617",
+      "volume": "9",
+      "author": "A Shams-Ansari",
+      "year": "2022",
+      "unstructured": "Shams-Ansari, A. et al. Electrically pumped laser transmitter integrated on thin-film lithium niobate. Optica 9, 408–411 (2022).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR176",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Shams-Ansari, A. Thin-film lithium niobate laser integration. In Proc. Frontiers in Optics + Laser Science 2022 (FIO, LS), paper LM1F.4 (Optica Publishing Group, 2022).",
+      "DOI": "10.1364/LS.2022.LM1F.4"
+    },
+    {
+      "key": "825_CR177",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Lufungula, I. L. et al. On-chip electro-optic frequency comb generation using a heterogeneously integrated laser. In Proc. Conference on Lasers and Electro-Optics, paper JTh6B.7 (Optica Publishing Group, 2022).",
+      "DOI": "10.1364/CLEO_AT.2022.JTh6B.7"
+    },
+    {
+      "key": "825_CR178",
+      "doi-asserted-by": "publisher",
+      "first-page": "1288",
+      "DOI": "10.1364/OPTICA.438620",
+      "volume": "8",
+      "author": "C Op De Beeck",
+      "year": "2021",
+      "unstructured": "Op De Beeck, C. et al. III/V-on-lithium niobate amplifiers and lasers. Optica 8, 1288 (2021).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR179",
+      "doi-asserted-by": "publisher",
+      "first-page": "4564",
+      "DOI": "10.1364/OL.468008",
+      "volume": "47",
+      "author": "X Zhang",
+      "year": "2022",
+      "unstructured": "Zhang, X. et al. Heterogeneously integrated III–V-on-lithium niobate broadband light sources and photodetectors. Opt. Lett. 47, 4564 (2022).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR180",
+      "doi-asserted-by": "publisher",
+      "first-page": "081103",
+      "DOI": "10.1063/5.0142077",
+      "volume": "122",
+      "author": "X Zhang",
+      "year": "2023",
+      "unstructured": "Zhang, X. et al. Heterogeneous integration of III–V semiconductor lasers on thin-film lithium niobite platform by wafer bonding. Appl. Phys. Lett. 122, 081103 (2023).",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "key": "825_CR181",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Shams-Ansari, A. et al. Scalable laser integration on thin-film lithium niobate platform. In Proc. Conference on Lasers and Electro-Optics, paper STh4O.2 (Optica Publishing Group, 2023).",
+      "DOI": "10.1364/CLEO_SI.2023.STh4O.2"
+    },
+    {
+      "key": "825_CR182",
+      "doi-asserted-by": "publisher",
+      "first-page": "1338",
+      "DOI": "10.1364/PRJ.455969",
+      "volume": "10",
+      "author": "X Guo",
+      "year": "2022",
+      "unstructured": "Guo, X. et al. High-performance modified uni-traveling carrier photodiode integrated on a thin-film lithium niobate platform. Photonics Res. 10, 1338 (2022).",
+      "journal-title": "Photonics Res."
+    },
+    {
+      "key": "825_CR183",
+      "doi-asserted-by": "publisher",
+      "first-page": "1",
+      "DOI": "10.37188/lam.2023.030",
+      "volume": "4",
+      "author": "C Wei",
+      "year": "2023",
+      "unstructured": "Wei, C. et al. Ultra-wideband waveguide-coupled photodiodes heterogeneously integrated on a thin-film lithium niobate platform. Light Adv. Manuf. 4, 1 (2023).",
+      "journal-title": "Light Adv. Manuf."
+    },
+    {
+      "key": "825_CR184",
+      "doi-asserted-by": "publisher",
+      "first-page": "034002",
+      "DOI": "10.1117/1.AP.5.3.034002",
+      "volume": "5",
+      "author": "Q Luo",
+      "year": "2023",
+      "unstructured": "Luo, Q., Bo, F., Kong, Y., Zhang, G. & Xu, J. Advances in lithium niobate thin-film lasers and amplifiers: a review. Adv. Photonics 5, 034002 (2023).",
+      "journal-title": "Adv. Photonics"
+    },
+    {
+      "key": "825_CR185",
+      "doi-asserted-by": "publisher",
+      "first-page": "441",
+      "DOI": "10.1038/nphoton.2017.93",
+      "volume": "11",
+      "author": "Y Shen",
+      "year": "2017",
+      "unstructured": "Shen, Y. et al. Deep learning with coherent nanophotonic circuits. Nat. Photon. 11, 441–446 (2017).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR186",
+      "doi-asserted-by": "publisher",
+      "first-page": "44",
+      "DOI": "10.1038/s41586-020-03063-0",
+      "volume": "589",
+      "author": "X Xu",
+      "year": "2021",
+      "unstructured": "Xu, X. et al. 11 TOPS photonic convolutional accelerator for optical neural networks. Nature 589, 44–51 (2021).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR187",
+      "doi-asserted-by": "publisher",
+      "first-page": "52",
+      "DOI": "10.1038/s41586-020-03070-1",
+      "volume": "589",
+      "author": "J Feldmann",
+      "year": "2021",
+      "unstructured": "Feldmann, J. et al. Parallel convolutional processing using an integrated photonic tensor core. Nature 589, 52–58 (2021).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR188",
+      "doi-asserted-by": "publisher",
+      "first-page": "501",
+      "DOI": "10.1038/s41586-022-04714-0",
+      "volume": "606",
+      "author": "F Ashtiani",
+      "year": "2022",
+      "unstructured": "Ashtiani, F., Geers, A. J. & Aflatouni, F. An on-chip photonic deep neural network for image classification. Nature 606, 501–506 (2022).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR189",
+      "doi-asserted-by": "publisher",
+      "first-page": "398",
+      "DOI": "10.1126/science.ade8450",
+      "volume": "380",
+      "author": "S Pai",
+      "year": "2023",
+      "unstructured": "Pai, S. et al. Experimentally realized in situ backpropagation for deep learning in photonic neural networks. Science 380, 398–404 (2023).",
+      "journal-title": "Science"
+    },
+    {
+      "key": "825_CR190",
+      "doi-asserted-by": "publisher",
+      "first-page": "723",
+      "DOI": "10.1038/s41566-023-01233-w",
+      "volume": "17",
+      "author": "Z Chen",
+      "year": "2023",
+      "unstructured": "Chen, Z. et al. Deep learning with coherent VCSEL neural networks. Nat. Photon. 17, 723–730 (2023).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR191",
+      "doi-asserted-by": "publisher",
+      "first-page": "367",
+      "DOI": "10.1038/s41566-021-00796-w",
+      "volume": "15",
+      "author": "T Zhou",
+      "year": "2021",
+      "unstructured": "Zhou, T. et al. Large-scale neuromorphic optoelectronic computing with a reconfigurable diffractive processing unit. Nat. Photon. 15, 367–373 (2021).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR192",
+      "doi-asserted-by": "publisher",
+      "first-page": "eadf8437",
+      "DOI": "10.1126/sciadv.adf8437",
+      "volume": "9",
+      "author": "Y Chen",
+      "year": "2023",
+      "unstructured": "Chen, Y. et al. Photonic unsupervised learning variational autoencoder for high-throughput and low-latency image transmission. Sci. Adv. 9, eadf8437 (2023).",
+      "journal-title": "Sci. Adv."
+    },
+    {
+      "key": "825_CR193",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-019-08969-6",
+      "volume": "10",
+      "author": "C Wang",
+      "year": "2019",
+      "unstructured": "Wang, C. et al. Monolithic lithium niobate photonic circuits for Kerr frequency comb generation and modulation. Nat. Commun. 10, 978 (2019).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR194",
+      "doi-asserted-by": "publisher",
+      "first-page": "1138",
+      "DOI": "10.1364/OPTICA.6.001138",
+      "volume": "6",
+      "author": "Y He",
+      "year": "2019",
+      "unstructured": "He, Y. et al. Self-starting bi-chromatic LiNbO3 soliton microcomb. Optica 6, 1138 (2019).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR195",
+      "doi-asserted-by": "publisher",
+      "first-page": "1275",
+      "DOI": "10.1364/OPTICA.400994",
+      "volume": "7",
+      "author": "Z Gong",
+      "year": "2020",
+      "unstructured": "Gong, Z., Liu, X., Xu, Y. & Tang, H. X. Near-octave lithium niobate soliton microcomb. Optica 7, 1275 (2020).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR196",
+      "doi-asserted-by": "publisher",
+      "first-page": "687",
+      "DOI": "10.1038/nphoton.2009.229",
+      "volume": "3",
+      "author": "JL O’Brien",
+      "year": "2009",
+      "unstructured": "O’Brien, J. L., Furusawa, A. & Vučković, J. Photonic quantum technologies. Nat. Photon. 3, 687–695 (2009).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR197",
+      "doi-asserted-by": "publisher",
+      "first-page": "020501",
+      "DOI": "10.1088/2058-9565/ab788a",
+      "volume": "5",
+      "author": "N Lauk",
+      "year": "2020",
+      "unstructured": "Lauk, N. et al. Perspectives on quantum transduction. Quantum Sci. Technol. 5, 020501 (2020).",
+      "journal-title": "Quantum Sci. Technol."
+    },
+    {
+      "key": "825_CR198",
+      "doi-asserted-by": "publisher",
+      "first-page": "273",
+      "DOI": "10.1038/s41566-019-0532-1",
+      "volume": "14",
+      "author": "J Wang",
+      "year": "2020",
+      "unstructured": "Wang, J., Sciarrino, F., Laing, A. & Thompson, M. G. Integrated photonic quantum technologies. Nat. Photon. 14, 273–284 (2020).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR199",
+      "doi-asserted-by": "publisher",
+      "first-page": "194",
+      "DOI": "10.1038/s42254-021-00398-z",
+      "volume": "4",
+      "author": "E Pelucchi",
+      "year": "2022",
+      "unstructured": "Pelucchi, E. et al. The potential and global outlook of integrated photonics for quantum technologies. Nat. Rev. Phys. 4, 194–208 (2022).",
+      "journal-title": "Nat. Rev. Phys."
+    },
+    {
+      "key": "825_CR200",
+      "doi-asserted-by": "publisher",
+      "first-page": "012501",
+      "DOI": "10.1088/2515-7647/ac1ef4",
+      "volume": "4",
+      "author": "G Moody",
+      "year": "2022",
+      "unstructured": "Moody, G. et al. 2022 Roadmap on integrated quantum photonics. J. Phys. Photonics 4, 012501 (2022).",
+      "journal-title": "J. Phys. Photonics"
+    },
+    {
+      "key": "825_CR201",
+      "doi-asserted-by": "publisher",
+      "first-page": "1654",
+      "DOI": "10.1364/OPTICA.403931",
+      "volume": "7",
+      "author": "J Lu",
+      "year": "2020",
+      "unstructured": "Lu, J., Li, M., Zou, C.-L., Al Sayem, A. & Tang, H. X. Toward 1% single-photon anharmonicity with periodically poled lithium niobate microring resonators. Optica 7, 1654 (2020).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR202",
+      "doi-asserted-by": "publisher",
+      "first-page": "120505",
+      "DOI": "10.1103/PhysRevLett.112.120505",
+      "volume": "112",
+      "author": "M Chen",
+      "year": "2014",
+      "unstructured": "Chen, M., Menicucci, N. C. & Pfister, O. Experimental realization of multipartite entanglement of 60 modes of a quantum optical frequency comb. Phys. Rev. Lett. 112, 120505 (2014).",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "825_CR203",
+      "doi-asserted-by": "publisher",
+      "first-page": "120503",
+      "DOI": "10.1103/PhysRevLett.125.120503",
+      "volume": "125",
+      "author": "H-H Lu",
+      "year": "2020",
+      "unstructured": "Lu, H.-H., Simmerman, E. M., Lougovski, P., Weiner, A. M. & Lukens, J. M. Fully arbitrary control of frequency-bin qubits. Phys. Rev. Lett. 125, 120503 (2020).",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "825_CR204",
+      "doi-asserted-by": "publisher",
+      "first-page": "012001",
+      "DOI": "10.1088/1361-6455/ab526f",
+      "volume": "53",
+      "author": "O Pfister",
+      "year": "2020",
+      "unstructured": "Pfister, O. Continuous-variable quantum computing in the quantum optical frequency comb. J. Phys. B 53, 012001 (2020).",
+      "journal-title": "J. Phys. B"
+    },
+    {
+      "key": "825_CR205",
+      "doi-asserted-by": "publisher",
+      "first-page": "10126",
+      "DOI": "10.1364/OE.454677",
+      "volume": "30",
+      "author": "H-H Lu",
+      "year": "2022",
+      "unstructured": "Lu, H.-H., Lingaraju, N. B., Leaird, D. E., Weiner, A. M. & Lukens, J. M. High-dimensional discrete Fourier transform gates with a quantum frequency processor. Opt. Express 30, 10126 (2022).",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "825_CR206",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-022-31639-z",
+      "volume": "13",
+      "author": "H-H Lu",
+      "year": "2022",
+      "unstructured": "Lu, H.-H. et al. Bayesian tomography of high-dimensional on-chip biphoton frequency combs with randomized measurements. Nat. Commun. 13, 4338 (2022).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR207",
+      "doi-asserted-by": "publisher",
+      "first-page": "230505",
+      "DOI": "10.1103/PhysRevLett.129.230505",
+      "volume": "129",
+      "author": "S Seshadri",
+      "year": "2022",
+      "unstructured": "Seshadri, S., Lu, H.-H., Leaird, D. E., Weiner, A. M. & Lukens, J. M. Complete frequency-bin Bell basis synthesizer. Phys. Rev. Lett. 129, 230505 (2022).",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "825_CR208",
+      "doi-asserted-by": "publisher",
+      "first-page": "622",
+      "DOI": "10.1038/nature22986",
+      "volume": "546",
+      "author": "M Kues",
+      "year": "2017",
+      "unstructured": "Kues, M. et al. On-chip generation of high-dimensional entangled quantum states and their coherent control. Nature 546, 622–626 (2017).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR209",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Yeh, M. et al. Single-photon frequency shifting using coupled microring resonators on thin-film lithium niobate. In Proc. Conference on Lasers and Electro-Optics, paper FTh5C.4 (Optica Publishing Group, 2022).",
+      "DOI": "10.1364/CLEO_QELS.2022.FTh5C.4"
+    },
+    {
+      "key": "825_CR210",
+      "doi-asserted-by": "publisher",
+      "first-page": "053805",
+      "DOI": "10.1103/PhysRevA.66.053805",
+      "volume": "66",
+      "author": "AL Migdall",
+      "year": "2002",
+      "unstructured": "Migdall, A. L., Branning, D. & Castelletto, S. Tailoring single-photon and multiphoton probabilities of a single-photon on-demand source. Phys. Rev. A 66, 053805 (2002).",
+      "journal-title": "Phys. Rev. A"
+    },
+    {
+      "key": "825_CR211",
+      "doi-asserted-by": "publisher",
+      "first-page": "133601",
+      "DOI": "10.1103/PhysRevLett.110.133601",
+      "volume": "110",
+      "author": "J Nunn",
+      "year": "2013",
+      "unstructured": "Nunn, J. et al. Enhancing multiphoton rates with quantum memories. Phys. Rev. Lett. 110, 133601 (2013).",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "825_CR212",
+      "doi-asserted-by": "publisher",
+      "first-page": "294262",
+      "DOI": "10.1007/s11433-022-1926-0",
+      "volume": "65",
+      "author": "B-Y Xu",
+      "year": "2022",
+      "unstructured": "Xu, B.-Y. et al. Spectrally multiplexed and bright entangled photon pairs in a lithium niobate microresonator. Sci. China Phys. Mech. Astron. 65, 294262 (2022).",
+      "journal-title": "Sci. China Phys. Mech. Astron."
+    },
+    {
+      "key": "825_CR213",
+      "doi-asserted-by": "publisher",
+      "first-page": "872",
+      "DOI": "10.1364/OPTICA.5.000872",
+      "volume": "5",
+      "author": "R Wolf",
+      "year": "2018",
+      "unstructured": "Wolf, R. et al. Quasi-phase-matched nonlinear optical frequency conversion in on-chip whispering galleries. Optica 5, 872 (2018).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR214",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41534-023-00704-w",
+      "volume": "9",
+      "author": "X Wang",
+      "year": "2023",
+      "unstructured": "Wang, X. et al. Quantum frequency conversion and single-photon detection with lithium niobate nanophotonic chips. npj Quantum Inf. 9, 38 (2023).",
+      "journal-title": "npj Quantum Inf."
+    },
+    {
+      "key": "825_CR215",
+      "doi-asserted-by": "publisher",
+      "first-page": "1518",
+      "DOI": "10.1364/OL.29.001518",
+      "volume": "29",
+      "author": "RV Roussev",
+      "year": "2004",
+      "unstructured": "Roussev, R. V., Langrock, C., Kurz, J. R. & Fejer, M. M. Periodically poled lithium niobate waveguide sum-frequency generator for efficient single-photon detection at communication wavelengths. Opt. Lett. 29, 1518 (2004).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR216",
+      "doi-asserted-by": "publisher",
+      "first-page": "042005",
+      "DOI": "10.1088/2515-7647/ac1729",
+      "volume": "3",
+      "author": "M Jankowski",
+      "year": "2021",
+      "unstructured": "Jankowski, M., Mishra, J. & Fejer, M. M. Dispersion-engineered χ(2) nanophotonics: a flexible tool for nonclassical light. J. Phys. Photonics 3, 042005 (2021).",
+      "journal-title": "J. Phys. Photonics"
+    },
+    {
+      "key": "825_CR217",
+      "doi-asserted-by": "publisher",
+      "first-page": "303",
+      "DOI": "10.1364/OPTICA.442332",
+      "volume": "9",
+      "author": "L Ledezma",
+      "year": "2022",
+      "unstructured": "Ledezma, L. et al. Intense optical parametric amplification in dispersion-engineered nanophotonic lithium niobate waveguides. Optica 9, 303 (2022).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR218",
+      "doi-asserted-by": "publisher",
+      "first-page": "1333",
+      "DOI": "10.1126/science.abo6213",
+      "volume": "377",
+      "author": "R Nehra",
+      "year": "2022",
+      "unstructured": "Nehra, R. et al. Few-cycle vacuum squeezing in nanophotonics. Science 377, 1333–1337 (2022).",
+      "journal-title": "Science"
+    },
+    {
+      "key": "825_CR219",
+      "doi-asserted-by": "publisher",
+      "first-page": "497",
+      "DOI": "10.1038/s41567-022-01542-x",
+      "volume": "18",
+      "author": "C Cui",
+      "year": "2022",
+      "unstructured": "Cui, C., Zhang, L. & Fan, L. In situ control of effective Kerr nonlinearity with Pockels integrated photonics. Nat. Phys. 18, 497–501 (2022).",
+      "journal-title": "Nat. Phys."
+    },
+    {
+      "key": "825_CR220",
+      "doi-asserted-by": "publisher",
+      "first-page": "348",
+      "DOI": "10.1038/s41928-022-00773-3",
+      "volume": "5",
+      "author": "L Shao",
+      "year": "2022",
+      "unstructured": "Shao, L. et al. Electrical control of surface acoustic waves. Nat. Electron. 5, 348–355 (2022).",
+      "journal-title": "Nat. Electron."
+    },
+    {
+      "key": "825_CR221",
+      "doi-asserted-by": "publisher",
+      "first-page": "151103",
+      "DOI": "10.1063/1.5142631",
+      "volume": "116",
+      "author": "S Wang",
+      "year": "2020",
+      "unstructured": "Wang, S. et al. Incorporation of erbium ions into thin-film lithium niobate integrated photonics. Appl. Phys. Lett. 116, 151103 (2020).",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "key": "825_CR222",
+      "doi-asserted-by": "publisher",
+      "first-page": "065019",
+      "DOI": "10.1088/1367-2630/16/6/065019",
+      "volume": "16",
+      "author": "E Saglamyurek",
+      "year": "2014",
+      "unstructured": "Saglamyurek, E. et al. An integrated processor for photonic quantum states using a broadband light–matter interface. N. J. Phys. 16, 065019 (2014).",
+      "journal-title": "N. J. Phys."
+    },
+    {
+      "key": "825_CR223",
+      "doi-asserted-by": "publisher",
+      "first-page": "21",
+      "DOI": "10.1038/s41566-018-0297-y",
+      "volume": "13",
+      "author": "X Zhang",
+      "year": "2019",
+      "unstructured": "Zhang, X. et al. Symmetry-breaking-induced nonlinear optics at a microcavity surface. Nat. Photon. 13, 21–24 (2019).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR224",
+      "doi-asserted-by": "publisher",
+      "first-page": "951",
+      "DOI": "10.1038/s41566-023-01264-3",
+      "volume": "17",
+      "author": "S-J Tang",
+      "year": "2023",
+      "unstructured": "Tang, S.-J. et al. Single-particle photoacoustic vibrational spectroscopy using optical microresonators. Nat. Photon. 17, 951–956 (2023).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR225",
+      "doi-asserted-by": "publisher",
+      "first-page": "95",
+      "DOI": "10.1038/s41586-024-07071-2",
+      "volume": "627",
+      "author": "HS Stokowski",
+      "year": "2024",
+      "unstructured": "Stokowski, H. S. et al. Integrated frequency-modulated optical parametric oscillator. Nature 627, 95–100 (2024).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR226",
+      "doi-asserted-by": "publisher",
+      "first-page": "1014",
+      "DOI": "10.1038/s41567-023-02005-7",
+      "volume": "19",
+      "author": "N Englebert",
+      "year": "2023",
+      "unstructured": "Englebert, N. et al. Bloch oscillations of coherently driven dissipative solitons in a synthetic dimension. Nat. Phys. 19, 1014–1021 (2023).",
+      "journal-title": "Nat. Phys."
+    },
+    {
+      "key": "825_CR227",
+      "doi-asserted-by": "publisher",
+      "first-page": "1535",
+      "DOI": "10.1364/OPTICA.502487",
+      "volume": "10",
+      "author": "AY Hwang",
+      "year": "2023",
+      "unstructured": "Hwang, A. Y. et al. Mid-infrared spectroscopy with a broadly tunable thin-film lithium niobate optical parametric oscillator. Optica 10, 1535 (2023).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR228",
+      "doi-asserted-by": "publisher",
+      "first-page": "420",
+      "DOI": "10.1364/OPTICA.509239",
+      "volume": "11",
+      "author": "F Lei",
+      "year": "2024",
+      "unstructured": "Lei, F. et al. Self-injection-locked microcomb-based coherent oscillator. Optica 11, 420–426 (2024).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR229",
+      "doi-asserted-by": "publisher",
+      "first-page": "486",
+      "DOI": "10.1038/s41566-020-0617-x",
+      "volume": "14",
+      "author": "J Liu",
+      "year": "2020",
+      "unstructured": "Liu, J. et al. Photonic microwave generation in the X- and K-band using integrated soliton microcombs. Nat. Photon. 14, 486–491 (2020).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR230",
+      "doi-asserted-by": "publisher",
+      "first-page": "309",
+      "DOI": "10.1126/science.1252909",
+      "volume": "345",
+      "author": "J Li",
+      "year": "2014",
+      "unstructured": "Li, J., Yi, X., Lee, H., Diddams, S. A. & Vahala, K. J. Electro-optical frequency division and stable microwave synthesis. Science 345, 309–313 (2014).",
+      "journal-title": "Science"
+    },
+    {
+      "key": "825_CR231",
+      "doi-asserted-by": "publisher",
+      "first-page": "516",
+      "DOI": "10.1038/s41566-021-00790-2",
+      "volume": "15",
+      "author": "T Tetsumoto",
+      "year": "2021",
+      "unstructured": "Tetsumoto, T. et al. Optically referenced 300 GHz millimetre-wave oscillator. Nat. Photon. 15, 516–522 (2021).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR232",
+      "doi-asserted-by": "publisher",
+      "first-page": "329",
+      "DOI": "10.1038/s42005-023-01452-1",
+      "volume": "6",
+      "author": "R Niu",
+      "year": "2023",
+      "unstructured": "Niu, R. et al. An integrated wavemeter based on fully-stabilized resonant electro-optic frequency comb. Commun. Phys. 6, 329 (2023).",
+      "journal-title": "Commun. Phys."
+    },
+    {
+      "key": "825_CR233",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-022-35728-x",
+      "volume": "14",
+      "author": "R Niu",
+      "year": "2023",
+      "unstructured": "Niu, R. et al. kHz-precision wavemeter based on reconfigurable microsoliton. Nat. Commun. 14, 169 (2023).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR234",
+      "doi-asserted-by": "publisher",
+      "first-page": "81",
+      "DOI": "10.1038/s41586-018-0065-7",
+      "volume": "557",
+      "author": "DT Spencer",
+      "year": "2018",
+      "unstructured": "Spencer, D. T. et al. An optical-frequency synthesizer using integrated photonics. Nature 557, 81–85 (2018).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR235",
+      "doi-asserted-by": "publisher",
+      "first-page": "25",
+      "DOI": "10.1038/s41566-018-0312-3",
+      "volume": "13",
+      "author": "M-G Suh",
+      "year": "2019",
+      "unstructured": "Suh, M.-G. et al. Searching for exoplanets using a microresonator astrocomb. Nat. Photon. 13, 25–30 (2019).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR236",
+      "doi-asserted-by": "publisher",
+      "first-page": "31",
+      "DOI": "10.1038/s41566-018-0309-y",
+      "volume": "13",
+      "author": "E Obrzud",
+      "year": "2019",
+      "unstructured": "Obrzud, E. et al. A microphotonic astrocomb. Nat. Photon. 13, 31–35 (2019).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR237",
+      "doi-asserted-by": "publisher",
+      "first-page": "508",
+      "DOI": "10.1038/s41565-021-00895-3",
+      "volume": "16",
+      "author": "I Kim",
+      "year": "2021",
+      "unstructured": "Kim, I. et al. Nanophotonics for light detection and ranging technology. Nat. Nanotechnol. 16, 508–524 (2021).",
+      "journal-title": "Nat. Nanotechnol."
+    },
+    {
+      "key": "825_CR238",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-023-39229-3",
+      "volume": "14",
+      "author": "Y He",
+      "year": "2023",
+      "unstructured": "He, Y. et al. High-speed tunable microwave-rate soliton microcomb. Nat. Commun. 14, 3467 (2023).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR239",
+      "doi-asserted-by": "publisher",
+      "first-page": "3921",
+      "DOI": "10.1038/s41467-024-48222-3",
+      "volume": "15",
+      "author": "R Cheng",
+      "year": "2024",
+      "unstructured": "Cheng, R. et al. Frequency comb generation via synchronous pumped χ (3) resonator on thin-film lithium niobate. Nat. Commun. 15, 3921 (2024).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR240",
+      "doi-asserted-by": "publisher",
+      "first-page": "2100030",
+      "DOI": "10.1002/lpor.202100030",
+      "volume": "15",
+      "author": "J Zhou",
+      "year": "2021",
+      "unstructured": "Zhou, J. et al. On-chip integrated waveguide amplifiers on erbium-doped thin-film lithium niobate on insulator. Laser Photon. Rev. 15, 2100030 (2021).",
+      "journal-title": "Laser Photon. Rev."
+    },
+    {
+      "key": "825_CR241",
+      "doi-asserted-by": "publisher",
+      "first-page": "1161",
+      "DOI": "10.1364/OL.420250",
+      "volume": "46",
+      "author": "Z Chen",
+      "year": "2021",
+      "unstructured": "Chen, Z. et al. Efficient erbium-doped thin-film lithium niobate waveguide amplifiers. Opt. Lett. 46, 1161 (2021).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR242",
+      "doi-asserted-by": "publisher",
+      "first-page": "3275",
+      "DOI": "10.1364/OL.425178",
+      "volume": "46",
+      "author": "Q Luo",
+      "year": "2021",
+      "unstructured": "Luo, Q. et al. On-chip erbium-doped lithium niobate microring lasers. Opt. Lett. 46, 3275 (2021).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR243",
+      "doi-asserted-by": "publisher",
+      "first-page": "8109",
+      "DOI": "10.1038/s41467-024-52057-3",
+      "volume": "15",
+      "author": "MA Gaafar",
+      "year": "2024",
+      "unstructured": "Gaafar, M. A. et al. Femtosecond pulse amplification on a chip. Nat. Commun. 15, 8109 (2024).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR244",
+      "doi-asserted-by": "publisher",
+      "first-page": "56",
+      "DOI": "10.1038/s41586-022-05329-1",
+      "volume": "612",
+      "author": "J Riemensberger",
+      "year": "2022",
+      "unstructured": "Riemensberger, J. et al. A photonic integrated continuous-travelling-wave parametric amplifier. Nature 612, 56–61 (2022).",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "825_CR245",
+      "doi-asserted-by": "publisher",
+      "first-page": "157",
+      "DOI": "10.1038/s41566-022-01120-w",
+      "volume": "17",
+      "author": "M Corato-Zanarella",
+      "year": "2023",
+      "unstructured": "Corato-Zanarella, M. et al. Widely tunable and narrow-linewidth chip-scale lasers from near-ultraviolet to near-infrared wavelengths. Nat. Photon. 17, 157–164 (2023).",
+      "journal-title": "Nat. Photon."
+    },
+    {
+      "key": "825_CR246",
+      "doi-asserted-by": "publisher",
+      "first-page": "1135",
+      "DOI": "10.1103/RevModPhys.78.1135",
+      "volume": "78",
+      "author": "JM Dudley",
+      "year": "2006",
+      "unstructured": "Dudley, J. M., Genty, G. & Coen, S. Supercontinuum generation in photonic crystal fiber. Rev. Mod. Phys. 78, 1135–1184 (2006).",
+      "journal-title": "Rev. Mod. Phys."
+    },
+    {
+      "key": "825_CR247",
+      "doi-asserted-by": "publisher",
+      "first-page": "1369",
+      "DOI": "10.1038/nbt899",
+      "volume": "21",
+      "author": "WR Zipfel",
+      "year": "2003",
+      "unstructured": "Zipfel, W. R., Williams, R. M. & Webb, W. W. Nonlinear magic: multiphoton microscopy in the biosciences. Nat. Biotechnol. 21, 1369–1377 (2003).",
+      "journal-title": "Nat. Biotechnol."
+    },
+    {
+      "key": "825_CR248",
+      "doi-asserted-by": "publisher",
+      "first-page": "3633",
+      "DOI": "10.1364/OL.491748",
+      "volume": "48",
+      "author": "G Yue",
+      "year": "2023",
+      "unstructured": "Yue, G. & Li, Y. Integrated lithium niobate optical phased array for two-dimensional beam steering. Opt. Lett. 48, 3633 (2023).",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "825_CR249",
+      "doi-asserted-by": "publisher",
+      "first-page": "1912",
+      "DOI": "10.1364/PRJ.502439",
+      "volume": "11",
+      "author": "W Li",
+      "year": "2023",
+      "unstructured": "Li, W. et al. High-speed 2D beam steering based on a thin-film lithium niobate optical phased array with a large field of view. Photonics Res. 11, 1912 (2023).",
+      "journal-title": "Photonics Res."
+    },
+    {
+      "key": "825_CR250",
+      "doi-asserted-by": "publisher",
+      "first-page": "1251",
+      "DOI": "10.1364/OPTICA.4.001251",
+      "volume": "4",
+      "author": "H Liang",
+      "year": "2017",
+      "unstructured": "Liang, H., Luo, R., He, Y., Jiang, H. & Lin, Q. High-quality lithium niobate photonic crystal nanocavities. Optica 4, 1251–1258 (2017).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR251",
+      "doi-asserted-by": "publisher",
+      "first-page": "021104",
+      "DOI": "10.1063/1.5039948",
+      "volume": "113",
+      "author": "H Jiang",
+      "year": "2018",
+      "unstructured": "Jiang, H. et al. Nonlinear frequency conversion in one dimensional lithium niobate photonic crystal nanocavities. Appl. Phys. Lett. 113, 021104 (2018).",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "key": "825_CR252",
+      "doi-asserted-by": "publisher",
+      "first-page": "845",
+      "DOI": "10.1364/OPTICA.6.000845",
+      "volume": "6",
+      "author": "W Jiang",
+      "year": "2019",
+      "unstructured": "Jiang, W. et al. Lithium niobate piezo-optomechanical crystals. Optica 6, 845–853 (2019).",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "825_CR253",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-020-14863-3",
+      "volume": "11",
+      "author": "W Jiang",
+      "year": "2020",
+      "unstructured": "Jiang, W. et al. Efficient bidirectional piezo-optomechanical transduction between microwave and optical frequency. Nat. Commun. 11, 1166 (2020).",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "825_CR254",
+      "doi-asserted-by": "publisher",
+      "first-page": "894",
+      "DOI": "10.1364/OPTCON.481563",
+      "volume": "2",
+      "author": "MP Mrozowski",
+      "year": "2023",
+      "unstructured": "Mrozowski, M. P., Jeffers, J. & Pritchard, J. D. High-efficiency coupled-cavity optical frequency comb generation. Opt. Contin. 2, 894–901 (2023).",
+      "journal-title": "Opt. Contin."
+    }
+  ],
+  "updated-by": [
+    {
+      "DOI": "10.1038/s42254-025-00858-w",
+      "type": "correction",
+      "label": "Correction",
+      "source": "publisher",
+      "updated": {
+        "date-parts": [
+          [
+            2025,
+            7,
+            7
+          ]
+        ],
+        "date-time": "2025-07-07T00:00:00Z",
+        "timestamp": 1751846400000
+      }
+    }
+  ],
+  "container-title": [
+    "Nature Reviews Physics"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://www.nature.com/articles/s42254-025-00825-5.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://www.nature.com/articles/s42254-025-00825-5",
+      "content-type": "text/html",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://www.nature.com/articles/s42254-025-00825-5.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        7,
+        7
+      ]
+    ],
+    "date-time": "2025-07-07T12:03:06Z",
+    "timestamp": 1751889786000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://www.nature.com/articles/s42254-025-00825-5"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2025,
+        4,
+        25
+      ]
+    ]
+  },
+  "references-count": 254,
+  "journal-issue": {
+    "issue": "5",
+    "published-online": {
+      "date-parts": [
+        [
+          2025,
+          5
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "825"
+  ],
+  "URL": "https://doi.org/10.1038/s42254-025-00825-5",
+  "relation": {},
+  "ISSN": [
+    "2522-5820"
+  ],
+  "issn-type": [
+    {
+      "value": "2522-5820",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2025,
+        4,
+        25
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "19 March 2025",
+      "order": 1,
+      "name": "accepted",
+      "label": "Accepted",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "25 April 2025",
+      "order": 2,
+      "name": "first_online",
+      "label": "First Online",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "7 July 2025",
+      "order": 3,
+      "name": "change_date",
+      "label": "Change Date",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "Correction",
+      "order": 4,
+      "name": "change_type",
+      "label": "Change Type",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "A Correction to this paper has been published:",
+      "order": 5,
+      "name": "change_details",
+      "label": "Change Details",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "https://doi.org/10.1038/s42254-025-00858-w",
+      "URL": "https://doi.org/10.1038/s42254-025-00858-w",
+      "order": 6,
+      "name": "change_details",
+      "label": "Change Details",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "M.L. is involved in developing lithium niobate technologies at HyperLight Corporation. The other authors declare no competing interests.",
+      "order": 1,
+      "name": "Ethics",
+      "group": {
+        "name": "EthicsHeading",
+        "label": "Competing interests"
+      }
+    }
+  ]
+}

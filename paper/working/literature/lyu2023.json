@@ -1,0 +1,603 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        18
+      ]
+    ],
+    "date-time": "2026-08-18T03:57:41Z",
+    "timestamp": 1787025461570,
+    "version": "build-2736575974"
+  },
+  "reference-count": 56,
+  "publisher": "Opto-Electronic Advances",
+  "issue": "11",
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "Opto-Electron Sci"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "DOI": "10.29026/oes.2023.230038",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2024,
+        1,
+        9
+      ]
+    ],
+    "date-time": "2024-01-09T04:21:58Z",
+    "timestamp": 1704774118000
+  },
+  "page": "230038",
+  "source": "Crossref",
+  "is-referenced-by-count": 25,
+  "title": [
+    "Inverse design for material anisotropy and its application for a compact X-cut TFLN on-chip wavelength demultiplexer"
+  ],
+  "prefix": "10.29026",
+  "volume": "2",
+  "author": [
+    {
+      "given": "Jiangbo",
+      "family": "Lyu",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Tao",
+      "family": "Zhu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Yan",
+      "family": "Zhou",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Zhenmin",
+      "family": "Chen",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Yazhi",
+      "family": "Pi",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Zhengtong",
+      "family": "Liu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Xiaochuan",
+      "family": "Xu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Ke",
+      "family": "Xu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Xu",
+      "family": "Ma",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Lei",
+      "family": "Wang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Zizheng",
+      "family": "Cao",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Shaohua",
+      "family": "Yu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "11555",
+  "reference": [
+    {
+      "key": "10.29026/oes.2023.230038.oes.1",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Koenderink AF, Alù A, Polman A. Nanophotonics: shrinking light-based technology. <i>Science</i> <b>348</b>, 516–521 (2015).",
+      "DOI": "10.1126/science.1261243"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.2",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Liu ZC, Zhu DY, Raju L, Cai WS. Tackling photonic inverse design with machine learning. <i>Adv Sci</i> <b>8</b>, 2002923 (2021).",
+      "DOI": "10.1002/advs.202002923"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.3",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Molesky S, Lin ZN, Piggott AY, Jin WL, Vucković J et al. Inverse design in nanophotonics. <i>Nat Photonics</i> <b>12</b>, 659–670 (2018).",
+      "DOI": "10.1038/s41566-018-0246-9"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.4",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Callewaert F, Velev V, Kumar P, Sahakian AV, Aydin K. Inverse-designed broadband all-dielectric electromagnetic metadevices. <i>Sci Rep</i> <b>8</b>, 1358 (2018).",
+      "DOI": "10.1038/s41598-018-19796-y"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.5",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Su LG, Trivedi R, Sapra NV, Piggott AY, Vercruysse D et al. Fully-automated optimization of grating couplers. <i>Opt Express</i> <b>26</b>, 4023–4034 (2018).",
+      "DOI": "10.1364/OE.26.004023"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.6",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Lin CH, Chen YS, Lin JT, Wu HC, Kuo HT et al. Automatic inverse design of high-performance beam-steering metasurfaces via genetic-type tree optimization. <i>Nano Lett</i> <b>21</b>, 4981–4989 (2021).",
+      "DOI": "10.1021/acs.nanolett.1c00720"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.7",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Feichtner T, Selig O, Kiunke M, Hecht B. Evolutionary optimization of optical antennas. <i>Phys Rev Lett</i> <b>109</b>, 127701 (2012).",
+      "DOI": "10.1103/PhysRevLett.109.127701"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.8",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Qi HX, Du ZC, Hu XY, Yang JY, Chu SS et al. High performance integrated photonic circuit based on inverse design method. <i>Opto-Electron Adv</i> <b>5</b>, 210061 (2022).",
+      "DOI": "10.29026/oea.2022.210061"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.9",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Hughes TW, Minkov M, Williamson IAD, Fan SH. Adjoint method and inverse design for nonlinear nanophotonic devices. <i>ACS Photonics</i> <b>5</b>, 4781–4787 (2018).",
+      "DOI": "10.1021/acsphotonics.8b01522"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.10",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Liu JC, Zhang D, Yu DQ, Ren MX, Xu JJ. Machine learning powered ellipsometry. <i>Light Sci Appl</i> <b>10</b>, 55 (2021).",
+      "DOI": "10.1038/s41377-021-00482-0"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.11",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Paganini A, Sargheini S, Hiptmair R, Hafner C. Shape optimization of microlenses. <i>Opt Express</i> <b>23</b>, 13099–13107 (2015).",
+      "DOI": "10.1364/OE.23.013099"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.12",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Zhu RC, Qiu TS, Wang JF, Sui S, Hao CL et al. Phase-to-pattern inverse design paradigm for fast realization of functional metasurfaces via transfer learning. <i>Nat Commun</i> <b>12</b>, 2974 (2021).",
+      "DOI": "10.1038/s41467-021-23087-y"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.13",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Jiang JQ, Fan JA. Global optimization of dielectric metasurfaces using a physics-driven neural network. <i>Nano Lett</i> <b>19</b>, 5366–5372 (2019).",
+      "DOI": "10.1021/acs.nanolett.9b01857"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.14",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Krasikov S, Tranter A, Bogdanov A, Kivshar Y. Intelligent metaphotonics empowered by machine learning. <i>Opto-Electron Adv</i> <b>5</b>, 210147 (2022).",
+      "DOI": "10.29026/oea.2022.210147"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.15",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Ma TG, Tobah M, Wang HZ, Guo LJ. Benchmarking deep learning-based models on nanophotonic inverse design problems. <i>Opto-Electron Sci</i> <b>1</b>, 210012 (2022).",
+      "DOI": "10.29026/oes.2022.210012"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.16",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Zhou M, Liu DJ, Belling SW, Cheng HT, Kats MA et al. Inverse design of metasurfaces based on coupled-mode theory and adjoint optimization. <i>ACS Photonics</i> <b>8</b>, 2265–2273 (2021).",
+      "DOI": "10.1021/acsphotonics.1c00100"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.17",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Sell D, Yang JJ, Doshay S, Yang R, Fan JA. Large-angle, multifunctional metagratings based on freeform multimode geometries. <i>Nano Lett</i> <b>17</b>, 3752–3757 (2017).",
+      "DOI": "10.1021/acs.nanolett.7b01082"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.18",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Piggott AY, Lu J, Lagoudakis KG, Petykiewicz J, Babinec TM et al. Inverse design and demonstration of a compact and broadband on-chip wavelength demultiplexer. <i>Nat Photonics</i> <b>9</b>, 374–377 (2015).",
+      "DOI": "10.1038/nphoton.2015.69"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.19",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Fan LJ, Mei J. Acoustic metagrating circulators: nonreciprocal, robust, and tunable manipulation with unitary efficiency. <i>Phys Rev Appl</i> <b>15</b>, 064002 (2021).",
+      "DOI": "10.1103/PhysRevApplied.15.064002"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.20",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Sell D, Yang JJ, Wang EW, Phan T, Doshay S et al. Ultra-high-efficiency anomalous refraction with dielectric metasurfaces. <i>ACS Photonics</i> <b>5</b>, 2402–2407 (2018).",
+      "DOI": "10.1021/acsphotonics.8b00183"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.21",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Dai DX. Advanced passive silicon photonic devices with asymmetric waveguide structures. <i>Proc IEEE</i> <b>106</b>, 2117–2143 (2018).",
+      "DOI": "10.1109/JPROC.2018.2822787"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.22",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Bayati E, Pestourie R, Colburn S, Lin ZN, Johnson SG et al. Inverse designed metalenses with extended depth of focus. <i>ACS Photonics</i> <b>7</b>, 873–878 (2020).",
+      "DOI": "10.1021/acsphotonics.9b01703"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.23",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Ramirez JM, Elfaiki H, Verolet T, Besancon C, Gallet A et al. III-V-on-silicon integration: from hybrid devices to heterogeneous photonic integrated circuits. <i>IEEE J Sel Top Quantum Electron</i> <b>26</b>, 6100213 (2020).",
+      "DOI": "10.1109/JSTQE.2019.2939503"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.24",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Zhu D, Shao LB, Yu MJ, Cheng R, Desiatov B et al. Integrated photonics on thin-film lithium niobate. <i>Adv Opt Photonics</i> <b>13</b>, 242–352 (2021).",
+      "DOI": "10.1364/AOP.411024"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.25",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Shang CF, Yang JW, Hammond AM, Chen ZX, Chen M et al. Inverse-designed lithium niobate nanophotonics. <i>ACS Photonics</i> <b>10</b>, 1019–1026 (2023).",
+      "DOI": "10.3390/photonics10091019"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.26",
+      "unstructured": "Xie YJ, Nie MM, Huang SW. Inverse-designed broadband low-loss grating coupler on thick lithium-niobate-on-insulator platform. arXiv: 2309.12976 (2023). <a href=\"https://doi.org/10.48550/arXiv.2309.12976\">https://doi.org/10.48550/arXiv.2309.12976</a>"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.27",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Xu Q, Liu JM, Zhang DL, Hua PR. Ultra-compact lithium niobate power splitters designed by an intelligent algorithm. <i>Opt Laser Technol</i> <b>160</b>, 109057 (2023).",
+      "DOI": "10.1016/j.optlastec.2022.109057"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.28",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Chen GY, Ng JD, Lin HL, Zhang G, Gong X et al. Design and fabrication of high-performance multimode interferometer in lithium niobate thin film. <i>Opt Express</i> <b>29</b>, 15689–15698 (2021).",
+      "DOI": "10.1364/OE.419255"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.29",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Zhang L, Zhang L, Fu X, Yang L. Compact, broadband and low-loss polarization beam splitter on lithium-niobate-on-insulator using a silicon nanowire assisted waveguide. <i>IEEE Photonics J</i> <b>12</b>, 6601906 (2020).",
+      "DOI": "10.1109/JPHOT.2020.3025017"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.30",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Kar A, Bahadori M, Gong SB, Goddard LL. Realization of alignment-tolerant grating couplers for z-cut thin-film lithium niobate. <i>Opt Express</i> <b>27</b>, 15856–15867 (2019).",
+      "DOI": "10.1364/OE.27.015856"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.31",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Tu HL, Zhang YD, Guo WH. Arrayed waveguide grating based on z-cut lithium niobate platform. In <i>2023 Opto-Electronics and Communications Conference (OECC)</i> 1–3 (IEEE, 2023);<a href=\"http://doi.org/10.1109/OECC56963.2023.10209708\">http://doi.org/10.1109/OECC56963.2023.10209708</a>.",
+      "DOI": "10.1109/OECC56963.2023.10209708"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.32",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Gong Z, Liu XW, Xu YT, Xu MR, Surya JB et al. Soliton microcomb generation at 2 μm in z-cut lithium niobate microring resonators. <i>Opt Lett</i> <b>44</b>, 3182–3185 (2019).",
+      "DOI": "10.1364/OL.44.003182"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.33",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Chen GY, Lin HL, Ng JD, Danner AJ. Integrated thermally tuned Mach-Zehnder interferometer in z-cut lithium niobate thin film. <i>IEEE Photonics Technol Lett</i> <b>33</b>, 664–667 (2021).",
+      "DOI": "10.1109/LPT.2021.3086850"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.34",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Chen GY, Lin HL, Ng JD, Danner AJ. Integrated electro-optic modulator in z-cut lithium niobate thin film with vertical structure. <i>IEEE Photonics Technol Lett</i> <b>33</b>, 1285–1288 (2021).",
+      "DOI": "10.1109/LPT.2021.3114993"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.35",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Zhao WK, Liu RR, Zhu MY, Guo ZH, He JH et al. High-performance mode-multiplexing device with anisotropic lithium-niobate-on-insulator waveguides. <i>Laser Photonics Rev</i> <b>17</b>, 2200774 (2023).",
+      "DOI": "10.1002/lpor.202200774"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.36",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Zheng XX, Lin ZX, Huang QS, He SL. Elimination of the fundamental mode hybridization on an x-cut lithium-niobate-on-insulator by using a densely packed bent waveguide array. <i>Appl Opt</i> <b>62</b>, 5765–5771 (2023).",
+      "DOI": "10.1364/AO.495166"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.37",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Chen GX, Ruan ZL, Wang Z, Huang PC, Guo CJ et al. Four-channel CWDM device on a thin-film lithium niobate platform using an angled multimode interferometer structure. <i>Photonics Res</i> <b>10</b>, 8–13 (2022).",
+      "DOI": "10.1364/PRJ.438816"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.38",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Pan BC, Tan Y, Chen PX, Liu L, Shi YC et al. Compact racetrack resonator on LiNbO<sub>3</sub>. <i>J Lightwave Technol</i> <b>39</b>, 1770–1776 (2021).",
+      "DOI": "10.1109/JLT.2020.3040387"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.39",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Liu HX, Pan BC, Huang YS, He JH, Zhang M et al. Ultra-compact lithium niobate photonic chip for high-capacity and energy-efficient wavelength-division-multiplexing transmitters. <i>Light Adv Manuf</i> <b>4</b>, 133–142 (2023).",
+      "DOI": "10.37188/lam.2023.013"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.40",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Tan HY, Wang J, Ke W, Zhang X, Zhao ZK et al. C-Band optical 90-degree hybrid using thin film lithium niobate. <i>Opt Lett</i> <b>48</b>, 1946–1949 (2023).",
+      "DOI": "10.1364/OL.480380"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.41",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Liu XY, Gao SQ, Zhang C, Pan Y, Ma R et al. Ultra-broadband and low-loss edge coupler for highly efficient second harmonic generation in thin-film lithium niobate. <i>Adv Photonics Nexus</i> <b>1</b>, 016001 (2022).",
+      "DOI": "10.1117/1.APN.1.1.016001"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.42",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Xu MY, Zhu YT, Pittalà F, Tang J, He MB et al. Dual-polarization thin-film lithium niobate in-phase quadrature modulators for terabit-per-second transmission. <i>Optica</i> <b>9</b>, 61–62 (2022).",
+      "DOI": "10.1364/OPTICA.449691"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.43",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Halir R, Cheben P, Luque-González JM, Sarmiento-Merenguel JD, Schmid JH et al. Ultra-broadband nanophotonic beamsplitter using an anisotropic sub-wavelength metamaterial. <i>Laser Photonics Rev</i> <b>10</b>, 1039–1046 (2016).",
+      "DOI": "10.1002/lpor.201600213"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.44",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Zhuang RJ, He JZ, Qi YF, Li Y. High-<i>Q</i> thin-film lithium niobate microrings fabricated with wet etching. <i>Adv Mater</i> <b>35</b>, 2208113 (2023).",
+      "DOI": "10.1002/adma.202208113"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.45",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Sun DH, Zhang YW, Wang DZ, Song W, Liu XY et al. Microstructure and domain engineering of lithium niobate crystal films for integrated photonic applications. <i>Light Sci Appl</i> <b>9</b>, 197 (2020).",
+      "DOI": "10.1038/s41377-020-00434-0"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.46",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Rao A, Patil A, Rabiei P, Honardoost A, Desalvo R et al. High-performance and linear thin-film lithium niobate Mach–Zehnder modulators on silicon up to 50 GHz. <i>Opt Lett</i> <b>41</b>, 5700–5703 (2016).",
+      "DOI": "10.1364/OL.41.005700"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.47",
+      "doi-asserted-by": "publisher",
+      "unstructured": "He MB, Xu MY, Ren YX, Jian J, Ruan ZL et al. High-performance hybrid silicon and lithium niobate Mach–Zehnder modulators for 100 Gbit s<sup>−1</sup> and beyond. <i>Nat Photonics</i> <b>13</b>, 359–364 (2019).",
+      "DOI": "10.1038/s41566-019-0378-6"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.48",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Chen L, Xu Q, Wood MG, Reano RM. Hybrid silicon and lithium niobate electro-optical ring modulator. <i>Optica</i> <b>1</b>, 112–118 (2014).",
+      "DOI": "10.1364/OPTICA.1.000112"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.49",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Weigel PO, Zhao J, Fang K, Al-Rubaye H, Trotter D et al. Bonded thin film lithium niobate modulator on a silicon photonics platform exceeding 100 GHz 3-dB electrical modulation bandwidth. <i>Opt Express</i> <b>26</b>, 23728–23739 (2018).",
+      "DOI": "10.1364/OE.26.023728"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.50",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Jensen JS, Sigmund O. Topology optimization for nano-photonics. <i>Laser Photonics Rev</i> <b>5</b>, 308–321 (2011).",
+      "DOI": "10.1002/lpor.201000014"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.51",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Lin Z, Liu V, Pestourie R, Johnson SG. Topology optimization of freeform large-area metasurfaces. <i>Opt Express</i> <b>27</b>, 15765–15775 (2019).",
+      "DOI": "10.1364/OE.27.015765"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.52",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Wang Q, Chumak AV, Pirro P. Inverse-design magnonic devices. <i>Nat Commun</i> <b>12</b>, 2636 (2021).",
+      "DOI": "10.1038/s41467-021-22897-4"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.53",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Boes A, Corcoran B, Chang L, Bowers J, Mitchell A. Status and potential of lithium niobate on insulator (LNOI) for photonic integrated circuits. <i>Laser Photonics Rev</i> <b>12</b>, 1700256 (2018).",
+      "DOI": "10.1002/lpor.201700256"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.54",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Lee D, So S, Hu GW, Kim M, Badloe T et al. Hyperbolic metamaterials: fusing artificial structures to natural 2D materials. <i>eLight</i> <b>2</b>, 1 (2022).",
+      "DOI": "10.1186/s43593-021-00008-6"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.55",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Dai ZG, Hu GW, Si GY, Ou QD, Zhang Q et al. Edge-oriented and steerable hyperbolic polaritons in anisotropic van der Waals nanocavities. <i>Nat Commun</i> <b>11</b>, 6086 (2020).",
+      "DOI": "10.1038/s41467-020-19913-4"
+    },
+    {
+      "key": "10.29026/oes.2023.230038.oes.56",
+      "doi-asserted-by": "publisher",
+      "unstructured": "Lalau-Keraly CM, Bhargava S, Miller OD, Yablonovitch E. Adjoint shape optimization applied to electromagnetic design. <i>Opt Express</i> <b>21</b>, 21693–21701 (2013).",
+      "DOI": "10.1364/OE.21.021693"
+    }
+  ],
+  "container-title": [
+    "Opto-Electronic Science"
+  ],
+  "original-title": [],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        3,
+        26
+      ]
+    ],
+    "date-time": "2026-03-26T07:53:48Z",
+    "timestamp": 1774511628000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://www.oejournal.org/oes/article/doi/10.29026/oes.2023.230038"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "references-count": 56,
+  "journal-issue": {
+    "issue": "11",
+    "published-print": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "oes-2023-0038"
+  ],
+  "URL": "https://doi.org/10.29026/oes.2023.230038",
+  "relation": {},
+  "ISSN": [
+    "2097-0382",
+    "2097-4000"
+  ],
+  "issn-type": [
+    {
+      "value": "2097-0382",
+      "type": "print"
+    },
+    {
+      "value": "2097-4000",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  }
+}

@@ -1,0 +1,738 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        3
+      ]
+    ],
+    "date-time": "2026-09-03T20:52:41Z",
+    "timestamp": 1788468761826,
+    "version": "build-2803163510"
+  },
+  "reference-count": 60,
+  "publisher": "American Chemical Society (ACS)",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            4,
+            6
+          ]
+        ],
+        "date-time": "2023-04-06T00:00:00Z",
+        "timestamp": 1680739200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-029"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            4,
+            6
+          ]
+        ],
+        "date-time": "2023-04-06T00:00:00Z",
+        "timestamp": 1680739200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-037"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            4,
+            6
+          ]
+        ],
+        "date-time": "2023-04-06T00:00:00Z",
+        "timestamp": 1680739200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-045"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100002920",
+      "name": "Research Grants Council, University Grants Committee",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "CityU 11204820"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "CityU 11204820"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100002920",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100002920",
+      "name": "Research Grants Council, University Grants Committee",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "CityU 11212721"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "CityU 11212721"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100002920",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100002920",
+      "name": "Research Grants Council, University Grants Committee",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "N_CityU113/20"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "N_CityU113/20"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100002920",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001692",
+      "name": "Croucher Foundation",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "9509005"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "9509005"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001692",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "61922092"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "61922092"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000893",
+      "name": "Simons Foundation",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/100000893",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "ACS Photonics"
+  ],
+  "DOI": "10.1021/acsphotonics.3c00040",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2023,
+        4,
+        6
+      ]
+    ],
+    "date-time": "2023-04-06T19:47:11Z",
+    "timestamp": 1680810431000
+  },
+  "source": "Crossref",
+  "is-referenced-by-count": 35,
+  "title": [
+    "Inverse-Designed Lithium Niobate Nanophotonics"
+  ],
+  "prefix": "10.1021",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-9930-8168",
+      "authenticated-orcid": true,
+      "given": "Chengfei",
+      "family": "Shang",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Department of Electrical Engineering and State Key Laboratory of Terahertz and Millimeter Waves, City University of Hong Kong, Kowloon, Hong Kong, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Jingwei",
+      "family": "Yang",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Electrical Engineering and State Key Laboratory of Terahertz and Millimeter Waves, City University of Hong Kong, Kowloon, Hong Kong, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Alec M.",
+      "family": "Hammond",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "School of Electrical and Computer Engineering, Georgia Institute of Technology, Atlanta, Georgia 30308, United States"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Zhaoxi",
+      "family": "Chen",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Electrical Engineering and State Key Laboratory of Terahertz and Millimeter Waves, City University of Hong Kong, Kowloon, Hong Kong, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Mo",
+      "family": "Chen",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Mathematics, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, United States"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Zin",
+      "family": "Lin",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Electrical and Computer Engineering, Virginia Polytechnic Institute and State University, Arlington, Virginia 22203, United States"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Steven G.",
+      "family": "Johnson",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Mathematics, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, United States"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Cheng",
+      "family": "Wang",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Electrical Engineering and State Key Laboratory of Terahertz and Millimeter Waves, City University of Hong Kong, Kowloon, Hong Kong, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "316",
+  "published-online": {
+    "date-parts": [
+      [
+        2023,
+        4,
+        6
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "ref1/cit1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/AOP.411024"
+    },
+    {
+      "key": "ref2/cit2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41586-018-0551-y"
+    },
+    {
+      "key": "ref3/cit3",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-020-17806-0"
+    },
+    {
+      "key": "ref4/cit4",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/PRJ.464650"
+    },
+    {
+      "key": "ref5/cit5",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OPTICA.4.001536"
+    },
+    {
+      "key": "ref6/cit6",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OPTICA.4.001251"
+    },
+    {
+      "key": "ref7/cit7",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-019-08969-6"
+    },
+    {
+      "key": "ref8/cit8",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41586-019-1008-7"
+    },
+    {
+      "key": "ref9/cit9",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OPTICA.6.001138"
+    },
+    {
+      "key": "ref10/cit10",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OPTICA.442332"
+    },
+    {
+      "key": "ref11/cit11",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OPTICA.5.001438"
+    },
+    {
+      "key": "ref12/cit12",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OPTICA.6.001455"
+    },
+    {
+      "key": "ref13/cit13",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OPTICA.6.001244"
+    },
+    {
+      "key": "ref14/cit14",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.124.163603"
+    },
+    {
+      "key": "ref15/cit15",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41566-019-0529-9"
+    },
+    {
+      "key": "ref16/cit16",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41566-022-01026-7"
+    },
+    {
+      "key": "ref17/cit17",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41566-022-01044-5"
+    },
+    {
+      "key": "ref18/cit18",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41586-021-03999-x"
+    },
+    {
+      "key": "ref19/cit19",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41566-018-0246-9"
+    },
+    {
+      "key": "ref20/cit20",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/lpor.201000014"
+    },
+    {
+      "key": "ref21/cit21",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.15.001261"
+    },
+    {
+      "key": "ref22/cit22",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.1688450"
+    },
+    {
+      "key": "ref23/cit23",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OPEX.12.001996"
+    },
+    {
+      "key": "ref24/cit24",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.21.013351"
+    },
+    {
+      "key": "ref25/cit25",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/nphoton.2015.80"
+    },
+    {
+      "key": "ref26/cit26",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/nphoton.2015.69"
+    },
+    {
+      "key": "ref27/cit27",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/srep07210"
+    },
+    {
+      "key": "ref28/cit28",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acsphotonics.9b01703"
+    },
+    {
+      "key": "ref29/cit29",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/PRJ.6.000B82"
+    },
+    {
+      "key": "ref30/cit30",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OPTICA.3.000233"
+    },
+    {
+      "key": "ref31/cit31",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.28.004444"
+    },
+    {
+      "key": "ref32/cit32",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acsphotonics.2c00020"
+    },
+    {
+      "key": "ref33/cit33",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/CLEO_SI.2022.STh4F.4"
+    },
+    {
+      "key": "ref34/cit34",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-022-35446-4"
+    },
+    {
+      "key": "ref35/cit35",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1126/science.aay5734"
+    },
+    {
+      "key": "ref36/cit36",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41566-020-0606-0"
+    },
+    {
+      "key": "ref37/cit37",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acsphotonics.1c01119"
+    },
+    {
+      "key": "ref38/cit38",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.431188"
+    },
+    {
+      "key": "ref39/cit39",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/5.0055148"
+    },
+    {
+      "key": "ref40/cit40",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acsphotonics.9b01540"
+    },
+    {
+      "key": "ref41/cit41",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41467-019-11343-1"
+    },
+    {
+      "key": "ref42/cit42",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.cpc.2009.11.008"
+    },
+    {
+      "key": "ref43/cit43",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.442074"
+    },
+    {
+      "key": "ref44/cit44",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/PRJ.432906"
+    },
+    {
+      "key": "ref45/cit45",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s00158-015-1265-5"
+    },
+    {
+      "key": "ref46/cit46",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.cma.2011.08.006"
+    },
+    {
+      "key": "ref47/cit47",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.cma.2015.05.003"
+    },
+    {
+      "key": "ref48/cit48",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/ncomms4069"
+    },
+    {
+      "key": "ref49/cit49",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OL.430515"
+    },
+    {
+      "key": "ref50/cit50",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OL.417423"
+    },
+    {
+      "key": "ref51/cit51",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/50.788575"
+    },
+    {
+      "key": "ref52/cit52",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.381304"
+    },
+    {
+      "key": "ref53/cit53",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.453050"
+    },
+    {
+      "key": "ref54/cit54",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.451104"
+    },
+    {
+      "key": "ref55/cit55",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.22.002545"
+    },
+    {
+      "key": "ref56/cit56",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OL.416781"
+    },
+    {
+      "key": "ref57/cit57",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/LPT.2008.922921"
+    },
+    {
+      "key": "ref58/cit58",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s42005-023-01137-9"
+    },
+    {
+      "key": "ref59/cit59",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1126/science.aan5959"
+    },
+    {
+      "key": "ref60/cit60",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1126/sciadv.aax0939"
+    }
+  ],
+  "container-title": [
+    "ACS Photonics"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://pubs.acs.org/doi/pdf/10.1021/acsphotonics.3c00040",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "unspecified"
+    },
+    {
+      "URL": "https://pubs.acs.org/doi/pdf/10.1021/acsphotonics.3c00040",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2023,
+        4,
+        19
+      ]
+    ],
+    "date-time": "2023-04-19T10:50:31Z",
+    "timestamp": 1681901431000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://pubs.acs.org/doi/10.1021/acsphotonics.3c00040"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2023,
+        4,
+        6
+      ]
+    ]
+  },
+  "references-count": 60,
+  "alternative-id": [
+    "10.1021/acsphotonics.3c00040"
+  ],
+  "URL": "https://doi.org/10.1021/acsphotonics.3c00040",
+  "relation": {},
+  "ISSN": [
+    "2330-4022",
+    "2330-4022"
+  ],
+  "issn-type": [
+    {
+      "value": "2330-4022",
+      "type": "print"
+    },
+    {
+      "value": "2330-4022",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2023,
+        4,
+        6
+      ]
+    ]
+  },
+  "article-number": "acsphotonics.3c00040"
+}

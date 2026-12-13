@@ -1,0 +1,73 @@
+{
+  "structure": "/tmp/bei_diag/all_ones.npz",
+  "platform": "tfln_70_wdm_12x12_out1p0_off2p0",
+  "crystal_cut": "x-cut",
+  "optic_axis": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "polarization": "TE",
+  "dominant_field": "Ey",
+  "weights": {
+    "desired": 1.0,
+    "cross": 1.5,
+    "reflection": 0.2,
+    "higher_mode": 0.25
+  },
+  "short": {
+    "wavelength_um": 1.31,
+    "desired_port": "top",
+    "desired": 0.10626906779077111,
+    "cross": 0.10626368171657966,
+    "reflection": 0.0014404541091409947,
+    "higher_mode": 0.05248165793920208,
+    "margin_fom": -0.06653496009072711,
+    "extinction_ratio_db": 0.00022012064553759975,
+    "reflection_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "top_higher_mode_bands": [
+      2,
+      3,
+      4
+    ],
+    "bottom_higher_mode_bands": [
+      2,
+      3,
+      4
+    ]
+  },
+  "long": {
+    "wavelength_um": 1.55,
+    "desired_port": "bottom",
+    "desired": 0.13972163080567698,
+    "cross": 0.13972652240966404,
+    "reflection": 0.0009180831786138311,
+    "higher_mode": 0.03793891615776288,
+    "margin_fom": -0.07953649848398257,
+    "extinction_ratio_db": -0.00015204227295925892,
+    "reflection_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "top_higher_mode_bands": [
+      2,
+      3,
+      4
+    ],
+    "bottom_higher_mode_bands": [
+      2,
+      3,
+      4
+    ]
+  },
+  "total_fom": -0.14607145857470968,
+  "worst_margin": -0.07953649848398257,
+  "elapsed_seconds": 7014.866515159607
+}

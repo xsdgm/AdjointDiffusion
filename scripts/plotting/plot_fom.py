@@ -48,8 +48,8 @@ def create_argparser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--csv_file",
         type=Path,
-        default=Path("logs/sim-guided/pbs_tsr=100_class=0_eta=1/intermediate_steps.csv"),
-        help="Path to the intermediate_steps.csv file.",
+        default=Path("logs/sim-guided/pbs_tsr=100_class=0_eta=1/progress.csv"),
+        help="Path to the sampling progress.csv file.",
     )
     parser.add_argument(
         "--out_dir",

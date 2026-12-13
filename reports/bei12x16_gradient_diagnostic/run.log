@@ -1,0 +1,2058 @@
+Using MPI version 4.1, 1 processes
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000390178 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.456357 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.56824 after 16 iters
+MPB solved for frequency_1(1.3582,0,0) = 0.762107 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 7 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+on time step 2719 (time=67.975), 0.00147135 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.407433,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.383595,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.360526,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.338190,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.316554,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (-1.407433,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(-1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(-1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (-1.383595,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (-1.360526,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (-1.338190,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (-1.316554,0.000000,0.000000)
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000401296 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.394605 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.585469 after 16 iters
+MPB solved for frequency_1(1.10615,0,0) = 0.645005 after 8 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+on time step 2764 (time=69.1), 0.00144754 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.144881,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.125331,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.106425,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.088131,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.070422,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (-1.144881,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (-1.125331,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (-1.106425,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (-1.088131,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (-1.070422,0.000000,0.000000)
+Starting adjoint run...
+/home/moems305/miniconda3/envs/meep/lib/python3.11/site-packages/autograd/tracer.py:20: UserWarning: Output seems independent of input.
+  warnings.warn("Output seems independent of input.")
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34998,0,0) = 0.75767 after 11 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 8 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+on time step 1995 (time=49.875), 0.00200545 s/step
+on time step 4567 (time=114.175), 0.00155535 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+Starting adjoint run...
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09782,0,0) = 0.640344 after 10 iters
+MPB solved for frequency_1(-1.10702,0,0) = 0.645496 after 7 iters
+MPB solved for frequency_1(-1.10703,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+on time step 2134 (time=53.35), 0.00187487 s/step
+on time step 4316 (time=107.9), 0.00183369 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+CHECK baseline -1.3660565641770441
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000379756 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.387381 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.56824 after 16 iters
+MPB solved for frequency_1(1.3582,0,0) = 0.762107 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 7 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+on time step 2700 (time=67.5), 0.00148179 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.407433,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.383595,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.360526,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.338190,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.316554,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (-1.407433,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(-1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(-1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (-1.383595,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (-1.360526,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (-1.338190,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (-1.316554,0.000000,0.000000)
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000306265 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.384341 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.585469 after 16 iters
+MPB solved for frequency_1(1.10615,0,0) = 0.645005 after 8 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+on time step 2756 (time=68.9), 0.00145174 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.144881,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.125331,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.106425,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.088131,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.070422,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (-1.144881,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (-1.125331,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (-1.106425,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (-1.088131,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (-1.070422,0.000000,0.000000)
+Starting adjoint run...
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34998,0,0) = 0.75767 after 11 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 8 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+on time step 1877 (time=46.925), 0.00213154 s/step
+on time step 4141 (time=103.525), 0.00176739 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+Starting adjoint run...
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09782,0,0) = 0.640344 after 10 iters
+MPB solved for frequency_1(-1.10702,0,0) = 0.645496 after 7 iters
+MPB solved for frequency_1(-1.10703,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+on time step 2254 (time=56.35), 0.00177516 s/step
+on time step 4596 (time=114.9), 0.00170806 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+CHECK plus_1e-05 -1.3660538010629244
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000460788 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.493715 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.56824 after 16 iters
+MPB solved for frequency_1(1.3582,0,0) = 0.762107 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 7 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+on time step 2194 (time=54.85), 0.00182407 s/step
+on time step 4570 (time=114.25), 0.00168359 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.407433,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.383595,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.360526,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.338190,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.316554,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (-1.407433,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(-1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(-1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (-1.383595,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (-1.360526,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (-1.338190,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (-1.316554,0.000000,0.000000)
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000306207 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.408021 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.585469 after 16 iters
+MPB solved for frequency_1(1.10615,0,0) = 0.645005 after 8 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+on time step 2535 (time=63.375), 0.00157796 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.144881,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.125331,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.106425,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.088131,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.070422,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (-1.144881,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (-1.125331,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (-1.106425,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (-1.088131,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (-1.070422,0.000000,0.000000)
+Starting adjoint run...
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34998,0,0) = 0.75767 after 11 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 8 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+on time step 2268 (time=56.7), 0.0017643 s/step
+on time step 4730 (time=118.25), 0.00162518 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+Starting adjoint run...
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09782,0,0) = 0.640344 after 10 iters
+MPB solved for frequency_1(-1.10702,0,0) = 0.645496 after 7 iters
+MPB solved for frequency_1(-1.10703,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+on time step 1888 (time=47.2), 0.00211923 s/step
+on time step 4091 (time=102.275), 0.00181592 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+CHECK minus_1e-05 -1.3660593276617594
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000400486 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.38674 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.56824 after 16 iters
+MPB solved for frequency_1(1.3582,0,0) = 0.762107 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 7 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+on time step 2376 (time=59.4), 0.00168381 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.407433,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.383595,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.360526,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.338190,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.316554,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (-1.407433,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(-1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(-1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (-1.383595,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (-1.360526,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (-1.338190,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (-1.316554,0.000000,0.000000)
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000333991 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.391581 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.585469 after 16 iters
+MPB solved for frequency_1(1.10615,0,0) = 0.645005 after 8 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+on time step 2640 (time=66), 0.0015153 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.144881,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.125331,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.106425,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.088131,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.070422,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (-1.144881,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (-1.125331,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (-1.106425,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (-1.088131,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (-1.070422,0.000000,0.000000)
+Starting adjoint run...
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34998,0,0) = 0.75767 after 11 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 8 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+on time step 2096 (time=52.4), 0.00190908 s/step
+on time step 4089 (time=102.225), 0.00200716 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+Starting adjoint run...
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09782,0,0) = 0.640344 after 10 iters
+MPB solved for frequency_1(-1.10702,0,0) = 0.645496 after 7 iters
+MPB solved for frequency_1(-1.10703,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+on time step 2138 (time=53.45), 0.00187106 s/step
+on time step 4488 (time=112.2), 0.00170225 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+CHECK plus_5e-06 -1.3660551825782343
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000351899 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.39381 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.56824 after 16 iters
+MPB solved for frequency_1(1.3582,0,0) = 0.762107 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 7 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+on time step 2652 (time=66.3), 0.00150893 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.407433,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.383595,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.360526,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.338190,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.316554,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (-1.407433,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(-1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(-1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (-1.383595,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (-1.360526,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (-1.338190,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (-1.316554,0.000000,0.000000)
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000315824 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.399699 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.585469 after 16 iters
+MPB solved for frequency_1(1.10615,0,0) = 0.645005 after 8 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+on time step 2514 (time=62.85), 0.00159143 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.144881,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.125331,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.106425,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.088131,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.070422,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (-1.144881,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (-1.125331,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (-1.106425,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (-1.088131,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (-1.070422,0.000000,0.000000)
+Starting adjoint run...
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34998,0,0) = 0.75767 after 11 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 8 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+on time step 2010 (time=50.25), 0.00199018 s/step
+on time step 4224 (time=105.6), 0.00180771 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+Starting adjoint run...
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09782,0,0) = 0.640344 after 10 iters
+MPB solved for frequency_1(-1.10702,0,0) = 0.645496 after 7 iters
+MPB solved for frequency_1(-1.10703,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+on time step 1835 (time=45.875), 0.00218025 s/step
+on time step 3790 (time=94.75), 0.00204616 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+CHECK minus_5e-06 -1.3660579459008613
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000410854 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.388991 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.56824 after 16 iters
+MPB solved for frequency_1(1.3582,0,0) = 0.762107 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 7 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+on time step 2507 (time=62.675), 0.0015963 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.407433,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.383595,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.360526,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.338190,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.316554,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (-1.407433,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(-1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(-1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (-1.383595,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (-1.360526,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (-1.338190,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (-1.316554,0.000000,0.000000)
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000311264 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.384013 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.585469 after 16 iters
+MPB solved for frequency_1(1.10615,0,0) = 0.645005 after 8 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+on time step 2245 (time=56.125), 0.00178248 s/step
+on time step 4800 (time=120), 0.00156574 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.144881,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.125331,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.106425,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.088131,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.070422,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (-1.144881,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (-1.125331,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (-1.106425,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (-1.088131,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (-1.070422,0.000000,0.000000)
+Starting adjoint run...
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34998,0,0) = 0.75767 after 11 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 8 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+on time step 1736 (time=43.4), 0.00230502 s/step
+on time step 3626 (time=90.65), 0.00211654 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+Starting adjoint run...
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09782,0,0) = 0.640344 after 10 iters
+MPB solved for frequency_1(-1.10702,0,0) = 0.645496 after 7 iters
+MPB solved for frequency_1(-1.10703,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+on time step 1773 (time=44.325), 0.0022561 s/step
+on time step 3645 (time=91.125), 0.00213737 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+CHECK gradient_ascent_step_0.01 -1.363564147119674
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000367128 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.59841,3.37749,3.59841)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.403145 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.56824 after 16 iters
+MPB solved for frequency_1(1.3582,0,0) = 0.762107 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 7 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+on time step 2669 (time=66.725), 0.00149918 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.407433,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.383595,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.360526,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.338190,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.316554,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.40959,0,0) = 0.7851 after 9 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788643 after 6 iters
+MPB solved for frequency_1(1.41608,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (1.416080,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.38652,0,0) = 0.772488 after 9 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 6 iters
+MPB solved for frequency_1(1.39257,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (1.392569,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.36418,0,0) = 0.760274 after 9 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.36982,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.369823,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.34255,0,0) = 0.748439 after 8 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 5 iters
+MPB solved for frequency_1(1.34781,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (1.347807,-0.000000,0.000000)
+MPB solved for frequency_1(0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(1.32159,0,0) = 0.736966 after 8 iters
+MPB solved for frequency_1(1.32648,0,0) = 0.739645 after 5 iters
+MPB solved for frequency_1(1.32649,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (1.326485,-0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.39484,0,0) = 0.781854 after 11 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788643 after 8 iters
+MPB solved for frequency_1(-1.40743,0,0) = 0.788644 after 1 iters
+Dominant planewave for band 1: (-1.407433,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.37168,0,0) = 0.769373 after 11 iters
+MPB solved for frequency_1(-1.38359,0,0) = 0.775795 after 8 iters
+MPB solved for frequency_1(-1.3836,0,0) = 0.775795 after 1 iters
+Dominant planewave for band 1: (-1.383595,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34927,0,0) = 0.757288 after 11 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763358 after 8 iters
+MPB solved for frequency_1(-1.36053,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (-1.360526,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.32756,0,0) = 0.745583 after 11 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751314 after 7 iters
+MPB solved for frequency_1(-1.33819,0,0) = 0.751315 after 1 iters
+Dominant planewave for band 1: (-1.338190,0.000000,0.000000)
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.30653,0,0) = 0.734238 after 11 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 7 iters
+MPB solved for frequency_1(-1.31655,0,0) = 0.739645 after 1 iters
+Dominant planewave for band 1: (-1.316554,0.000000,0.000000)
+Starting forward run...
+-----------
+Initializing structure...
+time for choose_chunkdivision = 0.000386295 s
+Working in 2D dimensions.
+Computational cell is 36 x 20 x 0 with resolution 20
+     block, center = (-9,0,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (9,-1,0)
+          size (18,1,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (3.36866,3.17621,3.36866)
+     block, center = (0,0,0)
+          size (16,12,0)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 0.487759 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.585469 after 16 iters
+MPB solved for frequency_1(1.10615,0,0) = 0.645005 after 8 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+on time step 2843 (time=71.075), 0.00140737 s/step
+run 0 finished at t = 120.025 (4801 timesteps)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.144881,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.125331,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.106425,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.088131,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.070422,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.15384,0,0) = 0.664535 after 8 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 5 iters
+MPB solved for frequency_1(1.1576,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (1.157600,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.13486,0,0) = 0.653764 after 8 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 5 iters
+MPB solved for frequency_1(1.13834,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (1.138340,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.11649,0,0) = 0.643334 after 7 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 5 iters
+MPB solved for frequency_1(1.11971,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.119712,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.09871,0,0) = 0.63323 after 7 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 5 iters
+MPB solved for frequency_1(1.10168,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (1.101684,-0.000000,0.000000)
+MPB solved for frequency_1(0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(1.08148,0,0) = 0.623437 after 6 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 5 iters
+MPB solved for frequency_1(1.08423,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (1.084229,-0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.13435,0,0) = 0.66078 after 10 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666666 after 7 iters
+MPB solved for frequency_1(-1.14488,0,0) = 0.666667 after 1 iters
+Dominant planewave for band 1: (-1.144881,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.11549,0,0) = 0.650233 after 10 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655737 after 7 iters
+MPB solved for frequency_1(-1.12533,0,0) = 0.655738 after 1 iters
+Dominant planewave for band 1: (-1.125331,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09724,0,0) = 0.64002 after 10 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.64516 after 7 iters
+MPB solved for frequency_1(-1.10642,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (-1.106425,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.07957,0,0) = 0.630124 after 10 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.63492 after 7 iters
+MPB solved for frequency_1(-1.08813,0,0) = 0.634921 after 1 iters
+Dominant planewave for band 1: (-1.088131,0.000000,0.000000)
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.06245,0,0) = 0.62053 after 10 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.624999 after 7 iters
+MPB solved for frequency_1(-1.07042,0,0) = 0.625 after 1 iters
+Dominant planewave for band 1: (-1.070422,0.000000,0.000000)
+Starting adjoint run...
+MPB solved for frequency_1(-0.764144,0,0) = 0.438688 after 14 iters
+MPB solved for frequency_1(-1.34998,0,0) = 0.75767 after 11 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 8 iters
+MPB solved for frequency_1(-1.36125,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+MPB solved for frequency_1(-0.764144,0,0) = 0.429266 after 10 iters
+MPB solved for frequency_1(-1.36489,0,0) = 0.760659 after 9 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 6 iters
+MPB solved for frequency_1(-1.37054,0,0) = 0.763751 after 1 iters
+on time step 1831 (time=45.775), 0.00218551 s/step
+on time step 3589 (time=89.725), 0.00227561 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+Starting adjoint run...
+MPB solved for frequency_1(-0.645833,0,0) = 0.383579 after 13 iters
+MPB solved for frequency_1(-1.09782,0,0) = 0.640344 after 10 iters
+MPB solved for frequency_1(-1.10702,0,0) = 0.645496 after 7 iters
+MPB solved for frequency_1(-1.10703,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+MPB solved for frequency_1(-0.645833,0,0) = 0.374156 after 10 iters
+MPB solved for frequency_1(-1.11708,0,0) = 0.643665 after 7 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 5 iters
+MPB solved for frequency_1(-1.1203,0,0) = 0.645497 after 1 iters
+on time step 2078 (time=51.95), 0.00192502 s/step
+on time step 3912 (time=97.8), 0.00218186 s/step
+run 1 finished at t = 120.025 (4801 timesteps)
+Calculating gradient...
+CHECK gradient_ascent_step_0.1 -1.3642828339751665
+
+Elapsed run time = 289.8799 s

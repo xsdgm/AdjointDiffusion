@@ -19,7 +19,7 @@ from guided_diffusion.train_util import TrainLoop
 
 def main():
     args = create_argparser().parse_args()
-    logger.configure(dir=args.log_dir)
+    logger.configure(dir=args.log_dir, format_strs=["stdout", "log", "csv"])
     
     if not args.gpu_id == '':
         logger.log("using device %s" % args.gpu_id)
@@ -39,6 +39,8 @@ def main():
         data_dir=args.data_dir,
         batch_size=args.batch_size,
         image_size=args.image_size,
+        image_height=args.image_height or args.image_size,
+        image_width=args.image_width or args.image_size,
         class_cond=args.class_cond,
         gray_imgs=args.gray_imgs, ##### modified by sum: for admitting grayscale images #####
     )
@@ -61,6 +63,7 @@ def main():
         weight_decay=args.weight_decay,
         lr_anneal_steps=args.lr_anneal_steps,
         print_fom=args.print_fom,
+        reset_optimizer=args.reset_optimizer,
     ).run_loop()
 
 
@@ -82,7 +85,10 @@ def create_argparser():
         use_fp16=False,
         fp16_scale_growth=1e-3,
         print_fom=False,
+        reset_optimizer=False,
         gray_imgs=True, ##### modified by sum: for admitting grayscale images #####
+        image_height=0,
+        image_width=0,
     )
     defaults.update(model_and_diffusion_defaults())
     parser = argparse.ArgumentParser()

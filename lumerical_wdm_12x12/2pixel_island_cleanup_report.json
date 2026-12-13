@@ -1,0 +1,37 @@
+{
+  "source": "/home/kylin/AdjointDiffusion/lumerical_wdm_12x12/best_structure_bin.npz",
+  "output": "/home/kylin/AdjointDiffusion/lumerical_wdm_12x12/best_structure_bin_2pixel_cleaned.npz",
+  "pitch_nm": 93.75,
+  "enforced_midplane_pixels": 2,
+  "enforced_midplane_linewidth_nm": 187.5,
+  "nominal_top_linewidth_nm_after_63deg_sidewall": 111.07118257583568,
+  "changed_pixels": 766,
+  "changed_fraction": 0.0467529296875,
+  "original_ln_pixels": 7595,
+  "cleaned_ln_pixels": 7519,
+  "opening_difference_pixels_after_cleanup": 0,
+  "ln_components": {
+    "original": {
+      "count": 56,
+      "minimum_area_pixels": 1,
+      "components_below_4_pixels": 4
+    },
+    "cleaned": {
+      "count": 60,
+      "minimum_area_pixels": 4,
+      "components_below_4_pixels": 0
+    }
+  },
+  "air_components": {
+    "original": {
+      "count": 39,
+      "minimum_area_pixels": 1,
+      "components_below_4_pixels": 8
+    },
+    "cleaned": {
+      "count": 27,
+      "minimum_area_pixels": 4,
+      "components_below_4_pixels": 0
+    }
+  }
+}

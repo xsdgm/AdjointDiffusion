@@ -1,0 +1,24 @@
+{
+  "ranks": 32,
+  "structure_sha256": "27bce6bd2928f9e63604088c377542818e7c413481579665cf658ca47e664bc6",
+  "initialization_and_warmup_seconds": 254.46913729800144,
+  "windows": [
+    {
+      "seconds": 14.002767182013486,
+      "steps": 100,
+      "seconds_per_step": 0.14002767182013487
+    },
+    {
+      "seconds": 14.111869362997822,
+      "steps": 100,
+      "seconds_per_step": 0.14111869362997823
+    },
+    {
+      "seconds": 13.451153460991918,
+      "steps": 100,
+      "seconds_per_step": 0.1345115346099192
+    }
+  ],
+  "median_seconds_per_step": 0.14002767182013487,
+  "note": "1310nm forward stepping with adjoint DFT monitors; concurrent production job remains active"
+}

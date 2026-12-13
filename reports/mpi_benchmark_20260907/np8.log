@@ -1,0 +1,168 @@
+Using MPI version 4.1, 8 processes
+-----------
+Initializing structure...
+Splitting into 8 chunks by voxels
+time for choose_chunkdivision = 0.00175841 s
+Working in 3D dimensions.
+Computational cell is 32 x 20 x 4 with resolution 20
+     block, center = (0,0,-1.35)
+          size (32,20,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,1.35)
+          size (32,20,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,-0.075)
+          size (32,20,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (-8,0,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-16.0764,-0.576429,0)
+          (0.0764288,-0.576429,0)
+          (0.0764288,0.576429,0)
+          (-16.0764,0.576429,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (8,1,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0764288,0.423571,0)
+          (16.0764,0.423571,0)
+          (16.0764,1.57643,0)
+          (-0.0764288,1.57643,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (8,-1,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0764288,-1.57643,0)
+          (16.0764,-1.57643,0)
+          (16.0764,-0.423571,0)
+          (-0.0764288,-0.423571,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     block, center = (0,0,0.075)
+          size (12.1875,12.1875,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 129.502 s
+time for set_conductivity = 0.270169 s
+time for set_conductivity = 0.275042 s
+time for set_conductivity = 0.275021 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.593937 after 19 iters
+MPB solved for frequency_1(1.34115,0,0) = 0.757529 after 15 iters
+MPB solved for frequency_1(1.3536,0,0) = 0.763356 after 11 iters
+MPB solved for frequency_1(1.35361,0,0) = 0.763359 after 2 iters
+Dominant planewave for band 1: (1.353612,-0.000000,0.000000)
+MPB solved for frequency_1(1,0,0) = 0.593937 after 19 iters
+MPB solved for frequency_1(1.34115,0,0) = 0.757529 after 15 iters
+MPB solved for frequency_1(1.3536,0,0) = 0.763356 after 11 iters
+MPB solved for frequency_1(1.35361,0,0) = 0.763359 after 2 iters
+MPB solved for frequency_1(1,0,0) = 0.593937 after 19 iters
+MPB solved for frequency_1(1.34115,0,0) = 0.757529 after 15 iters
+MPB solved for frequency_1(1.3536,0,0) = 0.763356 after 11 iters
+MPB solved for frequency_1(1.35361,0,0) = 0.763359 after 2 iters
+Dominant planewave for band 1: (1.353612,-0.000000,0.000000)
+MPB solved for frequency_1(1,0,0) = 0.586215 after 16 iters
+MPB solved for frequency_1(1.35174,0,0) = 0.757672 after 12 iters
+MPB solved for frequency_1(1.3637,0,0) = 0.763355 after 10 iters
+MPB solved for frequency_1(1.36371,0,0) = 0.763359 after 2 iters
+Dominant planewave for band 1: (1.363709,-0.000000,0.000000)
+MPB solved for frequency_1(1,0,0) = 0.586215 after 16 iters
+MPB solved for frequency_1(1.35174,0,0) = 0.757672 after 12 iters
+MPB solved for frequency_1(1.3637,0,0) = 0.763355 after 10 iters
+MPB solved for frequency_1(1.36371,0,0) = 0.763359 after 2 iters
+Dominant planewave for band 1: (1.363709,-0.000000,0.000000)
+-----------
+Initializing structure...
+Splitting into 8 chunks by voxels
+time for choose_chunkdivision = 0.00185617 s
+Working in 3D dimensions.
+Computational cell is 32 x 20 x 4 with resolution 20
+     block, center = (0,0,-1.35)
+          size (32,20,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,1.35)
+          size (32,20,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,-0.075)
+          size (32,20,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (-8,0,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-16.0764,-0.576429,0)
+          (0.0764288,-0.576429,0)
+          (0.0764288,0.576429,0)
+          (-16.0764,0.576429,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (8,1,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0764288,0.423571,0)
+          (16.0764,0.423571,0)
+          (16.0764,1.57643,0)
+          (-0.0764288,1.57643,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (8,-1,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0764288,-1.57643,0)
+          (16.0764,-1.57643,0)
+          (16.0764,-0.423571,0)
+          (-0.0764288,-0.423571,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     block, center = (0,0,0.075)
+          size (12.1875,12.1875,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+time for set_epsilon = 122.997 s
+time for set_conductivity = 0.187302 s
+time for set_conductivity = 0.189856 s
+time for set_conductivity = 0.189668 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.593937 after 19 iters
+MPB solved for frequency_1(1.34115,0,0) = 0.757529 after 15 iters
+MPB solved for frequency_1(1.3536,0,0) = 0.763356 after 11 iters
+MPB solved for frequency_1(1.35361,0,0) = 0.763359 after 2 iters
+Meep progress: 0.025/1.25 = 2.0% done in 27.3s, 1339.5s to go
+on time step 1 (time=0.025), 27.3371 s/step
+Meep progress: 0.47500000000000003/1.25 = 38.0% done in 31.5s, 51.5s to go
+on time step 19 (time=0.475), 0.234037 s/step
+Meep progress: 0.9/1.25 = 72.0% done in 35.6s, 13.8s to go
+on time step 36 (time=0.9), 0.235426 s/step
+run 0 finished at t = 1.25 (50 timesteps)
+on time step 54 (time=1.35), 0.234705 s/step
+Meep progress: 0.4500000000000002/3.75 = 12.0% done in 4.2s, 31.0s to go
+on time step 72 (time=1.8), 0.234724 s/step
+Meep progress: 0.875/3.75 = 23.3% done in 8.2s, 27.1s to go
+on time step 89 (time=2.225), 0.236808 s/step
+Meep progress: 1.3250000000000002/3.75 = 35.3% done in 12.5s, 22.8s to go
+on time step 107 (time=2.675), 0.234593 s/step
+Meep progress: 1.7750000000000004/3.75 = 47.3% done in 16.7s, 18.6s to go
+on time step 125 (time=3.125), 0.234473 s/step
+Meep progress: 2.2/3.75 = 58.7% done in 20.7s, 14.6s to go
+on time step 142 (time=3.55), 0.235771 s/step
+run 1 finished at t = 3.75 (150 timesteps)
+on time step 159 (time=3.975), 0.235849 s/step
+Meep progress: 0.4500000000000002/6.25 = 7.2% done in 4.2s, 54.6s to go
+on time step 176 (time=4.4), 0.236121 s/step
+Meep progress: 0.875/6.25 = 14.0% done in 8.3s, 50.8s to go
+on time step 193 (time=4.825), 0.236748 s/step
+Meep progress: 1.3000000000000007/6.25 = 20.8% done in 12.3s, 46.7s to go
+on time step 211 (time=5.275), 0.234135 s/step
+Meep progress: 1.75/6.25 = 28.0% done in 16.5s, 42.4s to go
+on time step 229 (time=5.725), 0.233805 s/step
+Meep progress: 2.2/6.25 = 35.2% done in 20.7s, 38.1s to go
+on time step 246 (time=6.15), 0.235777 s/step
+run 2 finished at t = 6.25 (250 timesteps)
+on time step 264 (time=6.6), 0.234718 s/step
+Meep progress: 0.4500000000000002/8.75 = 5.1% done in 4.2s, 77.8s to go
+on time step 282 (time=7.05), 0.233722 s/step
+Meep progress: 0.9000000000000004/8.75 = 10.3% done in 8.4s, 73.5s to go
+on time step 300 (time=7.5), 0.233972 s/step
+Meep progress: 1.3500000000000005/8.75 = 15.4% done in 12.6s, 69.3s to go
+on time step 317 (time=7.925), 0.235819 s/step
+Meep progress: 1.7750000000000004/8.75 = 20.3% done in 16.7s, 65.4s to go
+on time step 334 (time=8.35), 0.236207 s/step
+Meep progress: 2.200000000000001/8.75 = 25.1% done in 20.7s, 61.5s to go
+run 3 finished at t = 8.75 (350 timesteps)
+[benchmark] {"ranks": 8, "structure_sha256": "27bce6bd2928f9e63604088c377542818e7c413481579665cf658ca47e664bc6", "initialization_and_warmup_seconds": 294.52079429200967, "windows": [{"seconds": 23.525340619002236, "steps": 100, "seconds_per_step": 0.23525340619002236}, {"seconds": 23.53251914300199, "steps": 100, "seconds_per_step": 0.23532519143001993}, {"seconds": 23.88263513399579, "steps": 100, "seconds_per_step": 0.23882635133995792}], "median_seconds_per_step": 0.23532519143001993, "note": "1310nm forward stepping with adjoint DFT monitors; concurrent production job remains active"}
+
+Elapsed run time = 365.9323 s

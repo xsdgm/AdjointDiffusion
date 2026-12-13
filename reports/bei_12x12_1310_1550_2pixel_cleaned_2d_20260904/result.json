@@ -1,0 +1,73 @@
+{
+  "structure": "/home/kylin/AdjointDiffusion/lumerical_wdm_12x12/best_structure_bin_2pixel_cleaned.npz",
+  "platform": "tfln_xcut_bei_300_150_wdm_12x12_128_1310_1550",
+  "crystal_cut": "x-cut-bei",
+  "optic_axis": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "polarization": "TE",
+  "dominant_field": "Ey",
+  "weights": {
+    "desired": 1.0,
+    "cross": 1.0,
+    "reflection": 0.0,
+    "higher_mode": 0.0
+  },
+  "short": {
+    "wavelength_um": 1.31,
+    "desired_port": "bottom",
+    "desired": 0.6271833748660163,
+    "cross": 0.06823637017272638,
+    "reflection": 0.007567423674522659,
+    "higher_mode": 0.06196880803973375,
+    "margin_fom": 0.5589470046932898,
+    "extinction_ratio_db": 9.633786211991266,
+    "reflection_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "top_higher_mode_bands": [
+      2,
+      3,
+      4
+    ],
+    "bottom_higher_mode_bands": [
+      2,
+      3,
+      4
+    ]
+  },
+  "long": {
+    "wavelength_um": 1.55,
+    "desired_port": "top",
+    "desired": 0.581834565485424,
+    "cross": 0.08772856453351925,
+    "reflection": 0.0025543033686021097,
+    "higher_mode": 0.15448451593076334,
+    "margin_fom": 0.49410600095190477,
+    "extinction_ratio_db": 8.216584949032924,
+    "reflection_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "top_higher_mode_bands": [
+      2,
+      3,
+      4
+    ],
+    "bottom_higher_mode_bands": [
+      2,
+      3,
+      4
+    ]
+  },
+  "total_fom": 1.0530530056451946,
+  "worst_margin": 0.49410600095190477,
+  "elapsed_seconds": 7.439227819442749
+}

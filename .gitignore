@@ -24,3 +24,16 @@ lists.pkl
 
 # OS files
 .DS_Store
+
+# AI / CLI tooling & experiment tracking
+.claude/
+.agents/
+wandb/
+
+# Paper binary tooling, reference PDFs, build outputs, and page previews
+paper/.tools/
+paper/references/*.pdf
+paper/working/page_previews/
+paper/working/**/*.png
+paper/working/**/*.log
+paper/manuscript/.build/

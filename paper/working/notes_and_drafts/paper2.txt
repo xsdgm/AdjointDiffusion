@@ -1,0 +1,1455 @@
+                                                  Inverse-Designed Lithium Niobate Wavelength Demultiplexer via
+                                                              Birefringent Effective Index Approximation
+
+                                                                          Chihyeon Kim∗ and Munseong Bae
+                                                                        Department of Electronic Engineering,
+                                                                 Hanyang University, Seoul 04763, Republic of Korea
+
+                                                                                     Minho Choi∗
+                                                   Center for Quantum Technology, Korea Institute of Science and Technology (KIST),
+                                                                         Seoul 02792, Republic of Korea and
+arXiv:2608.12902v1 [physics.optics] 13 Aug 2026
+
+
+
+
+                                                            Department of Artificial Intelligence Semiconductor Engineering,
+                                                                 Hanyang University, Seoul 04763, Republic of Korea
+
+                                                                                  Hyounghan Kwon†
+                                                   Center for Quantum Technology, Korea Institute of Science and Technology (KIST),
+                                                                         Seoul 02792, Republic of Korea and
+                                                                   Division of Quantum Information, KIST School,
+                                                      Korea University of Science and Technology, Seoul 02792, Republic of Korea
+
+                                                                                    Haejun Chung‡
+                                                                        Department of Electronic Engineering,
+                                                               Hanyang University, Seoul 04763, Republic of Korea and
+                                                            Department of Artificial Intelligence Semiconductor Engineering,
+                                                                 Hanyang University, Seoul 04763, Republic of Korea
+
+
+
+
+                                                                                (Dated: August 14, 2026)
+
+                                                                                          1
+                                                 Abstract
+     Inverse design of thin-film lithium niobate (TFLN) photonic devices is computationally demand-
+ing because optical birefringence and fabrication-induced slanted sidewalls generally require three-
+dimensional electromagnetic models. We introduce a birefringent effective-index (BEI) method to
+reduce this problem to two dimensions while retaining polarization-dependent slab confinement and
+a representative cross section of the etched geometry. The method is integrated with adjoint topol-
+ogy optimization and fabrication constraints to design a 30 µm × 10 µm demultiplexer that routes
+1550 and 775 nm light to separate output ports. Quantitative comparisons with three-dimensional
+finite-difference time-domain simulations establish the accuracy and etch-depth dependence of the
+reduced model. The fabricated device provides mean signal-to-crosstalk ratios of 13.9 dB across
+1540–1560 nm and 13.3 dB across 770–780 nm. A two-stage cascaded configuration increases the
+output extinction ratio to 26.8 dB in the telecom band and 20.3 dB in the near-visible band.
+This fabrication-aware reduced-dimensional approach enables optimizations of the multifunctional
+photonic devices for nonlinear optical and quantum applications on the TFLN platform.
+
+Keywords: thin-film lithium niobate, inverse design, birefringence, wavelength demultiplexing,
+topology optimization
+
+
+
+
+I.     INTRODUCTION
+
+
+      Inverse design has become a powerful approach for developing compact nanophotonic
+devices through performance-driven and fabrication-aware optimization [1–4]. Among these
+methods, adjoint optimization is particularly efficient because the gradient of a figure of merit
+with respect to a large number of design variables can be obtained using one forward and
+one adjoint simulation for a given objective [5]. However, achieving the desired performance
+typically requires hundreds of optimization iterations, and complex photonic structures often
+require three-dimensional full-wave simulations [6–10]. Repeated three-dimensional simula-
+tions therefore impose a substantial computational cost, which limits efficient exploration of
+large design spaces.
+∗
+     These authors contributed equally to this work.
+†
+     Corresponding author: hyounghankwon@kist.re.kr
+‡
+     Corresponding author: haejun@hanyang.ac.kr
+
+
+                                                       2
+                                                           1550nm Output                   775nm Output
+
+
+
+                                                                                       Runtime Reduction
+
+
+
+                            Optimized
+                             Result                                                          ~711×
+                                                                                            Speedup
+
+
+
+               1550nm Input
+                775nm Input
+                                                                     Approximated
+                                                                           Region
+                                          Birefringent
+                                         Effective Index
+                                             Method
+
+
+
+FIG. 1. Schematic illustration of the operating principle of the inverse-designed LN DEMUX proposed in this
+work. When light at wavelengths of 1550 nm and 775 nm is launched into the input port, the 1550 nm light is routed
+to the upper output port, whereas the 775 nm light is directed to the lower output port. For the two-dimensional
+optimization, we introduce a birefringent effective-index method based on the center of the slanted sidewall cross
+section. As shown in the inset on the right, this approach achieves a 711-fold reduction in computational time
+compared with full three-dimensional simulation. (identical hardware; see Methods)
+
+
+
+
+   To reduce this computational cost, recent studies have employed two-dimensional effective-
+index methods (EIMs), which approximate vertical optical confinement using effective re-
+fractive indices derived from slab modes [11–13]. Such reduced-dimensional models can
+provide accurate and efficient optimization for structures with limited vertical variation,
+particularly in isotropic materials and shallow-etch geometries [12]. For materials with
+in-plane optical anisotropy, however, conventional scalar EIMs cannot fully represent the
+polarization- and direction-dependent optical response. Inverse design of these structures
+has therefore largely relied on full three-dimensional simulations [6–10].
+
+   Optically anisotropic materials, including lithium niobate (LN) [14], aluminum nitride [15,
+16], barium titanate [17], and emerging two-dimensional materials [18, 19], have attracted
+considerable interest for integrated photonics because they offer nonlinear, electro-optic,
+acousto-optic, and other active optical functionalities. Their anisotropic optical response,
+however, complicates reduced-dimensional modeling and often necessitates computationally
+demanding three-dimensional simulations.
+
+                                                      3
+   Among these materials, LN is particularly attractive for nonlinear and quantum pho-
+tonic devices based on second-harmonic generation (SHG) [20, 21] and spontaneous para-
+metric down-conversion (SPDC) [22], as well as electro-optic [23, 24] and acousto-optic
+devices [25, 26]. In many nonlinear LN systems, SHG and SPDC connect optical fields near
+1550 and 775 nm, corresponding to an octave-spanning wavelength range [27]. Efficient
+separation of the pump, harmonic, signal, or idler fields is therefore important for inte-
+grated nonlinear circuits and quantum light sources [21, 22, 28]. Such wavelength separation
+has often relied on external filtering, motivating recent efforts toward on-chip implementa-
+tions [29–31]. Integrated demultiplexers based on resonators [32–34], Bragg gratings [35–37],
+and interferometric structures [38–41] can require extended interaction lengths, cascaded sec-
+tions, or wavelength-sensitive resonances. Compact inverse-designed demultiplexers provide
+an alternative, although their optimization in anisotropic LN remains limited by the high
+computational cost of three-dimensional simulations.
+   Conventional two-dimensional EIMs approximate vertical optical confinement using
+scalar effective indices and are most accurate for isotropic structures with limited vertical
+variation [11]. Their agreement with full three-dimensional simulations generally decreases
+as the etch depth increases, which often restricts their use to shallowly etched geometries [12].
+This approximation becomes more challenging in X-cut LN because the optical axis lies in
+the film plane, causing the effective refractive index to depend on both propagation direction
+and polarization [2, 42]. A single scalar effective index therefore cannot adequately describe
+a freeform structure containing multiple local propagation directions.
+   Related 2.5D methods such as varFDTD in Ansys Lumerical MODE [43] represent vertical
+confinement through a scalar effective-index map derived from a selected reference slab
+mode [11]. Such a scalar representation does not capture the direction-dependent optical
+response of an in-plane anisotropic material. The modeling difficulty is further increased by
+the slanted sidewalls produced during LN dry etching [2, 6, 9, 13, 44, 45]. Previous studies
+have therefore addressed these limitations by using crystal orientations that are isotropic in
+the film plane [13], performing full three-dimensional optimization [7–9], or avoiding direct
+patterning of the LN layer [2].
+   In prior TFLN inverse-design studies, two-dimensional EIM has primarily been applied
+to z-cut LN, where the film plane is optically isotropic [13]. This orientation, however,
+is less suitable for applications that seek to exploit the largest nonlinear and electro-optic
+
+                                              4
+coefficients of LN. Accessing d33 = −27 pm/V and r33 = 30 pm/V requires strong electric-
+field components along the extraordinary axis. In X-cut LN, this axis lies in the film plane,
+making this crystal orientation widely used for nonlinear and electro-optic TFLN devices [14].
+
+
+
+
+   Inverse design of X-cut TFLN devices has therefore largely relied on full three-dimensional
+optimization [8, 9]. Even when varFDTD is used for preliminary optimization, three-
+dimensional simulations have remained necessary for subsequent design refinement or ver-
+ification [7]. Another approach avoids direct LN patterning by introducing an isotropic
+SiN layer on unetched LN [2], at the cost of additional material processing and reduced
+optical confinement in LN. These limitations motivate a reduced-dimensional model that
+retains the in-plane anisotropy of X-cut LN while approaching the computational cost of
+two-dimensional simulation.
+
+
+
+
+   To address these limitations, we introduce a birefringent effective-index (BEI) method
+and apply it to the inverse design of a compact 1550/775 nm wavelength demultiplexer
+with a 30 × 10 µm2 footprint on X-cut TFLN. The method derives effective indices for the
+ordinary and extraordinary polarization directions and incorporates them into an anisotropic
+permittivity tensor for two-dimensional simulation. This treatment retains the direction-
+dependent birefringent response that is absent from conventional scalar EIMs. Slanted
+sidewalls are approximated using the mid-plane cross section of the etched geometry, while
+fabrication-aware minimum linewidth and spacing constraints account for the corresponding
+width variation. Under identical computational resources, the resulting two-dimensional
+model reduces the forward-simulation time by approximately 711-fold compared with three-
+dimensional simulation, enabling efficient exploration of design parameters including etch
+depth. The method and optimized device are summarized in Fig. 1. The final designs are
+evaluated using full three-dimensional simulations and experimentally demonstrated after
+fabrication. To the best of our knowledge, this is the first inverse design of an X-cut TFLN
+device completed without a three-dimensional optimization stage. The BEI method can also
+be extended to other birefringent materials, including lithium tantalate and barium titanate,
+by incorporating their corresponding polarization-dependent effective indices.
+
+                                             5
+II.     SIMULATION RESULTS
+
+
+      A.   Birefringent Effective Index (BEI) Method
+
+
+      The BEI method extends the conventional effective-index approximation to account for
+the in-plane birefringence of X-cut TFLN and the slanted geometry produced by partial
+etching. This subsection first summarizes the dimensional reduction used in conventional
+EIMs and then describes how polarization-dependent effective indices and a representative
+etched cross section are incorporated into the two-dimensional model. This reduced model
+is subsequently used for inverse design and evaluated against three-dimensional simulations.
+
+      EIMs reduce computational cost by approximating a three-dimensional waveguide struc-
+ture with a two-dimensional model [11, 12, 46, 47]. The vertical cross section of each ma-
+terial region is treated as a slab waveguide, and the corresponding guided-mode effective
+index is assigned to that region in the two-dimensional plane. This approximation cap-
+tures the dominant effect of vertical optical confinement while substantially reducing the
+number of simulation cells. EIMs have therefore been widely used for efficient simulation
+and inverse design of integrated photonic devices [46, 47]. They have also been applied to
+partially etched structures by assigning different effective indices to etched and unetched
+slab regions. For example, such a reduced-dimensional treatment was used to design op-
+tical matrix-multiplication devices that were subsequently fabricated and experimentally
+characterized [12].
+
+      Most conventional EIMs were developed for isotropic materials such as silicon, where
+each region can be represented by a scalar effective index [12, 46]. This scalar treatment
+is inadequate for LN because its optical response depends on crystal orientation and field
+polarization. In addition, LN dry etching typically produces slanted sidewalls, causing the
+lateral waveguide geometry to vary through the film thickness [6, 13, 44]. To address these
+effects, we introduce the BEI method, which assigns polarization-dependent effective indices
+derived from LN slab modes and represents the slanted geometry using a selected cross
+section of the etched structure.
+
+      As shown in Fig. 2(a), the TE-like mode propagating along the x-direction is dominated
+by Ey and therefore primarily samples the extraordinary permittivity of X-cut LN. For prop-
+agation along the y-direction, the dominant Ex component primarily samples the ordinary
+
+                                             6
+                                                                       (b)
+
+
+  (a)                                      z, no
+
+
+                                   y, ne           x, no
+
+
+
+                        SiO2
+                     (Cladding)                         Effective
+                                                    Refractive Index
+                       LiNbO3                          Extraction
+                       (x-cut)
+    k∥x                                          k∥y
+                        SiO2                   TE mode
+  TE mode
+                     (Substrate)                Ex → no
+   Ey → ne
+
+
+
+
+FIG. 2. Schematic illustration of birefringent effective index extraction used to determine the effective index of a
+birefringent medium according to its crystallographic orientation using planar slab waveguides. (a) Slab waveguide
+composed of a SiO2 substrate, a LiNbO3 core, and a SiO2 cladding, where the LN layer has an X-cut crystal
+orientation. The dominant electric-field component of the fundamental TE mode for each propagation direction
+and the corresponding refractive-index component that primarily governs the mode are illustrated. (b) Calculated
+electric-field distributions for the slab waveguides. The dominant field components of the TE modes are plotted
+for wavelengths of 1550 nm (solid lines) and 775 nm (dashed lines). The upper panel shows the intensity of the
+Ey component for propagation along the x direction (blue), while the middle panel shows the intensity of the Ex
+component for propagation along the y direction (red). The lower panel presents the difference between the dominant
+electric-field components in gray, revealing that the field distributions vary because of the birefringence of LN.
+
+
+
+
+permittivity. Figure 2(b) shows the corresponding field distributions in a 300-nm-thick LN
+slab at 775 and 1550 nm. Because the extraordinary refractive index is lower than the
+ordinary refractive index at both wavelengths, the mode associated with the extraordinary
+response exhibits a lower effective index and weaker vertical confinement. Field distribu-
+tions for other residual LN thicknesses are provided in Fig. S1, and further details of the
+BEI formulation are given in the Methods section.
+
+   Table I summarizes the slab-mode effective indices neff i, j, k for the etched and unetched
+regions, where i, j, and k denote the etch condition, polarization direction, and wave-
+length, respectively. The polarization index j represents the ordinary (o) or extraordi-
+nary (e) direction. Using these values, the effective-index tensor for each region was de-
+
+                                                            7
+                TABLE I. Effective indices used for the birefringent effective-index model.
+
+Etch depth                  40 nm             60 nm              80 nm             100 nm                120 nm
+
+nsubs,e,1550               1.7373             1.7122             1.6874             1.6595               1.6322
+nsubs,e,775                1.9759             1.9528             1.9311             1.9005               1.8713
+nsubs,o,1550               1.7865             1.7586             1.7310             1.6995               1.6685
+nsubs,o,775                2.0537             2.0293             2.0067             1.9739               1.9428
+
+nstr,e,1550                                                       1.781†
+nstr,e,775                                                        2.0099
+nstr,o,1550                                                       1.8347
+nstr,o,775                                                        2.0890
+
+    nsubs and nstr denote the effective indices of the residual slab and patterned structure, respectively.
+
+              The subscripts e and o indicate the extraordinary and ordinary directions, respectively.
+
+† The structure effective indices correspond to the unetched region of the 300 nm-thick x-cut LN layer and
+
+                                     are therefore independent of etch depth.
+
+                     eff                    
+fined as neff                  eff      eff
+          i,k = diag ni,o,k , ni,e,k , ni,o,k , corresponding to the bulk refractive-index tensor
+
+diag(no , ne , no ) of X-cut LN. These tensors were assigned to the corresponding regions of
+the two-dimensional model to retain the polarization-dependent birefringent response.
+
+   A further challenge in applying EIM to LN is the slanted sidewall produced by dry
+etching. For the resulting trapezoidal geometry, the accuracy of the BEI approximation
+depends on the cross section used to represent the three-dimensional structure. In this
+work, the waveguide width at the mid-plane of the etched LN region was selected as the
+representative cross section. The top and bottom widths represent the extrema of the lateral
+variation and can therefore under- or overestimate the modal effective index. The mid-plane
+width provides an intermediate geometry that reduces this bias within a single-cross-section
+approximation. Although this representation does not reproduce the full slanted profile, it
+provides a simple and physically reasonable approximation for the BEI model.
+
+   To evaluate this approximation, we compared the modal effective indices obtained from
+the one-dimensional slab model, a two-dimensional rectangular-cross-section MPB model,
+and a two-dimensional slanted-cross-section MPB model for each propagation direction and
+wavelength band, as shown in Figs. S2–S5. Over waveguide widths of 0.5–2 µm, the effective
+
+                                                       8
+indices predicted by the slab-based BEI approximation agree with those of the slanted-
+cross-section reference model with a mean deviation below ∆neff ≈ 0.004 and a maximum
+deviation below 0.01. The deviation increases for narrower waveguides, where a larger
+fraction of the modal field interacts with the slanted sidewall region. The overall agreement
+supports the use of the mid-plane cross section as a representative geometry in the BEI
+model. Further details are provided in Supporting Information Section S2.
+
+
+
+   B.    BEI-based Optimization Results
+
+
+   Figure 3 illustrates the BEI representation and its application to the wavelength demul-
+tiplexer. The partially etched 300-nm-thick LN layer has slanted sidewalls with an angle of
+approximately 63◦ , as shown in Fig. 3(a). The ridge width at the mid-plane of the etched
+LN region was selected to represent the trapezoidal cross section in the reduced-dimensional
+model. Figure 3(b) shows the corresponding three-dimensional X-cut LN waveguide, while
+Fig. 3(c) shows its two-dimensional representation. The etched region was assigned the
+                                                                eff                      
+effective-index tensor of the residual slab, neff                             eff    eff
+                                               sub,k = diag nsub,o,k , nsub,e,k , nsub,o,k , whereas the
+                                               eff                          
+unetched ridge was assigned neff                           eff        eff
+                                  str,k = diag nstr,o,k , nstr,e,k , nstr,o,k . This assignment retains
+
+the polarization-dependent birefringent response of X-cut LN within the two-dimensional
+model.
+   The inverse-design geometry is shown in Fig. 3(d). Light from a 1 µm-wide input waveg-
+uide enters a 30 × 10 µm2 design region and is routed to two output waveguides separated
+by a 1 µm gap. The optimization directs the 1550-nm band to the upper output port,
+corresponding to S21 , and the 775-nm band to the lower output port, corresponding to S31 ,
+while suppressing coupling to the undesired port. The design-region dimensions were se-
+lected from a size-dependent optimization study, which showed only marginal performance
+improvement for larger regions, as summarized in Fig. S6.
+   Rather than applying an explicit wavelength correction for the spectral shift between the
+reduced-dimensional and three-dimensional models, the device was optimized over broad
+wavelength ranges of 1500–1600 nm and 750–800 nm to maintain routing performance un-
+der moderate spectral shifts. Five wavelengths were sampled in each band, with target
+transmission and crosstalk evaluated at both output ports, resulting in 20 competing ob-
+jectives. These objectives were combined using a minimax formulation that improves the
+
+                                                  9
+  (a)                        z             (b)                                               (c)
+        Shallow         y                                                                                         neff, subs
+        Etching Approximated
+                      Region
+                                                                                                                    neff, str
+           63°
+
+                                                                                             y
+                                                            z, no
+  300nm                                                                                                Birefringnet Effective
+                                                    y, ne           x, no                          x           Index Method
+
+  (d)                               Design Region                                    y       (e)
+                                                                                         x
+                                                                                                        Minimum Void Size
+    10µm                                                                    1550nm
+
+                                                                                     1µm                        ~161nm
+     1µm
+                                                                            775nm
+                                                                                                   ~161nm
+
+                                                                                             Minimum Feature Size
+                                         30µm
+
+  (f)                                                                                                                500nm
+
+           λ = 1550nm
+
+                                                                                                                    0.93
+
+
+                                                                                     2
+                                                      1
+                                                                                     3
+
+
+           λ = 775nm
+
+
+                                                                                                                    0.80
+
+
+
+
+FIG. 3. Schematic illustration of the BEI method and the resulting optimized device. (a) Cross-sectional geometry
+of the 300 nm-thick LN layer, partially etched to form slanted sidewalls. The approximated region to which the BEI
+method is applied, indicated by the red line. (b) Three-dimensional schematic of an X-cut LN waveguide fabricated
+in this work and oriented along the ordinary propagation direction. The plane to which the BEI method is applied
+is indicated in red. (c) Waveguide structure represented in two dimensions using the BEI method. The dark-
+orange region corresponds to the structure effective index, while the light-yellow region corresponds to the substrate
+effective index. (d) Overall device configuration and geometry of the 1550 nm–775 nm demultiplexer obtained through
+adjoint optimization. (e) Visualization confirming that the optimized geometry satisfies the minimum feature-size
+and minimum void-size constraints. (f) Evolution of the normalized figure of merit (FoM) according to optimization
+iteration for the 1550 nm band (top) and the 775 nm band (bottom). The final optimized structure shown in the
+figure corresponds to iteration 600, marked by a star.
+
+
+
+
+                                                            10
+worst-performing condition during optimization [48]. A conic density filter and smooth
+projection were applied throughout the optimization to suppress subresolution features and
+promote a binary material distribution [4]. In the final stage, minimum feature- and void-size
+constraints corresponding to 161 nm were introduced. Owing to discretization on the simu-
+lation grid, the implemented constraint value was 160 nm.. The resulting binary structure
+is shown in Fig. 3(e). Further details of the optimization formulation, filtering, geometric
+constraints, and optimizer settings are provided in the Methods section.
+   Figure 3(f) shows the evolution of the normalized figures of merit over 600 optimization
+iterations. The periodic decreases in FoM every 50 iterations result from doubling the projec-
+tion factor β, which sharpens the material distribution and temporarily reduces performance
+before subsequent optimization recovers it. These decreases become smaller as the design
+approaches a binary distribution and further increases in β produce progressively smaller ge-
+ometric changes. The larger drop at iteration 500 occurs when the minimum feature-size and
+minimum void-size constraints are activated, modifying subresolution features in the nearly
+converged design. At the final iteration, the normalized FoM reaches approximately 0.93
+for the 1550-nm band and 0.80 for the 775-nm band while maintaining low crosstalk. The
+optimized two-dimensional geometry was then converted into a three-dimensional structure
+with slanted sidewalls and evaluated using full three-dimensional simulations. This com-
+parison assesses the performance difference introduced by the BEI approximation and the
+reconstruction of the three-dimensional etched geometry.
+
+
+
+   C.   Three-Dimensional FDTD Verification
+
+
+   Full three-dimensional FDTD simulations were performed to assess the accuracy of the
+BEI approximation across different etch depths. A 300-nm-thick X-cut LN film was placed
+between the SiO2 substrate and upper cladding, and the computational domain was termi-
+nated by 1-µm-thick perfectly matched layers along the z-direction.
+   To reconstruct the slanted sidewalls, the BEI-based optimized two-dimensional pattern
+was defined as the lateral cross section at the mid-plane of the etched LN region. Above
+this plane, the pattern was progressively eroded to decrease the ridge width toward the
+top surface, whereas below it, the pattern was progressively dilated to increase the ridge
+width toward the bottom surface. The lateral offset at each height was determined from
+
+                                            11
+the prescribed sidewall angle and the distance from the mid-plane. The resulting cross
+sections were generated using harmonic morphological operations [49] and stacked along
+the z-direction. The LN layer below the etched region remained unpatterned, producing a
+partially etched three-dimensional structure with trapezoidal features and a sidewall angle
+of 63◦ .
+   Figure 4 presents the three-dimensional FDTD verification of the optimized demultiplexer
+for etch depths from 40 to 120 nm. The power-density distributions in Figs. 4(a) and 4(c)
+correspond to the 120-nm etch depth at the wavelengths marked by the dashed lines in
+Figs. 4(b) and 4(d), respectively. In the telecom band, incidence light is routed predomi-
+nantly to the upper output waveguide, whereas the near-visible input is directed to the lower
+output waveguide. The field distributions confirm wavelength-selective routing through the
+same inverse-designed structure with limited power coupled to the undesired ports.
+   Figures 4(b) and 4(d) show the target-port transmission and crosstalk spectra for each
+etch depth. As the etch depth increases, the wavelength-selective response becomes more
+pronounced. The target transmission remains relatively high, while the crosstalk minimum
+becomes deeper. At an etch depth of 120 nm, the crosstalk is suppressed by more than
+30 dB in the telecom band and by approximately 25 dB in the near-visible band near
+the selected operating wavelengths. These results indicate that the stronger lateral index
+contrast produced by deeper etching improves separation between the desired and undesired
+output channels.
+   The transmission and crosstalk spectra shift with etch depth, indicating that the vertical
+geometry affects the spectral response of the device. Although the three-dimensional struc-
+ture shows a spectral shift relative to the BEI prediction, the 120-nm-deep design maintains
+efficient routing and strong crosstalk suppression in both wavelength bands. These full-
+wave simulations therefore verify that the BEI-optimized structure remains effective after
+reconstruction into the three-dimensional TFLN geometry.
+   Figure 5 compares the BEI predictions with full three-dimensional FDTD results across
+different reference and reconstructed etch depths. In each panel, the leftmost column shows
+the two-dimensional BEI result for a design optimized at the specified reference etch depth,
+while the remaining columns show the corresponding three-dimensional responses for recon-
+structed etch depths from 40 to 120 nm. The black squares indicate the cases in which the
+reconstructed three-dimensional etch depth matches the reference value used during BEI
+
+                                            12
+ (a)                                                Telecom Band
+                                                                                                                      1
+
+
+
+
+                                                                                                                                      Normalized Power Density (a.u.)
+                                                                                                                      0
+ (b)
+       Etch Depth = 40nm      Etch Depth = 60nm       Etch Depth = 80nm     Etch Depth = 100nm      Etch Depth = 120nm
+                                                                                                      trs (S21)
+                                                                                                                                                         (a)
+
+
+                                                                                                        ct (S31)
+
+
+
+
+ (c)                                                Near-Visible Band
+                                                                                                                  1
+
+
+
+
+                                                                                                                      Normalized Power Density (a.u.)
+                                       Etch Depth
+
+
+
+
+                                                                                                                  0
+(d)
+       Etch Depth = 40nm       Etch Depth = 60nm      Etch Depth = 80nm     Etch Depth = 100nm     Etch Depth = 120nm
+
+                                                                                                    trs (S31)
+                                                                                                                                                            (c)
+
+
+                                                                                                       ct (S21)
+
+
+
+
+FIG. 4. Verification of the device performance using three-dimensional finite-difference time-domain simulations. (a)
+and (b) present the results for the telecom band, whereas (c) and (d) show the results for the near-visible band. The
+quantity visualized in (a) and (c) is the normalized electromagnetic energy density, U = ε0 εr |E|2 +µ0 |H|2 , normalized
+to the range from 0 to 1. The field maps are shown at 1650 and 825 nm, corresponding to the transmission maxima
+of the three-dimensional structure, which are red-shifted from the design bands by the residual approximation of the
+BEI model. The maps correspond to an etch depth of 120 nm, which exhibits the highest signal-to-crosstalk ratio
+among the evaluated etch depths, as determined from the S21 and S31 spectra presented in (b) and (d).
+
+
+
+
+                                                          13
+                                         (a)            Mean transmission                   (b)            Mean crosstalk                     (c)            Max. SNR (dB)
+          2D reference etch depth (nm)
+                                          40    0.70     0.61   0.72   0.72   0.68   0.58    40    0.04    0.08   0.07   0.09   0.13   0.18    40     14     12   17    18    17    14
+
+
+                                          60    0.87     0.58   0.75   0.79   0.75   0.69    60    0.01    0.06   0.05   0.06   0.08   0.11    60     22     12   19    24    30    34
+1550 nm
+
+
+
+
+                                          80    0.93     0.54   0.73   0.80   0.78   0.72    80 0.008      0.05   0.04   0.05   0.07   0.10    80     24     12   18    22    26    25
+
+
+                                         100    0.95     0.55   0.74   0.83   0.84   0.82   100 0.003      0.05   0.04   0.03   0.04   0.05   100     27     12   18    23    25    23
+
+
+                                         120    0.93     0.56   0.72   0.78   0.81   0.80   120 0.002      0.05   0.03   0.03   0.03   0.04   120     38     14   22    33    41    33
+
+                                               2D BEI    40   60    80 100 120                    2D BEI   40   60    80 100 120                    2D BEI   40   60    80 100 120
+                                                ref.     3D simulated etch depth (nm)              ref.    3D simulated etch depth (nm)              ref.    3D simulated etch depth (nm)
+                                         (d)                                                (e)                                               (f)
+          2D reference etch depth (nm)
+
+
+
+
+                                          40    0.73     0.72   0.78   0.74   0.69   0.61    40    0.16    0.12   0.04   0.04   0.04   0.02    40     7      10   20    21    20    19
+
+
+                                          60    0.89     0.64   0.79   0.71   0.45   0.37    60    0.02    0.12   0.02   0.04   0.08   0.10    60     19     8    20    15     8     8
+ 775 nm
+
+
+
+
+                                          80    0.88     0.58   0.70   0.68   0.49   0.28    80    0.01    0.13   0.03   0.02   0.05   0.04    80     20     8     16   19    11    10
+
+
+                                         100    0.80     0.41   0.47   0.56   0.61   0.60   100 0.003      0.20   0.10   0.03   0.01 0.008    100     30     4     8    16    44    21
+
+
+                                         120    0.80     0.47   0.47   0.46   0.49   0.55   120    0.01    0.20   0.11   0.05   0.03   0.01   120     20     4     7    11    14    23
+
+                                               2D BEI    40   60    80 100 120                    2D BEI   40   60    80 100 120                    2D BEI   40   60    80 100 120
+                                                ref.     3D simulated etch depth (nm)              ref.    3D simulated etch depth (nm)              ref.    3D simulated etch depth (nm)
+
+
+
+
+FIG. 5. Comparison between the optimization results obtained using the two-dimensional BEI model and the
+corresponding three-dimensional verification results. (a)–(c) summarize the results for the 1550 nm band, whereas
+(d)–(f) present those for the 775 nm band. (a) and (d) show the transmission to the designated output port, (b) and
+(e) show the crosstalk to the undesired output port, and (c) and (f) show the maximum signal-to-noise ratio. The
+three-dimensional result obtained at the reference etch depth targeted in the corresponding two-dimensional BEI
+optimization is highlighted by a black square.
+
+
+
+optimization.
+
+      For the 1550-nm band, the three-dimensional simulations reproduce the overall perfor-
+mance trend predicted by the BEI model, as shown in Figs. 5(a)–5(c). Along the matched-
+depth diagonal, the mean target transmission increases from 0.61 at an etch depth of 40 nm
+to 0.84 at 100 nm, while the mean crosstalk decreases from 0.08 to 0.04. The maximum
+signal-to-noise ratio increases from 12 dB at 40 nm to 25 dB at 100 nm and reaches 33 dB
+for the 120-nm design. These results show that the BEI-optimized structures retain high
+target transmission and strong crosstalk suppression after reconstruction into the full three-
+dimensional geometry.
+
+      Figures 5(d)–5(f) show the corresponding results for the 775-nm band.                                                                                               Along the
+matched-depth diagonal, the mean target transmission is 0.72, 0.79, 0.68, 0.61, and 0.55 for
+etch depths from 40 to 120 nm, respectively. Although the target transmission decreases for
+deeper etches, the mean crosstalk is reduced to 0.02 at 60 and 80 nm and to 0.01 at 100 and
+120 nm. The 100-nm design provides the strongest channel separation, with a maximum
+
+                                                                                                           14
+signal-to-noise ratio of 44 dB in the corresponding three-dimensional simulation, while the
+120-nm design maintains a maximum signal-to-noise ratio of 23 dB.
+   The off-diagonal entries indicate the sensitivity of each optimized design to variations
+in etch depth. Several structures maintain low crosstalk over neighboring etch depths, al-
+though the target transmission and signal-to-noise ratio change with the vertical geometry.
+The two-dimensional BEI model generally predicts higher transmission and lower crosstalk
+than the corresponding three-dimensional simulations, particularly in the 775-nm band. De-
+spite these differences, the three-dimensional results retain wavelength-selective routing and
+strong channel separation over suitable etch depths. These results support the BEI method
+as an efficient reduced-dimensional approach for designing birefringent TFLN devices, with
+three-dimensional simulations used to evaluate the remaining discrepancy associated with
+the full etched geometry.
+
+
+
+III.    EXPERIMENTAL RESULTS
+
+
+   A.    Experimental Demonstration of Dual-Band Wavelength Demultiplexing
+
+
+   To experimentally validate the BEI-based inverse-design approach, the optimized de-
+multiplexer was fabricated on X-cut TFLN and characterized in both the telecom and near-
+visible wavelength bands. The measurements were used to evaluate whether the wavelength-
+selective routing predicted by the reduced-dimensional design and three-dimensional verifi-
+cation is preserved in the fabricated device.
+   Figure 6 presents the fabricated device and its measured dual-band demultiplexing re-
+sponse. The top-view SEM image in Fig. 6(a) shows that the inverse-designed pattern was
+transferred across the full 30 × 10 µm2 design region with good fidelity. The enlarged image
+in Fig. 6(b) further shows the narrow LN features and small voids required by the optimized
+geometry.
+   The fabricated device in Fig. 6 and the corresponding simulations use an etch depth of
+180 nm, as confirmed by the cross-sectional profile in Fig. S15, rather than the 120 nm
+depth considered in the preceding numerical analysis. Although simulations indicated that
+a 120 nm etch was sufficient for wavelength-selective routing within the inverse-designed
+region, the experimental device required additional waveguide bends to spatially separate
+
+                                            15
+(a)                                                    Optimized Structure                                                        10µm                  (b)
+
+
+                                                                      (b)
+
+
+
+
+     (c)                                          Experiment                                              (d)                                       Simulation
+                               Telecom Band                                                                                      Telecom Band
+IL-corrected response (dB)
+
+
+
+
+                               0                                                                                             0
+
+
+
+
+                                                                                                     Normalized FoM (dB)
+                                                  mean SNR ~ 13.9dB                                                                                        mean SNR ~ 10.1dB
+                             í                                                                                           í
+
+
+
+
+                             í                                            6 Transmission                               í      TUDQVPLVVLRQ 6
+                                                                            S31 Crosstalk                                           &URVVWDON 6
+
+                              1540         1545         1550           1555                 1560                             1540          1545          1550         1555            1560
+                                                  Wavelength (nm)                                                                                 Wavelength (nm)
+
+                                   Near-Visible band                                                                            Near-Visible band
+                               0                                            6TUDQVPLVVLRQ                                                                           TUDQVPLVVLRQ 6
+IL-corrected response (dB)
+
+
+
+
+                                                                                                                            0
+                                                                            6&URVVWDON                                                                              &URVVWDON 6
+                                                                                                 Normalized FoM (dB)
+
+
+
+
+                             í                                                                                       í
+                                                                                                                                                  mean SNR ~ 15.6dB
+                                                  mean SNR ~ 13.3dB
+
+                             í                                                                                       í
+
+
+
+
+                             í                                                                                       í
+                               770                       775                                   780                          770                          775                           780
+                                                  Wavelength (nm)                                                                                 Wavelength (nm)
+
+
+FIG. 6. Fabrication and experimental characterization of the optimized LN WDM. (a) Scanning electron microscopy
+(SEM) image of the fabricated device. (b) Magnified SEM image, confirming that the fabricated geometry closely
+matches the intended design. (c) Measured spectral responses in the 1540–1560 nm telecom band (top) and the
+770–780 nm near-visible band (bottom). The spectra were calibrated by excluding the facet-to-facet insertion loss of
+the reference waveguide. The transmission to the designated output port is shown by the red solid line, whereas the
+crosstalk to the undesired output port is shown by the blue dashed line. (d) Simulated spectral responses obtained
+using the geometry reconstructed from the fabricated device.
+
+
+
+the output ports. Simulations of this configuration showed substantial slab-mode leakage at
+the shallower etch depth, as shown in Fig. S19. A deeper etch of 180 nm was therefore used
+to improve optical confinement and reduce bending loss.
+
+                         The device was characterized in the telecom and near-visible bands using TSL-550 and
+
+                                                                                            16
+CTL 780 tunable lasers, respectively. Light was launched into input port 1, and the spectra
+at output ports 2 and 3 were recorded. In the telecom band, S21 denotes the desired
+transmission and S31 the crosstalk, while these roles are reversed in the near-visible band.
+The measurement setup is shown in Fig. S18. The measured spectra were normalized to a
+reference waveguide to compensate for coupling and common-path losses.
+  The measured spectra in Fig. 6(c) were corrected by subtracting reference coupling losses
+of 10.27 dB and 15.06 dB for the telecom and near-visible bands, respectively. In the telecom
+band, the desired S21 response exceeds the S31 crosstalk by an average of 13.9 dB over 1540–
+1560 nm. In the near-visible band, the desired S31 response exceeds the S21 crosstalk by an
+average of 13.3 dB over 770–780 nm. These measurements demonstrate wavelength-selective
+routing between the telecom and near-visible bands in a compact TFLN demultiplexer.
+  To compare the measurements with full-wave simulations, the fabricated geometry was
+reconstructed from the SEM images and evaluated numerically. As shown in Fig. 6(d), the
+simulated mean signal-to-crosstalk ratios are 10.1 dB in the telecom band and 15.6 dB in the
+near-visible band. Compared with these predictions, the measured device shows stronger
+channel separation in the telecom band and slightly weaker separation in the near-visible
+band.
+  The remaining discrepancy may arise from fabrication-induced variations in linewidth,
+sidewall geometry, and surface roughness. For a given dimensional deviation, the rela-
+tive perturbation is larger at shorter wavelengths, making the near-visible response more
+sensitive to fabrication errors. Sidewall roughness can also produce stronger scattering
+losses at shorter wavelengths. Because these effects were not independently quantified, the
+measurement-simulation discrepancy cannot be attributed to a single mechanism. Neverthe-
+less, the fabricated device maintains the intended port selectivity in both wavelength bands,
+supporting the experimental feasibility of the BEI-based inverse-design method for TFLN
+wavelength demultiplexers.
+
+
+
+  B.    Experimental Characterization of Cascaded Wavelength Demultiplexers
+
+
+  The cascaded configuration was evaluated to determine whether serially connected WDM
+devices provide stronger channel isolation than a single device. Figure 7(a) shows the
+telecom-band response as the number of cascaded stages increases. The desired transmis-
+
+                                            17
+                                                                                                                                                                                                 2
+                                          Transmission            Intermediate Crosstalk I1                                                                                                      3
+                                                                                                    1
+                                          Intermediate Crosstalk I2          Final Crosstalk                                                                                                     4
+                                                                                                                                                                                                 5
+                       (a) Telecom band                                                             (b)
+                                                                                                                                     0
+
+
+
+
+                                                                                                      IL-corrected response (dB)
+   Normalized response (dB)
+
+
+
+
+                                                                                                                                          6 Transmission
+
+
+                                                                                                                                   í
+                              í
+                                                                                                                                           6,QWHUPHGLDWHFURVVWDON
+                                                                                                                                   í     6,QWHUPHGLDWHFURVVWDON
+
+                              í
+
+                                                                                                                                   í
+                                                                                                                                           6)LQDOFURVVWDON
+                              í
+                                                                                                                                    1540           1545                 1550       1555               1560
+
+                      (c)           Near-visible band                                               (d)                                                    Wavelength (nm)
+
+                                                                                                                                    0                                          6)LQDOFURVVWDON
+   Normalized response (dB)
+
+
+
+
+                                                                                                    IL-corrected response (dB)
+                                                                                                                                                                              6,QWHUPHGLDWHFURVVWDON
+                                                                                                                                                                               6,QWHUPHGLDWHFURVVWDON
+                                                                                                                                                                               6 TUDQVPLVVLRQ
+                                                                                                                                 í
+                              í
+
+                                                                                                                                 í
+                              í
+
+                                                                                                                                 í
+                              í
+
+                                                                                                                                 770                                 775                             780
+                                                                                                                                                           Wavelength (nm)
+                                                         WDM # (EA)
+
+FIG. 7. Measured performance of the cascaded WDM devices. To isolate the intrinsic insertion loss of the WDM
+devices, reference coupling losses of 10.27 dB (telecom band) and 15.06 dB (near-visible band) were subtracted from
+all measured data in (a)-(d). (a) Cumulative insertion loss in the telecom band as a function of the number of
+cascaded WDM devices. The linear fit yields a slope of −0.33 dB/device. (b) Transmission (S21 ), intermediate
+crosstalks(S31 , S41 ) and crosstalk (S51 ) spectra in the telecom band (1550 nm). An extinction ratio of 26.8 dB
+is achieved, calculated based on the band-averaged value. (c) Cumulative insertion loss in the near-visible band
+as a function of the number of cascaded WDM devices, with a fitted slope of −5.13 dB/device. (d) Transmission
+(S51 ), intermediate crosstalks(S41 , S31 ) and crosstalk (S21 ) spectra in the near-visible band (775 nm), exhibiting an
+extinction ratio of 20.3 dB based on the band-averaged values.
+
+
+
+sion decreases gradually with each additional stage, while the final crosstalk is suppressed
+more strongly. As shown in Fig. 7(b), S21 remains the dominant output over 1540–1560 nm,
+whereas the final S51 crosstalk is strongly attenuated. The cascaded device achieves a
+band-averaged extinction ratio of approximately 26.8 dB, demonstrating improved channel
+isolation in the telecom band.
+
+   Figures 7(c) and 7(d) show the corresponding results for the near-visible band. The de-
+sired S51 response remains higher than both the intermediate and final crosstalk signals over
+770–780 nm. After cascading, the final S21 crosstalk is suppressed by approximately 20.3 dB
+relative to the desired transmission based on the band-averaged measurements. These re-
+
+                                                                                               18
+sults show that the cascaded configuration maintains the intended wavelength routing while
+improving channel isolation in both spectral bands.
+   The intermediate crosstalk spectra provide insight into the leakage paths through the
+cascaded device. In the telecom band, the S31 and S41 responses are similar, indicating
+comparable attenuation along the two intermediate leakage paths. In the near-visible band,
+however, S31 is lower than S41 , suggesting greater attenuation along one of the leakage
+paths. This difference may arise from the higher sensitivity of shorter-wavelength light to
+modal mismatch, dimensional variations, and scattering, which can increase propagation
+and radiation losses.
+   The transmission trends in Figs. 7(a) and 7(c) were used to estimate the incremental
+insertion loss of the cascaded devices. Linear fitting yields 0.33 dB per device in the tele-
+com band and 5.13 dB per device in the near-visible band. The lower telecom-band loss
+indicates more efficient propagation through successive WDM stages, whereas the higher
+near-visible loss is consistent with the greater sensitivity of shorter-wavelength light to side-
+wall roughness, geometric variations, and mode conversion. Despite this difference, the
+cascaded devices preserve clear port selectivity and provide improved crosstalk suppression
+in both spectral bands. Measurements for additional geometric constraints and target etch
+depths are summarized in Fig. S20, with representative spectra shown in Figs. S21–S23.
+
+
+
+IV.   CONCLUSION
+
+
+   We demonstrated a reduced-dimensional inverse-design method for birefringent TFLN
+photonic devices that avoids the computational burden of three-dimensional optimization.
+The BEI method represents the in-plane anisotropic optical response of X-cut LN using
+effective-index tensors derived from slab modes, while the mid-plane geometry and fabrica-
+tion constraints account for the slanted sidewalls produced by LN etching. This treatment
+converts the anisotropic three-dimensional design problem into a two-dimensional optimiza-
+tion problem while preserving the optical characteristics required for wavelength routing.
+For the demonstrated device, the reduced model decreased the forward-simulation time by
+approximately 711-fold under identical computational resources.
+   Using this approach, we designed and fabricated a compact 30 × 10 µm2 demultiplexer
+that separates the 1550- and 775-nm bands. Three-dimensional simulations across multiple
+
+                                              19
+etch depths verified that the BEI-optimized structures retain wavelength-selective routing
+after reconstruction into the full etched geometry. Experimentally, the fabricated device
+achieved mean signal-to-crosstalk ratios of 13.9 dB over 1540–1560 nm and 13.3 dB over
+770–780 nm. Cascading two devices further increased the band-averaged extinction ratios
+to 26.8 dB and 20.3 dB, respectively.
+     These results establish that polarization-dependent effective-index modeling can substan-
+tially reduce the computational cost of inverse design without requiring three-dimensional
+optimization at every iteration. Although full three-dimensional verification remains impor-
+tant for evaluating vertical radiation, sidewall geometry, and spectral shifts, the BEI method
+enables computationally efficient exploration of large design spaces before such detailed simu-
+lations are performed. This capability can facilitate the design of compact multiwavelength
+components for nonlinear and quantum photonic circuits and may be extended to other
+birefringent materials through appropriate effective-index tensors.
+
+
+
+V.     METHODS
+
+
+     A.   Birefringent Effective Index Method
+
+
+     Slab and waveguide eigenmodes used to construct and validate the BEI model were calcu-
+lated using MIT Photonic Bands [50]. The relative permittivity tensor of X-cut LN was de-
+fined with the extraordinary axis along the y-direction. A spatial resolution of 100 pixels/µm
+was used for the waveguide eigenmode calculations to resolve the slanted sidewalls.
+     For a 300-nm-thick LN film, slab-mode effective indices were calculated for etch depths
+from 40 to 120 nm using a 5-µm-wide computational domain along the z-direction. The
+calculations were performed at the center wavelengths of 1550 and 775 nm for in-plane
+propagation along the x- and y-directions. The LN permittivity tensors were defined as
+εLN,1550 = (εx , εy , εz ) = (4.873, 4.585, 4.873) and εLN,775 = (5.109, 4.752, 5.109).
+     The SiO2 substrate and cladding were modeled using εSiO2 = 2.085, with their weak dis-
+persion neglected. The resulting propagation-direction- and wavelength-dependent effective
+indices were used to construct the equivalent permittivity tensors of the two-dimensional
+BEI model. Dispersion between the two operating bands was therefore captured through
+separate effective-index tensors, while the effective indices within each optimization band
+
+                                                20
+were treated as nondispersive because the refractive-index variation over each bandwidth is
+small.
+   To evaluate the BEI approximation, reference waveguide eigenmodes were calculated
+using the full cross-sectional geometries. The waveguide cross sections were modeled in
+5 µm × 5 µm computational domains in the xz- and yz-planes for propagation along the
+y- and x-directions, respectively. The resulting modal effective indices were compared with
+those obtained from the reduced-dimensional BEI model.
+
+
+
+   B.    Simulation Methods
+
+
+   Two-dimensional FDTD simulations and inverse design were performed using Meep [51]
+on a workstation equipped with an Intel Core i7-12700K processor and 64 GB of RAM, using
+10 of the 12 physical CPU cores. Three-dimensional validation simulations were performed
+on a separate workstation equipped with two 64-core AMD EPYC 9554 processors and
+1.5 TB of RAM, using 120 of the 128 physical CPU cores. To provide a direct computational-
+cost comparison, the two-dimensional and three-dimensional forward simulations were also
+executed on the same Intel-based workstation under identical hardware and parallelization
+settings. The compared simulations used the corresponding two-dimensional and three-
+dimensional representations of the same device, so that the runtime difference primarily
+reflects the dimensional reduction introduced by the BEI approximation.
+
+
+
+   1.    Simulation Settings and Design Region
+
+
+   For the two-dimensional inverse-design simulations, the input waveguide was excited by
+Gaussian pulses centered at 1550 and 775 nm, each with a fractional bandwidth of ∆f /f0 =
+0.1. The input and output access waveguides extended 2 µm from the design region. A
+1 µm spacing was included between the device and the upper and lower boundaries to
+reduce boundary interactions, and the computational domain was terminated by 1 µm-thick
+perfectly matched layers.
+   The material distribution within the design region was represented by a continuous design
+field ρ(x) ∈ [0, 1], where x = (x, y) denotes the in-plane position. The relative permittivity
+tensor at each position was interpolated between the residual etched slab and the unetched
+
+                                                 21
+ridge as
+
+
+                                                              (k)          (k)
+                              ϵ(k)
+                               r (ρ(x)) = (1 − ρ(x)) ϵsub + ρ(x)ϵstr ,                       (1)
+
+   where the material tensors are defined as
+
+                           h         2           2          2 i
+               ϵ(k)
+                m   = diag   n eff
+                               m,o,k    , n eff
+                                            m,e,k    , neff
+                                                        m,o,k      ,       m ∈ {sub, str}.   (2)
+
+   Here, k ∈ {1550, 775} denotes the telecom or near-visible wavelength band. The sub-
+scripts sub and str indicate the residual etched slab and unetched ridge regions, respectively,
+while o and e denote the ordinary and extraordinary effective indices. The tensor compo-
+nents correspond to the simulation coordinates (x, y, z), with the extraordinary axis aligned
+along y. The conditions ρ(x) = 0 and ρ(x) = 1 represent the etched and unetched regions,
+respectively. Intermediate values provide a continuous material interpolation during opti-
+mization and are progressively driven toward a binary distribution using the filtering and
+projection procedures described below.
+
+
+   2.   Figure of Merit
+
+
+   The time-averaged power through a monitoring plane A was calculated as
+
+                                Z                         
+                       1
+                   Pα = Re             (Eα × H∗α ) · n̂ dA     ,    α ∈ {out, src, tar},     (3)
+                       2           A
+
+where n̂ is the unit vector normal to the monitoring plane. The incident power Psrc and
+target-mode fields were obtained from separate normalization simulations of an isolated
+straight waveguide, with the monitoring plane located 0.5 µm from the source. The output
+monitoring planes were positioned at the centers of the output access waveguides, 1 µm from
+the design-region boundary. Here, Psrc , Pout , and Ptar denote the powers associated with the
+incident field, output field, and target waveguide mode, respectively.
+   The total transmission through the selected output plane was defined as
+
+                                                     Pout
+                                                τ=        ,                                  (4)
+                                                     Psrc
+which includes all transmitted field components regardless of their modal composition. The
+normalized overlap with the target waveguide mode was evaluated as
+
+                                                   22
+                                                                    2
+                                            [Eout × H∗tar ] · n̂ dA
+                                       R
+                                        A
+                                 ξ=                                 ,                           (5)
+                                                4Pout Ptar
+where ξ quantifies the coupling of the transmitted field to the target mode [52]. The figure
+of merit was then defined as
+
+
+                                               T = τ ξ,                                         (6)
+
+which represents the fraction of incident power coupled to the target output mode. Under
+the adopted normalization and for a passive device, τ , ξ, and T range from 0 to 1. The
+value of T was evaluated at both output ports and used to optimize wavelength-selective
+routing.
+
+
+
+   3.   Maxwell-Constrained Minimax Optimization
+
+
+   Using the band-dependent permittivity tensor defined in Eq. (1), the electric field at each
+sampled wavelength satisfies the frequency-domain Maxwell equation
+
+
+                            1                2
+                     ∇×          ∇ × Ek,p − ωk,p ε0 ϵ(k)
+                                                     r (ρ)Ek,p = −iωk,p Jk,p .                  (7)
+                           µ0 µr
+   Here, ρ denotes the design field over the design region. The index k ∈ {1550, 775}
+identifies the telecom or near-visible band, and p = 1, . . . , 5 denotes one of the five wavelength
+samples λk,p within each band. The corresponding angular frequency is ωk,p = 2πc0 /λk,p ,
+where c0 is the speed of light in vacuum. The quantities Ek,p and Jk,p denote the electric
+field and impressed source current at ωk,p , respectively. The materials were assumed to be
+nonmagnetic with µr = 1.
+   The target-transmission and crosstalk errors at each sampled wavelength were defined as
+
+
+                          etar             tar
+                           k,p (ρ) = 1 − Tk,p (ρ),        ect          ct
+                                                           k,p (ρ) = Tk,p (ρ),                  (8)
+
+        tar       ct
+where Tk,p  and Tk,p denote transmission into the desired and undesired output modes, re-
+spectively. The upper output port is designated as the target for the 1550-nm band, whereas
+the lower output port is the target for the 775-nm band. Accordingly, etar
+                                                                       k,p quantifies the
+
+target-transmission deficiency, while ect
+                                       k,p quantifies the crosstalk.
+
+
+                                                 23
+  The two spectral bands, five wavelength samples per band, and target-transmission and
+crosstalk terms yield 20 competing error terms. Rather than combining them using fixed
+weights, the optimization was formulated in minimax form to reduce the largest error among
+all sampled conditions [4]
+
+
+                             min t
+                             ρ,t
+
+                             s.t. etar
+                                   k,p (ρ) ≤ t,
+
+                                     ect
+                                      k,p (ρ) ≤ t,
+                                                                                        (9)
+                                     gLW (ρ) ≤ 0,         gLS (ρ) ≤ 0,
+
+                                     0 ≤ ρ ≤ 1,
+                                     k ∈ {1550, 775},        p = 1, . . . , 5.
+
+  The auxiliary variable t provides an upper bound on the target-transmission deficiency
+and crosstalk across all sampled wavelengths. Minimizing t therefore improves the worst-
+performing routing condition and promotes uniform performance across both spectral bands.
+The constraints gLW and gLS impose the prescribed minimum linewidth and minimum spac-
+ing, respectively, as defined below. The optimization problem was solved using the method
+of moving asymptotes [53] implemented in the Python NLopt package [54].
+
+
+
+  4.   Conic Filter and Projection
+
+
+  A conic density filter and a smooth projection were applied to suppress subresolution
+variations and promote a binary geometry [4, 55]. The filtered design field was defined as
+
+                                             Z
+                                   ρe(x) =        w(x, x′ )ρ(x′ ) dx′ ,                (10)
+                                             ΩD
+
+where ΩD denotes the design region. The normalized conic kernel was given by
+
+
+                                          ∥x − x′ ∥
+                                                  
+                                   1
+                                       1−             , ∥x − x′ ∥ ≤ R,
+                              
+                              
+                                C(x)         R
+                              
+                         ′
+                   w(x, x ) =                                                          (11)
+                              
+                                0,                      ∥x − x′ ∥ > R,
+                              
+                              
+
+with the normalization factor
+
+                                                  24
+                                                 ∥x − x′ ∥
+                                      Z                         
+                            C(x) =    max 0, 1 −                     dx′ .              (12)
+                                   ΩD               R
+  The filter radius R sets the spatial scale of the convolution: variations substantially
+smaller than R are smoothed by the averaging, which discourages subresolution features.
+In this work, R was set equal to the mid-plane minimum length scale of each geometric-
+constraint condition (Table S1). To prevent perturbation of the optimized geometry when
+the minimum feature-size and minimum void-size constraints are activated, the same radius
+R was used in these constraints, described below.
+  The filtered field was then mapped toward a binary material distribution using the smooth
+projection.
+
+                                                         ρ(x) − η)]
+                                      tanh(βη) + tanh[β (e
+                            ρ̄(x) =                                 ,                   (13)
+                                        tanh(βη) + tanh[β(1 − η)]
+where η is the projection threshold and β controls the projection sharpness. Increasing β
+drives ρ̄ toward 0 or 1 while retaining a differentiable mapping during optimization.
+  In this work, η = 0.5 was used, consistent with the symmetric thresholds. To allow the
+design to converge gradually and avoid poor local optima, the projection sharpness followed
+a continuation scheme initialized at β = 2 and doubled every 50 iterations up to β = 211 .
+
+
+  5.   Geometric Constraints
+
+
+  For the minimum-linewidth (LW) constraint, the solid-region indicator was defined as
+
+                                                        ρi ∥2 ,
+                                IiLW (ρ) = ρ̄i exp −c ∥∇e
+                                                             
+                                                                                        (14)
+
+where ρei and ρ̄i denote the filtered and projected fields evaluated at pixel i, and c is a
+hyperparameter governing the convergence of the constraint functions. The factor ρ̄i selects
+pixels belonging to the solid region, while the exponential term reduces contributions near
+                             ρi ∥ is large. Using this indicator, the minimum-linewidth
+material interfaces, where ∥∇e
+constraint was written as
+                                      1 X LW
+                        gLW (ρ) =                         ρi − ηe , 0)]2 ,
+                                             Ii (ρ) [min (e                             (15)
+                                      Nd i∈I
+
+where I is the set of design pixels and Nd is their number. The threshold ηe defines the
+required filtered-density level within solid features. The penalty becomes nonzero when a
+
+                                               25
+pixel identified as solid has ρei < ηe , indicating insufficient support from the surrounding
+solid region. Similarly, the void-region indicator was defined as
+
+
+                                                             ρi ∥2 ,
+                              IiLS (ρ) = (1 − ρ̄i ) exp −c ∥∇e
+                                                                  
+                                                                                           (16)
+
+
+where LS denotes the minimum line spacing. The factor 1 − ρ̄i selects pixels belonging to
+the void region, and the corresponding minimum-spacing constraint was expressed as
+
+                                      1 X LS
+                          gLS (ρ) =         I (ρ) [min (ηd − ρei , 0)]2 .                  (17)
+                                      Nd i∈I i
+
+   Here, ηd defines the required filtered-density level within void regions. This penalty
+becomes nonzero when a pixel identified as void has ρei > ηd , indicating that the surrounding
+void region is insufficiently developed. The geometric constraints were imposed as gLW ≤ 0
+and gLS ≤ 0, which require both nonnegative penalty functions to vanish [56]. In this work,
+ηe = 0.75, ηd = 0.25, and c = 1 × 10−7 were used, following Ref. [4]. The constraints were
+activated after 500 iterations of density optimization and projection and retained for the
+final 100 iterations, resulting in a total of 600 iterations.
+   For a structure with slanted sidewalls, a pattern defined at the mid-plane acquires different
+linewidths and spacings at the top and bottom surfaces. The lateral displacement of each
+sidewall from the mid-plane to either surface is (T /2) cot θ, where T is the etch depth and θ
+is the sidewall angle measured from the horizontal plane. The corresponding change in the
+total feature or void width is therefore T cot θ. To ensure a minimum dimension X at the
+limiting top or bottom surface, the constraint imposed at the mid-plane was defined as
+
+                                                                π     
+                          Xmid = X + T cot θ = X + T tan             −θ .                  (18)
+                                                                 2
+
+   The correction term accounts for the total width variation produced by the two slanted
+sidewalls over the etch depth. Separate corrections were applied to the minimum linewidth
+and minimum spacing because the most restrictive plane differs between solid and void
+regions. Three nominal geometric-constraint values of 50, 75, and 100 nm were investi-
+gated. The 50-nm condition was applied without sidewall correction, whereas the 75- and
+100-nm conditions incorporated the correction in Eq. (18). The constraint definitions and
+corresponding optimization conditions are summarized in Fig. S7 and Table S1.
+
+                                               26
+  C.      Fabrication Methods
+
+
+  Devices designed with geometric constraints of 50 and 100 nm were fabricated and char-
+acterized for different structural scales and cascade configurations. The fabrication process
+is illustrated in Fig. S15. A negative-tone electron-beam resist, ma-N 2405, was spin-coated
+onto the lithium-niobate-on-insulator substrate, followed by a conductive E-spacer layer to
+suppress electron charging. The device patterns were defined by electron-beam lithography
+using a JBX-A9 system (JEOL). After exposure, the E-spacer was removed, and the resist
+was developed in CT-D1 to form the waveguide mask.
+
+  The resist pattern was transferred into the LN layer by inductively coupled plasma
+reactive-ion etching using a PlasmaPro 100 Cobra system (Oxford Instruments) with an
+Ar-based process. Redeposited material and etching residues were subsequently removed
+by treatment in KOH at 65 ◦ C for 40 min, followed by oxygen plasma ashing at 350 W for
+5 min. A 2-µm-thick SiO2 upper cladding was then deposited by plasma-enhanced chemical
+vapor deposition at 370 ◦ C. The fabricated devices were finally annealed at 520 ◦ C for 2 h
+in an oxygen atmosphere to improve the deposited-film quality.
+
+
+
+
+ [1] S. Molesky, Z. Lin, A. Y. Piggott, W. Jin, J. Vuckovic, and A. W. Rodriguez, Inverse
+    design in nanophotonics, Nature Photonics 12, 659 (2018), https://doi.org/10.1038/
+    s41566-018-0246-9.
+ [2] X. Han, H. Jiang, J. He, et al., Breaking dense integration limits: inverse-designed lithium
+    niobate multimode photonic circuits, Nature Communications 17, 1162 (2025), https://doi.
+    org/10.1038/s41467-025-67927-7.
+ [3] D. Seo, S. Um, S. Lee, J. C. Ye, and H. Chung, Physics-Guided and Fabrication-Aware
+    Inverse Design of Photonic Devices Using Diffusion Models, ACS Photonics 13, 363 (2026),
+    https://doi.org/10.1021/acsphotonics.5c00993.
+ [4] A. M. Hammond, A. Oskooi, S. G. Johnson, and S. E. Ralph, Photonic topology optimization
+    with semiconductor-foundry design-rule constraints, Optics Express 29, 23916 (2021), https:
+    //doi.org/10.1364/OE.431188.
+ [5] O.    D.   Miller,   Photonic   Design:    From   Fundamental    Solar   Cell   Physics   to
+
+                                               27
+    Computational      Inverse    Design,   PhD     diss.,   University   of   California,   Berkeley
+    (2012),    order    No.      3527198.   https://www.proquest.com/dissertations-theses/
+    photonic-design-fundamental-solar-cell-physics/docview/1081752143/se-2.
+ [6] C. Shang, J. Yang, A. M. Hammond, et al., Inverse-Designed Lithium Niobate Nanophotonics,
+    ACS Photonics 10, 1019 (2023), https://doi.org/10.1021/acsphotonics.3c00040.
+ [7] L. He, H. Ji, F. Yue, X. Zhang, L. Wang, and F. Gao, Broadband, high-efficient and com-
+    pact inverse-designed crossing on thin-film lithium niobate platform, npj Nanophotonics 2, 43
+    (2025), https://doi.org/10.1038/s44310-025-00094-1.
+ [8] J. Lyu, Y. Li, G. Wang, et al., Inverse-designed compact waveguide bend on X-cut TFLN,
+    Optics Communications 615, 133281 (2026), https://doi.org/10.1016/j.optcom.2026.
+    133281.
+ [9] J. Lyu, T. Zhu, Y. Zhou, et al., Inverse design for material anisotropy and its application for
+    a compact X-cut TFLN on-chip wavelength demultiplexer, Opto-Electronic Science 2, 230038
+    (2023), https://doi.org/10.29026/oes.2023.230038.
+[10] D. Kim, J. Han, S. Lee, M. S. Jang, and H. Chung, Suppressing Stitching Errors in Full-Sensor-
+    Plane Color Routers via Optical Structural Similarity, Nanophotonics 15, e70220 (2026),
+    https://doi.org/10.1002/nap2.70220.
+[11] M. Hammer and O. V. Ivanova, Effective index approximations of photonic crystal slabs: a
+    2-to-1-D assessment, Optical and Quantum Electronics 41, 267 (2009), https://doi.org/
+    10.1007/s11082-009-9349-3.
+[12] V. Nikkhah, A. Pirmoradi, F. Ashtiani, B. Edwards, F. Aflatouni, and N. Engheta,
+    Inverse-designed low-index-contrast structures on a silicon photonics platform for vector–
+    matrix multiplication, Nature Photonics 18, 501 (2024), https://doi.org/10.1038/
+    s41566-024-01394-2.
+[13] Y. Qiao, C. Qiu, Y. Chen, L. Qin, and L. Wang, A fabrication-aware inverse design method
+    for thin-film lithium niobate photonic devices, Optics Communications 596, 132506 (2025),
+    https://doi.org/10.1016/j.optcom.2025.132506.
+[14] D. Zhu, L. Shao, M. Yu, et al., Integrated photonics on thin-film lithium niobate, Advances
+    in Optics and Photonics 13, 242 (2021), https://doi.org/10.1364/AOP.411024.
+[15] A. Majkić, U. Puc, A. Franke, et al., Optical properties of aluminum nitride single crystals in
+    the THz region, Optical Materials Express 5, 2106 (2015), https://doi.org/10.1364/OME.
+
+
+                                               28
+    5.002106.
+[16] X. Liu, A. W. Bruch, and H. X. Tang, Aluminum nitride photonic integrated circuits: from
+    piezo-optomechanics to nonlinear optics, Advances in Optics and Photonics 15, 236 (2023),
+    https://doi.org/10.1364/AOP.479017.
+[17] A. Karvounis, F. Timpu, V. V. Vogler-Neuling, R. Savo, and R. Grange, Barium Titanate
+    Nanostructures and Thin Films for Photonics, Advanced Optical Materials 8, 2001249 (2020),
+    https://doi.org/10.1002/adom.202001249.
+[18] G. A. Ermolaev, D. V. Grudinin, Y. V. Stebunov, et al., Giant optical anisotropy in transition
+    metal dichalcogenides for next-generation photonics, Nature Communications 12, 854 (2021),
+    https://doi.org/10.1038/s41467-021-21139-x.
+[19] X. Li, H. Liu, C. Ke, et al., Review of Anisotropic 2D Materials: Controlled Growth, Optical
+    Anisotropy Modulation, and Photonic Applications, Laser & Photonics Reviews 15, 2100322
+    (2021), https://doi.org/10.1002/lpor.202100322.
+[20] C. Wang, C. Langrock, A. Marandi, et al., Ultrahigh-efficiency wavelength conversion in
+    nanophotonic periodically poled lithium niobate waveguides, Optica 5, 1438 (2018), https:
+    //doi.org/10.1364/OPTICA.5.001438.
+[21] J. Lu, J. B. Surya, X. Liu, et al., Periodically poled thin-film lithium niobate microring res-
+    onators with a second-harmonic generation efficiency of 250,000%/W, Optica 6, 1455 (2019),
+    https://doi.org/10.1364/OPTICA.6.001455.
+[22] J. Zhao, C. Ma, M. Rüsing, and S. Mookherjea, High Quality Entangled Photon Pair Gener-
+    ation in Periodically Poled Thin-Film Lithium Niobate Waveguides, Physical Review Letters
+    124, 163603 (2020), https://doi.org/10.1103/PhysRevLett.124.163603.
+[23] C. Wang, M. Zhang, X. Chen, et al., Integrated lithium niobate electro-optic modulators op-
+    erating at CMOS-compatible voltages, Nature 562, 101 (2018), https://doi.org/10.1038/
+    s41586-018-0551-y.
+[24] M. Zhang, B. Buscaino, C. Wang, et al., Broadband electro-optic frequency comb generation in
+    a lithium niobate microring resonator, Nature 568, 373 (2019), https://doi.org/10.1038/
+    s41586-019-1008-7.
+[25] S. Xu, W. Liu, X. Le, and C. Lee, Unveiling Efficient Acousto-Optic Modulation in Silicon
+    Photonic Devices via Lithium Niobate Using Transfer Printing, Nano Letters 24, 12964 (2024),
+    https://doi.org/10.1021/acs.nanolett.4c03622.
+
+
+                                               29
+[26] L. Cai, A. Mahmoud, M. Khan, et al., Acousto-optical modulation of thin film lithium niobate
+    waveguide devices, Photonics Research 7, 1003 (2019), https://doi.org/10.1364/PRJ.7.
+    001003.
+[27] R. W. Boyd, Nonlinear optics, 3rd ed. (Academic Press, Burlington, MA, 2008).
+[28] X. Guo, C.-l. Zou, C. Schuck, H. Jung, R. Cheng, and H. X. Tang, Parametric down-conversion
+    photon-pair source on a nanophotonic chip, Light: Science & Applications 6, e16249 (2017),
+    https://doi.org/10.1038/lsa.2016.249.
+[29] R. Nehra, R. Sekine, L. Ledezma, et al., Few-cycle vacuum squeezing in nanophotonics, Science
+    377, 1333 (2022), https://doi.org/10.1126/science.abo6213.
+[30] L. Ledezma, A. Roy, L. Costa, et al., Octave-spanning tunable infrared parametric oscillators
+    in nanophotonics, Science Advances 9, eadf9711 (2023), https://doi.org/10.1126/sciadv.
+    adf9711.
+[31] D. J. Dean, T. Park, H. S. Stokowski, et al., Low-power integrated optical amplification
+    through second-harmonic resonance, Nature 649, 1159 (2026), https://doi.org/10.1038/
+    s41586-025-09959-z.
+[32] D. G. Rabus and C. Sada, Integrated ring resonators: a compendium, second edition ed.,
+    Springer series in optical sciences No. volume 127 (Springer, Cham, 2020).
+[33] M. S. Dahlem, C. W. Holzwarth, A. Khilo, F. X. Kärtner, H. I. Smith, and E. P. Ippen,
+    Reconfigurable multi-channel second-order silicon microring-resonator filterbanks for on-chip
+    WDM systems, Optics Express 19, 306 (2011), https://doi.org/10.1364/OE.19.000306.
+[34] D. W. U. Chan, X. Wu, Z. Zhang, C. Lu, A. P. T. Lau, and H. K. Tsang, Ultra-Wide Free-
+    Spectral-Range Silicon Microring Modulator for High Capacity WDM, Journal of Lightwave
+    Technology 40, 7848 (2022), https://doi.org/10.1109/JLT.2022.3208745.
+[35] Z. Zhang, S. Zhang, R. Guo, et al., Bragg grating (de)multiplexers with morphology engi-
+    neering at 2um wavelengths, Optics Letters 50, 3369 (2025), https://doi.org/10.1364/OL.
+    561197.
+[36] M. Zhu, W. Zhao, A. Gao, et al., Hybrid Mode/Wavelength Multiplexer Based on
+    Lithium Niobate on Insulator, ACS Photonics 12, 5548 (2025), https://doi.org/10.1021/
+    acsphotonics.5c01285.
+[37] H. Liu, B. Pan, Y. Huang, et al., Ultra-compact lithium niobate photonic chip for high-
+    capacity and energy-efficient wavelength-division-multiplexing transmitters, Light: Advanced
+
+
+                                              30
+    Manufacturing 4, 133 (2023), https://doi.org/10.37188/lam.2023.013.
+[38] T.-H. Yen and Y.-J. Hung, Fabrication-Tolerant CWDM (de)Multiplexer Based on Cascaded
+    Mach–Zehnder Interferometers on Silicon-on-Insulator, Journal of Lightwave Technology 39,
+    146 (2021), https://doi.org/10.1109/JLT.2020.3026314.
+[39] S. Zhang, W. Ji, R. Yin, X. Li, Z. Gong, and L. Lv, Full Bandwidth Wavelength Division Mul-
+    tiplexer/Demultiplexer Based on MMI, IEEE Photonics Technology Letters 30, 107 (2018),
+    https://doi.org/10.1109/LPT.2017.2777669.
+[40] S.-H. Jeong, H. Park, and J. K. Lee, Experimental verification of phase behaviors of MMI
+    couplers and their application to spectrally flat WDM (de)multiplexers, Applied Optics 63,
+    8699 (2024), https://doi.org/10.1364/AO.542470.
+[41] K. Gorgulu and E. S. Magden, Ultra-Broadband Integrated Optical Filters Based on Adia-
+    batic Optimization of Coupled Waveguides, Journal of Lightwave Technology 41, 5067 (2023),
+    https://doi.org/10.1109/JLT.2023.3250944.
+[42] J. Yi, C. Guo, Z. Ruan, et al., Anisotropy-free arrayed waveguide gratings on X-cut thin film
+    lithium niobate platform of in-plane anisotropy, Light: Science & Applications 13, 147 (2024),
+    https://doi.org/10.1038/s41377-024-01506-1.
+[43] Ansys, MODE 2.5D varFDTD Solver Introduction, Ansys Optics Documentation
+    (2026), accessed 12 August 2026. https://optics.ansys.com/hc/en-us/articles/
+    360034917213-MODE-2-5D-varFDTD-solver-introduction.
+[44] K. Kwon, H. Heo, D. Lee, et al., Photon-pair generation using inverse-designed thin-film
+    lithium niobate mode converters, APL Photonics 9, 056108 (2024), https://doi.org/10.
+    1063/5.0192026.
+[45] X. Mu, B. Li, J. Cao, et al., Polarization-Insensitive Wavelength Demultiplexer in Thin-Film
+    Lithium Niobate Photonics Using Deep-Ultraviolet Lithography, ACS Photonics 13, 2987
+    (2026), https://doi.org/10.1021/acsphotonics.6c00573.
+[46] M. B., H. I. Saleem, and V. Sadasivan, Inverse Design of Silicon Photonic Modulators, Journal
+    of Lightwave Technology 40, 6939 (2022), https://doi.org/10.1109/JLT.2022.3189098.
+[47] T. W. Radford, P. R. Wiecha, A. Politi, I. Zeimpekis, and O. L. Muskens, Inverse Design of
+    Unitary Transmission Matrices in Silicon Photonic Coupled Waveguide Arrays Using a Neural
+    Adjoint Model, ACS Photonics 12, 1480 (2025), https://doi.org/10.1021/acsphotonics.
+    4c02081.
+
+
+                                              31
+[48] O. Sigmund and K. Maute, Topology optimization approaches, Structural and Multidisci-
+    plinary Optimization 48, 1031 (2013), https://doi.org/10.1007/s00158-013-0978-6.
+[49] K. Svanberg and H. Svärd, Density filters for topology optimization based on the Pythagorean
+    means, Structural and Multidisciplinary Optimization 48, 859 (2013), https://doi.org/10.
+    1007/s00158-013-0938-1.
+[50] S. G. Johnson and J. D. Joannopoulos, Block-iterative frequency-domain methods for
+    Maxwell’s equations in a planewave basis, Optics Express 8, 173 (2001), https://doi.org/
+    10.1364/OE.8.000173.
+[51] A. F. Oskooi, D. Roundy, M. Ibanescu, P. Bermel, J. D. Joannopoulos, and S. G. John-
+    son, Meep: A flexible free-software package for electromagnetic simulations by the FDTD
+    method, Computer Physics Communications 181, 687 (2010), https://doi.org/10.1016/
+    j.cpc.2009.11.008.
+[52] A. W. Snyder and J. D. Love, Decomposition of the radiation field, in Optical Waveg-
+    uide Theory (Springer US, Boston, MA, 1983) pp. 534–541, https://doi.org/10.1007/
+    978-1-4613-2813-1_28.
+[53] K. Svanberg, A Class of Globally Convergent Optimization Methods Based on Conservative
+    Convex Separable Approximations, SIAM Journal on Optimization 12, 555 (2002), https:
+    //doi.org/10.1137/S1052623499362822.
+[54] S. G. Johnson, The NLopt nonlinear-optimization package (2007), https://github.com/
+    stevengj/nlopt.
+[55] F. Wang, B. S. Lazarov, and O. Sigmund, On projection methods, convergence and robust
+    formulations in topology optimization, Structural and Multidisciplinary Optimization 43, 767
+    (2011), https://doi.org/10.1007/s00158-010-0602-y.
+[56] M. Zhou, B. S. Lazarov, F. Wang, and O. Sigmund, Minimum length scale in topology opti-
+    mization by geometric constraints, Computer Methods in Applied Mechanics and Engineering
+    293, 266 (2015), https://doi.org/10.1016/j.cma.2015.05.003.
+
+
+
+
+                                              32
+

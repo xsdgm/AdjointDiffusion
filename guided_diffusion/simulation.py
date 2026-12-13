@@ -2,9 +2,22 @@ import matplotlib.pyplot as plt
 
 import pickle
 import os
-from .pbs_builder import build_pbs_ports, build_pbs_simulation
+import numpy as np
+from .pbs_builder import (
+    build_pbs_input_reflection_ports,
+    build_pbs_output_mode_mismatch_ports,
+    build_pbs_ports,
+    build_pbs_simulation,
+)
+from .pbs_builder import get_monitor_volume, get_transverse_port_layout, select_pol_band
 from .pbs_builder import get_objective_wavelengths, project_design_gradient_to_structure
 from .pbs_platform import get_pbs_platform_config
+from .guidance_utils import WDM_SELECTION_METRIC, wdm_worst_margin
+
+# Per-step PBS metric breakdown (TE/TM desired/cross), populated by pbs_sim each
+# call so the sampling loop can log it without changing pbs_sim's return signature.
+LAST_PBS_METRICS = {}
+
 # Define global lists
 
 
@@ -31,6 +44,310 @@ params = {
     'xtick.major.size': 2, # x축 눈금의 길이
     'ytick.major.size': 2, # y축 눈금의 길이
 }
+
+
+def _scheduled_float_from_env(schedule_env, default_value, step):
+    """Piecewise-constant float schedule from "0:0.5,16:1.0,32:1.5"."""
+    schedule_text = os.environ.get(schedule_env, "").strip()
+    if not schedule_text:
+        return float(default_value), ""
+
+    chosen_step = None
+    chosen_value = float(default_value)
+    for part in schedule_text.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        try:
+            start_text, value_text = part.split(":", 1)
+            start = int(float(start_text.strip()))
+            value = float(value_text.strip())
+        except ValueError:
+            print(f"[polarizer] WARNING: ignoring malformed {schedule_env} entry '{part}'")
+            continue
+        if step >= start and (chosen_step is None or start >= chosen_step):
+            chosen_step = start
+            chosen_value = value
+
+    return chosen_value, schedule_text
+
+
+def _polarizer_selection_fom(
+    pass_top,
+    pass_bottom,
+    reject_top,
+    reject_bottom,
+    reject_reflection,
+    reject_weight,
+    reflect_weight,
+    pass_weight,
+    te_dump_weight,
+    tm_dump_weight,
+    use_dump_port,
+):
+    """Comparable polarizer score evaluated with fixed selection weights."""
+    score = float(pass_weight) * float(pass_top)
+    score -= float(reject_weight) * float(reject_top)
+    score -= float(reflect_weight) * float(reject_reflection)
+    if use_dump_port:
+        score -= float(te_dump_weight) * float(pass_bottom)
+        score += float(tm_dump_weight) * float(reject_bottom)
+    return score
+
+
+def _softmin_two(branch_a, branch_b, tau, sum_weight=0.0):
+    """Stable, zero-referenced two-branch soft minimum and its derivatives.
+
+    Adding ``tau * log(2)`` removes the otherwise arbitrary ``-tau*log(2)``
+    offset.  This leaves every gradient unchanged while making a pair of zero
+    margins report a zero soft-min score, so runs with different ``tau`` values
+    remain interpretable.
+    """
+    tau = float(tau)
+    if tau <= 0.0:
+        raise ValueError(f"soft-min tau must be positive, got {tau}")
+    a = float(branch_a)
+    b = float(branch_b)
+    logits = np.asarray([-a / tau, -b / tau], dtype=float)
+    shift = float(np.max(logits))
+    exp_logits = np.exp(logits - shift)
+    probs = exp_logits / np.sum(exp_logits)
+    softmin = -tau * (shift + np.log(np.sum(exp_logits))) + tau * np.log(2.0)
+    score = softmin + float(sum_weight) * (a + b)
+    return float(score), float(probs[0] + sum_weight), float(probs[1] + sum_weight)
+
+
+def _paper_minimax_channel_score(
+    array_module,
+    desired_trans,
+    cross_trans,
+    target_error_scale,
+    crosstalk_scale,
+    tau,
+):
+    """Differentiable, normalized version of the paper's minimax FOM.
+
+    The paper minimizes the worst member of ``1 - T_target`` and
+    ``T_crosstalk`` over every sampled wavelength.  Diffusion guidance needs a
+    smooth scalar objective to maximize, so this returns the negative smooth
+    maximum of those errors.  Normalizing the two error families prevents the
+    target-transmission deficiency from hiding the crosstalk gradient while
+    transmission is still around 50 percent.
+    """
+    target_error_scale = float(target_error_scale)
+    crosstalk_scale = float(crosstalk_scale)
+    tau = float(tau)
+    if target_error_scale <= 0.0:
+        raise ValueError("WDM_PAPER_TARGET_ERROR_SCALE must be positive.")
+    if crosstalk_scale <= 0.0:
+        raise ValueError("WDM_PAPER_CROSSTALK_SCALE must be positive.")
+    if tau <= 0.0:
+        raise ValueError("WDM_PAPER_SMOOTHMAX_TAU must be positive.")
+
+    desired = array_module.reshape(desired_trans, (-1,))
+    crosstalk = array_module.reshape(cross_trans, (-1,))
+    errors = array_module.concatenate(
+        (
+            (1.0 - desired) / target_error_scale,
+            crosstalk / crosstalk_scale,
+        )
+    )
+    logits = errors / tau
+    shift = array_module.max(logits)
+    smooth_max = tau * (
+        shift
+        + array_module.log(array_module.sum(array_module.exp(logits - shift)))
+        - array_module.log(float(errors.size))
+    )
+    return -smooth_max
+
+
+def _wdm_curriculum_weights(
+    step,
+    warmup_step,
+    strict_step,
+    final_cross,
+    final_reflect,
+    final_higher_mode,
+    final_throughput,
+    start_cross=0.0,
+    start_reflect=0.0,
+    start_higher_mode=0.0,
+    start_throughput=1.0,
+):
+    """Return smooth WDM objective weights for throughput-first optimization."""
+    step = int(step)
+    warmup_step = int(warmup_step)
+    strict_step = int(strict_step)
+    if warmup_step < 1:
+        raise ValueError("WDM curriculum warmup step must be at least 1.")
+    if strict_step <= warmup_step:
+        raise ValueError("WDM curriculum strict step must follow the warmup step.")
+
+    if step <= warmup_step:
+        progress = 0.0
+        stage = "throughput_warmup"
+    elif step >= strict_step:
+        progress = 1.0
+        stage = "strict"
+    else:
+        progress = (step - warmup_step) / float(strict_step - warmup_step)
+        stage = "constraint_ramp"
+
+    def interpolate(start, final):
+        return float(start) + progress * (float(final) - float(start))
+
+    return {
+        "stage": stage,
+        "progress": float(progress),
+        "cross_weight": interpolate(start_cross, final_cross),
+        "reflect_weight": interpolate(start_reflect, final_reflect),
+        "higher_mode_weight": interpolate(start_higher_mode, final_higher_mode),
+        "throughput_weight": interpolate(start_throughput, final_throughput),
+    }
+
+
+def _validate_fixed_wdm_configuration(
+    objective_mode, curriculum_enabled, gradient_balance
+):
+    """Reject settings that would make a nominally fixed FOM step-dependent."""
+    if objective_mode != "fixed":
+        return
+    if curriculum_enabled:
+        raise ValueError(
+            "WDM_OBJECTIVE=fixed requires WDM_CURRICULUM=False so the scalar "
+            "FOM is identical at every diffusion step."
+        )
+    if gradient_balance != "sum":
+        raise ValueError(
+            "WDM_OBJECTIVE=fixed requires WDM_GRADIENT_BALANCE=sum; normalized "
+            "or PCGrad combinations are not the derivative of the logged FOM."
+        )
+
+
+def _combine_wdm_channel_gradients(short_grad, long_grad, mode="sum"):
+    """Combine two channel gradients without allowing one norm to dominate.
+
+    ``unit_pcgrad`` first gives both wavelength objectives equal directional
+    influence, then symmetrically removes conflicting components.  The returned
+    vector is rescaled to an ordinary gradient magnitude so callers that do not
+    apply their own normalization retain a sensible step scale.
+    """
+    short_grad = np.asarray(short_grad, dtype=float)
+    long_grad = np.asarray(long_grad, dtype=float)
+    if short_grad.shape != long_grad.shape:
+        raise ValueError(
+            "WDM channel gradients must have matching shapes, got "
+            f"{short_grad.shape} and {long_grad.shape}."
+        )
+
+    mode = (mode or "sum").strip().lower()
+    supported = {"sum", "unit", "unit_pcgrad"}
+    if mode not in supported:
+        raise ValueError(
+            f"WDM_GRADIENT_BALANCE must be one of {sorted(supported)}, got {mode!r}."
+        )
+
+    short_flat = short_grad.reshape(-1)
+    long_flat = long_grad.reshape(-1)
+    short_norm = float(np.linalg.norm(short_flat))
+    long_norm = float(np.linalg.norm(long_flat))
+    norm_product = short_norm * long_norm
+    raw_dot = float(np.dot(short_flat, long_flat))
+    raw_cosine = raw_dot / norm_product if norm_product > 1e-30 else 0.0
+
+    if mode == "sum":
+        combined = short_grad + long_grad
+    else:
+        short_unit = (
+            short_grad / short_norm if short_norm > 1e-15 else np.zeros_like(short_grad)
+        )
+        long_unit = (
+            long_grad / long_norm if long_norm > 1e-15 else np.zeros_like(long_grad)
+        )
+        if mode == "unit_pcgrad" and short_norm > 1e-15 and long_norm > 1e-15:
+            unit_dot = float(
+                np.dot(short_unit.reshape(-1), long_unit.reshape(-1))
+            )
+            if unit_dot < 0.0:
+                original_short = short_unit
+                original_long = long_unit
+                short_unit = original_short - unit_dot * original_long
+                long_unit = original_long - unit_dot * original_short
+        combined = short_unit + long_unit
+        combined_norm = float(np.linalg.norm(combined.reshape(-1)))
+        target_norm = 0.5 * (short_norm + long_norm)
+        if combined_norm > 1e-15 and target_norm > 0.0:
+            combined = combined * (target_norm / combined_norm)
+
+    combined_flat = combined.reshape(-1)
+    return combined, {
+        "mode": mode,
+        "short_norm": short_norm,
+        "long_norm": long_norm,
+        "combined_norm": float(np.linalg.norm(combined_flat)),
+        "raw_cosine": float(raw_cosine),
+        "short_progress_dot": float(np.dot(combined_flat, short_flat)),
+        "long_progress_dot": float(np.dot(combined_flat, long_flat)),
+    }
+
+
+def _sum_wdm_frequency_gradients(gradient, frequency_count):
+    """Collapse Meep's design-parameter by frequency gradient matrix."""
+    gradient = np.asarray(gradient, dtype=float)
+    frequency_count = int(frequency_count)
+    if frequency_count < 1:
+        raise ValueError("WDM frequency count must be at least 1.")
+    if frequency_count == 1:
+        return np.squeeze(gradient)
+    if gradient.shape[-1] != frequency_count:
+        raise ValueError(
+            "Expected the final WDM gradient axis to contain "
+            f"{frequency_count} frequencies, got shape {gradient.shape}."
+        )
+    return np.sum(gradient, axis=-1)
+
+
+def _wdm_channel_terms(
+    array_module,
+    source_coef,
+    desired_coef,
+    cross_coef,
+    reflect_coeffs,
+    higher_mode_coeffs,
+    desired_weight,
+    cross_weight,
+    reflect_weight,
+    higher_mode_weight,
+):
+    """Return differentiable WDM powers and the mode-aware branch margin."""
+    denom = source_coef + 1e-12
+    desired_trans = array_module.abs(desired_coef / denom) ** 2
+    cross_trans = array_module.abs(cross_coef / denom) ** 2
+    if not isinstance(reflect_coeffs, (list, tuple)):
+        reflect_coeffs = [reflect_coeffs]
+    reflection = array_module.zeros_like(desired_trans)
+    for coefficient in reflect_coeffs:
+        reflection = reflection + array_module.abs(coefficient / denom) ** 2
+    higher_mode_trans = array_module.zeros_like(desired_trans)
+    for coefficient in higher_mode_coeffs:
+        higher_mode_trans = (
+            higher_mode_trans
+            + array_module.abs(coefficient / denom) ** 2
+        )
+    margin = (
+        desired_weight * desired_trans
+        - cross_weight * cross_trans
+        - reflect_weight * reflection
+        - higher_mode_weight * higher_mode_trans
+    )
+    return (
+        desired_trans,
+        cross_trans,
+        reflection,
+        higher_mode_trans,
+        margin,
+    )
 
 # Save the lists to a file
 
@@ -71,7 +388,7 @@ def CIS_sim(struct_np, t, exp_name, prop_dir ='',
     blue_list = []
     green_list = []
 
-    mp.verbosity(0)
+    mp.verbosity(1)
     Air = mp.Medium(index=1.0)
     SiN = mp.Medium(epsilon=4)
     SiO2 = mp.Medium(epsilon=2.1)
@@ -277,7 +594,7 @@ def waveguide_sim(struct_np, t, exp_name, prop_dir='top',
     import wandb
     
     assert prop_dir in ['top', 'bottom', 'front']
-    mp.verbosity(0)
+    mp.verbosity(1)
     struct_np [struct_np > 1] = 1
     struct_np [struct_np < 0 ] = 0
     struct_np = np.squeeze(struct_np)
@@ -466,7 +783,7 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
     import autograd.numpy as npa
     import wandb
 
-    mp.verbosity(0)
+    mp.verbosity(1)
     struct_np = np.asarray(struct_np, dtype=float)
     struct_np = np.nan_to_num(struct_np, nan=0.5, posinf=1.0, neginf=0.0)
     struct_np = np.clip(struct_np, 0.0, 1.0)
@@ -500,9 +817,17 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
 
     cross_weight = cfg.cross_weight
 
+    # Cap each forward/adjoint run so slowly-decaying slab modes (partial etch)
+    # cannot make stop_when_dft_decayed run nearly forever. Read from
+    # PBS_MAX_RUN_TIME env (plumbed by 01-sample.sh); default 200 meep units.
+    _env_max_run_time = os.environ.get("PBS_MAX_RUN_TIME", "").strip()
+    pbs_maximum_run_time = float(_env_max_run_time) if _env_max_run_time else 200.0
+
     def _run_pol(pol):
         fom_acc = 0.0
         grad_acc = np.zeros_like(struct_np, dtype=float)
+        desired_acc = 0.0
+        cross_acc = 0.0
         for wavelength_um, weight in zip(objective_wavelengths_um, objective_weights):
             _safe_reset()
             fcen = 1 / wavelength_um
@@ -517,6 +842,8 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
                 sim,
                 cfg,
                 parity,
+                pol,
+                fcen,
             )
 
             if prop_dir == "top":
@@ -552,6 +879,7 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
                 fcen=fcen,
                 df=0,
                 nf=1,
+                maximum_run_time=pbs_maximum_run_time,
             )
 
             opt.update_design([flattened_array])
@@ -560,17 +888,1269 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
             grad = np.asarray(grad, dtype=float).reshape(struct_np.shape)
             fom_acc += weight * float(fom[0])
             grad_acc += weight * grad
-        return fom_acc, grad_acc
+            # Capture desired/cross transmission for monitoring (pbs branch only).
+            if prop_dir not in ("top", "bottom"):
+                try:
+                    coeffs = opt.get_objective_arguments()
+                    s = float(np.abs(np.asarray(coeffs[0]).flatten()[0]))
+                    d = float(np.abs(np.asarray(coeffs[1]).flatten()[0]))
+                    c = float(np.abs(np.asarray(coeffs[2]).flatten()[0]))
+                    denom = s + 1e-12
+                    desired_acc += weight * (d / denom) ** 2
+                    cross_acc += weight * (c / denom) ** 2
+                except Exception:
+                    pass
+        return fom_acc, grad_acc, desired_acc, cross_acc
 
     _safe_reset()
-    fom_te, g_te = _run_pol("TE")
+    fom_te, g_te, te_desired, te_cross = _run_pol("TE")
     _safe_reset()
-    fom_tm, g_tm = _run_pol("TM")
+    fom_tm, g_tm, tm_desired, tm_cross = _run_pol("TM")
 
-    fom = fom_te + fom_tm
-    g = g_te + g_tm
+    # Optional TE weighting (PBS_TE_WEIGHT env, default 1.0 = equal weight).
+    # The gradient must be weighted the same way so the optimization direction
+    # matches the weighted objective.
+    te_weight = float(os.environ.get("PBS_TE_WEIGHT", "1.0"))
+    fom = te_weight * fom_te + fom_tm
+    g = te_weight * g_te + g_tm
+
+    # Expose per-pol breakdown so the sampling loop can log it every step.
+    LAST_PBS_METRICS.clear()
+    LAST_PBS_METRICS.update({
+        "fom_te": float(fom_te),
+        "fom_tm": float(fom_tm),
+        "te_desired": float(te_desired),
+        "te_cross": float(te_cross),
+        "tm_desired": float(tm_desired),
+        "tm_cross": float(tm_cross),
+    })
 
     if flag_last:
         wandb.log({"fom_te": fom_te, "fom_tm": fom_tm, "fom_pbs": fom})
+
+    return fom, g
+
+
+def splitter_sim(struct_np, t, exp_name, prop_dir='split',
+                 save_inter=False, interval=1, flag_last=False,
+                 platform='soi', pol='TE'):
+    import numpy as np
+    import meep as mp
+    import meep.adjoint as mpa
+    import autograd.numpy as npa
+    import wandb
+
+    mp.verbosity(1)
+    struct_np = np.asarray(struct_np, dtype=float)
+    struct_np = np.nan_to_num(struct_np, nan=0.5, posinf=1.0, neginf=0.0)
+    struct_np = np.clip(struct_np, 0.0, 1.0)
+    struct_np = np.squeeze(struct_np)
+
+    cfg = get_pbs_platform_config(platform)
+    if struct_np.ndim == 1:
+        expected_size = cfg.grid_nx * cfg.grid_ny
+        if struct_np.size != expected_size:
+            raise ValueError(
+                f"splitter_sim expected {expected_size} design values for platform '{platform}', "
+                f"got {struct_np.size}."
+            )
+        struct_np = struct_np.reshape(cfg.grid_nx, cfg.grid_ny)
+    elif struct_np.ndim != 2:
+        raise ValueError(
+            f"splitter_sim expected a 2D structure grid after squeeze, got shape {struct_np.shape}."
+        )
+
+    pol = (pol or "TE").upper()
+    if pol not in ("TE", "TM"):
+        raise ValueError("splitter_sim pol must be 'TE' or 'TM'.")
+
+    if prop_dir not in {"split", "top", "bottom"}:
+        raise ValueError("splitter_sim prop_dir must be one of ['split', 'top', 'bottom'].")
+
+    objective_wavelengths_um, objective_weights = get_objective_wavelengths(cfg)
+
+    def _safe_reset():
+        try:
+            mp.reset_meep()
+        except Exception:
+            pass
+
+    _env_max_run_time = os.environ.get("PBS_MAX_RUN_TIME", "").strip()
+    maximum_run_time = float(_env_max_run_time) if _env_max_run_time else 200.0
+
+    fom_acc = 0.0
+    grad_acc = np.zeros_like(struct_np, dtype=float)
+    top_acc = 0.0
+    bottom_acc = 0.0
+
+    for wavelength_um, weight in zip(objective_wavelengths_um, objective_weights):
+        _safe_reset()
+        fcen = 1 / wavelength_um
+        sim_data = build_pbs_simulation(mp, mpa, struct_np, pol, platform=cfg.name, fcen=fcen)
+        sim = sim_data["sim"]
+        design_region = sim_data["design_region"]
+        parity = sim_data["parity"]
+        flattened_array = sim_data["flattened_weights"]
+        port_source, port_top, port_bottom = build_pbs_ports(
+            mp, mpa, sim, cfg, parity, pol, fcen
+        )
+        if prop_dir == "top":
+            ob_list = [port_source, port_top]
+
+            def J(source_coef, top_coef):
+                denom = source_coef + 1e-12
+                return npa.abs(top_coef / denom) ** 2
+
+        elif prop_dir == "bottom":
+            ob_list = [port_source, port_bottom]
+
+            def J(source_coef, bottom_coef):
+                denom = source_coef + 1e-12
+                return npa.abs(bottom_coef / denom) ** 2
+
+        else:
+            ob_list = [port_source, port_top, port_bottom]
+
+            def J(source_coef, top_coef, bottom_coef):
+                denom = source_coef + 1e-12
+                top = npa.abs(top_coef / denom) ** 2
+                bottom = npa.abs(bottom_coef / denom) ** 2
+                return 4.0 * top * bottom / (top + bottom + 1e-12)
+
+        opt = mpa.OptimizationProblem(
+            simulation=sim,
+            objective_functions=J,
+            objective_arguments=ob_list,
+            design_regions=[design_region],
+            fcen=fcen,
+            df=0,
+            nf=1,
+            maximum_run_time=maximum_run_time,
+        )
+
+        opt.update_design([flattened_array])
+        fom, g = opt([flattened_array])
+        grad = project_design_gradient_to_structure(g, cfg, struct_np.shape)
+        grad = np.asarray(grad, dtype=float).reshape(struct_np.shape)
+        fom_acc += weight * float(fom[0])
+        grad_acc += weight * grad
+
+        try:
+            coeffs = opt.get_objective_arguments()
+            s = float(np.abs(np.asarray(coeffs[0]).flatten()[0]))
+            denom = s + 1e-12
+            if prop_dir == "top":
+                top_acc += weight * (float(np.abs(np.asarray(coeffs[1]).flatten()[0])) / denom) ** 2
+            elif prop_dir == "bottom":
+                bottom_acc += weight * (float(np.abs(np.asarray(coeffs[1]).flatten()[0])) / denom) ** 2
+            else:
+                top_acc += weight * (float(np.abs(np.asarray(coeffs[1]).flatten()[0])) / denom) ** 2
+                bottom_acc += weight * (float(np.abs(np.asarray(coeffs[2]).flatten()[0])) / denom) ** 2
+        except Exception:
+            pass
+
+    LAST_PBS_METRICS.clear()
+    LAST_PBS_METRICS.update({
+        "fom_te": float(fom_acc) if pol == "TE" else "",
+        "fom_tm": float(fom_acc) if pol == "TM" else "",
+        "te_desired": float(top_acc) if pol == "TE" else "",
+        "te_cross": float(bottom_acc) if pol == "TE" else "",
+        "tm_desired": float(top_acc) if pol == "TM" else "",
+        "tm_cross": float(bottom_acc) if pol == "TM" else "",
+    })
+
+    if flag_last:
+        wandb.log({f"fom_splitter_{pol.lower()}": fom_acc})
+
+    return fom_acc, grad_acc
+
+
+def wdm_sim(struct_np, t, exp_name, prop_dir='wdm',
+            save_inter=False, interval=1, flag_last=False,
+            platform='tfln_70'):
+    """Two-channel WDM objective on an otherwise unchanged PBS platform.
+
+    By default the shorter wavelength is routed to the upper port and the
+    longer wavelength to the lower port. Geometry, materials, ports and process
+    mapping all come directly from ``platform``; only the objective differs
+    from PBS. The fixed objective used by the production WDM launcher is
+
+      w_s (a T_short,top - b T_short,bottom - r R_short - h H_short)
+      + w_l (a T_long,bottom - b T_long,top - r R_long - h H_long).
+
+    This is a fixed port-overlap target: reward the desired TE00 output and
+    suppress the wrong TE00 output at each wavelength. Reflection and
+    higher-order-mode terms are optional fixed guardrails. A legacy linear
+    alias and branch-balanced soft-min remain available for older launchers.
+    """
+    import meep as mp
+    import meep.adjoint as mpa
+    import autograd.numpy as npa
+    import wandb
+
+    mp.verbosity(1)
+    struct_np = np.asarray(struct_np, dtype=float)
+    struct_np = np.nan_to_num(struct_np, nan=0.5, posinf=1.0, neginf=0.0)
+    struct_np = np.clip(np.squeeze(struct_np), 0.0, 1.0)
+
+    cfg = get_pbs_platform_config(platform)
+    transpose_model_image = bool(getattr(cfg, "model_image_transpose", False))
+    if struct_np.ndim == 1:
+        expected_size = cfg.grid_nx * cfg.grid_ny
+        if struct_np.size != expected_size:
+            raise ValueError(
+                f"wdm_sim expected {expected_size} design values for platform "
+                f"'{platform}', got {struct_np.size}."
+            )
+        model_shape = (
+            (cfg.grid_ny, cfg.grid_nx)
+            if transpose_model_image
+            else (cfg.grid_nx, cfg.grid_ny)
+        )
+        struct_np = struct_np.reshape(model_shape)
+    elif struct_np.ndim != 2:
+        raise ValueError(
+            f"wdm_sim expected a 2D structure grid after squeeze, got {struct_np.shape}."
+        )
+    if transpose_model_image:
+        expected_model_shape = (cfg.grid_ny, cfg.grid_nx)
+        if struct_np.shape != expected_model_shape:
+            raise ValueError(
+                f"wdm_sim expected model-image shape {expected_model_shape} for "
+                f"transposed platform '{platform}', got {struct_np.shape}."
+            )
+        struct_np = struct_np.T
+
+    bei_reference_plane = str(
+        getattr(cfg, "bei_design_reference_plane", "midplane")
+    ).strip().lower()
+    if bei_reference_plane not in {"midplane", "top"}:
+        raise ValueError(
+            f"Unsupported BEI design reference plane {bei_reference_plane!r}."
+        )
+    top_to_midplane_alpha = 0.0
+    simulation_struct = struct_np
+    if bei_reference_plane == "top":
+        from autograd import tensor_jacobian_product
+
+        size_x = float(cfg.design_region_size_x_um or cfg.design_region_size_um)
+        size_y = float(cfg.design_region_size_y_um or cfg.design_region_size_um)
+        dx = size_x / cfg.grid_nx
+        dy = size_y / cfg.grid_ny
+        half_run_um = 0.5 * float(cfg.etch_depth_um) * np.tan(
+            np.deg2rad(float(cfg.sidewall_angle_deg))
+        )
+        top_to_midplane_alpha_x = float(np.clip(half_run_um / dx, 0.0, 1.0))
+        top_to_midplane_alpha_y = float(np.clip(half_run_um / dy, 0.0, 1.0))
+        top_to_midplane_alpha = max(
+            top_to_midplane_alpha_x, top_to_midplane_alpha_y
+        )
+
+        def _top_to_midplane(values, alpha_x, alpha_y):
+            """Use the same physical cross-section map as 3D reconstruction."""
+            from .process_mapping import offset_density
+            x = npa.reshape(values, (cfg.grid_nx, cfg.grid_ny))
+            return offset_density(x, half_run_um, dx, dy)
+
+        simulation_struct = np.asarray(
+            _top_to_midplane(
+                struct_np, top_to_midplane_alpha_x, top_to_midplane_alpha_y
+            ), dtype=float
+        )
+
+    configured_wavelengths, _ = get_objective_wavelengths(cfg)
+    default_short = min(configured_wavelengths) if len(configured_wavelengths) >= 2 else 1.31
+    default_long = max(configured_wavelengths) if len(configured_wavelengths) >= 2 else 1.55
+    short_wavelength = float(
+        os.environ.get("WDM_SHORT_WAVELENGTH_UM", str(default_short))
+    )
+    long_wavelength = float(
+        os.environ.get("WDM_LONG_WAVELENGTH_UM", str(default_long))
+    )
+    if short_wavelength <= 0.0 or long_wavelength <= 0.0:
+        raise ValueError("WDM wavelengths must be positive.")
+    if short_wavelength >= long_wavelength:
+        raise ValueError(
+            "WDM_SHORT_WAVELENGTH_UM must be smaller than "
+            "WDM_LONG_WAVELENGTH_UM."
+        )
+
+    short_output_port = os.environ.get(
+        "WDM_SHORT_OUTPUT_PORT", cfg.wdm_short_output_port
+    ).strip().lower()
+    if short_output_port not in {"top", "bottom"}:
+        raise ValueError("WDM_SHORT_OUTPUT_PORT must be 'top' or 'bottom'.")
+    long_output_port = "bottom" if short_output_port == "top" else "top"
+
+    pol = os.environ.get("WDM_POL", "TE").strip().upper()
+    if pol not in {"TE", "TM"}:
+        raise ValueError("WDM_POL must be 'TE' or 'TM'.")
+    final_cross_weight = float(os.environ.get("WDM_CROSS_WEIGHT", "1.0"))
+    desired_weight = float(os.environ.get("WDM_DESIRED_WEIGHT", "2.0"))
+    final_reflect_weight = float(os.environ.get("WDM_REFLECT_WEIGHT", "0.2"))
+    short_weight = float(os.environ.get("WDM_SHORT_WEIGHT", "1.0"))
+    long_weight = float(os.environ.get("WDM_LONG_WEIGHT", "1.0"))
+    objective_mode = os.environ.get("WDM_OBJECTIVE", "linear").strip().lower()
+    if objective_mode not in {"fixed", "linear", "softmin", "paper_minimax"}:
+        raise ValueError(
+            "WDM_OBJECTIVE must be 'fixed', 'linear', 'softmin', or "
+            "'paper_minimax'."
+        )
+    tau = float(os.environ.get("WDM_SOFTMIN_TAU", "0.1"))
+    sum_weight = float(os.environ.get("WDM_SOFTMIN_SUM_WEIGHT", "0.2"))
+    paper_band_samples = int(os.environ.get("WDM_PAPER_BAND_SAMPLES", "5"))
+    paper_target_error_scale = float(
+        os.environ.get("WDM_PAPER_TARGET_ERROR_SCALE", "0.5")
+    )
+    paper_crosstalk_scale = float(
+        os.environ.get("WDM_PAPER_CROSSTALK_SCALE", "0.1")
+    )
+    paper_tau = float(os.environ.get("WDM_PAPER_SMOOTHMAX_TAU", "0.1"))
+    short_band_min = float(
+        os.environ.get("WDM_SHORT_BAND_MIN_UM", str(short_wavelength))
+    )
+    short_band_max = float(
+        os.environ.get("WDM_SHORT_BAND_MAX_UM", str(short_wavelength))
+    )
+    long_band_min = float(
+        os.environ.get("WDM_LONG_BAND_MIN_UM", str(long_wavelength))
+    )
+    long_band_max = float(
+        os.environ.get("WDM_LONG_BAND_MAX_UM", str(long_wavelength))
+    )
+    if objective_mode == "paper_minimax":
+        if paper_band_samples < 1:
+            raise ValueError("WDM_PAPER_BAND_SAMPLES must be at least 1.")
+        if not (0.0 < short_band_min <= short_wavelength <= short_band_max):
+            raise ValueError("The short center wavelength must lie inside its band.")
+        if not (0.0 < long_band_min <= long_wavelength <= long_band_max):
+            raise ValueError("The long center wavelength must lie inside its band.")
+        if short_band_max >= long_band_min:
+            raise ValueError("The short and long WDM bands must not overlap.")
+        # Validate these once before constructing the expensive simulations.
+        _paper_minimax_channel_score(
+            np,
+            np.asarray([1.0]),
+            np.asarray([0.0]),
+            paper_target_error_scale,
+            paper_crosstalk_scale,
+            paper_tau,
+        )
+    final_throughput_weight = float(
+        os.environ.get("WDM_THROUGHPUT_WEIGHT", "0.0")
+    )
+    final_higher_mode_weight = float(
+        os.environ.get("WDM_HIGHER_MODE_WEIGHT", "0.0")
+    )
+    higher_mode_count = int(os.environ.get("WDM_HIGHER_MODE_COUNT", "1"))
+    higher_mode_span_y = float(
+        os.environ.get("WDM_HIGHER_MODE_SPAN_Y_UM", "2.2")
+    )
+    reflection_mode_count = int(
+        os.environ.get("WDM_REFLECTION_MODE_COUNT", "1")
+    )
+    reflection_mode_span_y = float(
+        os.environ.get("WDM_REFLECTION_MODE_SPAN_Y_UM", "2.4")
+    )
+    if (final_cross_weight < 0.0 or desired_weight <= 0.0
+            or final_reflect_weight < 0.0
+            or short_weight <= 0.0 or long_weight <= 0.0
+            or final_throughput_weight < 0.0
+            or final_higher_mode_weight < 0.0):
+        raise ValueError(
+            "WDM desired/channel weights must be positive and cross/reflection "
+            "weights non-negative; WDM throughput/higher-mode weights must be "
+            "non-negative."
+        )
+    if higher_mode_count < 1:
+        raise ValueError("WDM_HIGHER_MODE_COUNT must be at least 1.")
+    if higher_mode_span_y <= 0.0:
+        raise ValueError("WDM_HIGHER_MODE_SPAN_Y_UM must be positive.")
+    if reflection_mode_count < 1:
+        raise ValueError("WDM_REFLECTION_MODE_COUNT must be at least 1.")
+    if reflection_mode_span_y <= 0.0:
+        raise ValueError("WDM_REFLECTION_MODE_SPAN_Y_UM must be positive.")
+
+    total_steps = int(os.environ.get("WDM_TOTAL_STEPS", "100"))
+    current_step = max(1, min(total_steps, total_steps - int(t)))
+    curriculum_enabled = (
+        os.environ.get("WDM_CURRICULUM", "False").strip().lower()
+        in {"1", "true", "yes", "on"}
+    )
+    gradient_balance = os.environ.get("WDM_GRADIENT_BALANCE", "sum").strip().lower()
+    _validate_fixed_wdm_configuration(
+        objective_mode, curriculum_enabled, gradient_balance
+    )
+    if curriculum_enabled:
+        curriculum = _wdm_curriculum_weights(
+            step=current_step,
+            warmup_step=int(os.environ.get("WDM_CURRICULUM_WARMUP_STEP", "30")),
+            strict_step=int(os.environ.get("WDM_CURRICULUM_STRICT_STEP", "70")),
+            final_cross=final_cross_weight,
+            final_reflect=final_reflect_weight,
+            final_higher_mode=final_higher_mode_weight,
+            final_throughput=final_throughput_weight,
+            start_cross=float(
+                os.environ.get("WDM_CURRICULUM_START_CROSS_WEIGHT", "0.0")
+            ),
+            start_reflect=float(
+                os.environ.get("WDM_CURRICULUM_START_REFLECT_WEIGHT", "0.0")
+            ),
+            start_higher_mode=float(
+                os.environ.get("WDM_CURRICULUM_START_HIGHER_MODE_WEIGHT", "0.0")
+            ),
+            start_throughput=float(
+                os.environ.get("WDM_CURRICULUM_START_THROUGHPUT_WEIGHT", "1.0")
+            ),
+        )
+    else:
+        curriculum = {
+            "stage": "fixed" if objective_mode == "fixed" else "strict",
+            "progress": 1.0,
+            "cross_weight": final_cross_weight,
+            "reflect_weight": final_reflect_weight,
+            "higher_mode_weight": final_higher_mode_weight,
+            "throughput_weight": final_throughput_weight,
+        }
+    cross_weight = curriculum["cross_weight"]
+    reflect_weight = curriculum["reflect_weight"]
+    higher_mode_weight = curriculum["higher_mode_weight"]
+    throughput_weight = curriculum["throughput_weight"]
+    maximum_run_time = float(
+        os.environ.get("PBS_MAX_RUN_TIME", "").strip() or 200.0
+    )
+
+    def _release_simulation(sim):
+        """Release Meep's C++ storage after each completed WDM channel."""
+        try:
+            sim.reset_meep()
+        except Exception as exc:
+            raise RuntimeError(
+                "Failed to release Meep simulation state after a WDM channel"
+            ) from exc
+
+    def _make_channel_problem(wavelength_um, desired_port, wavelengths_um):
+        fcen = 1.0 / wavelength_um
+        sim_data = build_pbs_simulation(
+            mp, mpa, simulation_struct, pol, platform=cfg.name, fcen=fcen
+        )
+        sim = sim_data["sim"]
+        design_region = sim_data["design_region"]
+        parity = sim_data["parity"]
+        flattened_array = sim_data["flattened_weights"]
+        port_source, port_top, port_bottom = build_pbs_ports(
+            mp, mpa, sim, cfg, parity, pol, fcen
+        )
+        layout = get_transverse_port_layout(cfg)
+        source_volume = get_monitor_volume(
+            mp,
+            cfg,
+            cfg.monitor_x_in,
+            layout["input_center_y"],
+            layout["input_monitor_span_y"],
+        )
+        source_band = select_pol_band(
+            mp, sim, cfg, fcen, source_volume, pol, parity
+        )
+        if reflection_mode_count == 1:
+            reflection_coefficients = [
+                mpa.EigenmodeCoefficient(
+                    sim,
+                    source_volume,
+                    mode=source_band,
+                    forward=False,
+                    eig_parity=parity,
+                )
+            ]
+            reflection_bands = [source_band]
+        else:
+            (
+                reflection_coefficients,
+                reflection_bands,
+            ) = build_pbs_input_reflection_ports(
+                mp,
+                mpa,
+                sim,
+                cfg,
+                max_mode=reflection_mode_count,
+                monitor_span_y=reflection_mode_span_y,
+            )
+        if desired_port == "top":
+            desired, cross = port_top, port_bottom
+        else:
+            desired, cross = port_bottom, port_top
+
+        top_higher = []
+        bottom_higher = []
+        top_higher_bands = []
+        bottom_higher_bands = []
+        # Keep measuring the final strict-mode penalty during curriculum warmup
+        # even when its effective training weight is temporarily zero. Otherwise
+        # best-structure scores from early and late stages would not be comparable.
+        if final_higher_mode_weight > 0.0 and higher_mode_count > 1:
+            (
+                top_higher,
+                bottom_higher,
+                top_higher_bands,
+                bottom_higher_bands,
+            ) = build_pbs_output_mode_mismatch_ports(
+                mp,
+                mpa,
+                sim,
+                cfg,
+                parity,
+                pol,
+                fcen,
+                max_mode=higher_mode_count,
+                monitor_span_y=higher_mode_span_y,
+            )
+        higher_mode_coefficients = top_higher + bottom_higher
+
+        # Fill these coefficients only after both wavelength forward runs are
+        # available. Retaining both forward states lets each wavelength use one
+        # exact combined adjoint for margin plus throughput.
+        controls = {"margin": 1.0, "throughput": 0.0}
+
+        def J(
+            source_coef,
+            desired_coef,
+            cross_coef,
+            *modal_coeffs,
+        ):
+            reflect_coeffs = modal_coeffs[: len(reflection_coefficients)]
+            higher_mode_coeffs = modal_coeffs[len(reflection_coefficients):]
+            desired_trans, cross_trans, _, _, margin = _wdm_channel_terms(
+                npa,
+                source_coef,
+                desired_coef,
+                cross_coef,
+                reflect_coeffs,
+                higher_mode_coeffs,
+                desired_weight,
+                cross_weight,
+                reflect_weight,
+                higher_mode_weight,
+            )
+            if objective_mode == "paper_minimax":
+                channel_score = _paper_minimax_channel_score(
+                    npa,
+                    desired_trans,
+                    cross_trans,
+                    paper_target_error_scale,
+                    paper_crosstalk_scale,
+                    paper_tau,
+                )
+                return controls["margin"] * channel_score
+            return controls["margin"] * margin + controls["throughput"] * desired_trans
+
+        frequencies = [1.0 / float(value) for value in wavelengths_um]
+
+        opt = mpa.OptimizationProblem(
+            simulation=sim,
+            objective_functions=J,
+            objective_arguments=[
+                port_source,
+                desired,
+                cross,
+                *reflection_coefficients,
+                *higher_mode_coefficients,
+            ],
+            design_regions=[design_region],
+            frequencies=frequencies,
+            maximum_run_time=maximum_run_time,
+        )
+        opt.update_design([flattened_array])
+        return {
+            "sim": sim,
+            "opt": opt,
+            "controls": controls,
+            "flattened_array": flattened_array,
+            "wavelengths_um": tuple(float(value) for value in wavelengths_um),
+            "reflection_argument_count": len(reflection_coefficients),
+            "reflection_bands": tuple(reflection_bands),
+            "higher_mode_argument_count": len(higher_mode_coefficients),
+            "top_higher_mode_bands": tuple(top_higher_bands),
+            "bottom_higher_mode_bands": tuple(bottom_higher_bands),
+            "released": False,
+        }
+
+    def _forward_channel(context):
+        opt = context["opt"]
+        opt([context["flattened_array"]], need_gradient=False)
+        coeffs = opt.get_objective_arguments()
+        expected_count = (
+            3
+            + int(context["reflection_argument_count"])
+            + int(context["higher_mode_argument_count"])
+        )
+        if len(coeffs) != expected_count:
+            raise RuntimeError(
+                "WDM objective returned an unexpected coefficient count: "
+                f"expected {expected_count}, got {len(coeffs)}."
+            )
+
+        amplitude_arrays = []
+        for index, coefficient in enumerate(coeffs):
+            values = np.asarray(coefficient).reshape(-1)
+            if values.size != len(context["wavelengths_um"]):
+                raise RuntimeError(f"WDM coefficient {index} is empty.")
+            amplitudes = np.abs(values)
+            if not np.all(np.isfinite(amplitudes)):
+                raise RuntimeError(
+                    f"WDM coefficient {index} contains non-finite values."
+                )
+            amplitude_arrays.append(amplitudes)
+        source_amp = amplitude_arrays[0]
+        if np.any(source_amp <= 1e-12):
+            raise RuntimeError(
+                "WDM source-mode amplitude is zero; normalized port powers are invalid."
+            )
+        desired_trans = (amplitude_arrays[1] / source_amp) ** 2
+        cross_trans = (amplitude_arrays[2] / source_amp) ** 2
+        reflection_start = 3
+        reflection_end = reflection_start + int(
+            context["reflection_argument_count"]
+        )
+        reflection = np.zeros_like(desired_trans) + sum(
+            (amplitude / source_amp) ** 2
+            for amplitude in amplitude_arrays[reflection_start:reflection_end]
+        )
+        higher_mode_trans = np.zeros_like(desired_trans) + sum(
+            (amplitude / source_amp) ** 2
+            for amplitude in amplitude_arrays[reflection_end:]
+        )
+        margin = (
+            desired_weight * desired_trans
+            - cross_weight * cross_trans
+            - reflect_weight * reflection
+            - higher_mode_weight * higher_mode_trans
+        )
+        center_index = int(np.argmin(np.abs(
+            np.asarray(context["wavelengths_um"]) - np.mean(context["wavelengths_um"])
+        )))
+        if objective_mode == "paper_minimax":
+            channel_score = _paper_minimax_channel_score(
+                np,
+                desired_trans,
+                cross_trans,
+                paper_target_error_scale,
+                paper_crosstalk_scale,
+                paper_tau,
+            )
+            margin_value = float(channel_score)
+        else:
+            margin_value = float(np.asarray(margin).reshape(-1)[center_index])
+        context.update({
+            "margin": margin_value,
+            "desired": float(desired_trans[center_index]),
+            "cross": float(cross_trans[center_index]),
+            "reflection": float(np.asarray(reflection).reshape(-1)[center_index]),
+            "higher_mode": float(np.asarray(higher_mode_trans).reshape(-1)[center_index]),
+            "desired_band": tuple(float(value) for value in desired_trans),
+            "cross_band": tuple(float(value) for value in cross_trans),
+        })
+
+    def _release_context(context):
+        if context is not None and not context.get("released", False):
+            _release_simulation(context["sim"])
+            context["released"] = True
+
+    def _adjoint_channel(context, margin_multiplier, throughput_multiplier):
+        context["controls"]["margin"] = float(margin_multiplier)
+        context["controls"]["throughput"] = float(throughput_multiplier)
+        _, channel_grad = context["opt"](
+            need_value=False,
+            need_gradient=True,
+        )
+        channel_grad = _sum_wdm_frequency_gradients(
+            channel_grad, len(context["wavelengths_um"])
+        )
+        grad = project_design_gradient_to_structure(
+            channel_grad, cfg, simulation_struct.shape
+        )
+        grad = np.asarray(grad, dtype=float).reshape(simulation_struct.shape)
+        if bei_reference_plane == "top":
+            grad = np.asarray(
+                tensor_jacobian_product(_top_to_midplane, 0)(
+                    struct_np,
+                    top_to_midplane_alpha_x,
+                    top_to_midplane_alpha_y,
+                    grad,
+                ),
+                dtype=float,
+            ).reshape(struct_np.shape)
+        _release_context(context)
+        return grad
+
+    short_context = None
+    long_context = None
+    try:
+        if objective_mode == "paper_minimax":
+            short_wavelengths = np.linspace(
+                short_band_min, short_band_max, paper_band_samples
+            )
+            long_wavelengths = np.linspace(
+                long_band_min, long_band_max, paper_band_samples
+            )
+        else:
+            short_wavelengths = np.asarray([short_wavelength])
+            long_wavelengths = np.asarray([long_wavelength])
+        short_context = _make_channel_problem(
+            short_wavelength, short_output_port, short_wavelengths
+        )
+        _forward_channel(short_context)
+        long_context = _make_channel_problem(
+            long_wavelength, long_output_port, long_wavelengths
+        )
+        _forward_channel(long_context)
+
+        short_fom = short_context["margin"]
+        long_fom = long_context["margin"]
+        short_desired = short_context["desired"]
+        short_cross = short_context["cross"]
+        short_reflection = short_context["reflection"]
+        short_higher_mode = short_context["higher_mode"]
+        long_desired = long_context["desired"]
+        long_cross = long_context["cross"]
+        long_reflection = long_context["reflection"]
+        long_higher_mode = long_context["higher_mode"]
+
+        weighted_short = short_weight * short_fom
+        weighted_long = long_weight * long_fom
+        if objective_mode == "paper_minimax":
+            margin_fom, branch_short_weight, branch_long_weight = _softmin_two(
+                weighted_short, weighted_long, paper_tau, 0.0
+            )
+        elif objective_mode == "softmin":
+            margin_fom, branch_short_weight, branch_long_weight = _softmin_two(
+                weighted_short, weighted_long, tau, sum_weight
+            )
+        else:
+            margin_fom = weighted_short + weighted_long
+            branch_short_weight = 1.0
+            branch_long_weight = 1.0
+
+        throughput_bonus = 0.0 if objective_mode == "paper_minimax" else throughput_weight * (
+            short_weight * short_desired + long_weight * long_desired
+        )
+        fom = margin_fom + throughput_bonus
+
+        short_grad = _adjoint_channel(
+            short_context,
+            branch_short_weight * short_weight,
+            throughput_weight * short_weight,
+        )
+        long_grad = _adjoint_channel(
+            long_context,
+            branch_long_weight * long_weight,
+            throughput_weight * long_weight,
+        )
+        g, gradient_diagnostics = _combine_wdm_channel_gradients(
+            short_grad, long_grad, gradient_balance
+        )
+        short_grad_norm = gradient_diagnostics["short_norm"]
+        long_grad_norm = gradient_diagnostics["long_norm"]
+        combined_grad_norm = gradient_diagnostics["combined_norm"]
+        grad_cosine = gradient_diagnostics["raw_cosine"]
+    finally:
+        _release_context(short_context)
+        _release_context(long_context)
+
+    strict_short_fom = (
+        desired_weight * short_desired
+        - final_cross_weight * short_cross
+        - final_reflect_weight * short_reflection
+        - final_higher_mode_weight * short_higher_mode
+    )
+    strict_long_fom = (
+        desired_weight * long_desired
+        - final_cross_weight * long_cross
+        - final_reflect_weight * long_reflection
+        - final_higher_mode_weight * long_higher_mode
+    )
+    if objective_mode == "paper_minimax":
+        selection_fom = float(fom)
+        selection_metric = "wdm_paper_normalized_minimax_v1"
+    else:
+        selection_fom = wdm_worst_margin(strict_short_fom, strict_long_fom)
+        selection_metric = WDM_SELECTION_METRIC
+
+    LAST_PBS_METRICS.clear()
+    LAST_PBS_METRICS.update({
+        "fom_te": "",
+        "fom_tm": "",
+        "te_desired": "",
+        "te_cross": "",
+        "tm_desired": "",
+        "tm_cross": "",
+        "wdm_short_wavelength_um": float(short_wavelength),
+        "wdm_long_wavelength_um": float(long_wavelength),
+        "wdm_short_output_port": short_output_port,
+        "wdm_long_output_port": long_output_port,
+        "wdm_bei_design_reference_plane": bei_reference_plane,
+        "wdm_bei_top_to_midplane_alpha_px": float(top_to_midplane_alpha),
+        "wdm_bei_top_to_midplane_alpha_x_px": float(
+            top_to_midplane_alpha_x if bei_reference_plane == "top" else 0.0
+        ),
+        "wdm_bei_top_to_midplane_alpha_y_px": float(
+            top_to_midplane_alpha_y if bei_reference_plane == "top" else 0.0
+        ),
+        "wdm_short_fom": float(short_fom),
+        "wdm_long_fom": float(long_fom),
+        "wdm_short_selection_fom": float(strict_short_fom),
+        "wdm_long_selection_fom": float(strict_long_fom),
+        "wdm_short_desired": float(short_desired),
+        "wdm_short_cross": float(short_cross),
+        "wdm_long_desired": float(long_desired),
+        "wdm_long_cross": float(long_cross),
+        "wdm_short_band_wavelengths_um": ",".join(
+            f"{value:.9g}" for value in short_context["wavelengths_um"]
+        ),
+        "wdm_long_band_wavelengths_um": ",".join(
+            f"{value:.9g}" for value in long_context["wavelengths_um"]
+        ),
+        "wdm_short_band_min_desired": min(short_context["desired_band"]),
+        "wdm_short_band_max_cross": max(short_context["cross_band"]),
+        "wdm_long_band_min_desired": min(long_context["desired_band"]),
+        "wdm_long_band_max_cross": max(long_context["cross_band"]),
+        "wdm_short_reflection": float(short_reflection),
+        "wdm_long_reflection": float(long_reflection),
+        "wdm_short_higher_mode": float(short_higher_mode),
+        "wdm_long_higher_mode": float(long_higher_mode),
+        "wdm_desired_weight": float(desired_weight),
+        "wdm_cross_weight": float(cross_weight),
+        "wdm_reflect_weight": float(reflect_weight),
+        "wdm_higher_mode_weight": float(higher_mode_weight),
+        "wdm_final_cross_weight": float(final_cross_weight),
+        "wdm_final_reflect_weight": float(final_reflect_weight),
+        "wdm_final_higher_mode_weight": float(final_higher_mode_weight),
+        "wdm_higher_mode_count": int(higher_mode_count),
+        "wdm_higher_mode_span_y_um": float(higher_mode_span_y),
+        "wdm_reflection_mode_count": int(reflection_mode_count),
+        "wdm_reflection_mode_span_y_um": float(reflection_mode_span_y),
+        "wdm_short_reflection_bands": ",".join(
+            str(band) for band in short_context["reflection_bands"]
+        ),
+        "wdm_long_reflection_bands": ",".join(
+            str(band) for band in long_context["reflection_bands"]
+        ),
+        "wdm_short_top_higher_mode_bands": ",".join(
+            str(band) for band in short_context["top_higher_mode_bands"]
+        ),
+        "wdm_short_bottom_higher_mode_bands": ",".join(
+            str(band) for band in short_context["bottom_higher_mode_bands"]
+        ),
+        "wdm_long_top_higher_mode_bands": ",".join(
+            str(band) for band in long_context["top_higher_mode_bands"]
+        ),
+        "wdm_long_bottom_higher_mode_bands": ",".join(
+            str(band) for band in long_context["bottom_higher_mode_bands"]
+        ),
+        "wdm_throughput_weight": float(throughput_weight),
+        "wdm_final_throughput_weight": float(final_throughput_weight),
+        "wdm_throughput_bonus": float(throughput_bonus),
+        "wdm_margin_fom": float(margin_fom),
+        "wdm_objective": objective_mode,
+        "wdm_curriculum_enabled": bool(curriculum_enabled),
+        "wdm_curriculum_stage": curriculum["stage"],
+        "wdm_curriculum_progress": float(curriculum["progress"]),
+        "wdm_step": int(current_step),
+        "wdm_softmin_tau": float(tau) if objective_mode == "softmin" else "",
+        "wdm_softmin_sum_weight": float(sum_weight) if objective_mode == "softmin" else "",
+        "wdm_paper_band_samples": (
+            int(paper_band_samples) if objective_mode == "paper_minimax" else ""
+        ),
+        "wdm_paper_target_error_scale": (
+            float(paper_target_error_scale)
+            if objective_mode == "paper_minimax" else ""
+        ),
+        "wdm_paper_crosstalk_scale": (
+            float(paper_crosstalk_scale)
+            if objective_mode == "paper_minimax" else ""
+        ),
+        "wdm_paper_smoothmax_tau": (
+            float(paper_tau) if objective_mode == "paper_minimax" else ""
+        ),
+        "wdm_short_branch_weight": float(branch_short_weight),
+        "wdm_long_branch_weight": float(branch_long_weight),
+        "wdm_short_grad_norm": short_grad_norm,
+        "wdm_long_grad_norm": long_grad_norm,
+        "wdm_combined_grad_norm": combined_grad_norm,
+        "wdm_grad_cosine": grad_cosine,
+        "wdm_gradient_balance": gradient_diagnostics["mode"],
+        "wdm_short_progress_dot": gradient_diagnostics["short_progress_dot"],
+        "wdm_long_progress_dot": gradient_diagnostics["long_progress_dot"],
+        "selection_fom": float(selection_fom),
+        "selection_metric": selection_metric,
+    })
+
+    if flag_last:
+        wandb.log({
+            "wdm_short_fom": short_fom,
+            "wdm_long_fom": long_fom,
+            "fom_wdm": fom,
+        })
+    if transpose_model_image:
+        # ``.T`` is a strided view; PyTorch's downstream ``view`` requires a
+        # contiguous buffer when normalizing the adjoint gradient.
+        g = np.ascontiguousarray(np.asarray(g).T)
+    return fom, g
+
+
+def polarizer_sim(struct_np, t, exp_name, prop_dir='te',
+                  save_inter=False, interval=1, flag_last=False,
+                  platform='soi'):
+    import numpy as np
+    import meep as mp
+    import meep.adjoint as mpa
+    import autograd.numpy as npa
+    import wandb
+
+    mp.verbosity(1)
+    struct_np = np.asarray(struct_np, dtype=float)
+    struct_np = np.nan_to_num(struct_np, nan=0.5, posinf=1.0, neginf=0.0)
+    struct_np = np.clip(struct_np, 0.0, 1.0)
+    struct_np = np.squeeze(struct_np)
+
+    cfg = get_pbs_platform_config(platform)
+    if struct_np.ndim == 1:
+        expected_size = cfg.grid_nx * cfg.grid_ny
+        if struct_np.size != expected_size:
+            raise ValueError(
+                f"polarizer_sim expected {expected_size} design values for platform '{platform}', "
+                f"got {struct_np.size}."
+            )
+        struct_np = struct_np.reshape(cfg.grid_nx, cfg.grid_ny)
+    elif struct_np.ndim != 2:
+        raise ValueError(
+            f"polarizer_sim expected a 2D structure grid after squeeze, got shape {struct_np.shape}."
+        )
+
+    pass_pol = "TE" if (prop_dir or "te").lower() != "tm" else "TM"
+    reject_pol = "TM" if pass_pol == "TE" else "TE"
+    objective_mode = os.environ.get("POLARIZER_OBJECTIVE", "polarizer").strip().lower()
+    if objective_mode not in {"polarizer", "pbs", "softmin"}:
+        raise ValueError(
+            "POLARIZER_OBJECTIVE must be 'polarizer', 'pbs', or 'softmin', "
+            f"got {objective_mode!r}."
+        )
+    base_reject_weight = float(os.environ.get("POLARIZER_REJECT_WEIGHT", "1.0"))
+    base_reflect_weight = float(os.environ.get("POLARIZER_REFLECT_WEIGHT", "0.0"))
+    try:
+        t_cur = int(np.asarray(t).reshape(-1)[0])
+    except Exception:
+        t_cur = int(t)
+    total_steps = int(float(os.environ.get("POLARIZER_TOTAL_STEPS", "50")))
+    polarizer_step = max(0, total_steps - t_cur)
+    reject_weight, reject_schedule = _scheduled_float_from_env(
+        "POLARIZER_REJECT_SCHEDULE",
+        base_reject_weight,
+        polarizer_step,
+    )
+    reflect_weight, reflect_schedule = _scheduled_float_from_env(
+        "POLARIZER_REFLECT_SCHEDULE",
+        base_reflect_weight,
+        polarizer_step,
+    )
+    # Checkpoint candidates must be compared with one invariant objective.  Use
+    # the weights active at the end of the schedule rather than the current
+    # weights, otherwise an early, easier stage can remain "best" forever.
+    selection_reject_weight, _ = _scheduled_float_from_env(
+        "POLARIZER_REJECT_SCHEDULE",
+        base_reject_weight,
+        total_steps,
+    )
+    selection_reflect_weight, _ = _scheduled_float_from_env(
+        "POLARIZER_REFLECT_SCHEDULE",
+        base_reflect_weight,
+        total_steps,
+    )
+    if objective_mode not in {"pbs", "softmin"} and (reject_schedule or reflect_schedule):
+        print(
+            "[polarizer] dynamic weights: "
+            f"step={polarizer_step} t={t_cur} "
+            f"reject={reject_weight:g} reflect={reflect_weight:g}"
+        )
+    use_dump_port = os.environ.get("POLARIZER_USE_DUMP_PORT", "False").lower() in {
+        "1", "true", "yes", "on"
+    }
+    use_dump_port = use_dump_port and abs(float(cfg.output_offset_y)) > 1e-12
+    te_dump_weight = float(os.environ.get("POLARIZER_TE_DUMP_WEIGHT", "0.2"))
+    tm_dump_weight = float(os.environ.get("POLARIZER_TM_DUMP_WEIGHT", "0.3"))
+    pass_weight = 1.0
+    softmin_tau = None
+    softmin_sum_weight = None
+    if objective_mode in {"pbs", "softmin"}:
+        if not use_dump_port:
+            raise ValueError(
+                f"POLARIZER_OBJECTIVE={objective_mode} requires "
+                "POLARIZER_USE_DUMP_PORT=True "
+                "and a platform with two separated output ports."
+            )
+        if pass_pol != "TE":
+            raise ValueError(
+                f"POLARIZER_OBJECTIVE={objective_mode} currently defines "
+                "TE->top and TM->bottom; "
+                "use prop_dir='te'."
+            )
+        if objective_mode == "softmin":
+            # Comparable, unit-scale branches. The soft minimum automatically
+            # emphasizes whichever polarization is currently worse.
+            pass_weight = 1.0
+            te_dump_weight = float(os.environ.get("POLARIZER_SOFTMIN_TE_CROSS_WEIGHT", "0.5"))
+            tm_dump_weight = 1.0
+            reject_weight = float(os.environ.get("POLARIZER_SOFTMIN_TM_CROSS_WEIGHT", "1.0"))
+            softmin_tau = float(os.environ.get("POLARIZER_SOFTMIN_TAU", "0.1"))
+            softmin_sum_weight = float(os.environ.get("POLARIZER_SOFTMIN_SUM_WEIGHT", "0.2"))
+        else:
+            # Generalized PBS/dump-port objective with independent weights:
+            #   TE_through*TE_top + TM_dump*TM_bottom
+            #   - TE_cross*TE_bottom - TM_cross*TM_top
+            pbs_cross_weight = float(
+                os.environ.get("POLARIZER_PBS_CROSS_WEIGHT", str(cfg.cross_weight))
+            )
+            pass_weight = float(os.environ.get("POLARIZER_PBS_TE_THROUGH_WEIGHT", "1.0"))
+            tm_dump_weight = float(os.environ.get("POLARIZER_PBS_TM_DUMP_WEIGHT", "1.0"))
+            te_dump_weight = float(
+                os.environ.get("POLARIZER_PBS_TE_CROSS_WEIGHT", str(pbs_cross_weight))
+            )
+            reject_weight = float(
+                os.environ.get("POLARIZER_PBS_TM_CROSS_WEIGHT", str(pbs_cross_weight))
+            )
+        selection_reject_weight = reject_weight
+        reflect_weight = 0.0
+        selection_reflect_weight = 0.0
+        reject_schedule = ""
+        reflect_schedule = ""
+        if objective_mode == "softmin":
+            print(
+                "[polarizer] using branch-balanced soft-min objective: "
+                f"S_TE=TE_top-{te_dump_weight:g}*TE_bottom, "
+                f"S_TM=TM_bottom-{reject_weight:g}*TM_top, "
+                f"tau={softmin_tau:g} sum_weight={softmin_sum_weight:g}"
+            )
+        else:
+            print(
+                "[polarizer] using weighted PBS objective: "
+                f"{pass_weight:g}*TE_top + {tm_dump_weight:g}*TM_bottom "
+                f"- {te_dump_weight:g}*TE_bottom - {reject_weight:g}*TM_top"
+            )
+    if use_dump_port:
+        if objective_mode not in {"pbs", "softmin"}:
+            print(
+                "[polarizer] using dump port objective: "
+                f"TE_top - {te_dump_weight:g}*TE_bottom "
+                f"- {reject_weight:g}*TM_top + {tm_dump_weight:g}*TM_bottom"
+            )
+    objective_wavelengths_um, objective_weights = get_objective_wavelengths(cfg)
+
+    def _safe_reset():
+        try:
+            mp.reset_meep()
+        except Exception:
+            pass
+
+    _env_max_run_time = os.environ.get("PBS_MAX_RUN_TIME", "").strip()
+    maximum_run_time = float(_env_max_run_time) if _env_max_run_time else 200.0
+
+    def _run_pol(
+        pol,
+        top_scale=1.0,
+        bottom_scale=0.0,
+        reflect_scale=0.0,
+        measure_reflection=False,
+    ):
+        fom_acc = 0.0
+        grad_acc = np.zeros_like(struct_np, dtype=float)
+        top_acc = 0.0
+        bottom_acc = 0.0
+        refl_acc = 0.0
+        for wavelength_um, weight in zip(objective_wavelengths_um, objective_weights):
+            _safe_reset()
+            fcen = 1 / wavelength_um
+            sim_data = build_pbs_simulation(mp, mpa, struct_np, pol, platform=cfg.name, fcen=fcen)
+            sim = sim_data["sim"]
+            design_region = sim_data["design_region"]
+            parity = sim_data["parity"]
+            flattened_array = sim_data["flattened_weights"]
+            port_source, port_top, port_bottom = build_pbs_ports(
+                mp, mpa, sim, cfg, parity, pol, fcen
+            )
+            ob_list = [port_source, port_top]
+            include_reflection = reflect_scale != 0.0 or measure_reflection
+            # Keep the positional objective arguments stable: reflection is the
+            # fourth argument, so a zero-weight bottom monitor must still occupy
+            # the third slot when reflection is measured only for selection.
+            include_bottom = abs(float(bottom_scale)) > 1e-15 or include_reflection
+            if include_bottom:
+                ob_list.append(port_bottom)
+            if include_reflection:
+                layout = get_transverse_port_layout(cfg)
+                source_volume = get_monitor_volume(
+                    mp,
+                    cfg,
+                    cfg.monitor_x_in,
+                    layout["input_center_y"],
+                    layout["input_monitor_span_y"],
+                )
+                source_band = select_pol_band(mp, sim, cfg, fcen, source_volume, pol, parity)
+                port_reflect = mpa.EigenmodeCoefficient(
+                    sim,
+                    source_volume,
+                    mode=source_band,
+                    forward=False,
+                    eig_parity=parity,
+                )
+                ob_list.append(port_reflect)
+
+            def J(source_coef, top_coef, bottom_coef=None, reflect_coef=None):
+                denom = source_coef + 1e-12
+                top_trans = npa.abs(top_coef / denom) ** 2
+                obj = top_scale * top_trans
+                if bottom_coef is not None:
+                    bottom_trans = npa.abs(bottom_coef / denom) ** 2
+                    obj = obj + bottom_scale * bottom_trans
+                if reflect_coef is None:
+                    return obj
+                refl = npa.abs(reflect_coef / denom) ** 2
+                return obj + reflect_scale * refl
+
+            opt = mpa.OptimizationProblem(
+                simulation=sim,
+                objective_functions=J,
+                objective_arguments=ob_list,
+                design_regions=[design_region],
+                fcen=fcen,
+                df=0,
+                nf=1,
+                maximum_run_time=maximum_run_time,
+            )
+
+            opt.update_design([flattened_array])
+            fom, g = opt([flattened_array])
+            grad = project_design_gradient_to_structure(g, cfg, struct_np.shape)
+            grad = np.asarray(grad, dtype=float).reshape(struct_np.shape)
+            fom_acc += weight * float(fom[0])
+            grad_acc += weight * grad
+
+            try:
+                coeffs = opt.get_objective_arguments()
+                s = float(np.abs(np.asarray(coeffs[0]).flatten()[0]))
+                top = float(np.abs(np.asarray(coeffs[1]).flatten()[0]))
+                top_acc += weight * (top / (s + 1e-12)) ** 2
+                next_idx = 2
+                if include_bottom and len(coeffs) > next_idx:
+                    bottom = float(np.abs(np.asarray(coeffs[next_idx]).flatten()[0]))
+                    bottom_acc += weight * (bottom / (s + 1e-12)) ** 2
+                    next_idx += 1
+                if include_reflection and len(coeffs) > next_idx:
+                    refl = float(np.abs(np.asarray(coeffs[next_idx]).flatten()[0]))
+                    refl_acc += weight * (refl / (s + 1e-12)) ** 2
+            except Exception:
+                pass
+
+        return fom_acc, grad_acc, top_acc, bottom_acc, refl_acc
+
+    _safe_reset()
+    pass_fom, pass_grad, pass_top, pass_bottom, pass_refl = _run_pol(
+        pass_pol,
+        top_scale=pass_weight,
+        bottom_scale=-te_dump_weight if use_dump_port else 0.0,
+    )
+    _safe_reset()
+    reject_fom, reject_grad, reject_top, reject_bottom, reject_refl = _run_pol(
+        reject_pol,
+        top_scale=reject_weight,
+        bottom_scale=-tm_dump_weight if use_dump_port else 0.0,
+        reflect_scale=reflect_weight,
+        measure_reflection=abs(selection_reflect_weight) > 1e-15,
+    )
+
+    if objective_mode == "softmin":
+        branch_te = pass_fom
+        branch_tm = -reject_fom
+        fom, branch_te_weight, branch_tm_weight = _softmin_two(
+            branch_te,
+            branch_tm,
+            softmin_tau,
+            softmin_sum_weight,
+        )
+        g = branch_te_weight * pass_grad - branch_tm_weight * reject_grad
+    else:
+        fom = pass_fom - reject_fom
+        g = pass_grad - reject_grad
+
+    LAST_PBS_METRICS.clear()
+    if use_dump_port:
+        fom_te_metric = pass_weight * pass_top - te_dump_weight * pass_bottom
+        if objective_mode in {"pbs", "softmin"}:
+            fom_tm_metric = tm_dump_weight * reject_bottom - reject_weight * reject_top
+        else:
+            fom_tm_metric = reject_top - tm_dump_weight * reject_bottom
+    else:
+        fom_te_metric = pass_top
+        fom_tm_metric = reject_top
+    if objective_mode == "softmin":
+        selection_fom = float(fom)
+    else:
+        selection_fom = _polarizer_selection_fom(
+            pass_top=pass_top,
+            pass_bottom=pass_bottom,
+            reject_top=reject_top,
+            reject_bottom=reject_bottom,
+            reject_reflection=reject_refl,
+            reject_weight=selection_reject_weight,
+            reflect_weight=selection_reflect_weight,
+            pass_weight=pass_weight,
+            te_dump_weight=te_dump_weight,
+            tm_dump_weight=tm_dump_weight,
+            use_dump_port=use_dump_port,
+        )
+    LAST_PBS_METRICS.update({
+        "fom_te": float(fom_te_metric) if pass_pol == "TE" else float(fom_tm_metric),
+        "fom_tm": float(fom_te_metric) if pass_pol == "TM" else float(fom_tm_metric),
+        "te_desired": float(pass_top) if pass_pol == "TE" else float(reject_top),
+        "te_cross": float(pass_bottom) if pass_pol == "TE" and use_dump_port else (
+            float(reject_refl) if reject_pol == "TE" else ""
+        ),
+        "tm_desired": (
+            float(reject_bottom)
+            if objective_mode in {"pbs", "softmin"} and reject_pol == "TM"
+            else (float(pass_top) if pass_pol == "TM" else float(reject_top))
+        ),
+        "tm_cross": (
+            float(reject_top)
+            if objective_mode in {"pbs", "softmin"} and reject_pol == "TM"
+            else (
+                float(pass_bottom) if pass_pol == "TM" and use_dump_port else (
+                    float(reject_bottom) if reject_pol == "TM" and use_dump_port else (
+                        float(reject_refl) if reject_pol == "TM" else ""
+                    )
+                )
+            )
+        ),
+        "polarizer_objective": objective_mode,
+        "polarizer_reject_weight": float(reject_weight),
+        "polarizer_reflect_weight": float(reflect_weight),
+        "polarizer_te_dump_weight": float(te_dump_weight) if use_dump_port else "",
+        "polarizer_tm_dump_weight": float(tm_dump_weight) if use_dump_port else "",
+        "polarizer_pass_weight": float(pass_weight),
+        "softmin_tau": "" if softmin_tau is None else float(softmin_tau),
+        "softmin_sum_weight": "" if softmin_sum_weight is None else float(softmin_sum_weight),
+        "softmin_te_branch_weight": "" if objective_mode != "softmin" else float(branch_te_weight),
+        "softmin_tm_branch_weight": "" if objective_mode != "softmin" else float(branch_tm_weight),
+        "selection_fom": float(selection_fom),
+        "selection_reject_weight": float(selection_reject_weight),
+        "selection_reflect_weight": float(selection_reflect_weight),
+    })
+
+    if flag_last:
+        wandb.log({
+            f"polarizer_{pass_pol.lower()}_pass": pass_fom,
+            f"polarizer_{reject_pol.lower()}_through": reject_top,
+            f"polarizer_{reject_pol.lower()}_dump": reject_bottom,
+            f"polarizer_{reject_pol.lower()}_reflection": reject_refl,
+            "fom_polarizer": fom,
+        })
 
     return fom, g

@@ -1,0 +1,50 @@
+{
+  "source": "/home/moems305/AdjointDiffusion/logs/sim-guided/wdm_tfln_xcut_bei_300_150_wdm_top12x16_128x192_1310_1550_img=128x192_tsr=100_class=0_eta=0.5_wdm_top12x16_img128x192_bei_sharedmap_v3_seed20261101_100step_20260909_205351/best_structure.npz",
+  "test_density": "0.02+0.96*x plus 1e-4 jitter; fixed ports pinned",
+  "evaluations": [
+    {
+      "label": "baseline",
+      "fom": -1.3660565641770441
+    },
+    {
+      "label": "plus_1e-05",
+      "fom": -1.3660538010629244
+    },
+    {
+      "label": "minus_1e-05",
+      "fom": -1.3660593276617594
+    },
+    {
+      "label": "plus_5e-06",
+      "fom": -1.3660551825782343
+    },
+    {
+      "label": "minus_5e-06",
+      "fom": -1.3660579459008613
+    },
+    {
+      "label": "gradient_ascent_step_0.01",
+      "fom": -1.363564147119674
+    },
+    {
+      "label": "gradient_ascent_step_0.1",
+      "fom": -1.3642828339751665
+    }
+  ],
+  "predicted_directional_derivative": 0.2774355828532077,
+  "finite_differences": [
+    {
+      "h": 1e-05,
+      "adjoint": 0.2774355828532077,
+      "fd": 0.27632994175075254,
+      "relative_error": 0.003985217364998726
+    },
+    {
+      "h": 5e-06,
+      "adjoint": 0.2774355828532077,
+      "fd": 0.27633226269419,
+      "relative_error": 0.00397685166290107
+    }
+  ],
+  "complete": true
+}

@@ -1,0 +1,322 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "WDM 直连输出 vs 锥形输出：FOM 对比诊断",
+    "description": "按相同扩散进度和统一目标函数重算两次 WDM 实验，区分比较口径、优化振荡与输出锥形几何的影响。",
+    "generatedAt": "2026-07-21T16:07:03+08:00",
+    "cards": [
+      {
+        "id": "progress_gap",
+        "description": "旧实验最后完整步与当前实验最新完整步占各自采样计划的比例。",
+        "dataset": "summary",
+        "sourceId": "comparison_metrics",
+        "metrics": [
+          {"label": "旧实验进度", "field": "old_final_progress", "format": "percent"},
+          {"label": "当前进度", "field": "current_progress", "format": "percent"}
+        ]
+      },
+      {
+        "id": "matched_fom",
+        "description": "在共同 16% 进度处，用同一 soft-min + 0.1 throughput 公式、且不计反射重算。",
+        "dataset": "summary",
+        "sourceId": "comparison_metrics",
+        "metrics": [
+          {"label": "旧版统一 FOM", "field": "old_matched_common_fom", "format": "number"},
+          {"label": "当前统一 FOM", "field": "current_matched_common_fom", "format": "number"},
+          {"label": "当前相对改善", "field": "matched_common_gain", "format": "percent", "signed": true}
+        ]
+      },
+      {
+        "id": "matched_strict",
+        "description": "共同 16% 进度处的两波长 desired-cross 较小值；旧日志没有反射列，因此此处统一不计反射。",
+        "dataset": "summary",
+        "sourceId": "comparison_metrics",
+        "metrics": [
+          {"label": "旧版严格 margin", "field": "old_matched_strict", "format": "number"},
+          {"label": "当前严格 margin", "field": "current_matched_strict", "format": "number"}
+        ]
+      },
+      {
+        "id": "throughput_gap",
+        "description": "共同 16% 进度处，两波长 desired transmission 总和的相对差异。",
+        "dataset": "summary",
+        "sourceId": "comparison_metrics",
+        "metrics": [
+          {"label": "旧版 desired 总和", "field": "old_matched_desired", "format": "number"},
+          {"label": "当前 desired 总和", "field": "current_matched_desired", "format": "number"},
+          {"label": "当前相对差异", "field": "matched_desired_gap", "format": "percent", "signed": true}
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "strict_progress_chart",
+        "title": "相同扩散进度下的严格路由 margin",
+        "subtitle": "2%–16% 每 2 个百分点配对；统一采用 min(desired-cross)，不计反射。",
+        "type": "line",
+        "intent": "trend",
+        "question": "加入锥形输出后，当前实验在相同采样进度是否真的更差？",
+        "rationale": "8 个严格配对进度点可直接检验两条早期轨迹，而不混淆 50 步与 100 步计划。",
+        "comparisonContext": {
+          "baseline": "相同归一化扩散进度",
+          "grain": "每 2% 采样计划进度",
+          "normalization": "旧 step/50；当前 step/100",
+          "semanticFamily": "common strict WDM routing margin",
+          "unit": "margin"
+        },
+        "dataset": "matched_progress",
+        "sourceId": "comparison_metrics",
+        "encodings": {
+          "x": {"field": "progress_pct", "type": "quantitative", "label": "采样计划进度 (%)", "format": "number"},
+          "y": {"field": "strict", "type": "quantitative", "label": "严格 margin", "format": "number"},
+          "color": {"field": "run", "type": "nominal", "label": "实验"},
+          "tooltip": [
+            {"field": "linear", "type": "quantitative", "label": "线性 margin 和", "format": "number"},
+            {"field": "desired_total", "type": "quantitative", "label": "desired 总和", "format": "number"},
+            {"field": "common_fom", "type": "quantitative", "label": "统一 FOM", "format": "number"}
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full",
+        "palette": {"kind": "categorical", "name": "blue-orange-neutral"},
+        "legend": {"position": "bottom", "sort": "spec", "title": "实验"},
+        "labels": {"values": "auto"},
+        "referenceLines": [
+          {"axis": "y", "value": 0, "label": "两路均满足 desired > cross", "color": "neutral", "lineStyle": "dashed"}
+        ]
+      },
+      {
+        "id": "common_fom_progress_chart",
+        "title": "统一目标函数下的早期 FOM",
+        "subtitle": "soft-min(min branch; tau=0.01) + 0.1 × desired 总和；为兼容旧日志，两边均不计反射。",
+        "type": "line",
+        "intent": "trend",
+        "question": "把目标函数统一后，表面上的 FOM 巨大落后是否仍存在？",
+        "rationale": "统一公式消除了旧版线性求和与当前 soft-min 目标之间的定义偏差。",
+        "comparisonContext": {
+          "baseline": "相同归一化扩散进度与相同公式",
+          "grain": "每 2% 采样计划进度",
+          "normalization": "tau=0.01；throughput_weight=0.1；reflection_weight=0",
+          "semanticFamily": "common soft-min WDM objective",
+          "unit": "FOM"
+        },
+        "dataset": "matched_progress",
+        "sourceId": "comparison_metrics",
+        "encodings": {
+          "x": {"field": "progress_pct", "type": "quantitative", "label": "采样计划进度 (%)", "format": "number"},
+          "y": {"field": "common_fom", "type": "quantitative", "label": "统一 FOM", "format": "number"},
+          "color": {"field": "run", "type": "nominal", "label": "实验"},
+          "tooltip": [
+            {"field": "strict", "type": "quantitative", "label": "严格 margin", "format": "number"},
+            {"field": "desired_total", "type": "quantitative", "label": "desired 总和", "format": "number"}
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full",
+        "palette": {"kind": "categorical", "name": "blue-orange-neutral"},
+        "legend": {"position": "bottom", "sort": "spec", "title": "实验"},
+        "labels": {"values": "auto"},
+        "referenceLines": [
+          {"axis": "y", "value": 0, "label": "零 FOM", "color": "neutral", "lineStyle": "dashed"}
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "id": "run_setup_table",
+        "title": "两次实验并非单变量几何对照",
+        "subtitle": "除输出锥形外，目标函数、总步数、eta、计算域和分辨率也不同。",
+        "dataset": "run_setup",
+        "sourceId": "setup_comparison",
+        "defaultSort": {"field": "item", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "item", "label": "项目", "format": "text"},
+          {"field": "old", "label": "旧版直连输出", "format": "text"},
+          {"field": "current", "label": "当前锥形输出", "format": "text"},
+          {"field": "implication", "label": "比较影响", "format": "text"}
+        ]
+      }
+    ],
+    "sources": [
+      {"id": "comparison_metrics", "label": "旧版与当前 WDM 逐步指标的统一重算"},
+      {"id": "gradient_metrics", "label": "当前 WDM 分支梯度诊断", "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/wdm_gradient_diagnostics.csv"},
+      {"id": "setup_comparison", "label": "两次实验参数差异表"},
+      {"id": "platform_and_objective_code", "label": "平台几何与 WDM 目标函数实现", "path": "guided_diffusion/pbs_platform.py"}
+    ],
+    "blocks": [
+      {"id": "title", "type": "markdown", "body": "# WDM 直连输出 vs 锥形输出：FOM 对比诊断"},
+      {
+        "id": "technical_summary",
+        "type": "markdown",
+        "sourceId": "comparison_metrics",
+        "body": "## 结论：现在没有证据说明锥形波导让 FOM 变差\n\n- **表面差距主要是错位比较。** 旧实验的 0.326617 来自第 37/50 步（74% 进度）且使用 `short_margin + long_margin`；当前 0.002781 仅到第 17/100 步（17% 进度）且使用严格 soft-min、反射惩罚和吞吐奖励。二者不能直接比。\n- **在相同 16% 进度和同一公式下，当前反而更好。** 旧版统一 FOM 为 0.003455，当前为 0.006162（+78.4%）；严格 margin 从 -0.007160 改善到 +0.001360。\n- **当前仍有真实问题，但不是“锥形必然更差”。** 当前两波长梯度余弦第 6–16 步均为负，均值 -0.817；配合 max-normalization 与 eta=0.5，会把很小的原始梯度放大到最大 0.5 像素更新，导致两个分支来回翻转。\n- **锥形/长引线可能造成小幅吞吐损失。** 16% 进度处当前 desired 总和低 8.1%，但反射只有约 3.8e-4/3.1e-4，不支持“锥形造成灾难性反射”的判断。"
+      },
+      {"id": "metrics", "type": "metric-strip", "cardIds": ["progress_gap", "matched_fom", "matched_strict", "throughput_gap"]},
+      {
+        "id": "comparison_problem",
+        "type": "markdown",
+        "sourceId": "comparison_metrics",
+        "body": "## 为什么旧日志看起来高很多\n\n旧版线性目标允许一个波长的好结果补偿另一个波长的坏结果。旧版第 8 步（16% 进度）的原始线性 FOM 已是 0.026633，看上去远高于当前，但当时最差波长 margin 实际为 -0.007160，仍未满足严格双通道路由。当前目标用 soft-min 把权重集中到较差波长，数值会更小，却更符合“两个波长都要正确路由”的设计要求。旧版直到第 10/50 步（20% 进度）后才持续保持严格 margin 为正；当前只完成到 17%。"
+      },
+      {"id": "strict_chart", "type": "chart", "chartId": "strict_progress_chart", "layout": "full"},
+      {
+        "id": "objective_finding",
+        "type": "markdown",
+        "sourceId": "comparison_metrics",
+        "body": "## 同口径结果否定了“当前已经落后”的判断\n\n在 2%–16% 的八个配对点里，当前严格 margin 在 2%、4%、12%、14%、16% 五个点优于旧版，旧版在 6%、8%、10% 三个点更好。14% 时二者几乎相同（0.001561 vs 0.001634）；16% 时当前为正、旧版为负。当前轨迹有振荡，但在现有可比窗口内没有系统性落后。"
+      },
+      {"id": "common_chart", "type": "chart", "chartId": "common_fom_progress_chart", "layout": "full"},
+      {
+        "id": "geometry_finding",
+        "type": "markdown",
+        "sourceId": "platform_and_objective_code",
+        "body": "## 几何差别没有想象中单纯\n\n旧平台并非没有 6×6 设计区：它继承 `tfln_70` 的 6 µm 设计区，只是在设计区后直接接 1.0 µm 输出波导。当前平台仍是同一 6×6 设计区，但在界面采用上/下 1.25/1.45 µm，随后用 2 µm 固定 taper 收敛到 1.0 µm，并把输出监视器移到 x=6 µm。当前固定端口 mask 占设计像素约 10.2%，旧版约 3.9%，因此自由优化面积确实更小；这可能影响收敛速度，但不能从两条非同参训练轨迹中单独归因。"
+      },
+      {"id": "setup_table", "type": "table", "tableId": "run_setup_table", "layout": "full"},
+      {
+        "id": "real_bottleneck",
+        "type": "markdown",
+        "sourceId": "gradient_metrics",
+        "body": "## 当前真正需要优化的是更新稳定性\n\n第 6–16 步短、长波梯度余弦范围 -0.861 到 -0.759，11 个点全部显著为负；合成梯度平均只保留两个分支范数之和的 40.7%。soft-min 每步会把主要权重切到较差分支，而固定 eta=0.5 的 max-normalized 更新容易一次跨过平衡点，于是下一步又反向修正。第 16 步严格 margin +0.001299，第 17 步又跌到 -0.006724，就是这种乒乓效应的直接表现。"
+      },
+      {
+        "id": "scope_definitions",
+        "type": "markdown",
+        "sourceId": "comparison_metrics",
+        "body": "## 范围与统一指标\n\n快照使用旧实验第 1–37 步和当前实验第 1–17 步的完整 CSV 行。配对比较只使用 2%–16% 共同进度：旧 step=s 与当前 step=2s。统一单波长 margin = desired − cross；统一严格 margin = min(short margin, long margin)；统一 FOM = softmin(short margin, long margin; tau=0.01) + 0.1 × (short desired + long desired)。由于旧日志没有 reflection，统一比较不计反射；当前实际训练与最佳结构选择仍使用 0.2 × reflection 惩罚。"
+      },
+      {
+        "id": "methodology",
+        "type": "markdown",
+        "sourceId": "comparison_metrics",
+        "body": "## 方法\n\n直接读取两次 `intermediate_steps.csv`，从 desired/cross 列重算共同指标，并用计划步数归一化扩散进度。平台配置与几何构造从 `pbs_platform.py`、`pbs_builder.py` 核对；当前目标函数与严格 best 选择从 `simulation.py` 核对。结构统计由各自 `best_structure.npz` 重算，仅用作阶段性形态提示，不作为几何因果证据。"
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "body": "## 限制\n\n两次实验不是受控单变量 A/B：总步数、eta、目标函数、计算域、分辨率和输出几何都不同；旧日志缺少反射与分支梯度诊断。因而可以高置信度判断“旧最终 FOM 与当前早期 FOM 不可直接比较”，但只能中等置信度判断 taper 的吞吐影响约为个位数百分比。要识别纯几何效应，必须把同一个 NPZ 分别放入两个平台做只前向评估。"
+      },
+      {
+        "id": "recommendation",
+        "type": "markdown",
+        "body": "## 建议顺序\n\n1. 不要因旧版 0.326617 立即判定当前失败；至少观察到当前第 20 步，这是旧版开始持续严格为正的等效进度。\n2. 下一安全断点做 `eta=0.1`、最大像素更新 0.05–0.1 的短 pilot，优先消除分支乒乓；这是当前最有证据的瓶颈。\n3. 做同结构跨平台前向 A/B：当前 best NPZ 分别在直连平台和 taper 平台评估 desired/cross/reflection；这一步才能定量回答 taper 本身贡献。\n4. 若 A/B 证实 taper 降低吞吐，再缩短 taper/lead 或减小固定 mask；若差异很小，则保留 taper，把精力放在冲突感知梯度合成。"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-21T16:07:03+08:00",
+    "status": "ready",
+    "datasets": {
+      "summary": [{
+        "old_final_progress": 0.74,
+        "current_progress": 0.17,
+        "old_matched_common_fom": 0.0034548097663982752,
+        "current_matched_common_fom": 0.006162027769792928,
+        "matched_common_gain": 0.783608414485002,
+        "old_matched_strict": -0.00716006023474338,
+        "current_matched_strict": 0.0013604485791731402,
+        "old_matched_desired": 0.10779998268028687,
+        "current_matched_desired": 0.09905333987300244,
+        "matched_desired_gap": -0.08113770141527032
+      }],
+      "matched_progress": [
+        {"progress_pct":2,"run":"旧版直连输出","linear":-0.000919444087,"strict":-0.013044820052,"desired_total":0.097643556242,"common_fom":-0.004056552057},
+        {"progress_pct":2,"run":"当前锥形输出","linear":0.000947908928,"strict":-0.003595887954,"desired_total":0.09152781692,"common_fom":0.001888984624},
+        {"progress_pct":4,"run":"旧版直连输出","linear":-0.006072890849,"strict":-0.005500364253,"desired_total":0.096106801322,"common_fom":-0.000657759406},
+        {"progress_pct":4,"run":"当前锥形输出","linear":-0.000576233057,"strict":-0.000995375543,"desired_total":0.088722052589,"common_fom":0.001627626983},
+        {"progress_pct":6,"run":"旧版直连输出","linear":0.003543994274,"strict":0.000291371188,"desired_total":0.102659432073,"common_fom":0.004997254051},
+        {"progress_pct":6,"run":"当前锥形输出","linear":-0.003824942269,"strict":-0.002625506574,"desired_total":0.084370014937,"common_fom":-0.000432340912},
+        {"progress_pct":8,"run":"旧版直连输出","linear":0.000798038713,"strict":-0.001832795371,"desired_total":0.095824987484,"common_fom":0.002803036924},
+        {"progress_pct":8,"run":"当前锥形输出","linear":-0.001083098751,"strict":-0.006732298698,"desired_total":0.08926612991,"common_fom":-0.000351488597},
+        {"progress_pct":10,"run":"旧版直连输出","linear":0.006905582134,"strict":0.002020445628,"desired_total":0.09126304154,"common_fom":0.005545391595},
+        {"progress_pct":10,"run":"当前锥形输出","linear":0.000542951248,"strict":-0.000631510248,"desired_total":0.086691340089,"common_fom":0.001968423937},
+        {"progress_pct":12,"run":"旧版直连输出","linear":0.011685924562,"strict":-0.002669351798,"desired_total":0.095094271978,"common_fom":0.005166015342},
+        {"progress_pct":12,"run":"当前锥形输出","linear":0.002529296061,"strict":-0.001261424619,"desired_total":0.090790533925,"common_fom":0.003096513966},
+        {"progress_pct":14,"run":"旧版直连输出","linear":0.017718452777,"strict":0.001561206872,"desired_total":0.102180409948,"common_fom":0.009690194953},
+        {"progress_pct":14,"run":"当前锥形输出","linear":0.003793351211,"strict":0.001634387427,"desired_total":0.095162193797,"common_fom":0.00447798382},
+        {"progress_pct":16,"run":"旧版直连输出","linear":0.026633380033,"strict":-0.007160060235,"desired_total":0.10779998268,"common_fom":0.003454809766},
+        {"progress_pct":16,"run":"当前锥形输出","linear":0.006786805643,"strict":0.001360448579,"desired_total":0.099053339873,"common_fom":0.00616202777}
+      ],
+      "run_setup": [
+        {"order":1,"item":"已完成/计划步数","old":"37/50（74%）","current":"17/100（17%）","implication":"旧最终值不能与当前早期值比较"},
+        {"order":2,"item":"训练目标","old":"short margin + long margin","current":"soft-min + 反射惩罚 + 吞吐奖励","implication":"原始 fom 列语义不同"},
+        {"order":3,"item":"eta","old":"1.0","current":"0.5","implication":"每步引导尺度不同"},
+        {"order":4,"item":"设计区","old":"6×6 µm","current":"6×6 µm","implication":"两者都优化 6×6 区域"},
+        {"order":5,"item":"输出连接","old":"直接 1.0 µm","current":"1.25/1.45 µm 界面，2 µm taper 到 1.0 µm","implication":"几何差异存在，但不是唯一变量"},
+        {"order":6,"item":"计算域 x / 监视器 x","old":"14 µm / 3.5 µm","current":"18 µm / 6.0 µm","implication":"当前传播路径更长"},
+        {"order":7,"item":"固定端口 mask","old":"约 3.9%","current":"约 10.2%","implication":"当前自由设计面积较小"},
+        {"order":8,"item":"Meep 分辨率","old":"21","current":"20","implication":"存在小幅离散误差差异"}
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "comparison_metrics",
+      "label": "旧版与当前 WDM 逐步指标的统一重算",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "WITH old AS (SELECT step, step/50.0 AS progress, wdm_short_desired AS sd, wdm_short_cross AS sc, wdm_long_desired AS ld, wdm_long_cross AS lc FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_out1p0_img=64_tsr=50_class=0_eta=1_pbs_geometry_out1p0_portlead0p5_wdm_1310top_1550bottom_linear_50step_full_20260714_1422/intermediate_steps.csv')), current AS (SELECT step, step/100.0 AS progress, wdm_short_desired AS sd, wdm_short_cross AS sc, wdm_long_desired AS ld, wdm_long_cross AS lc FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv')), paired AS (SELECT 'old' AS run,* FROM old WHERE step BETWEEN 1 AND 8 UNION ALL SELECT 'current' AS run,* FROM current WHERE step BETWEEN 2 AND 16 AND step%2=0) SELECT run, progress, (sd-sc)+(ld-lc) AS linear, LEAST(sd-sc,ld-lc) AS strict, sd+ld AS desired_total, -0.01*LN(EXP(-(sd-sc)/0.01)+EXP(-(ld-lc)/0.01))+0.1*(sd+ld) AS common_fom FROM paired ORDER BY progress, run",
+        "description": "按旧 step/50 与当前 step/100 对齐 2%–16% 进度，并用同一无反射 soft-min 公式重算。",
+        "executed_at": "2026-07-21T16:07:03+08:00",
+        "tables_used": ["旧版 intermediate_steps.csv", "当前 intermediate_steps.csv"],
+        "filters": ["旧 step 1–8", "当前偶数 step 2–16", "只用完整写入 CSV 的行"],
+        "metric_definitions": [
+          "progress = step / planned_steps",
+          "common_branch_margin = desired - cross",
+          "common_strict = min(short_margin,long_margin)",
+          "common_fom = softmin(short_margin,long_margin;tau=0.01) + 0.1*(short_desired+long_desired)"
+        ]
+      }
+    },
+    {
+      "id": "gradient_metrics",
+      "label": "当前 WDM 分支梯度诊断",
+      "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/wdm_gradient_diagnostics.csv",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT step, wdm_grad_cosine, wdm_combined_grad_norm/NULLIF(wdm_short_grad_norm+wdm_long_grad_norm,0) AS retention, xtgrad_max_abs FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/wdm_gradient_diagnostics.csv') WHERE step BETWEEN 6 AND 16 ORDER BY step",
+        "description": "检查当前实验第 6–16 步的梯度冲突、合成保留率和原始梯度尺度。",
+        "executed_at": "2026-07-21T16:07:03+08:00",
+        "tables_used": ["wdm_gradient_diagnostics.csv"],
+        "filters": ["6 <= step <= 16"],
+        "metric_definitions": [
+          "gradient_cosine = dot(g_short,g_long)/(norm(g_short)*norm(g_long))",
+          "retention = norm(g_combined)/(norm(g_short)+norm(g_long))"
+        ]
+      }
+    },
+    {
+      "id": "setup_comparison",
+      "label": "两次实验参数差异表",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM (VALUES (1,'已完成/计划步数','37/50（74%）','17/100（17%）','旧最终值不能与当前早期值比较'),(2,'训练目标','short margin + long margin','soft-min + 反射惩罚 + 吞吐奖励','原始 fom 列语义不同'),(3,'eta','1.0','0.5','每步引导尺度不同'),(4,'设计区','6×6 µm','6×6 µm','两者都优化 6×6 区域'),(5,'输出连接','直接 1.0 µm','1.25/1.45 µm 界面，2 µm taper 到 1.0 µm','几何差异存在，但不是唯一变量'),(6,'计算域 x / 监视器 x','14 µm / 3.5 µm','18 µm / 6.0 µm','当前传播路径更长'),(7,'固定端口 mask','约 3.9%','约 10.2%','当前自由设计面积较小'),(8,'Meep 分辨率','21','20','存在小幅离散误差差异')) AS t(order_no,item,old,current,implication) ORDER BY order_no",
+        "description": "汇总平台配置、启动参数和已完成进度，明确两次实验不是单变量对照。",
+        "executed_at": "2026-07-21T16:07:03+08:00",
+        "tables_used": ["guided_diffusion/pbs_platform.py", "两次 launcher arguments", "两次 intermediate_steps.csv"],
+        "metric_definitions": ["progress = completed_steps/planned_steps", "fixed mask fraction = count(mask)/count(all design pixels)"]
+      }
+    },
+    {
+      "id": "platform_and_objective_code",
+      "label": "平台几何与 WDM 目标函数实现",
+      "path": "guided_diffusion/pbs_platform.py",
+      "query": {
+        "engine": "filesystem",
+        "language": "python",
+        "description": "核对两平台的 6×6 设计区、输出宽度、taper、cell、monitor、fixed mask，以及线性/soft-min 目标函数。",
+        "executed_at": "2026-07-21T16:07:03+08:00",
+        "tables_used": ["guided_diffusion/pbs_platform.py", "guided_diffusion/pbs_builder.py", "guided_diffusion/simulation.py"],
+        "metric_definitions": ["fixed mask fraction = count(mask)/count(all design pixels)"]
+      }
+    }
+  ]
+}

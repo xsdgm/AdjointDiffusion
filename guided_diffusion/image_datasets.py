@@ -13,6 +13,8 @@ def load_data(
     data_dir,
     batch_size,
     image_size,
+    image_height=None,
+    image_width=None,
     class_cond=False,
     deterministic=False,
     random_crop=False,
@@ -47,8 +49,10 @@ def load_data(
         class_names = [bf.basename(path).split("_")[0] for path in all_files]
         sorted_classes = {x: i for i, x in enumerate(sorted(set(class_names)))}
         classes = [sorted_classes[x] for x in class_names]
+    image_height = int(image_size if image_height is None else image_height)
+    image_width = int(image_size if image_width is None else image_width)
     dataset = ImageDataset(
-        image_size,
+        (image_height, image_width),
         all_files,
         classes=classes,
         shard=MPI.COMM_WORLD.Get_rank(),
@@ -94,7 +98,11 @@ class ImageDataset(Dataset):
         gray_imgs=False, ##### modified by sum: for admitting grayscale images #####
     ):
         super().__init__()
-        self.resolution = resolution
+        if isinstance(resolution, int):
+            resolution = (resolution, resolution)
+        self.resolution = tuple(int(value) for value in resolution)
+        if len(self.resolution) != 2 or min(self.resolution) <= 0:
+            raise ValueError(f"invalid image resolution {self.resolution}")
         self.local_images = image_paths[shard:][::num_shards]
         self.local_classes = None if classes is None else classes[shard:][::num_shards]
         self.random_crop = random_crop
@@ -115,9 +123,11 @@ class ImageDataset(Dataset):
             pil_image = pil_image.convert("L")
             
         if self.random_crop:
-            arr = random_crop_arr(pil_image, self.resolution, self.gray_imgs)
+            if self.resolution[0] != self.resolution[1]:
+                raise ValueError("random cropping is not supported for rectangular training images")
+            arr = random_crop_arr(pil_image, self.resolution[0], self.gray_imgs)
         else:
-            arr = center_crop_arr(pil_image, self.resolution, self.gray_imgs)
+            arr = resize_arr(pil_image, self.resolution, self.gray_imgs)
             
 
         if self.random_flip and random.random() < 0.5:
@@ -151,6 +161,18 @@ def center_crop_arr(pil_image, image_size, gray_imgs=False):
     crop_y = (arr.shape[0] - image_size) // 2
     crop_x = (arr.shape[1] - image_size) // 2
     return arr[crop_y : crop_y + image_size, crop_x : crop_x + image_size]
+
+
+def resize_arr(pil_image, resolution, gray_imgs=False):
+    """Resize to an exact (height, width) without forcing a square crop."""
+    image_height, image_width = (int(value) for value in resolution)
+    target_size = (image_width, image_height)
+    if pil_image.size != target_size:
+        pil_image = pil_image.resize(target_size, resample=Image.BICUBIC)
+    arr = np.array(pil_image)
+    if gray_imgs:
+        arr = arr[..., None]
+    return arr
 
 
 def random_crop_arr(pil_image, image_size, min_crop_frac=0.8, max_crop_frac=1.0, gray_imgs=False):

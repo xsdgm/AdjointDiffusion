@@ -16,7 +16,7 @@ def run_pbs_field(
     npz_path: str,
     out_dir: str,
     sample_index: int = 0,
-    pol: str = "TE",
+    pol: str = "TE", 
     platform: str = "soi",
 ):
     mp.verbosity(0)

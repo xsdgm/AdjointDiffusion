@@ -1,0 +1,41 @@
+[
+  {
+    "iteration": 1,
+    "trial": 0,
+    "step_nm": 25.0,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2148,
+        1919
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.017045454545454586
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 1,
+    "trial": 1,
+    "step_nm": 12.5,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        2147,
+        1897
+      ],
+      "initial_feature_defect_pixels_4x": [
+        2151,
+        1910
+      ],
+      "sampled_boundary_distance_um": 0.007211538461538436
+    },
+    "accepted": true,
+    "score": 0.26824215104570803,
+    "gain": 0.004548376969904178,
+    "ports_ok": true
+  }
+]

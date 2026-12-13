@@ -1,0 +1,258 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "WDM 五步 Pilot 诊断与门控修复",
+    "description": "技术诊断：解释短波退化、旧门控误停及第 10 步扩展验证方案。",
+    "generatedAt": "2026-07-20T19:41:30+08:00",
+    "cards": [
+      {
+        "id": "completed_steps",
+        "description": "2026-07-20 18:23 前已完成并写入断点的采样步数。",
+        "dataset": "summary",
+        "sourceId": "pilot_metrics",
+        "metrics": [
+          {"label": "已完成步数", "field": "completed_steps", "format": "number"},
+          {"label": "扩展目标", "field": "pilot_target", "format": "number"}
+        ]
+      },
+      {
+        "id": "fom_window_delta",
+        "description": "最近两步中位数减去最初两次有引导更新的中位数。",
+        "dataset": "summary",
+        "sourceId": "pilot_metrics",
+        "metrics": [
+          {"label": "FOM 窗口改善", "field": "fom_window_delta", "format": "number", "signed": true}
+        ]
+      },
+      {
+        "id": "worst_window_delta",
+        "description": "最差波长 margin 的最近窗口相对早期有引导窗口改善。",
+        "dataset": "summary",
+        "sourceId": "pilot_metrics",
+        "metrics": [
+          {"label": "最差 margin 改善", "field": "worst_window_delta", "format": "number", "signed": true}
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "step_branch_comparison",
+        "title": "五步 pilot 的总体与分支 FOM",
+        "subtitle": "长波分支改善，但短波仍是最差分支；第 2 步回撤后总体指标逐步恢复。",
+        "type": "bar",
+        "intent": "comparison",
+        "question": "五步内的总体 FOM 变化由哪个波长分支驱动？",
+        "rationale": "步骤是离散采样状态且只有五个点，分组柱状图比折线图更诚实。",
+        "comparisonContext": {
+          "baseline": "第 2–3 步有引导早期窗口",
+          "grain": "采样步",
+          "normalization": "无",
+          "semanticFamily": "WDM strict-routing objective",
+          "unit": "FOM"
+        },
+        "dataset": "step_series",
+        "sourceId": "pilot_metrics",
+        "encodings": {
+          "x": {"field": "step", "type": "ordinal", "label": "采样步"},
+          "y": {"field": "value", "type": "quantitative", "label": "FOM", "format": "number"},
+          "color": {"field": "series", "type": "nominal", "label": "指标"},
+          "tooltip": [
+            {"field": "worst_margin", "type": "quantitative", "label": "最差 margin", "format": "number"},
+            {"field": "throughput_bonus", "type": "quantitative", "label": "吞吐奖励", "format": "number"},
+            {"field": "short_branch_weight", "type": "quantitative", "label": "短波权重", "format": "number"}
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full",
+        "palette": {"kind": "categorical", "name": "blue-orange-neutral"},
+        "legend": {"position": "bottom", "sort": "spec", "title": "指标"},
+        "labels": {"values": "auto"},
+        "settings": {"groupMode": "grouped", "showValues": false},
+        "referenceLines": [
+          {"axis": "y", "value": 0, "label": "零 margin", "color": "neutral", "lineStyle": "dashed"}
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "id": "step_detail",
+        "title": "五步目标分解",
+        "subtitle": "严格路由目标、吞吐奖励与 soft-min 分支权重；按采样步升序。",
+        "dataset": "step_metrics",
+        "sourceId": "pilot_metrics",
+        "defaultSort": {"field": "step", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "step", "label": "步", "format": "number"},
+          {"field": "fom", "label": "总体 FOM", "format": "number"},
+          {"field": "short_fom", "label": "短波 FOM", "format": "number"},
+          {"field": "long_fom", "label": "长波 FOM", "format": "number"},
+          {"field": "worst_margin", "label": "最差 margin", "format": "number"},
+          {"field": "throughput_bonus", "label": "吞吐奖励", "format": "number"},
+          {"field": "short_branch_weight", "label": "短波权重", "format": "number"}
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "pilot_metrics",
+        "label": "WDM pilot 逐步指标",
+        "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv"
+      },
+      {
+        "id": "gate_code",
+        "label": "修复后的 WDM pilot 门控",
+        "path": "scripts/watch_wdm_pilot_resume.py"
+      },
+      {
+        "id": "objective_code",
+        "label": "WDM soft-min 目标与梯度实现",
+        "path": "guided_diffusion/simulation.py"
+      }
+    ],
+    "blocks": [
+      {"id": "title", "type": "markdown", "body": "# WDM 五步 Pilot 诊断与门控修复"},
+      {
+        "id": "technical_summary",
+        "type": "markdown",
+        "sourceId": "pilot_metrics",
+        "body": "## 技术结论：旧门控误停，优化轨迹尚未被证伪\n\n- **已验证的问题是门控基准错误。** 第 1 步的 `xtgrad_norm=0`，属于无引导 warm-up；旧规则却要求第 5 步同时超过第 1 步的总体 FOM 和最差 margin。\n- **有引导阶段正在恢复。** 第 2–3 步与第 4–5 步比较，总体 FOM 中位数改善 **+0.000511**，最差 margin 中位数改善 **+0.001374**。\n- **物理瓶颈仍是短波路由。** 长波 FOM 从 0.001411 提升到 0.003834，而短波从 -0.005318 变为 -0.007446；需要更多步骤和梯度夹角诊断判断这是暂时振荡还是持续冲突。\n- **处置。** 门控已改为忽略 warm-up、比较早期与最近的稳健窗口；当前从第 5 步断点扩展到第 10 步，届时再决定是否启动余下 90 步。"
+      },
+      {"id": "metrics", "type": "metric-strip", "cardIds": ["completed_steps", "fom_window_delta", "worst_window_delta"]},
+      {
+        "id": "branch_finding",
+        "type": "markdown",
+        "sourceId": "pilot_metrics",
+        "body": "## 长波改善掩盖了短波瓶颈\n\n总体 FOM 在第 2 步跌至 -0.002565，随后恢复到第 5 步的 -0.001252。恢复主要来自长波分支；短波的 desired–cross 差和反射惩罚仍较差。吞吐奖励由 0.008404 增至 0.008998，部分抵消了纯路由 margin 的下降，因此不能只看总体 FOM。"
+      },
+      {"id": "chart", "type": "chart", "chartId": "step_branch_comparison", "layout": "full"},
+      {
+        "id": "scope_definitions",
+        "type": "markdown",
+        "sourceId": "pilot_metrics",
+        "body": "## 范围与指标定义\n\n分析范围是 2026-07-20 已完成的前 5 个扩散采样步。总体 FOM 等于两波长严格路由 margin 的 soft-min 加吞吐奖励；单波长 margin 为 desired transmission − cross transmission − 0.2 × reflection。`worst margin` 取短波与长波 margin 的较小值。窗口比较排除第 1 步，并以第 2–3 步中位数作为早期有引导基准、第 4–5 步中位数作为最近状态。"
+      },
+      {"id": "table", "type": "table", "tableId": "step_detail", "layout": "full"},
+      {
+        "id": "methodology",
+        "type": "markdown",
+        "sourceId": "gate_code",
+        "body": "## 修复方法：用 post-warm-up 稳健窗口代替单点比较\n\n新门控先排除可出现零 Jacobian 的 warm-up 步，再比较等长的早期和最近窗口中位数。只有总体 FOM 与最差波长 margin 都未退化时才续跑；同时要求当前进程片段明确出现 pilot-limit 和 sampling-complete，避免旧日志中的完成标记掩盖新进程失败。门控逻辑已覆盖恢复、持续退化和非有限值三类回归测试。"
+      },
+      {
+        "id": "objective_validation",
+        "type": "markdown",
+        "sourceId": "objective_code",
+        "body": "## Soft-min 本身通过数值校验\n\n对当前第 1 步两个分支做中心有限差分，解析 soft-min 权重与数值导数的绝对误差分别为 7.2×10⁻¹² 和 4.3×10⁻¹²。目标函数链式权重不是本次误停的根因。新增诊断会在后续每步记录短波梯度范数、长波梯度范数、合成梯度范数与两分支梯度余弦。"
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "sourceId": "pilot_metrics",
+        "body": "## 限制与不确定性\n\n当前只有 5 个完成步，不能证明第 6–10 步必然继续改善，也不足以把分支权重、吞吐奖励或 eta 判定为因果根因。第 6 步之前没有保存分支梯度夹角，因此“梯度冲突”仍是假设而不是已验证结论。报告是 2026-07-20 19:41 的快照；后台扩展 pilot 正在生成新证据。"
+      },
+      {
+        "id": "recommendation",
+        "type": "markdown",
+        "body": "## 建议与已执行动作\n\n1. 保持当前目标参数不变，先续跑到第 10 步，隔离门控错误与目标参数问题。\n2. 第 10 步用修复后的窗口门控评估；通过则自动启动余下 90 步。\n3. 若失败，优先检查新增梯度余弦：持续负值表示波长梯度冲突。届时再做单变量实验，先把 throughput weight 从 0.1 降至 0；不要同时修改 eta。"
+      },
+      {
+        "id": "further_questions",
+        "type": "markdown",
+        "body": "## 后续需要回答的问题\n\n- 第 6–10 步的短、长波梯度余弦是否持续为负？\n- 短波有效梯度范数是否被长波与吞吐梯度稀释？\n- 最近两步窗口到第 10 步时能否继续优于第 2–3 步基准？"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-20T19:41:30+08:00",
+    "status": "ready",
+    "datasets": {
+      "summary": [
+        {
+          "completed_steps": 5,
+          "pilot_target": 10,
+          "fom_window_delta": 0.000511254483747,
+          "worst_window_delta": 0.00137411199648
+        }
+      ],
+      "step_metrics": [
+        {"step": 1, "fom": -0.0010367279301647797, "short_fom": -0.00531848981633651, "long_fom": 0.0014111382733150613, "worst_margin": -0.00531848981633651, "throughput_bonus": 0.008404147892473977, "margin_fom": -0.009440875822638757, "short_branch_weight": 0.6621662639140905, "long_branch_weight": 0.33783373608590944},
+        {"step": 2, "fom": -0.0025653749965994926, "short_fom": -0.008910940533151751, "long_fom": 0.0023565555918941064, "worst_margin": -0.008910940533151751, "throughput_bonus": 0.009152781691995666, "margin_fom": -0.011718156688595159, "short_branch_weight": 0.7552385528916601, "long_branch_weight": 0.24476144710833989},
+        {"step": 3, "fom": -0.001390361774354653, "short_fom": -0.007612435674374888, "long_fom": 0.003694074380769609, "worst_margin": -0.007612435674374888, "throughput_bonus": 0.00901975500827056, "margin_fom": -0.010410116782625213, "short_branch_weight": 0.7559590198457805, "long_branch_weight": 0.2440409801542194},
+        {"step": 4, "fom": -0.001681428470754167, "short_fom": -0.006329241776716661, "long_fom": 0.00010141390415950179, "worst_margin": -0.006329241776716661, "throughput_bonus": 0.008872205258913577, "margin_fom": -0.010553633729667744, "short_branch_weight": 0.6554461073223316, "long_branch_weight": 0.34455389267766845},
+        {"step": 5, "fom": -0.0012517993327050853, "short_fom": -0.007445910437847144, "long_fom": 0.003834110510531938, "worst_margin": -0.007445910437847144, "throughput_bonus": 0.00899826311630042, "margin_fom": -0.010250062449005505, "short_branch_weight": 0.7554700043394497, "long_branch_weight": 0.24452999566055034}
+      ],
+      "step_series": [
+        {"step": 1, "series": "总体 FOM", "value": -0.0010367279301647797, "worst_margin": -0.00531848981633651, "throughput_bonus": 0.008404147892473977, "short_branch_weight": 0.6621662639140905},
+        {"step": 1, "series": "短波 FOM", "value": -0.00531848981633651, "worst_margin": -0.00531848981633651, "throughput_bonus": 0.008404147892473977, "short_branch_weight": 0.6621662639140905},
+        {"step": 1, "series": "长波 FOM", "value": 0.0014111382733150613, "worst_margin": -0.00531848981633651, "throughput_bonus": 0.008404147892473977, "short_branch_weight": 0.6621662639140905},
+        {"step": 2, "series": "总体 FOM", "value": -0.0025653749965994926, "worst_margin": -0.008910940533151751, "throughput_bonus": 0.009152781691995666, "short_branch_weight": 0.7552385528916601},
+        {"step": 2, "series": "短波 FOM", "value": -0.008910940533151751, "worst_margin": -0.008910940533151751, "throughput_bonus": 0.009152781691995666, "short_branch_weight": 0.7552385528916601},
+        {"step": 2, "series": "长波 FOM", "value": 0.0023565555918941064, "worst_margin": -0.008910940533151751, "throughput_bonus": 0.009152781691995666, "short_branch_weight": 0.7552385528916601},
+        {"step": 3, "series": "总体 FOM", "value": -0.001390361774354653, "worst_margin": -0.007612435674374888, "throughput_bonus": 0.00901975500827056, "short_branch_weight": 0.7559590198457805},
+        {"step": 3, "series": "短波 FOM", "value": -0.007612435674374888, "worst_margin": -0.007612435674374888, "throughput_bonus": 0.00901975500827056, "short_branch_weight": 0.7559590198457805},
+        {"step": 3, "series": "长波 FOM", "value": 0.003694074380769609, "worst_margin": -0.007612435674374888, "throughput_bonus": 0.00901975500827056, "short_branch_weight": 0.7559590198457805},
+        {"step": 4, "series": "总体 FOM", "value": -0.001681428470754167, "worst_margin": -0.006329241776716661, "throughput_bonus": 0.008872205258913577, "short_branch_weight": 0.6554461073223316},
+        {"step": 4, "series": "短波 FOM", "value": -0.006329241776716661, "worst_margin": -0.006329241776716661, "throughput_bonus": 0.008872205258913577, "short_branch_weight": 0.6554461073223316},
+        {"step": 4, "series": "长波 FOM", "value": 0.00010141390415950179, "worst_margin": -0.006329241776716661, "throughput_bonus": 0.008872205258913577, "short_branch_weight": 0.6554461073223316},
+        {"step": 5, "series": "总体 FOM", "value": -0.0012517993327050853, "worst_margin": -0.007445910437847144, "throughput_bonus": 0.00899826311630042, "short_branch_weight": 0.7554700043394497},
+        {"step": 5, "series": "短波 FOM", "value": -0.007445910437847144, "worst_margin": -0.007445910437847144, "throughput_bonus": 0.00899826311630042, "short_branch_weight": 0.7554700043394497},
+        {"step": 5, "series": "长波 FOM", "value": 0.003834110510531938, "worst_margin": -0.007445910437847144, "throughput_bonus": 0.00899826311630042, "short_branch_weight": 0.7554700043394497}
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "pilot_metrics",
+      "label": "WDM pilot 逐步指标",
+      "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT step, fom, wdm_short_fom, wdm_long_fom, wdm_throughput_bonus, wdm_margin_fom, wdm_short_branch_weight, wdm_long_branch_weight FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv') WHERE step <= 5 ORDER BY step",
+        "description": "读取 5 个已完成采样步的总体 FOM、两波长 margin、吞吐奖励和 soft-min 分支权重。",
+        "executed_at": "2026-07-20T19:27:31+08:00",
+        "tables_used": ["intermediate_steps.csv"],
+        "filters": ["step <= 5", "仅使用已完整写入 CSV 的行"],
+        "metric_definitions": [
+          "overall_fom = softmin(short_margin, long_margin; tau=0.01) + 0.1*(short_desired + long_desired)",
+          "wavelength_margin = desired - cross - 0.2*reflection",
+          "worst_margin = min(short_margin, long_margin)",
+          "window_delta = median(steps 4-5) - median(steps 2-3); step 1 is warm-up"
+        ]
+      }
+    },
+    {
+      "id": "gate_code",
+      "label": "修复后的 WDM pilot 门控",
+      "path": "scripts/watch_wdm_pilot_resume.py",
+      "query": {
+        "engine": "filesystem",
+        "language": "python",
+        "description": "门控实现：排除 warm-up，比较早期与最近窗口中位数，并校验当前日志片段干净完成。",
+        "executed_at": "2026-07-20T19:37:00+08:00",
+        "filters": ["warmup_steps=1", "window_steps=2", "pilot_steps=10"]
+      }
+    },
+    {
+      "id": "objective_code",
+      "label": "WDM soft-min 目标与梯度实现",
+      "path": "guided_diffusion/simulation.py",
+      "query": {
+        "engine": "filesystem",
+        "language": "python",
+        "description": "WDM 目标、soft-min 分支导数和新增梯度范数/余弦诊断实现。",
+        "executed_at": "2026-07-20T19:37:00+08:00",
+        "metric_definitions": [
+          "softmin(a,b) = -tau*log(exp(-a/tau)+exp(-b/tau))",
+          "branch derivative = normalized exp(-branch/tau)",
+          "gradient cosine = dot(g_short,g_long)/(norm(g_short)*norm(g_long))"
+        ]
+      }
+    }
+  ]
+}

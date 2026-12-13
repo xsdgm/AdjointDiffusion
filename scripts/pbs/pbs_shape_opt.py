@@ -7,6 +7,7 @@ adjoint gradients from meep.adjoint.
 """
 
 import json
+import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -18,7 +19,7 @@ import meep.adjoint as mpa
 from guided_diffusion.pbs_builder import (
     build_pbs_ports,
     build_pbs_simulation,
-    resize_gradient_to_structure_grid,
+    project_design_gradient_to_structure,
 )
 from guided_diffusion.pbs_platform import get_pbs_platform_config
 
@@ -56,6 +57,7 @@ def _run_pbs_adjoint(
     struct: np.ndarray,
     cross_weight: float = 0.5,
     platform: str = "soi",
+    maximum_run_time: float | None = None,
 ):
     """
     Run PBS adjoint simulation for both TE and TM.
@@ -65,6 +67,9 @@ def _run_pbs_adjoint(
 
     cfg = get_pbs_platform_config(platform)
     fcen = 1 / cfg.wavelength_um
+    if maximum_run_time is None:
+        env_max_run_time = os.environ.get("PBS_MAX_RUN_TIME", "").strip()
+        maximum_run_time = float(env_max_run_time) if env_max_run_time else cfg.default_max_run_time
 
     total_fom = 0.0
     total_grad = np.zeros(struct.size)
@@ -85,6 +90,8 @@ def _run_pbs_adjoint(
             sim,
             cfg,
             sim_data["parity"],
+            sim_data["pol"],
+            sim_data["fcen"],
         )
 
         desired_port = port_top if pol == "TE" else port_bottom
@@ -103,14 +110,14 @@ def _run_pbs_adjoint(
             objective_arguments=ob_list,
             design_regions=[design_region],
             fcen=fcen, df=0, nf=1,
+            maximum_run_time=maximum_run_time,
         )
 
         opt.update_design([flattened_weights])
         fom, g = opt([flattened_weights])
 
         total_fom += fom[0]
-        grad = np.asarray(g).reshape(cfg.grid_nx, cfg.grid_ny)
-        grad = resize_gradient_to_structure_grid(grad, struct.shape)
+        grad = project_design_gradient_to_structure(g, cfg, struct.shape)
         total_grad += grad.flatten()
 
     return total_fom, total_grad
@@ -131,6 +138,7 @@ def run_shape_optimization(
     beta_final: float = 16.0,
     cross_weight: float = 0.5,
     platform: str = "soi",
+    maximum_run_time: float | None = None,
 ):
     mp.verbosity(0)
 
@@ -152,6 +160,11 @@ def run_shape_optimization(
 
     print(f"Starting shape optimization: {n_iters} iterations, lr={lr}")
     print(f"Band width={band_width}, beta: {beta_init} → {beta_final}")
+    cfg = get_pbs_platform_config(platform)
+    print(f"Platform={cfg.name}, dim={cfg.simulation_dim}, "
+          f"material={cfg.meep_material_name or 'custom'}, "
+          f"use_dispersive_material={cfg.use_dispersive_material}, "
+          f"sidewall_angle={cfg.sidewall_angle_deg} deg")
     print(f"Cross weight={cross_weight}")
 
     for it in range(n_iters):
@@ -170,6 +183,7 @@ def run_shape_optimization(
             weights,
             cross_weight=cross_weight,
             platform=platform,
+            maximum_run_time=maximum_run_time,
         )
 
         fom_history.append(float(fom))

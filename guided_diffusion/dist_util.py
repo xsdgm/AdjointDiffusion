@@ -18,13 +18,38 @@ GPUS_PER_NODE = 8
 SETUP_RETRY_COUNT = 3
 
 
+def mpi_rank():
+    """Rank in the Meep MPI communicator, even when torch.distributed is off."""
+    return MPI.COMM_WORLD.Get_rank()
+
+
+def mpi_size():
+    """Number of cooperating Meep MPI processes."""
+    return MPI.COMM_WORLD.Get_size()
+
+
+def is_master():
+    return mpi_rank() == 0
+
+
+def mpi_barrier():
+    if mpi_size() > 1:
+        MPI.COMM_WORLD.Barrier()
+
+
 def setup_dist():
     """
     Setup a distributed process group.
     """
     if dist.is_initialized():
         return
-    os.environ["CUDA_VISIBLE_DEVICES"] = f"{MPI.COMM_WORLD.Get_rank() % GPUS_PER_NODE}"
+    # Respect an explicit launcher assignment.  This lets independent training
+    # jobs use separate physical GPUs (each sees its assigned card as cuda:0).
+    os.environ.setdefault(
+        "CUDA_VISIBLE_DEVICES", f"{MPI.COMM_WORLD.Get_rank() % GPUS_PER_NODE}"
+    )
+    if os.environ.get("DISABLE_TORCH_DISTRIBUTED", "").lower() in {"1", "true", "yes"}:
+        return
 
     comm = MPI.COMM_WORLD
     backend = "gloo" if not th.cuda.is_available() else "nccl"
@@ -84,10 +109,12 @@ def sync_params(params):
 
 
 def _find_free_port():
+    s = None
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         s.bind(("", 0))
         s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         return s.getsockname()[1]
     finally:
-        s.close()
+        if s is not None:
+            s.close()

@@ -1,0 +1,793 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        8
+      ]
+    ],
+    "date-time": "2026-09-08T15:38:19Z",
+    "timestamp": 1788881899159,
+    "version": "build-2803163510"
+  },
+  "reference-count": 99,
+  "publisher": "Wiley",
+  "issue": "5",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2020,
+            2,
+            17
+          ]
+        ],
+        "date-time": "2020-02-17T00:00:00Z",
+        "timestamp": 1581897600000
+      },
+      "content-version": "vor",
+      "delay-in-days": 16,
+      "URL": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2020,
+            2,
+            1
+          ]
+        ],
+        "date-time": "2020-02-01T00:00:00Z",
+        "timestamp": 1580515200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "http://doi.wiley.com/10.1002/tdm_license_1.1"
+    }
+  ],
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "Nanophotonics"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2020,
+        2
+      ]
+    ]
+  },
+  "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Deep learning has become the dominant approach in artificial intelligence to solve complex data‐driven problems. Originally applied almost exclusively in computer‐science areas such as image analysis and nature language processing, deep learning has rapidly entered a wide variety of scientific fields including physics, chemistry and material science. Very recently, deep neural networks have been introduced in the field of nanophotonics as a powerful way of obtaining the nonlinear mapping between the topology and composition of arbitrary nanophotonic structures and their associated functional properties. In this paper, we have discussed the recent progress in the application of deep learning to the inverse design of nanophotonic devices, mainly focusing on the three existing learning paradigms of supervised‐, unsupervised‐, and reinforcement learning. Deep learning forward modelling i.e. how artificial intelligence learns how to solve Maxwell’s equations, is also discussed, along with an outlook of this rapidly evolving research area.</jats:p>",
+  "DOI": "10.1515/nanoph-2019-0474",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2020,
+        2,
+        18
+      ]
+    ],
+    "date-time": "2020-02-18T04:03:21Z",
+    "timestamp": 1581998601000
+  },
+  "page": "1041-1057",
+  "source": "Crossref",
+  "is-referenced-by-count": 489,
+  "title": [
+    "Deep learning enabled inverse design in nanophotonics"
+  ],
+  "prefix": "10.1002",
+  "volume": "9",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-8606-2234",
+      "authenticated-orcid": false,
+      "given": "Sunae",
+      "family": "So",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Department of Mechanical Engineering Pohang University of Science and Technology (POSTECH) Pohang 37673 Republic of Korea"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Trevon",
+      "family": "Badloe",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Mechanical Engineering Pohang University of Science and Technology (POSTECH) Pohang 37673 Republic of Korea"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Jaebum",
+      "family": "Noh",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Mechanical Engineering Pohang University of Science and Technology (POSTECH) Pohang 37673 Republic of Korea"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-2179-2890",
+      "authenticated-orcid": false,
+      "given": "Junsuk",
+      "family": "Rho",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Mechanical Engineering Pohang University of Science and Technology (POSTECH) Pohang 37673 Republic of Korea"
+        },
+        {
+          "name": "Department of Chemical Engineering Pohang University of Science and Technology (POSTECH) Pohang 37673 Republic of Korea"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Jorge",
+      "family": "Bravo‐Abad",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department Física Teórica de la Materia Condensada and Condensed Matter Physics Center (IFIMAC) Universidad Autónoma de Madrid 28049 Madrid Spain"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "311",
+  "published-online": {
+    "date-parts": [
+      [
+        2020,
+        2,
+        17
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "e_1_2_6_2_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jp0016131"
+    },
+    {
+      "key": "e_1_2_6_3_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TEPM.2003.817714"
+    },
+    {
+      "key": "e_1_2_6_4_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41598-017-06833-5"
+    },
+    {
+      "key": "e_1_2_6_5_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1126/science.aau5119"
+    },
+    {
+      "key": "e_1_2_6_6_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/0471670251"
+    },
+    {
+      "key": "e_1_2_6_7_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41377-019-0151-0"
+    },
+    {
+      "key": "e_1_2_6_8_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1126/science.1210713"
+    },
+    {
+      "key": "e_1_2_6_9_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/nmat3839"
+    },
+    {
+      "key": "e_1_2_6_10_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/c0cs00184h"
+    },
+    {
+      "key": "e_1_2_6_11_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41598-017-02847-1"
+    },
+    {
+      "key": "e_1_2_6_12_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/0-387-37825-1"
+    },
+    {
+      "key": "e_1_2_6_13_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41377-019-0139-9"
+    },
+    {
+      "key": "e_1_2_6_14_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acsphotonics.7b01044"
+    },
+    {
+      "key": "e_1_2_6_15_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.26.006067"
+    },
+    {
+      "key": "e_1_2_6_16_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41586-018-0034-1"
+    },
+    {
+      "key": "e_1_2_6_17_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/nmat3520"
+    },
+    {
+      "key": "e_1_2_6_18_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.114.037402"
+    },
+    {
+      "key": "e_1_2_6_19_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1515/nanoph-2018-0095"
+    },
+    {
+      "key": "e_1_2_6_20_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41598-017-03591-2"
+    },
+    {
+      "key": "e_1_2_6_21_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/LAWP.2015.2393376"
+    },
+    {
+      "key": "e_1_2_6_22_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1126/science.1235399"
+    },
+    {
+      "key": "e_1_2_6_23_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41566-018-0246-9"
+    },
+    {
+      "key": "e_1_2_6_24_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1515/nanoph-2018-0183"
+    },
+    {
+      "key": "e_1_2_6_25_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.1738931"
+    },
+    {
+      "key": "e_1_2_6_26_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/nl5040573"
+    },
+    {
+      "key": "e_1_2_6_27_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/lpor.201000014"
+    },
+    {
+      "key": "e_1_2_6_28_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acsphotonics.8b01522"
+    },
+    {
+      "key": "e_1_2_6_29_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.21.021693"
+    },
+    {
+      "key": "e_1_2_6_30_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41598-018-29275-z"
+    },
+    {
+      "key": "e_1_2_6_31_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41598-017-12541-x"
+    },
+    {
+      "key": "e_1_2_6_32_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.matdes.2017.06.002"
+    },
+    {
+      "key": "e_1_2_6_33_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41378-019-0053-6"
+    },
+    {
+      "key": "e_1_2_6_34_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/C8NR09174A"
+    },
+    {
+      "key": "e_1_2_6_35_2",
+      "first-page": "1097",
+      "volume-title": "Advances in Neural Information Processing System 25",
+      "author": "Krizhevsky A",
+      "year": "2012"
+    },
+    {
+      "key": "e_1_2_6_36_2",
+      "unstructured": "Shalev‐ShwartzS ShammahS ShashuaA.Safe multi‐agent reinforcement learning for autonomous driving 2016. Preprint arXiv:1610.03295."
+    },
+    {
+      "key": "e_1_2_6_37_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TASL.2013.2244083"
+    },
+    {
+      "key": "e_1_2_6_38_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1080/13675560902736537"
+    },
+    {
+      "key": "e_1_2_6_39_2",
+      "volume-title": "Handbook of genetic algorithms",
+      "author": "Davis L",
+      "year": "1991"
+    },
+    {
+      "key": "e_1_2_6_40_2",
+      "first-page": "3320",
+      "volume-title": "Advances in Neural Information Processing Systems 27",
+      "author": "Yosinski J",
+      "year": "2014"
+    },
+    {
+      "key": "e_1_2_6_41_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.4018/978-1-60566-766-9.ch011"
+    },
+    {
+      "key": "e_1_2_6_42_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevA.78.043811"
+    },
+    {
+      "key": "e_1_2_6_43_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/lpor.201500122"
+    },
+    {
+      "key": "e_1_2_6_44_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/AO.41.003978"
+    },
+    {
+      "key": "e_1_2_6_45_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.18.024715"
+    },
+    {
+      "key": "e_1_2_6_46_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/JOSA.71.000811"
+    },
+    {
+      "key": "e_1_2_6_47_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/JOSAA.12.001068"
+    },
+    {
+      "key": "e_1_2_6_48_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1093/acprof:oso/9780198508885.001.0001"
+    },
+    {
+      "key": "e_1_2_6_49_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/8.558652"
+    },
+    {
+      "key": "e_1_2_6_50_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1126/sciadv.aar4206"
+    },
+    {
+      "key": "e_1_2_6_51_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acsphotonics.8b01526"
+    },
+    {
+      "key": "e_1_2_6_52_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.27.0A1030"
+    },
+    {
+      "key": "e_1_2_6_53_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41598-019-44522-7"
+    },
+    {
+      "key": "e_1_2_6_54_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/aisy.201900132"
+    },
+    {
+      "key": "e_1_2_6_55_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41378-019-0069-y"
+    },
+    {
+      "key": "e_1_2_6_56_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.5033327"
+    },
+    {
+      "key": "e_1_2_6_57_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.27.027523"
+    },
+    {
+      "key": "e_1_2_6_58_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/72.554195"
+    },
+    {
+      "key": "e_1_2_6_59_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.21437/Interspeech.2010-343"
+    },
+    {
+      "key": "e_1_2_6_60_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acsphotonics.7b01377"
+    },
+    {
+      "key": "e_1_2_6_61_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acs.nanolett.8b03171"
+    },
+    {
+      "key": "e_1_2_6_62_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acsami.9b05857"
+    },
+    {
+      "key": "e_1_2_6_63_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/1143844.1143865"
+    },
+    {
+      "key": "e_1_2_6_64_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41377-018-0060-7"
+    },
+    {
+      "key": "e_1_2_6_65_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.26.032704"
+    },
+    {
+      "key": "e_1_2_6_66_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/C9NR07408B"
+    },
+    {
+      "key": "e_1_2_6_67_2",
+      "doi-asserted-by": "crossref",
+      "unstructured": "WuB DingK ChanC ChenY.Machine prediction of topological transitions in photonic crystals 2019. Preprint arXiv:1907.07996.",
+      "DOI": "10.1103/PhysRevApplied.14.044032"
+    },
+    {
+      "key": "e_1_2_6_68_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s42005-018-0058-8"
+    },
+    {
+      "key": "e_1_2_6_69_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acsnano.8b03569"
+    },
+    {
+      "key": "e_1_2_6_70_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1162/neco.1989.1.3.295"
+    },
+    {
+      "key": "e_1_2_6_71_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1023/A:1007617005950"
+    },
+    {
+      "key": "e_1_2_6_72_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1515/nanoph-2019-0117"
+    },
+    {
+      "key": "e_1_2_6_73_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/adma.201901111"
+    },
+    {
+      "key": "e_1_2_6_74_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acsnano.9b02371"
+    },
+    {
+      "key": "e_1_2_6_75_2",
+      "unstructured": "AnS ZhengB TangH et al.Generative multi‐functional metaatom and metasurface design networks 2019. Preprint arXiv:1908.04851."
+    },
+    {
+      "key": "e_1_2_6_76_2",
+      "first-page": "2672",
+      "volume-title": "Advances in Neural Information Processing Systems 27",
+      "author": "Goodfellow I",
+      "year": "2014"
+    },
+    {
+      "key": "e_1_2_6_77_2",
+      "unstructured": "RadfordA MetzL ChintalaS.Unsupervised representation learning with deep convolutional generative adversarial networks 2015. Preprint arXiv:1511.06434."
+    },
+    {
+      "key": "e_1_2_6_78_2",
+      "first-page": "542",
+      "volume-title": "2006)[book reviews]",
+      "author": "Chapelle O",
+      "year": "2009"
+    },
+    {
+      "key": "e_1_2_6_79_2",
+      "unstructured": "DoerschC.Tutorial on variational autoencoders 2016. Preprint arXiv:1606.05908."
+    },
+    {
+      "key": "e_1_2_6_80_2",
+      "first-page": "6",
+      "volume-title": "5th International conference on learning representataions",
+      "author": "Higgins I",
+      "year": "2017"
+    },
+    {
+      "key": "e_1_2_6_81_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acs.nanolett.9b01857"
+    },
+    {
+      "key": "e_1_2_6_82_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TNN.1998.712192"
+    },
+    {
+      "key": "e_1_2_6_83_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1561/2200000071"
+    },
+    {
+      "key": "e_1_2_6_84_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/978-3-642-27645-3_1"
+    },
+    {
+      "key": "e_1_2_6_85_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1126/science.aar6404"
+    },
+    {
+      "key": "e_1_2_6_86_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41586-019-1724-z"
+    },
+    {
+      "key": "e_1_2_6_87_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/nature14236"
+    },
+    {
+      "key": "e_1_2_6_88_2",
+      "volume-title": "Markov decision processes: discrete stochastic dynamic programming",
+      "author": "Puterman ML",
+      "year": "2014"
+    },
+    {
+      "key": "e_1_2_6_89_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/BF00992698"
+    },
+    {
+      "key": "e_1_2_6_90_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/B978-1-55860-377-6.50013-X"
+    },
+    {
+      "key": "e_1_2_6_91_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1609/aaai.v32i1.11694"
+    },
+    {
+      "key": "e_1_2_6_92_2",
+      "unstructured": "NikishinE IzmailovP AthiwaratkunB et al.Improving stability in deep reinforcement learning with weight averaging. In: Uncertainty in artificial intelligence workshop on uncertainty in Deep learning 2018. (Accessed January 29 2020 athttps://izmailovpavel.github.io/files/swa_rl/paper.pdf)."
+    },
+    {
+      "key": "e_1_2_6_93_2",
+      "unstructured": "MnihV KavukcuogluK SilverD et al.Playing atari with deep reinforcement learning 2013. Preprint arXiv:1312.5602."
+    },
+    {
+      "key": "e_1_2_6_94_2",
+      "first-page": "2094",
+      "volume-title": "Thirtieth AAAI Conference on artificial intelligence",
+      "author": "Van Hasselt H",
+      "year": "2016"
+    },
+    {
+      "key": "e_1_2_6_95_2",
+      "unstructured": "KuleshovV PrecupD.Algorithms for multi‐armed bandit problems 2014. Preprint arXiv:1402.6028."
+    },
+    {
+      "key": "e_1_2_6_96_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1364/OE.27.005874"
+    },
+    {
+      "key": "e_1_2_6_97_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acs.nanolett.7b03613"
+    },
+    {
+      "key": "e_1_2_6_98_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41598-019-47154-z"
+    },
+    {
+      "key": "e_1_2_6_99_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/C9CP05621A"
+    },
+    {
+      "key": "e_1_2_6_100_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/IRC.2018.00053"
+    }
+  ],
+  "container-title": [
+    "Nanophotonics"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://www.degruyter.com/view/journals/nanoph/9/5/article-p1041.xml",
+      "content-type": "text/html",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://onlinelibrary.wiley.com/doi/full-xml/10.1515/nanoph-2019-0474",
+      "content-type": "application/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1515/nanoph-2019-0474",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1515/nanoph-2019-0474",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        3,
+        24
+      ]
+    ],
+    "date-time": "2026-03-24T09:15:42Z",
+    "timestamp": 1774343742000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2019-0474"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2020,
+        2
+      ]
+    ]
+  },
+  "references-count": 99,
+  "journal-issue": {
+    "issue": "5",
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          2
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "10.1515/nanoph-2019-0474"
+  ],
+  "URL": "https://doi.org/10.1515/nanoph-2019-0474",
+  "archive": [
+    "Portico"
+  ],
+  "relation": {},
+  "ISSN": [
+    "2192-8614",
+    "2192-8614"
+  ],
+  "issn-type": [
+    {
+      "value": "2192-8614",
+      "type": "print"
+    },
+    {
+      "value": "2192-8614",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2020,
+        2
+      ]
+    ]
+  }
+}

@@ -1,0 +1,1323 @@
+{
+  "facets": {},
+  "total-results": 3489930,
+  "items": [
+    {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            8,
+            17
+          ]
+        ],
+        "date-time": "2026-08-17T21:03:11Z",
+        "timestamp": 1787000591589,
+        "version": "build-2736575974"
+      },
+      "reference-count": 26,
+      "publisher": "American Chemical Society (ACS)",
+      "issue": "2",
+      "funder": [
+        {
+          "DOI": "10.13039/100000936",
+          "name": "Gordon and Betty Moore Foundation",
+          "doi-asserted-by": "publisher",
+          "id": [
+            {
+              "id": "10.13039/100000936",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/100000181",
+          "name": "Air Force Office of Scientific Research",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "FA9550-15-1-0335"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "FA9550-15-1-0335"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/100000181",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "name": "GlobalFoundries Inc."
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "ACS Photonics"
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            2018,
+            2,
+            21
+          ]
+        ]
+      },
+      "DOI": "10.1021/acsphotonics.7b00987",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2017,
+            11,
+            10
+          ]
+        ],
+        "date-time": "2017-11-10T11:58:41Z",
+        "timestamp": 1510315121000
+      },
+      "page": "301-305",
+      "source": "Crossref",
+      "is-referenced-by-count": 242,
+      "title": [
+        "Inverse Design and Demonstration of a Compact on-Chip Narrowband Three-Channel Wavelength Demultiplexer"
+      ],
+      "prefix": "10.1021",
+      "volume": "5",
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0002-4050-7338",
+          "authenticated-orcid": true,
+          "given": "Logan",
+          "family": "Su",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Ginzton Laboratory, Stanford University, Stanford, California 94305, United States"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Alexander Y.",
+          "family": "Piggott",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Ginzton Laboratory, Stanford University, Stanford, California 94305, United States"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Neil V.",
+          "family": "Sapra",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Ginzton Laboratory, Stanford University, Stanford, California 94305, United States"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Jan",
+          "family": "Petykiewicz",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Ginzton Laboratory, Stanford University, Stanford, California 94305, United States"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Jelena",
+          "family": "Vučković",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Ginzton Laboratory, Stanford University, Stanford, California 94305, United States"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "316",
+      "published-online": {
+        "date-parts": [
+          [
+            2017,
+            11,
+            16
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "ref1/cit1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/JLT.2017.2647779"
+        },
+        {
+          "key": "ref2/cit2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1103/RevModPhys.79.135"
+        },
+        {
+          "key": "ref3/cit3",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/JSTQE.2009.2039680"
+        },
+        {
+          "key": "ref4/cit4",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/JLT.2016.2587727"
+        },
+        {
+          "key": "ref5/cit5",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.21.013351"
+        },
+        {
+          "key": "ref6/cit6",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.21.021693"
+        },
+        {
+          "key": "ref7/cit7",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/srep07210"
+        },
+        {
+          "key": "ref8/cit8",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/nphoton.2015.80"
+        },
+        {
+          "key": "ref9/cit9",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.24.016866"
+        },
+        {
+          "key": "ref10/cit10",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OPTICA.3.000233"
+        },
+        {
+          "key": "ref11/cit11",
+          "author": "Michaels A.",
+          "year": "2017",
+          "journal-title": "arXiv"
+        },
+        {
+          "key": "ref12/cit12",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/nphoton.2015.69"
+        },
+        {
+          "key": "ref13/cit13",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.15.001261"
+        },
+        {
+          "key": "ref14/cit14",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Frandsen, L. H.; Elesin, Y.; Sigmund, O.; Jensen, J. S.; Yvind, K.Wavelength Selective 3D Topology Optimized Photonic Crystal Devices;CLEO: Science and Innovations, 2013; ppCTh4L–6.",
+          "DOI": "10.1364/CLEO_SI.2013.CTh4L.6"
+        },
+        {
+          "key": "ref15/cit15",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/JLT.2016.2578463"
+        },
+        {
+          "key": "ref16/cit16",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.25.010893"
+        },
+        {
+          "key": "ref17/cit17",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/s41598-017-01939-2"
+        },
+        {
+          "key": "ref18/cit18",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/22.575603"
+        },
+        {
+          "key": "ref19/cit19",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/S0045-7825(00)00278-4"
+        },
+        {
+          "key": "ref20/cit20",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1080/08905459708945415"
+        },
+        {
+          "key": "ref21/cit21",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Allaire, G.; Kohn, R. V.InTopology Design of Structures;Bendsøe, M. P.; Soares, C. A. M., Eds.Kluwer Academic Publisher, 1993; pp207–218.",
+          "DOI": "10.1007/978-94-011-1804-0_14"
+        },
+        {
+          "key": "ref22/cit22",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/JOSAB.22.001191"
+        },
+        {
+          "key": "ref23/cit23",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s00158-006-0087-x"
+        },
+        {
+          "key": "ref24/cit24",
+          "volume-title": "Numerical Optimization",
+          "author": "Wright S. J.",
+          "year": "2006"
+        },
+        {
+          "key": "ref25/cit25",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/j.jcp.2012.01.013"
+        },
+        {
+          "key": "ref26/cit26",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.21.022578"
+        }
+      ],
+      "container-title": [
+        "ACS Photonics"
+      ],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://pubs.acs.org/doi/pdf/10.1021/acsphotonics.7b00987",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2023,
+            4,
+            14
+          ]
+        ],
+        "date-time": "2023-04-14T00:30:22Z",
+        "timestamp": 1681432222000
+      },
+      "score": 68.551445,
+      "resource": {
+        "primary": {
+          "URL": "https://pubs.acs.org/doi/10.1021/acsphotonics.7b00987"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            2017,
+            11,
+            16
+          ]
+        ]
+      },
+      "references-count": 26,
+      "journal-issue": {
+        "issue": "2",
+        "published-print": {
+          "date-parts": [
+            [
+              2018,
+              2,
+              21
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "10.1021/acsphotonics.7b00987"
+      ],
+      "URL": "https://doi.org/10.1021/acsphotonics.7b00987",
+      "ISSN": [
+        "2330-4022",
+        "2330-4022"
+      ],
+      "issn-type": [
+        {
+          "value": "2330-4022",
+          "type": "print"
+        },
+        {
+          "value": "2330-4022",
+          "type": "electronic"
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            11,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            9,
+            9
+          ]
+        ],
+        "date-time": "2026-09-09T04:30:00Z",
+        "timestamp": 1788928200325,
+        "version": "build-2803163510"
+      },
+      "reference-count": 28,
+      "publisher": "Springer Science and Business Media LLC",
+      "issue": "6",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2015,
+                5,
+                11
+              ]
+            ],
+            "date-time": "2015-05-11T00:00:00Z",
+            "timestamp": 1431302400000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "http://www.springer.com/tdm"
+        }
+      ],
+      "content-domain": {
+        "domain": [
+          "link.springer.com"
+        ],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "Nature Photon"
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            2015,
+            6
+          ]
+        ]
+      },
+      "DOI": "10.1038/nphoton.2015.69",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2015,
+            5,
+            11
+          ]
+        ],
+        "date-time": "2015-05-11T12:40:51Z",
+        "timestamp": 1431348051000
+      },
+      "page": "374-377",
+      "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+      "source": "Crossref",
+      "is-referenced-by-count": 1015,
+      "title": [
+        "Inverse design and demonstration of a compact and broadband on-chip wavelength demultiplexer"
+      ],
+      "prefix": "10.1038",
+      "volume": "9",
+      "author": [
+        {
+          "given": "Alexander Y.",
+          "family": "Piggott",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Jesse",
+          "family": "Lu",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Konstantinos G.",
+          "family": "Lagoudakis",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Jan",
+          "family": "Petykiewicz",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Thomas M.",
+          "family": "Babinec",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Jelena",
+          "family": "Vučković",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "297",
+      "published-online": {
+        "date-parts": [
+          [
+            2015,
+            5,
+            11
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "BFnphoton201569_CR1",
+          "doi-asserted-by": "publisher",
+          "first-page": "F59",
+          "DOI": "10.1364/AO.49.000F59",
+          "volume": "49",
+          "author": "DAB Miller",
+          "year": "2010",
+          "unstructured": "Miller, D. A. B. Optical interconnects to electronic chips. Appl. Opt. 49, F59–F70 (2010).",
+          "journal-title": "Appl. Opt."
+        },
+        {
+          "key": "BFnphoton201569_CR2",
+          "doi-asserted-by": "publisher",
+          "first-page": "840",
+          "DOI": "10.1126/science.278.5339.840",
+          "volume": "278",
+          "author": "VSY Lin",
+          "year": "1997",
+          "unstructured": "Lin, V. S. Y., Motesharei, K., Dancil, K.-P. S., Sailor, M. J. & Ghadiri, M. R. A porous silicon-based optical interferometric biosensor. Science 278, 840–843 (1997).",
+          "journal-title": "Science"
+        },
+        {
+          "key": "BFnphoton201569_CR3",
+          "doi-asserted-by": "publisher",
+          "first-page": "135",
+          "DOI": "10.1103/RevModPhys.79.135",
+          "volume": "79",
+          "author": "P Kok",
+          "year": "2007",
+          "unstructured": "Kok, P. et al. Linear optical quantum computing with photonic qubits. Rev. Mod. Phys. 79, 135–174 (2007).",
+          "journal-title": "Rev. Mod. Phys."
+        },
+        {
+          "key": "BFnphoton201569_CR4",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1002/9780470994535",
+          "volume-title": "Silicon Photonics: The State of the Art",
+          "author": "GT Reed",
+          "year": "2008",
+          "unstructured": "Reed, G. T. Silicon Photonics: The State of the Art (Wiley, 2008)."
+        },
+        {
+          "key": "BFnphoton201569_CR5",
+          "doi-asserted-by": "publisher",
+          "first-page": "13351",
+          "DOI": "10.1364/OE.21.013351",
+          "volume": "21",
+          "author": "J Lu",
+          "year": "2013",
+          "unstructured": "Lu, J. & Vučković, J. Nanophotonic computational design. Opt. Express 21, 13351–13367 (2013).",
+          "journal-title": "Opt. Express"
+        },
+        {
+          "key": "BFnphoton201569_CR6",
+          "volume-title": "The Designer’s Guide to VHDL",
+          "author": "PJ Ashenden",
+          "year": "2008",
+          "unstructured": "Ashenden, P. J. The Designer’s Guide to VHDL 3rd edn (Morgan Kaufmann, 2008)."
+        },
+        {
+          "key": "BFnphoton201569_CR7",
+          "unstructured": "IEEE Standard for Verilog Hardware Description Language, IEEE Std. 1364–2001 (IEEE, 2001)."
+        },
+        {
+          "key": "BFnphoton201569_CR8",
+          "doi-asserted-by": "publisher",
+          "first-page": "2022",
+          "DOI": "10.1063/1.1688450",
+          "volume": "84",
+          "author": "JS Jensen",
+          "year": "2004",
+          "unstructured": "Jensen, J. S. & Sigmund, O. Systematic design of photonic crystal structures using topology optimization: low-loss waveguide bends. Appl. Phys. Lett. 84, 2022 (2004).",
+          "journal-title": "Appl. Phys. Lett."
+        },
+        {
+          "key": "BFnphoton201569_CR9",
+          "doi-asserted-by": "publisher",
+          "first-page": "1996",
+          "DOI": "10.1364/OPEX.12.001996",
+          "volume": "12",
+          "author": "PI Borel",
+          "year": "2004",
+          "unstructured": "Borel, P. I. et al. Topology optimization and fabrication of photonic crystal structures. Opt. Express 12, 1996–2001 (2004).",
+          "journal-title": "Opt. Express"
+        },
+        {
+          "key": "BFnphoton201569_CR10",
+          "doi-asserted-by": "publisher",
+          "first-page": "365",
+          "DOI": "10.1080/03052150802576797",
+          "volume": "41",
+          "author": "A Mutapcica",
+          "year": "2009",
+          "unstructured": "Mutapcica, A., Boyd, S., Farjadpour, A., Johnson, S. G. & Avnielb, Y. Robust design of slow-light tapers in periodic waveguides. Eng. Optimiz. 41, 365–384 (2009).",
+          "journal-title": "Eng. Optimiz."
+        },
+        {
+          "key": "BFnphoton201569_CR11",
+          "doi-asserted-by": "publisher",
+          "first-page": "308",
+          "DOI": "10.1002/lpor.201000014",
+          "volume": "5",
+          "author": "JS Jensen",
+          "year": "2011",
+          "unstructured": "Jensen, J. S. & Sigmund, O. Topology optimization for nano-photonics. Laser Photon. Rev. 5, 308–321 (2011).",
+          "journal-title": "Laser Photon. Rev."
+        },
+        {
+          "key": "BFnphoton201569_CR12",
+          "doi-asserted-by": "publisher",
+          "first-page": "21693",
+          "DOI": "10.1364/OE.21.021693",
+          "volume": "21",
+          "author": "CM Lalau-Keraly",
+          "year": "2013",
+          "unstructured": "Lalau-Keraly, C. M., Bhargava, S., Miller, O. D. & Yablonovitch, E. Adjoint shape optimization applied to electromagnetic design. Opt. Express 21, 21693–21701 (2013).",
+          "journal-title": "Opt. Express"
+        },
+        {
+          "key": "BFnphoton201569_CR13",
+          "doi-asserted-by": "publisher",
+          "first-page": "12971",
+          "DOI": "10.1364/OE.22.012971",
+          "volume": "22",
+          "author": "ACR Niederberger",
+          "year": "2014",
+          "unstructured": "Niederberger, A. C. R., Fattal, D. A., Gauger, N. R., Fan, S. & Beausoleil, R. G. Sensitivity analysis and optimization of sub-wavelength optical gratings using adjoints. Opt. Express 22, 12971–12981 (2014).",
+          "journal-title": "Opt. Express"
+        },
+        {
+          "key": "BFnphoton201569_CR14",
+          "doi-asserted-by": "publisher",
+          "first-page": "7210",
+          "DOI": "10.1038/srep07210",
+          "volume": "4",
+          "author": "AY Piggott",
+          "year": "2014",
+          "unstructured": "Piggott, A. Y. et al. Inverse design and implementation of a wavelength demultiplexing grating coupler. Sci. Rep. 4, 7210 (2014).",
+          "journal-title": "Sci. Rep."
+        },
+        {
+          "key": "BFnphoton201569_CR15",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1017/CBO9780511804441",
+          "volume-title": "Convex Optimization",
+          "author": "S Boyd",
+          "year": "2004",
+          "unstructured": "Boyd, S. & Vandenberghe, L. Convex Optimization (Cambridge Univ. Press, 2004)."
+        },
+        {
+          "key": "BFnphoton201569_CR16",
+          "doi-asserted-by": "publisher",
+          "first-page": "11934",
+          "DOI": "10.1364/OE.15.011934",
+          "volume": "15",
+          "author": "F Xia",
+          "year": "2007",
+          "unstructured": "Xia, F., Rooks, M., Sekaric, L. & Vlasov, Y. Ultra-compact high order ring resonator filters using submicron silicon photonic wires for on-chip optical interconnects. Opt. Express 15, 11934–11941 (2007).",
+          "journal-title": "Opt. Express"
+        },
+        {
+          "key": "BFnphoton201569_CR17",
+          "doi-asserted-by": "publisher",
+          "first-page": "5106",
+          "DOI": "10.1364/OE.18.005106",
+          "volume": "18",
+          "author": "Q Fang",
+          "year": "2010",
+          "unstructured": "Fang, Q. et al. WDM multi-channel silicon photonic receiver with 320 Gbps data transmission capability. Opt. Express 18, 5106–5113 (2010).",
+          "journal-title": "Opt. Express"
+        },
+        {
+          "key": "BFnphoton201569_CR18",
+          "volume-title": "Integrated Photonics Research, Silicon and Nanophotonics and Photonics in Switching, OSA Technical Digest",
+          "author": "A Alduino",
+          "year": "2010",
+          "unstructured": "Alduino, A. et al. in Integrated Photonics Research, Silicon and Nanophotonics and Photonics in Switching, OSA Technical Digest PDIWI5 (Optical Society of America, 2010); \n                    http://go.nature.com/pG2HNU"
+        },
+        {
+          "key": "BFnphoton201569_CR19",
+          "doi-asserted-by": "publisher",
+          "first-page": "801",
+          "DOI": "10.1049/el:20051541",
+          "volume": "41",
+          "author": "K Sasaki",
+          "year": "2005",
+          "unstructured": "Sasaki, K., Ohno, F., Motegi, A. & Baba, T. Arrayed waveguide grating of 70×60 μm size based on Si photonic wire waveguides. Electron. Lett. 41, 801–802 (2005).",
+          "journal-title": "Electron. Lett."
+        },
+        {
+          "key": "BFnphoton201569_CR20",
+          "doi-asserted-by": "publisher",
+          "first-page": "1743",
+          "DOI": "10.1109/LPT.2009.2032151",
+          "volume": "21",
+          "author": "F Horst",
+          "year": "2009",
+          "unstructured": "Horst, F., Green, W. M. J., Offrein, B. J. & Vlasov, Y. A. Silicon-on-insulator echelle grating WDM demultiplexers with two stigmatic points. IEEE Photon. Technol. Lett. 21, 1743–1745 (2009).",
+          "journal-title": "IEEE Photon. Technol. Lett."
+        },
+        {
+          "key": "BFnphoton201569_CR21",
+          "doi-asserted-by": "publisher",
+          "first-page": "306",
+          "DOI": "10.1364/OE.19.000306",
+          "volume": "19",
+          "author": "MS Dahlem",
+          "year": "2011",
+          "unstructured": "Dahlem, M. S. et al. Reconfigurable multi-channel second-order silicon microring-resonator filterbanks for on-chip WDM systems. Opt. Express 19, 306–316 (2011).",
+          "journal-title": "Opt. Express"
+        },
+        {
+          "key": "BFnphoton201569_CR22",
+          "doi-asserted-by": "publisher",
+          "first-page": "33",
+          "DOI": "10.1109/JSTQE.2009.2039680",
+          "volume": "16",
+          "author": "W Bogaerts",
+          "year": "2010",
+          "unstructured": "Bogaerts, W. et al. Silicon-on-insulator spectral filters fabricated with CMOS technology. IEEE J. Quantum Electron. 16, 33–44 (2010).",
+          "journal-title": "IEEE J. Quantum Electron."
+        },
+        {
+          "key": "BFnphoton201569_CR23",
+          "volume-title": "CLEO: 2013, OSA Technical Digest",
+          "author": "LH Frandsen",
+          "year": "2013",
+          "unstructured": "Frandsen, L. H., Elesin, Y., Sigmund, O., Jensen, J. S. & Yvind, K. in CLEO: 2013, OSA Technical Digest CTh4 L.6 (Optical Society of America, 2013); \n                    http://go.nature.com/atKRes"
+        },
+        {
+          "key": "BFnphoton201569_CR24",
+          "doi-asserted-by": "publisher",
+          "first-page": "23985",
+          "DOI": "10.1364/OE.20.023985",
+          "volume": "20",
+          "author": "DAB Miller",
+          "year": "2012",
+          "unstructured": "Miller, D. A. B. All linear optical devices are mode converters. Opt. Express 20, 23985–23993 (2012).",
+          "journal-title": "Opt. Express"
+        },
+        {
+          "key": "BFnphoton201569_CR25",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/b98879",
+          "volume-title": "Level Set Methods and Dynamic Implicit Surfaces",
+          "author": "S Osher",
+          "year": "2003",
+          "unstructured": "Osher, S. & Fedkiw, R. Level Set Methods and Dynamic Implicit Surfaces (Springer, 2003)."
+        },
+        {
+          "key": "BFnphoton201569_CR26",
+          "volume-title": "Nanophotonic Computational Design PhD thesis, Stanford Univ",
+          "author": "J Lu",
+          "year": "2013",
+          "unstructured": "Lu, J. Nanophotonic Computational Design PhD thesis, Stanford Univ. (2013), available at \n                    http://web.stanford.edu/group/nqp/jv_files/thesis/Jesse-thesis.pdf\n                    \n                  ."
+        },
+        {
+          "key": "BFnphoton201569_CR27",
+          "doi-asserted-by": "publisher",
+          "first-page": "3406",
+          "DOI": "10.1016/j.jcp.2012.01.013",
+          "volume": "231",
+          "author": "W Shin",
+          "year": "2012",
+          "unstructured": "Shin, W. & Fan, S. Choice of the perfectly matched layer boundary condition for frequency-domain Maxwell's equations solvers. J. Comput. Phys. 231, 3406–3431 (2012).",
+          "journal-title": "J. Comput. Phys."
+        },
+        {
+          "key": "BFnphoton201569_CR28",
+          "unstructured": "Shin, W. MaxwellFDFD webpage (2014), available at \n                    http://web.stanford.edu/~wsshin/maxwellfdfd.html\n                    \n                  ."
+        }
+      ],
+      "container-title": [
+        "Nature Photonics"
+      ],
+      "language": "en",
+      "link": [
+        {
+          "URL": "http://www.nature.com/articles/nphoton.2015.69.pdf",
+          "content-type": "application/pdf",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "http://www.nature.com/articles/nphoton.2015.69",
+          "content-type": "text/html",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "http://www.nature.com/articles/nphoton.2015.69.pdf",
+          "content-type": "application/pdf",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2023,
+            5,
+            18
+          ]
+        ],
+        "date-time": "2023-05-18T20:17:10Z",
+        "timestamp": 1684441030000
+      },
+      "score": 50.473602,
+      "resource": {
+        "primary": {
+          "URL": "https://www.nature.com/articles/nphoton.2015.69"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            2015,
+            5,
+            11
+          ]
+        ]
+      },
+      "references-count": 28,
+      "journal-issue": {
+        "issue": "6",
+        "published-print": {
+          "date-parts": [
+            [
+              2015,
+              6
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "BFnphoton201569"
+      ],
+      "URL": "https://doi.org/10.1038/nphoton.2015.69",
+      "ISSN": [
+        "1749-4885",
+        "1749-4893"
+      ],
+      "issn-type": [
+        {
+          "value": "1749-4885",
+          "type": "print"
+        },
+        {
+          "value": "1749-4893",
+          "type": "electronic"
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2015,
+            5,
+            11
+          ]
+        ]
+      },
+      "assertion": [
+        {
+          "value": "21 February 2015",
+          "order": 1,
+          "name": "received",
+          "label": "Received",
+          "group": {
+            "name": "ArticleHistory",
+            "label": "Article History"
+          }
+        },
+        {
+          "value": "1 April 2015",
+          "order": 2,
+          "name": "accepted",
+          "label": "Accepted",
+          "group": {
+            "name": "ArticleHistory",
+            "label": "Article History"
+          }
+        },
+        {
+          "value": "11 May 2015",
+          "order": 3,
+          "name": "first_online",
+          "label": "First Online",
+          "group": {
+            "name": "ArticleHistory",
+            "label": "Article History"
+          }
+        },
+        {
+          "value": "The authors declare no competing financial interests.",
+          "order": 1,
+          "name": "Ethics",
+          "group": {
+            "name": "EthicsHeading",
+            "label": "Competing interests"
+          }
+        }
+      ]
+    },
+    {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            3,
+            27
+          ]
+        ],
+        "date-time": "2026-03-27T19:57:37Z",
+        "timestamp": 1774641457458,
+        "version": "3.50.1"
+      },
+      "reference-count": 12,
+      "publisher": "IEEE",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2024,
+                7,
+                26
+              ]
+            ],
+            "date-time": "2024-07-26T00:00:00Z",
+            "timestamp": 1721952000000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-029"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2024,
+                7,
+                26
+              ]
+            ],
+            "date-time": "2024-07-26T00:00:00Z",
+            "timestamp": 1721952000000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-037"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2024,
+            7,
+            26
+          ]
+        ]
+      },
+      "DOI": "10.1109/icocn63276.2024.10648360",
+      "type": "proceedings-article",
+      "created": {
+        "date-parts": [
+          [
+            2024,
+            9,
+            3
+          ]
+        ],
+        "date-time": "2024-09-03T17:18:49Z",
+        "timestamp": 1725383929000
+      },
+      "page": "1-3",
+      "source": "Crossref",
+      "is-referenced-by-count": 2,
+      "title": [
+        "An Ultra-compact Four-channel Wavelength Demultiplexer by Inverse Design"
+      ],
+      "prefix": "10.1109",
+      "author": [
+        {
+          "given": "Jiahao",
+          "family": "Li",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "China Information and Communication Technologies Group Corporation (CICT),National Key Laboratory of Optical Communication Technologies and Networks,Wuhan,China"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Zhiyang",
+          "family": "Xie",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Wuhan Institute of Shipbuilding Technology,Department of Ship Electrical and Electronic Technology,Wuhan,China"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Ying",
+          "family": "Qiu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "China Information and Communication Technologies Group Corporation (CICT),National Key Laboratory of Optical Communication Technologies and Networks,Wuhan,China"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Lin",
+          "family": "Wu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "China Information and Communication Technologies Group Corporation (CICT),National Key Laboratory of Optical Communication Technologies and Networks,Wuhan,China"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Ming",
+          "family": "Luo",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "China Information and Communication Technologies Group Corporation (CICT),National Key Laboratory of Optical Communication Technologies and Networks,Wuhan,China"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Bowen",
+          "family": "Jia",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Information Engineering, Wuhan University of Technology,Wuhan,China"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Tianye",
+          "family": "Huang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Mechanical Engineering and Electronic Information, China University of Geosciences (Wuhan),Wuhan,China"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Xiang",
+          "family": "Li",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Mechanical Engineering and Electronic Information, China University of Geosciences (Wuhan),Wuhan,China"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "member": "263",
+      "reference": [
+        {
+          "key": "ref1",
+          "first-page": "273",
+          "volume": "14",
+          "author": "Wang",
+          "year": "2020",
+          "journal-title": "Integrated photonic quantum technologies. Nat. Photonics"
+        },
+        {
+          "key": "ref2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.25.001521"
+        },
+        {
+          "key": "ref3",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/s41566-019-0532-1"
+        },
+        {
+          "key": "ref4",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/s41598-018-37952-2"
+        },
+        {
+          "key": "ref5",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.25.020698"
+        },
+        {
+          "key": "ref6",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.18.005106"
+        },
+        {
+          "key": "ref7",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.21.013351"
+        },
+        {
+          "key": "ref8",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/s41586-018-0766-y"
+        },
+        {
+          "key": "ref9",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/nphoton.2015.69"
+        },
+        {
+          "key": "ref10",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.21.021693"
+        },
+        {
+          "key": "ref11",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/j.cma.2015.05.003"
+        },
+        {
+          "key": "ref12",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/JLT.2019.2950889"
+        }
+      ],
+      "event": {
+        "name": "2024 22nd International Conference on Optical Communications and Networks (ICOCN)",
+        "location": "Harbin, China",
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              7,
+              26
+            ]
+          ]
+        },
+        "end": {
+          "date-parts": [
+            [
+              2024,
+              7,
+              29
+            ]
+          ]
+        }
+      },
+      "container-title": [
+        "2024 22nd International Conference on Optical Communications and Networks (ICOCN)"
+      ],
+      "link": [
+        {
+          "URL": "http://xplorestaging.ieee.org/ielx8/10647222/10647223/10648360.pdf?arnumber=10648360",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2024,
+            9,
+            5
+          ]
+        ],
+        "date-time": "2024-09-05T08:20:45Z",
+        "timestamp": 1725524445000
+      },
+      "score": 47.226818,
+      "resource": {
+        "primary": {
+          "URL": "https://ieeexplore.ieee.org/document/10648360/"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            2024,
+            7,
+            26
+          ]
+        ]
+      },
+      "references-count": 12,
+      "URL": "https://doi.org/10.1109/icocn63276.2024.10648360",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            7,
+            26
+          ]
+        ]
+      }
+    }
+  ],
+  "items-per-page": 3,
+  "query": {
+    "start-index": 0,
+    "search-terms": null
+  }
+}

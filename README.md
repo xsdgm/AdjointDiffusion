@@ -164,10 +164,29 @@ If you have multiple structural conditions (e.g., different fabrication constrai
 ```
 
 - Alternatively: run `02-sample.ipynb`
-- For PBS inverse design, the sampling script now supports `PBS_PLATFORM=soi` and `PBS_PLATFORM=tfln`. Example:
+- For PBS inverse design, the sampling script now supports `PBS_PLATFORM=soi`, `PBS_PLATFORM=sin`, `PBS_PLATFORM=sin2d`, `PBS_PLATFORM=tfln`, and `PBS_PLATFORM=tfln2d`. Example:
 ```bash
 PBS_PLATFORM=tfln ./01-sample.sh
 ```
+
+### X-cut TFLN birefringent effective-index WDM
+
+The platform `tfln_xcut_bei_300_150_wdm_30x10` implements the paper-style
+two-dimensional BEI reduction for a 300 nm X-cut LN film with a 150 nm etch and
+a 150 nm residual slab. It uses separate ordinary/extraordinary slab-mode
+indices at 775 and 1550 nm, a 30 x 10 um mid-plane design region, and routes
+775 nm to the bottom port and 1550 nm to the top port. Run it with:
+
+```bash
+bash launchers/bei_wdm/run_tfln_xcut_bei_wdm_30x10.sh
+```
+
+The 63-degree physical sidewall is represented by the etched-region mid-plane.
+For fabrication rules, `guided_diffusion.bei.midplane_minimum_length_um`
+implements `X_mid = X + T*cot(theta)`; a 100 nm limiting-surface rule becomes
+176.43 nm at the mid-plane for the configured 150 nm etch.
+
+- `sin` / `sin2d` correspond to a silicon-nitride-on-silica PBS platform. Their geometry follows the `soi` setup, while the core material is changed to silicon nitride.
 - Note: Set `--class_cond` to `False` if your dataset contains only a single structural condition (i.e., no class conditioning needed).
 If you have multiple structural conditions (e.g., different fabrication constraints), set it to `True` to enable class-conditional training.
 - Note: We recommend to use the model where the name is `ema_0.9999_*.pt`. The number in `*` means the training step number. `ema` is for `Exponential Moving Average`.

@@ -1,0 +1,6 @@
+{
+  "status": "running",
+  "phase": "adjoint_02",
+  "wavelength_um": 1.31,
+  "adjoint_requested": true
+}

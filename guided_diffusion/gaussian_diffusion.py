@@ -23,19 +23,50 @@ import matplotlib.pyplot as plt
 import os
 import wandb
 import pickle
+from .diffusion_schedule import continuation, project_density
+
+
+def _save_verified_binary(my_kwargs, structure, fom, step, label):
+    """Keep binary-only scores separate from projected/grey best candidates."""
+    import json
+    from pathlib import Path
+    root = Path(my_kwargs['log_dir'])
+    metadata = root / 'best_binary_verified_meta.json'
+    previous = json.loads(metadata.read_text())['fom'] if metadata.exists() else -float('inf')
+    record = {'step': int(step), 'candidate': label, 'fom': float(fom),
+              'geometry_mapping': 'shared_density_morphology_v3'}
+    with (root / 'binary_verified_history.jsonl').open('a') as stream:
+        stream.write(json.dumps(record) + '\n')
+    if float(fom) > previous:
+        binary = _prepare_structure_for_artifact(structure, my_kwargs) > .5
+        np.savez(root / 'best_binary_verified.npz',
+                 (binary.astype(np.uint8)*255)[None, :, :, None])
+        metadata.write_text(json.dumps(record, indent=2) + '\n')
 
 from scipy.ndimage import label, binary_dilation
 from skimage.measure import euler_number
 from skimage.measure import label as label_
 
 
-from guided_diffusion.simulation import CIS_sim, waveguide_sim, pbs_sim
+from guided_diffusion.simulation import (
+    CIS_sim,
+    waveguide_sim,
+    pbs_sim,
+    splitter_sim,
+    polarizer_sim,
+    wdm_sim,
+)
 from .pbs_platform import get_pbs_platform_config
-from . import logger
+from .guidance_utils import (
+    exact_vjp,
+    legacy_wdm_margin_from_meta,
+    selection_metric_for_sim_type,
+)
+from . import dist_util, logger
 
 
 # log handler
-if os.path.exists('lists.pkl'):
+if dist_util.is_master() and os.path.exists('lists.pkl'):
     os.remove('lists.pkl')
 
 plt.rcParams["font.family"] = "sans-serif"
@@ -75,6 +106,159 @@ def load_lists(filename='lists.pkl'):
 
 def _log_sampling_status(message):
     logger.log(message)
+
+
+def _prepare_structure_for_artifact(structure, my_kwargs):
+    """Return a clipped 2D structure matching the geometry used by simulation."""
+    prepared = np.clip(np.squeeze(np.asarray(structure, dtype=float)), 0.0, 1.0)
+    if prepared.ndim != 2:
+        raise ValueError(
+            f"Expected a 2D structure artifact after squeeze, got {prepared.shape}."
+        )
+    if my_kwargs.get("sim_type") in {"pbs", "splitter", "polarizer", "wdm"}:
+        from .pbs_builder import apply_fixed_port_mask
+
+        platform = my_kwargs.get("pbs_platform", "soi")
+        cfg = get_pbs_platform_config(platform)
+        transpose_model_image = bool(
+            getattr(cfg, "model_image_transpose", False)
+        )
+        if transpose_model_image:
+            expected = (cfg.grid_ny, cfg.grid_nx)
+            if prepared.shape != expected:
+                raise ValueError(
+                    f"Expected model-image shape {expected} for platform "
+                    f"'{platform}', got {prepared.shape}."
+                )
+            prepared = prepared.T
+        prepared = apply_fixed_port_mask(prepared, cfg)
+        if transpose_model_image:
+            prepared = prepared.T
+    return np.asarray(prepared, dtype=float)
+
+
+def _write_best_structure_artifacts(
+    my_kwargs,
+    structure,
+    step,
+    t_cur,
+    fom,
+    selection_fom,
+    selection_metric,
+    metrics,
+    candidate,
+):
+    """Write one self-describing best candidate with consistent material polarity."""
+    log_dir = my_kwargs.get("log_dir", ".")
+    prepared = _prepare_structure_for_artifact(structure, my_kwargs)
+    gray = (prepared * 255).astype(np.uint8)[None, :, :, None]
+    binary = ((prepared > 0.5).astype(np.uint8) * 255)[None, :, :, None]
+    np.savez(os.path.join(log_dir, "best_structure.npz"), gray)
+    np.savez(os.path.join(log_dir, "best_structure_bin.npz"), binary)
+
+    metric_keys = [
+        "selection_reject_weight",
+        "selection_reflect_weight",
+        "polarizer_objective",
+        "polarizer_pass_weight",
+        "polarizer_te_dump_weight",
+        "polarizer_tm_dump_weight",
+        "softmin_tau",
+        "softmin_sum_weight",
+        "softmin_te_branch_weight",
+        "softmin_tm_branch_weight",
+        "fom_te",
+        "fom_tm",
+        "wdm_objective",
+        "wdm_short_wavelength_um",
+        "wdm_long_wavelength_um",
+        "wdm_short_fom",
+        "wdm_long_fom",
+        "wdm_short_selection_fom",
+        "wdm_long_selection_fom",
+        "wdm_short_desired",
+        "wdm_short_cross",
+        "wdm_long_desired",
+        "wdm_long_cross",
+        "wdm_short_reflection",
+        "wdm_long_reflection",
+        "wdm_short_higher_mode",
+        "wdm_long_higher_mode",
+        "wdm_desired_weight",
+        "wdm_cross_weight",
+        "wdm_reflect_weight",
+        "wdm_higher_mode_weight",
+        "wdm_final_cross_weight",
+        "wdm_final_reflect_weight",
+        "wdm_final_higher_mode_weight",
+        "wdm_higher_mode_count",
+        "wdm_higher_mode_span_y_um",
+        "wdm_reflection_mode_count",
+        "wdm_reflection_mode_span_y_um",
+        "wdm_throughput_weight",
+        "wdm_final_throughput_weight",
+        "wdm_throughput_bonus",
+        "wdm_margin_fom",
+        "wdm_softmin_tau",
+        "wdm_softmin_sum_weight",
+        "wdm_short_branch_weight",
+        "wdm_long_branch_weight",
+        "wdm_curriculum_enabled",
+        "wdm_curriculum_stage",
+        "wdm_curriculum_progress",
+        "wdm_gradient_balance",
+        "wdm_short_progress_dot",
+        "wdm_long_progress_dot",
+    ]
+    meta_path = os.path.join(log_dir, "best_structure_meta.txt")
+    with open(meta_path, "w") as meta_file:
+        meta_file.write(
+            f"step={step}\n"
+            f"t_cur={t_cur}\n"
+            f"candidate={candidate}\n"
+            f"fom={float(fom):.9g}\n"
+            f"selection_fom={float(selection_fom):.9g}\n"
+            f"selection_metric={selection_metric}\n"
+        )
+        for key in metric_keys:
+            meta_file.write(f"{key}={metrics.get(key, '')}\n")
+
+
+def _maybe_update_best_structure(
+    my_kwargs,
+    structure,
+    step,
+    t_cur,
+    fom,
+    metrics,
+    candidate="diffusion_step",
+):
+    """Update best artifacts using the simulation's comparable selection score."""
+    selection_fom = float(metrics.get("selection_fom", fom))
+    selection_metric = metrics.get(
+        "selection_metric", my_kwargs.get("_selection_metric", "")
+    )
+    if selection_metric:
+        my_kwargs["_selection_metric"] = selection_metric
+    best_selection_fom = my_kwargs.get("_best_selection_fom", float("-inf"))
+    if selection_fom <= best_selection_fom:
+        return False
+
+    my_kwargs["_best_selection_fom"] = selection_fom
+    my_kwargs["_best_fom"] = float(fom)
+    if dist_util.is_master():
+        _write_best_structure_artifacts(
+            my_kwargs=my_kwargs,
+            structure=structure,
+            step=step,
+            t_cur=t_cur,
+            fom=fom,
+            selection_fom=selection_fom,
+            selection_metric=selection_metric,
+            metrics=metrics,
+            candidate=candidate,
+        )
+    return True
 
 
 # Function to delete every island with size 1
@@ -157,9 +341,16 @@ def simulation_name(sim_name):  # sim: function
         return waveguide_sim
     elif sim_name == "pbs_sim":
         return pbs_sim
+    elif sim_name == "splitter_sim":
+        return splitter_sim
+    elif sim_name == "polarizer_sim":
+        return polarizer_sim
+    elif sim_name == "wdm_sim":
+        return wdm_sim
     else:
         raise ValueError(
-            f"Unsupported simulation name '{sim_name}'. Supported names are 'CIS', 'waveguide', and 'pbs'."
+            f"Unsupported simulation name '{sim_name}'. Supported names are "
+            "'CIS', 'waveguide', 'pbs', 'splitter', 'polarizer', and 'wdm'."
         )
 
 
@@ -584,19 +775,24 @@ class GaussianDiffusion:
         eta = 0.0
         t_cur = t[0].item()
         
-        if my_kwargs['sim_guided'] and ( t_cur % my_kwargs['inter_rate'] == 0 ) and ( t_cur > my_kwargs['stoptime'] * self.num_timesteps ):
+        if my_kwargs['sim_guided'] and ( t_cur % my_kwargs['inter_rate'] == 0 ) and ( t_cur >= my_kwargs['stoptime'] * self.num_timesteps ):
             assert x.shape[0] == 1  # only support batch size 1 for now
             
             from time import time
             start = time()
             
             eta = my_kwargs['eta']
+            continuation_enabled = os.environ.get('WDM_DIFFUSION_CONTINUATION', '0') == '1'
+            projection_beta = 0.0
+            if continuation_enabled:
+                eta, projection_beta = continuation(
+                    self.num_timesteps - t_cur, self.num_timesteps, eta)
             
             if my_kwargs['guidance_type'] == 'dps':
-                # Goal: Compute the gradient of fom w.r.t. xt
-                # To this end, first we need to compute the Jacobian matrix of x0hat w.r.t. xt
-                x0hat_test = False
-                
+                # Recompute x0hat after the external simulation and backpropagate
+                # its adjoint gradient as a VJP. This is mathematically identical
+                # to multiplying by the full Jacobian, without materializing the
+                # 4096 x 4096 matrix.
                 def x0hat_from_xt(
                     xt,
                     t=t,
@@ -605,7 +801,7 @@ class GaussianDiffusion:
                     denoised_fn=denoised_fn,
                     model_kwargs=model_kwargs
                 ):
-                    return 0.5 * self.p_mean_variance(
+                    density = 0.5 * self.p_mean_variance(
                         model,
                         xt,
                         t,
@@ -613,37 +809,38 @@ class GaussianDiffusion:
                         denoised_fn=denoised_fn,
                         model_kwargs=model_kwargs,
                     )['pred_xstart'] + 0.5
-                
+                    return project_density(density, projection_beta)
+
+                # Computing the gradient of fom w.r.t. x0hat
+                evaluated_density = project_density(
+                    .5 * out['pred_xstart'].detach() + .5, projection_beta
+                ).cpu().numpy()
+                fom, adjoint_gradient = my_kwargs['simulation_'](
+                    evaluated_density,
+                    t_cur,
+                    my_kwargs['exp_name'],
+                    my_kwargs['prop_dir'],
+                    my_kwargs['save_inter'],
+                    my_kwargs['interval'],
+                )
+                adjoint_gradient = th.as_tensor(
+                    adjoint_gradient,
+                    dtype=out['pred_xstart'].dtype,
+                    device=x.device,
+                ).reshape_as(out['pred_xstart'])
+                adjgrad_norm = adjoint_gradient.view(x.shape[0], -1).norm(dim=-1).mean().item()
+
+                # Compute dF/dxt = dF/dx0hat @ dx0hat/dxt in one reverse pass.
                 with th.enable_grad():
                     xt = x.detach().clone().requires_grad_(True)
-                    if x0hat_test:
-                        print("x0hat test mode...")
-                        flat_dim = xt[0].numel()
-                        x0hat_jacobian_xt = th.zeros(flat_dim, flat_dim).to(x.device)
-                    else:
-                        x0hat_jacobian_xt = th.autograd.functional.jacobian(x0hat_from_xt, xt)
-                        
-                x0hat_jacobian_xt = x0hat_jacobian_xt.reshape(int(x0hat_jacobian_xt.numel() ** 0.5), -1)
-                    
-                # Computing the gradient of fom w.r.t. x0hat
-                if x0hat_test:
-                    fom = 0.0
-                    adjoint_gradient = th.zeros_like(out['pred_xstart']).reshape(-1).float().to(x.device)
-                else:
-                    fom, adjoint_gradient = my_kwargs['simulation_'](
-                        out['pred_xstart'].detach().cpu().numpy() * 0.5 + 0.5,
-                        t_cur,
-                        my_kwargs['exp_name'],
-                        my_kwargs['prop_dir'],
-                        my_kwargs['save_inter'],
-                        my_kwargs['interval'],
+                    x0hat = x0hat_from_xt(xt)
+                    xt_grad = exact_vjp(
+                        x0hat,
+                        xt,
+                        adjoint_gradient.reshape_as(x0hat),
                     )
-                    adjoint_gradient = th.from_numpy(adjoint_gradient.reshape(-1)).float().to(x.device)
-                    adjgrad_norm = adjoint_gradient.view(x.shape[0], -1).norm(dim=-1).mean().item()
-                
-                # Now we can compute the gradient of fom w.r.t. xt
-                xt_grad = th.matmul(adjoint_gradient, x0hat_jacobian_xt).reshape(x.shape)
                 xtgrad_norm = xt_grad.view(x.shape[0], -1).norm(dim=-1).mean().item()
+                xtgrad_max_abs = xt_grad.abs().amax().item()
                 
                 if my_kwargs['use_normed_grad']:
                     max_grad_values = xt_grad.abs().amax(dim=(1,2,3)).view(-1, 1, 1, 1)
@@ -662,22 +859,179 @@ class GaussianDiffusion:
                 )
                 
                 x_ = 1-x
-                if my_kwargs.get('save_inter', False) and t_cur % my_kwargs.get('interval', 1) == 0:
+                try:
+                    from .simulation import LAST_PBS_METRICS as _pbs_m
+                except Exception:
+                    _pbs_m = {}
+                if (
+                    my_kwargs.get('sim_type') == 'wdm'
+                    and dist_util.is_master()
+                ):
+                    diagnostics_path = os.path.join(
+                        my_kwargs.get('log_dir', '.'),
+                        "wdm_gradient_diagnostics.csv",
+                    )
+                    diagnostics_exists = os.path.isfile(diagnostics_path)
+                    with open(diagnostics_path, 'a', newline='') as diagnostics_file:
+                        import csv
+                        diagnostics_writer = csv.writer(diagnostics_file)
+                        if not diagnostics_exists:
+                            diagnostics_writer.writerow([
+                                'step', 't_cur', 'adjgrad_norm',
+                                'xtgrad_norm', 'xtgrad_max_abs',
+                                'wdm_short_grad_norm', 'wdm_long_grad_norm',
+                                'wdm_combined_grad_norm', 'wdm_grad_cosine',
+                                'wdm_gradient_balance',
+                                'wdm_short_progress_dot',
+                                'wdm_long_progress_dot',
+                                'wdm_curriculum_stage',
+                                'wdm_short_branch_weight',
+                                'wdm_long_branch_weight',
+                            ])
+                        diagnostics_writer.writerow([
+                            wandb.config.tsr-t_cur, t_cur, adjgrad_norm,
+                            xtgrad_norm, xtgrad_max_abs,
+                            _pbs_m.get('wdm_short_grad_norm', ''),
+                            _pbs_m.get('wdm_long_grad_norm', ''),
+                            _pbs_m.get('wdm_combined_grad_norm', ''),
+                            _pbs_m.get('wdm_grad_cosine', ''),
+                            _pbs_m.get('wdm_gradient_balance', ''),
+                            _pbs_m.get('wdm_short_progress_dot', ''),
+                            _pbs_m.get('wdm_long_progress_dot', ''),
+                            _pbs_m.get('wdm_curriculum_stage', ''),
+                            _pbs_m.get('wdm_short_branch_weight', ''),
+                            _pbs_m.get('wdm_long_branch_weight', ''),
+                        ])
+                    mode_diagnostics_path = os.path.join(
+                        my_kwargs.get('log_dir', '.'),
+                        "wdm_mode_mismatch_diagnostics.csv",
+                    )
+                    mode_diagnostics_exists = os.path.isfile(
+                        mode_diagnostics_path
+                    )
+                    with open(
+                        mode_diagnostics_path, 'a', newline=''
+                    ) as mode_diagnostics_file:
+                        mode_writer = csv.writer(mode_diagnostics_file)
+                        if not mode_diagnostics_exists:
+                            mode_writer.writerow([
+                                'step', 't_cur',
+                                'wdm_short_higher_mode',
+                                'wdm_long_higher_mode',
+                                'wdm_higher_mode_weight',
+                                'wdm_higher_mode_count',
+                                'wdm_higher_mode_span_y_um',
+                            ])
+                        mode_writer.writerow([
+                            wandb.config.tsr-t_cur,
+                            t_cur,
+                            _pbs_m.get('wdm_short_higher_mode', ''),
+                            _pbs_m.get('wdm_long_higher_mode', ''),
+                            _pbs_m.get('wdm_higher_mode_weight', ''),
+                            _pbs_m.get('wdm_higher_mode_count', ''),
+                            _pbs_m.get('wdm_higher_mode_span_y_um', ''),
+                        ])
+                if (
+                    dist_util.is_master()
+                    and my_kwargs.get('save_inter', False)
+                    and t_cur % my_kwargs.get('interval', 1) == 0
+                ):
                     csv_path = os.path.join(my_kwargs.get('log_dir', '.'), "intermediate_steps.csv")
                     file_exists = os.path.isfile(csv_path)
                     with open(csv_path, 'a', newline='') as f:
                         import csv
                         writer = csv.writer(f)
                         if not file_exists:
-                            writer.writerow(['step', 'fom', 'eta', 'adjgrad_norm', 'xtgrad_norm'])
-                        writer.writerow([wandb.config.tsr-t_cur, fom, eta, adjgrad_norm, xtgrad_norm])
-                        
+                            writer.writerow(['step', 'fom', 'fom_te', 'fom_tm',
+                                             'te_desired', 'te_cross', 'tm_desired', 'tm_cross',
+                                             'eta', 'adjgrad_norm', 'xtgrad_norm',
+                                             'branch_te_weight', 'branch_tm_weight',
+                                             'wdm_short_wavelength_um', 'wdm_long_wavelength_um',
+                                             'wdm_short_fom', 'wdm_long_fom',
+                                             'wdm_short_selection_fom',
+                                             'wdm_long_selection_fom',
+                                             'wdm_short_desired', 'wdm_short_cross',
+                                             'wdm_long_desired', 'wdm_long_cross',
+                                             'wdm_short_reflection', 'wdm_long_reflection',
+                                             'wdm_desired_weight', 'wdm_cross_weight',
+                                             'wdm_reflect_weight',
+                                             'wdm_throughput_weight', 'wdm_throughput_bonus',
+                                             'wdm_margin_fom',
+                                             'wdm_short_branch_weight', 'wdm_long_branch_weight',
+                                             'wdm_curriculum_stage',
+                                             'wdm_curriculum_progress',
+                                             'wdm_final_cross_weight',
+                                             'wdm_final_reflect_weight',
+                                             'wdm_final_higher_mode_weight',
+                                             'wdm_final_throughput_weight',
+                                             'selection_fom'])
+                        writer.writerow([wandb.config.tsr-t_cur, fom,
+                                         _pbs_m.get('fom_te', ''), _pbs_m.get('fom_tm', ''),
+                                         _pbs_m.get('te_desired', ''), _pbs_m.get('te_cross', ''),
+                                         _pbs_m.get('tm_desired', ''), _pbs_m.get('tm_cross', ''),
+                                         eta, adjgrad_norm, xtgrad_norm,
+                                         _pbs_m.get('softmin_te_branch_weight', ''),
+                                         _pbs_m.get('softmin_tm_branch_weight', ''),
+                                         _pbs_m.get('wdm_short_wavelength_um', ''),
+                                         _pbs_m.get('wdm_long_wavelength_um', ''),
+                                         _pbs_m.get('wdm_short_fom', ''),
+                                         _pbs_m.get('wdm_long_fom', ''),
+                                         _pbs_m.get('wdm_short_selection_fom', ''),
+                                         _pbs_m.get('wdm_long_selection_fom', ''),
+                                         _pbs_m.get('wdm_short_desired', ''),
+                                         _pbs_m.get('wdm_short_cross', ''),
+                                         _pbs_m.get('wdm_long_desired', ''),
+                                         _pbs_m.get('wdm_long_cross', ''),
+                                         _pbs_m.get('wdm_short_reflection', ''),
+                                         _pbs_m.get('wdm_long_reflection', ''),
+                                         _pbs_m.get('wdm_desired_weight', ''),
+                                         _pbs_m.get('wdm_cross_weight', ''),
+                                         _pbs_m.get('wdm_reflect_weight', ''),
+                                         _pbs_m.get('wdm_throughput_weight', ''),
+                                         _pbs_m.get('wdm_throughput_bonus', ''),
+                                         _pbs_m.get('wdm_margin_fom', ''),
+                                         _pbs_m.get('wdm_short_branch_weight', ''),
+                                         _pbs_m.get('wdm_long_branch_weight', ''),
+                                         _pbs_m.get('wdm_curriculum_stage', ''),
+                                         _pbs_m.get('wdm_curriculum_progress', ''),
+                                         _pbs_m.get('wdm_final_cross_weight', ''),
+                                         _pbs_m.get('wdm_final_reflect_weight', ''),
+                                         _pbs_m.get('wdm_final_higher_mode_weight', ''),
+                                         _pbs_m.get('wdm_final_throughput_weight', ''),
+                                         _pbs_m.get('selection_fom', '')])
+
+                # Selection metrics use final objective weights, so candidates
+                # remain comparable throughout an internal WDM curriculum.
+                _maybe_update_best_structure(
+                    my_kwargs=my_kwargs,
+                    structure=evaluated_density,
+                    step=wandb.config.tsr-t_cur,
+                    t_cur=t_cur,
+                    fom=fom,
+                    metrics=_pbs_m,
+                )
+
                 wandb.log({
                     'fom': fom,
                     'eta': eta,
                     'adjgrad_norm': adjgrad_norm,
                     'xtgrad_norm': xtgrad_norm,
                 }, step=wandb.config.tsr-t_cur)
+
+                if continuation_enabled:
+                    step_number = self.num_timesteps - t_cur
+                    if dist_util.is_master():
+                        with open(os.path.join(my_kwargs['log_dir'], 'continuation.csv'), 'a') as stream:
+                            stream.write(f'{step_number},{eta},{projection_beta}\n')
+                    if step_number % 10 == 0 or t_cur == 0:
+                        candidate = _prepare_structure_for_artifact(evaluated_density > .5, my_kwargs)
+                        binary_fom, _ = my_kwargs['simulation_'](
+                            candidate, t_cur, my_kwargs['exp_name'], my_kwargs['prop_dir'], False,
+                            my_kwargs['interval'])
+                        if dist_util.is_master():
+                            _save_verified_binary(my_kwargs, candidate, binary_fom,
+                                                  step_number, 'periodic_predicted_binary')
+                        _log_sampling_status(f'[binary-check] step={step_number} fom={float(binary_fom):.6g}')
 
             elif my_kwargs['guidance_type'] == 'dds':
                 fom, adjoint_gradient = my_kwargs['simulation_'](
@@ -714,7 +1068,11 @@ class GaussianDiffusion:
                 )
                 
                 x_ = 1-x
-                if my_kwargs.get('save_inter', False) and t_cur % my_kwargs.get('interval', 1) == 0:
+                if (
+                    dist_util.is_master()
+                    and my_kwargs.get('save_inter', False)
+                    and t_cur % my_kwargs.get('interval', 1) == 0
+                ):
                     csv_path = os.path.join(my_kwargs.get('log_dir', '.'), "intermediate_steps.csv")
                     file_exists = os.path.isfile(csv_path)
                     with open(csv_path, 'a', newline='') as f:
@@ -750,11 +1108,12 @@ class GaussianDiffusion:
         sample = th.nan_to_num(sample, nan=0.0, posinf=1.0, neginf=-1.0).clamp(-1, 1)
         
         if t_cur == 0:
-            sample_bin = sample.detach().clone().cpu().numpy() * 0.5 + 0.5
-            sample_bin_ = sample_bin
-            sample_bin_[sample_bin_ > 0.5] = 1.0
-            sample_bin_[sample_bin_ <= 0.5] = 0.0
-            spatial_shape = tuple(sample_bin_.shape[-2:])
+            sample_float = sample.detach().clone().cpu().numpy() * 0.5 + 0.5
+            prepared_binary = _prepare_structure_for_artifact(
+                sample_float > 0.5, my_kwargs
+            )
+            sample_bin_ = prepared_binary[None, None, :, :]
+            spatial_shape = tuple(prepared_binary.shape)
             image_height, image_width = spatial_shape
             fom, sensitivity = my_kwargs['simulation_'](
                 sample_bin_,
@@ -765,19 +1124,35 @@ class GaussianDiffusion:
                 my_kwargs['interval'],
                 flag_last=True
             )
-            x_image = np.moveaxis(sample_bin_[0], 0, -1)
+            from .simulation import LAST_PBS_METRICS as _final_metrics_ref
+            final_binary_metrics = dict(_final_metrics_ref)
+            if os.environ.get('WDM_DIFFUSION_CONTINUATION', '0') == '1' and dist_util.is_master():
+                _save_verified_binary(my_kwargs, prepared_binary, fom,
+                                      self.num_timesteps, 'final_sample_binary')
+            _maybe_update_best_structure(
+                my_kwargs=my_kwargs,
+                structure=prepared_binary,
+                step=wandb.config.tsr,
+                t_cur=t_cur,
+                fom=fom,
+                metrics=final_binary_metrics,
+                candidate="final_binarized",
+            )
+            x_image = prepared_binary
             _log_sampling_status(f"[sampling] final_binarized_fom={float(fom):.6g}")
 
-            fig = plt.figure(figsize=(20,20))
-            plt.imshow(np.squeeze(np.abs(sensitivity.reshape(spatial_shape))))
-            plt.xlabel("x")
-            plt.ylabel("y")
-            sensitivity_path = os.path.join(my_kwargs["log_dir"], "sensitivity.png")
-            plt.savefig(sensitivity_path)
-            cmap = plt.cm.get_cmap()
-            colormapping = plt.cm.ScalarMappable(cmap=cmap)
-            cbar = fig.colorbar(colormapping, ax=plt.gca())
-            wandb.log({"sensitivity": plt})
+            if dist_util.is_master():
+                fig = plt.figure(figsize=(20,20))
+                plt.imshow(np.squeeze(np.abs(sensitivity.reshape(spatial_shape))))
+                plt.xlabel("x")
+                plt.ylabel("y")
+                sensitivity_path = os.path.join(my_kwargs["log_dir"], "sensitivity.png")
+                plt.savefig(sensitivity_path)
+                cmap = plt.get_cmap()
+                colormapping = plt.cm.ScalarMappable(cmap=cmap)
+                fig.colorbar(colormapping, ax=plt.gca())
+                wandb.log({"sensitivity": plt})
+                plt.close(fig)
 
             x_image_ = 1-x_image
 
@@ -789,15 +1164,21 @@ class GaussianDiffusion:
             island_deleted = delete_islands_with_size_1(x_image.copy())
             min_feature_size, min_feature_label, labeled_array = find_minimum_feature_size(island_deleted)
             
-            fom_island, _ = my_kwargs['simulation_'](
-                island_deleted.flatten(),
-                t_cur,
-                my_kwargs['exp_name'],
-                my_kwargs['prop_dir'],
-                my_kwargs['save_inter'],
-                my_kwargs['interval'],
-                flag_last=True
-            )
+            # The first one-pixel cleanup is only a morphology diagnostic for WDM;
+            # evaluating both intermediate cleanups adds an unnecessary multi-hour
+            # 3D adjoint solve. The final two-polarity cleanup is still evaluated.
+            if my_kwargs.get('sim_type') == 'wdm':
+                fom_island = float('nan')
+            else:
+                fom_island, _ = my_kwargs['simulation_'](
+                    island_deleted.flatten(),
+                    t_cur,
+                    my_kwargs['exp_name'],
+                    my_kwargs['prop_dir'],
+                    my_kwargs['save_inter'],
+                    my_kwargs['interval'],
+                    flag_last=True
+                )
             
             wandb.log({
                 'fom (binarized, island deleted1)': fom_island,
@@ -805,7 +1186,9 @@ class GaussianDiffusion:
             })
             
             array_converted_processed = delete_islands_with_size_1(1-island_deleted.copy())
-            array_original = 1 - array_converted_processed
+            array_original = _prepare_structure_for_artifact(
+                1 - array_converted_processed, my_kwargs
+            )
             min_feature_size2, min_feature_label2, labeled_array2 = find_minimum_feature_size(array_converted_processed)
             plt2 = highlight_minimum_island(array_original, min_feature_label2, labeled_array2)
             euler_number_original = euler_number(array_original, connectivity=1)
@@ -824,6 +1207,17 @@ class GaussianDiffusion:
                 my_kwargs['save_inter'],
                 my_kwargs['interval'],
                 flag_last=True
+            )
+            from .simulation import LAST_PBS_METRICS as _processed_metrics_ref
+            processed_metrics = dict(_processed_metrics_ref)
+            _maybe_update_best_structure(
+                my_kwargs=my_kwargs,
+                structure=array_original,
+                step=wandb.config.tsr,
+                t_cur=t_cur,
+                fom=fom_island2,
+                metrics=processed_metrics,
+                candidate="final_binarized_island_cleaned",
             )
 
             wandb.log({
@@ -852,9 +1246,23 @@ class GaussianDiffusion:
                 'euler_number with 1 connectivity (converted)': euler_number_converted,
             })
 
-            final_array_path = os.path.join(my_kwargs["log_dir"], "final.npy")
-            np.save(final_array_path, array_converted_processed)
-            print(f"Array saved as {final_array_path}.")
+            if dist_util.is_master():
+                final_array_path = os.path.join(my_kwargs["log_dir"], "final.npy")
+                np.save(final_array_path, array_original.astype(np.float32))
+                final_metrics_path = os.path.join(
+                    my_kwargs["log_dir"], "final_binarized_metrics.txt"
+                )
+                with open(final_metrics_path, "w") as final_metrics_file:
+                    final_metrics_file.write(
+                        f"raw_fom={float(fom):.9g}\n"
+                        f"raw_selection_fom={final_binary_metrics.get('selection_fom', '')}\n"
+                        f"processed_fom={float(fom_island2):.9g}\n"
+                        f"processed_selection_fom={processed_metrics.get('selection_fom', '')}\n"
+                        f"selection_metric={processed_metrics.get('selection_metric', '')}\n"
+                        "material_polarity=1_is_core\n"
+                        "fixed_port_mask_applied=True\n"
+                    )
+                print(f"Array saved as {final_array_path}.")
 
             if my_kwargs['sim_type'] == "CIS_sim":
                 red_list, blue_list, green_list = load_lists()
@@ -949,19 +1357,48 @@ class GaussianDiffusion:
         else:
             img = th.randn(*shape, device=device)
         indices = list(range(self.num_timesteps))[::-1]
+        # When image_sample q-samples an explicit x_start at a requested
+        # timestep, reverse diffusion must begin at that same timestep.  Using
+        # the legacy full T-1..0 schedule with an x_t from an earlier t feeds a
+        # much cleaner latent to the model while labelling it as maximally
+        # noisy, destroying the intended refinement initialization.
+        init_timestep = int((my_kwargs or {}).get("init_timestep", -1))
+        if noise is not None and init_timestep >= 0:
+            if init_timestep >= self.num_timesteps:
+                raise ValueError(
+                    f"init_timestep must be below {self.num_timesteps}, "
+                    f"got {init_timestep}"
+                )
+            indices = list(range(init_timestep, -1, -1))
 
         if progress:
             from tqdm.auto import tqdm
             indices = tqdm(indices)
 
         if my_kwargs['sim_guided']:
-            assert my_kwargs['sim_type'] in ['CIS', 'waveguide', 'pbs']
+            assert my_kwargs['sim_type'] in ['CIS', 'waveguide', 'pbs', 'splitter', 'polarizer', 'wdm']
             simulationlabel = my_kwargs['sim_type'] + '_sim'
             my_kwargs['simulation_'] = simulation_name(simulationlabel)
             if my_kwargs['sim_type'] == 'pbs':
                 my_kwargs['simulation_'] = functools.partial(
                     my_kwargs['simulation_'],
                     platform=my_kwargs.get('pbs_platform', 'soi'),
+                )
+            elif my_kwargs['sim_type'] == 'splitter':
+                my_kwargs['simulation_'] = functools.partial(
+                    my_kwargs['simulation_'],
+                    platform=my_kwargs.get('pbs_platform', 'soi'),
+                    pol=my_kwargs.get('splitter_pol', 'TE'),
+                )
+            elif my_kwargs['sim_type'] == 'polarizer':
+                my_kwargs['simulation_'] = functools.partial(
+                    my_kwargs['simulation_'],
+                    platform=my_kwargs.get('pbs_platform', 'soi'),
+                )
+            elif my_kwargs['sim_type'] == 'wdm':
+                my_kwargs['simulation_'] = functools.partial(
+                    my_kwargs['simulation_'],
+                    platform=my_kwargs.get('pbs_platform', 'tfln_70'),
                 )
             _log_sampling_status(f"simulation backend: {my_kwargs['simulation_']}")
             wandb.init(project=simulationlabel+"_diffusion")
@@ -976,7 +1413,127 @@ class GaussianDiffusion:
         }
         wandb.config.update(cfg)
 
-        for i in indices:
+        expected_selection_metric = selection_metric_for_sim_type(
+            my_kwargs.get('sim_type')
+        )
+        if expected_selection_metric:
+            my_kwargs['_selection_metric'] = expected_selection_metric
+
+        # Resume support: reload latent + loop position from a checkpoint so a
+        # multi-day run survives crashes. Checkpoint is written after each step.
+        indices = list(indices)
+        start_pos = 0
+        max_new_steps_text = os.environ.get("SAMPLING_MAX_NEW_STEPS", "").strip()
+        max_new_steps = int(max_new_steps_text) if max_new_steps_text else None
+        if max_new_steps is not None and max_new_steps <= 0:
+            raise ValueError("SAMPLING_MAX_NEW_STEPS must be a positive integer")
+        completed_new_steps = 0
+        resume_path = (my_kwargs or {}).get('resume_state_path', '') or ''
+        if resume_path and os.path.isfile(resume_path):
+            try:
+                ckpt = th.load(resume_path, map_location=device)
+                checkpoint_img = ckpt['img']
+                if tuple(checkpoint_img.shape) != tuple(shape):
+                    raise ValueError(
+                        "checkpoint image shape does not match this run: "
+                        f"{tuple(checkpoint_img.shape)} != {tuple(shape)}"
+                    )
+                checkpoint_positions = ckpt.get("num_positions")
+                if (
+                    checkpoint_positions is not None
+                    and int(checkpoint_positions) != len(indices)
+                ):
+                    raise ValueError(
+                        "checkpoint diffusion schedule length does not match this run: "
+                        f"{checkpoint_positions} != {len(indices)}"
+                    )
+                checkpoint_platform = ckpt.get("pbs_platform")
+                current_platform = my_kwargs.get("pbs_platform")
+                if (
+                    checkpoint_platform is not None
+                    and checkpoint_platform != current_platform
+                ):
+                    raise ValueError(
+                        "checkpoint platform does not match this run: "
+                        f"{checkpoint_platform!r} != {current_platform!r}"
+                    )
+                checkpoint_sim_type = ckpt.get("sim_type")
+                current_sim_type = my_kwargs.get("sim_type")
+                if (
+                    checkpoint_sim_type is not None
+                    and checkpoint_sim_type != current_sim_type
+                ):
+                    raise ValueError(
+                        "checkpoint simulation type does not match this run: "
+                        f"{checkpoint_sim_type!r} != {current_sim_type!r}"
+                    )
+                img = checkpoint_img.to(device)
+                start_pos = int(ckpt['pos']) + 1
+                my_kwargs['_best_fom'] = ckpt.get('best_fom', float('-inf'))
+                if my_kwargs.get('sim_type') == 'wdm':
+                    checkpoint_metric = ckpt.get('selection_metric')
+                    if checkpoint_metric == expected_selection_metric:
+                        my_kwargs['_best_selection_fom'] = ckpt.get(
+                            'best_selection_fom', float('-inf')
+                        )
+                    else:
+                        # A checkpoint with a named older metric is not
+                        # comparable after changing the branch definition (for
+                        # example, v2 adds output higher-mode penalties). Only
+                        # unnamed legacy checkpoints can safely migrate their
+                        # already-strict branch margin from metadata.
+                        migrated_margin = None
+                        if not checkpoint_metric:
+                            migrated_margin = legacy_wdm_margin_from_meta(
+                                os.path.join(
+                                    my_kwargs.get('log_dir', '.'),
+                                    'best_structure_meta.txt',
+                                )
+                            )
+                        my_kwargs['_best_selection_fom'] = (
+                            migrated_margin
+                            if migrated_margin is not None
+                            else float('-inf')
+                        )
+                        action = (
+                            f"migrated saved structure margin={migrated_margin:.6g}"
+                            if migrated_margin is not None
+                            else "reset strict selection baseline"
+                        )
+                        _log_sampling_status(
+                            f"[resume] WDM selection metric changed from "
+                            f"{checkpoint_metric!r} to {expected_selection_metric!r}; {action}"
+                        )
+                elif my_kwargs.get('sim_type') == 'polarizer':
+                    # Old checkpoints only contain the schedule-dependent raw
+                    # FOM, which is not comparable across stages. Reset the
+                    # selection score once when upgrading such a checkpoint.
+                    my_kwargs['_best_selection_fom'] = ckpt.get(
+                        'best_selection_fom', float('-inf')
+                    )
+                else:
+                    my_kwargs['_best_selection_fom'] = ckpt.get(
+                        'best_selection_fom', ckpt.get('best_fom', float('-inf'))
+                    )
+                _log_sampling_status(
+                    f"[resume] loaded {resume_path}, resuming at pos={start_pos}/{len(indices)}"
+                )
+            except Exception as _e:
+                raise RuntimeError(
+                    f"failed to load resume checkpoint {resume_path!r}; "
+                    "refusing to append a fresh trajectory to the same run directory"
+                ) from _e
+
+        if start_pos >= len(indices):
+            _log_sampling_status(
+                f"[resume] checkpoint already completed all {len(indices)} positions"
+            )
+            yield {"sample": img, "pred_xstart": img}
+            return
+
+        for pos, i in enumerate(indices):
+            if pos < start_pos:
+                continue
             t = th.tensor([i] * shape[0], device=device)
             with th.no_grad():
                 out = self.p_sample(
@@ -991,6 +1548,41 @@ class GaussianDiffusion:
                 )
                 yield out
                 img = out["sample"]
+                # Atomic checkpoint write (temp + rename) so a kill mid-write
+                # cannot corrupt the resume file.
+                if resume_path and dist_util.is_master():
+                    try:
+                        _tmp = resume_path + ".tmp"
+                        th.save({
+                            'img': img.detach().cpu(),
+                            'pos': pos,
+                            'best_fom': my_kwargs.get('_best_fom', float('-inf')),
+                            'best_selection_fom': my_kwargs.get(
+                                '_best_selection_fom', float('-inf')
+                            ),
+                            'selection_metric': my_kwargs.get(
+                                '_selection_metric'
+                            ),
+                            'num_positions': len(indices),
+                            'pbs_platform': my_kwargs.get('pbs_platform'),
+                            'sim_type': my_kwargs.get('sim_type'),
+                        }, _tmp)
+                        os.replace(_tmp, resume_path)
+                    except Exception as _e:
+                        _log_sampling_status(f"[resume] checkpoint save failed: {_e}")
+                dist_util.mpi_barrier()
+                completed_new_steps += 1
+                if max_new_steps is not None and completed_new_steps >= max_new_steps:
+                    limit_label = (
+                        "sampling limit"
+                        if pos < len(indices) - 1
+                        else "sampling complete"
+                    )
+                    _log_sampling_status(
+                        f"[sampling] {limit_label} after {completed_new_steps} new steps; "
+                        f"resume checkpoint saved at pos={pos}/{len(indices) - 1}"
+                    )
+                    break
 
     def ddim_sample(
         self,

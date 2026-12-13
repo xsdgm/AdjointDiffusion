@@ -1,0 +1,13 @@
+{
+  "status": "adaptive_failed",
+  "time": "2026-09-07 21:47:24",
+  "pilot_pid": 1403934,
+  "next_output": "reports/bei_top12x12_3d_levelset_adaptive20_20260907",
+  "exit_code": 15,
+  "adaptive_status": {
+    "status": "running",
+    "phase": "adjoint_02",
+    "wavelength_um": 1.31,
+    "adjoint_requested": true
+  }
+}

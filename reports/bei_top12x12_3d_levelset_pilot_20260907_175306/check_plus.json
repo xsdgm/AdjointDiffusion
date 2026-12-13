@@ -1,0 +1,20 @@
+{
+  "label": "check_plus",
+  "score": 0.2642270882321509,
+  "channels": [
+    {
+      "wavelength_um": 1.31,
+      "desired_port": "bottom",
+      "desired": 0.32594528588851623,
+      "cross": 0.08546041411558004,
+      "margin": 0.2832150788307262
+    },
+    {
+      "wavelength_um": 1.55,
+      "desired_port": "top",
+      "desired": 0.32714056822732857,
+      "cross": 0.08039371703587532,
+      "margin": 0.28694370970939087
+    }
+  ]
+}

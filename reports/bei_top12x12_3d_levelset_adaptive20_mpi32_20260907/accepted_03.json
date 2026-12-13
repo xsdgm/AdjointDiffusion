@@ -1,0 +1,33 @@
+{
+  "label": "iter_03_trial_4",
+  "score": 0.274828911258065,
+  "channels": [
+    {
+      "wavelength_um": 1.31,
+      "desired_port": "bottom",
+      "desired": 0.3426702607049137,
+      "cross": 0.0899891266956128,
+      "margin": 0.29767569735710714
+    },
+    {
+      "wavelength_um": 1.55,
+      "desired_port": "top",
+      "desired": 0.33767231480771975,
+      "cross": 0.08793979387936969,
+      "margin": 0.2937024178680348
+    }
+  ],
+  "geometry": {
+    "topology_preserved_sampled": true,
+    "feature_defect_pixels_4x": [
+      2147,
+      1907
+    ],
+    "initial_feature_defect_pixels_4x": [
+      2151,
+      1910
+    ],
+    "sampled_boundary_distance_um": 0.021648764856804892
+  },
+  "step_nm": 1.220703125
+}

@@ -1,0 +1,28 @@
+{
+  "pilot": "reports/bei_top12x12_3d_levelset_pilot_20260907_175306",
+  "npz": "logs/refine/wdm_top12x12_1310_1550_bei_paper_500plus100_from_diffusion_best_20260906_021033/best_constrained_structure_bin.npz",
+  "out": "reports/bei_top12x12_3d_levelset_adaptive20_20260907",
+  "platform": "tfln_xcut_300_150_wdm_top12x12_128_1310_1550_63_3d",
+  "resolution": 20,
+  "run_time": 120.0,
+  "steps": 20,
+  "initial_step_nm": 25,
+  "max_step_nm": 40,
+  "max_displacement_nm": 100,
+  "self_test": false,
+  "structure_sha256": "27bce6bd2928f9e63604088c377542818e7c413481579665cf658ca47e664bc6",
+  "gradient_check": {
+    "adjoint": 0.051698198769924014,
+    "central_difference": 0.050411303348080194,
+    "relative_error": 0.02489246148731366,
+    "passed": true,
+    "step_px": 0.01
+  },
+  "minimum_linewidth_guaranteed": false,
+  "manufacturing_guard": "4x sampled solid/void opening defects may not increase from baseline; topology preserved",
+  "initial_feature_defect_pixels_4x": [
+    2151,
+    1910
+  ],
+  "objective": "softmin(Tdesired - 0.5*Tcross), tau=0.03"
+}

@@ -1,0 +1,27 @@
+{
+  "tensor_layout": "NCHW",
+  "image_convention": {
+    "height_pixels": 128,
+    "width_pixels": [192, 256],
+    "propagation_axis_in_image": "width (left to right)",
+    "port_edges": "left and right; each edge is 128 pixels and is therefore a short edge",
+    "meep_mapping": "model HxW must be transposed to pbs_builder grid_x x grid_y = W x H"
+  },
+  "models": [
+    {
+      "shape": [128, 192],
+      "physical_gpu": 0,
+      "initial_checkpoint": "logs/train/train_logs_128x192_cpu/model025000.pt",
+      "resume_policy": "retain model and EMA, reset AdamW because CPU FP32 and GPU FP16 optimizer parameter groups differ",
+      "terminal_step": 50000,
+      "output": "logs/train/train_logs_128x192_gpu0_continue50k"
+    },
+    {
+      "shape": [128, 256],
+      "physical_gpu": 1,
+      "initial_checkpoint": null,
+      "terminal_step": 25000,
+      "output": "logs/train/train_logs_128x256_gpu1_25k"
+    }
+  ]
+}

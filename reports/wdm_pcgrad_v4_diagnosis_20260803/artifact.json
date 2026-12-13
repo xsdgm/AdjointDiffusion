@@ -1,0 +1,496 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "WDM 当前训练根因诊断",
+    "description": "截至第33步，诊断训练FOM与实际分波性能脱节、1310 nm瓶颈及物理功率缺口的原因。",
+    "generatedAt": "2026-08-03T16:41:47+08:00",
+    "cards": [
+      {
+        "id": "completed_steps",
+        "description": "截至快照已完整写入指标CSV和恢复断点的采样步数。",
+        "dataset": "summary",
+        "sourceId": "current_metrics",
+        "metrics": [
+          {"label": "已完成步数", "field": "completed_steps", "format": "number"},
+          {"label": "计划进度", "field": "plan_progress", "format": "percent"}
+        ]
+      },
+      {
+        "id": "logged_fom",
+        "description": "当前调度权重下记录的训练FOM；不能直接等同于最终严格性能。",
+        "dataset": "summary",
+        "sourceId": "current_metrics",
+        "metrics": [
+          {"label": "第33步训练FOM", "field": "latest_fom", "format": "number"},
+          {"label": "历史最高", "field": "max_fom", "format": "number"}
+        ]
+      },
+      {
+        "id": "strict_margin",
+        "description": "用最终串扰、反射和高阶模权重计算的两个波长中较差margin。",
+        "dataset": "summary",
+        "sourceId": "current_metrics",
+        "metrics": [
+          {"label": "第33步严格margin", "field": "latest_strict_margin", "format": "number", "signed": true},
+          {"label": "历史最佳（第24步）", "field": "best_strict_margin", "format": "number", "signed": true}
+        ]
+      },
+      {
+        "id": "short_throughput",
+        "description": "1310 nm到目标输出TE0基模的归一化功率。",
+        "dataset": "summary",
+        "sourceId": "current_metrics",
+        "metrics": [
+          {"label": "1310 nm目标通光", "field": "short_desired", "format": "percent"},
+          {"label": "目标端口插损", "field": "short_il_db", "format": "number", "unit": "dB"}
+        ]
+      },
+      {
+        "id": "long_throughput",
+        "description": "1550 nm到目标输出TE0基模的归一化功率。",
+        "dataset": "summary",
+        "sourceId": "current_metrics",
+        "metrics": [
+          {"label": "1550 nm目标通光", "field": "long_desired", "format": "percent"},
+          {"label": "目标端口插损", "field": "long_il_db", "format": "number", "unit": "dB"}
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "metric_divergence_chart",
+        "title": "训练FOM、吞吐奖励与严格margin",
+        "subtitle": "第1–33步的13个代表点；严格margin始终为负，训练FOM主要随吞吐奖励上升。",
+        "type": "line",
+        "intent": "trend",
+        "question": "训练FOM上升是否代表最终严格分波性能同步改善？",
+        "rationale": "13个有序代表点覆盖warmup和constraint ramp起点，足以显示训练指标与固定严格指标的分化。",
+        "comparisonContext": {
+          "baseline": "严格margin等于0",
+          "grain": "扩散采样步",
+          "normalization": "输入TE0模态功率归一化",
+          "semanticFamily": "WDM objective diagnostics",
+          "unit": "dimensionless FOM / margin"
+        },
+        "dataset": "metric_trend",
+        "sourceId": "current_metrics",
+        "encodings": {
+          "x": {"field": "step", "type": "ordinal", "label": "采样步"},
+          "y": {"field": "value", "type": "quantitative", "label": "指标值", "format": "number"},
+          "color": {"field": "series", "type": "nominal", "label": "指标"},
+          "tooltip": [
+            {"field": "short_desired", "type": "quantitative", "label": "1310 nm目标通光", "format": "percent"},
+            {"field": "long_desired", "type": "quantitative", "label": "1550 nm目标通光", "format": "percent"},
+            {"field": "curriculum_stage", "type": "nominal", "label": "调度阶段"}
+          ]
+        },
+        "valueFormat": "number",
+        "layout": "full",
+        "palette": {"kind": "categorical", "name": "blue-orange-neutral"},
+        "legend": {"position": "bottom", "sort": "spec", "title": "指标"},
+        "labels": {"values": "auto"},
+        "referenceLines": [
+          {"axis": "y", "value": 0, "label": "严格合格线", "color": "neutral", "lineStyle": "dashed"}
+        ]
+      },
+      {
+        "id": "throughput_imbalance_chart",
+        "title": "两个波长的目标基模通光率",
+        "subtitle": "第1–33步的13个代表点；1550 nm承担当前目标通光总和的96.4%。",
+        "type": "line",
+        "intent": "trend",
+        "question": "训练吞吐增长是否在两个波长之间均衡？",
+        "rationale": "13个点显示长期分支差距，而不是单一步骤异常。",
+        "comparisonContext": {
+          "baseline": "两个波长目标通光相等",
+          "grain": "扩散采样步",
+          "normalization": "各波长输入TE0模态功率",
+          "semanticFamily": "WDM desired-mode throughput",
+          "unit": "fraction of input power"
+        },
+        "dataset": "throughput_trend",
+        "sourceId": "diagnostic_synthesis",
+        "encodings": {
+          "x": {"field": "step", "type": "ordinal", "label": "采样步"},
+          "y": {"field": "value", "type": "quantitative", "label": "目标通光率", "format": "percent"},
+          "color": {"field": "wavelength", "type": "nominal", "label": "波长"},
+          "tooltip": [
+            {"field": "cross", "type": "quantitative", "label": "错误端口功率", "format": "percent"},
+            {"field": "reflection", "type": "quantitative", "label": "反向模态功率", "format": "percent"},
+            {"field": "higher_mode", "type": "quantitative", "label": "输出高阶模功率", "format": "percent"}
+          ]
+        },
+        "valueFormat": "percent",
+        "layout": "full",
+        "palette": {"kind": "categorical", "name": "blue-orange"},
+        "legend": {"position": "bottom", "sort": "spec", "title": "波长"},
+        "labels": {"values": "auto"}
+      }
+    ],
+    "tables": [
+      {
+        "id": "root_cause_table",
+        "title": "根因证据分级",
+        "subtitle": "按证据强度排序；“高”表示可由当前日志与代码直接复核。",
+        "dataset": "root_causes",
+        "sourceId": "diagnostic_synthesis",
+        "defaultSort": {"field": "order", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "order", "label": "序号", "format": "number"},
+          {"field": "cause", "label": "原因", "format": "text"},
+          {"field": "evidence", "label": "直接证据", "format": "text"},
+          {"field": "confidence", "label": "置信度", "format": "text"},
+          {"field": "implication", "label": "影响", "format": "text"}
+        ]
+      },
+      {
+        "id": "matched_progress_table",
+        "title": "相近扩散进度下的目标通光",
+        "subtitle": "旧直连实验第17/50步与当前第33/100步；只用于确认实际效率差距，不用于单变量归因。",
+        "dataset": "matched_progress",
+        "sourceId": "diagnostic_synthesis",
+        "defaultSort": {"field": "order", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "order", "label": "序号", "format": "number"},
+          {"field": "run", "label": "实验", "format": "text"},
+          {"field": "progress", "label": "计划进度", "format": "percent"},
+          {"field": "short_desired", "label": "1310 nm目标通光", "format": "percent"},
+          {"field": "long_desired", "label": "1550 nm目标通光", "format": "percent"},
+          {"field": "geometry", "label": "关键几何/参数", "format": "text"}
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "current_metrics",
+        "label": "当前WDM逐步指标",
+        "path": "logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/intermediate_steps.csv"
+      },
+      {
+        "id": "gradient_metrics",
+        "label": "当前WDM梯度诊断",
+        "path": "logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/wdm_gradient_diagnostics.csv"
+      },
+      {
+        "id": "mode_metrics",
+        "label": "当前WDM高阶模诊断",
+        "path": "logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/wdm_mode_mismatch_diagnostics.csv"
+      },
+      {
+        "id": "diagnostic_synthesis",
+        "label": "当前训练诊断复算脚本",
+        "path": "reports/wdm_pcgrad_v4_diagnosis_20260803/analysis.py"
+      },
+      {"id": "objective_code", "label": "WDM目标与梯度合成实现", "path": "guided_diffusion/simulation.py"},
+      {"id": "guidance_code", "label": "DPS更新与梯度归一化实现", "path": "guided_diffusion/gaussian_diffusion.py"},
+      {"id": "geometry_code", "label": "WDM平台几何配置", "path": "guided_diffusion/pbs_platform.py"},
+      {
+        "id": "old_metrics",
+        "label": "旧版直连WDM逐步指标",
+        "path": "logs/sim-guided/wdm_tfln_70_wdm_out1p0_img=64_tsr=50_class=0_eta=1_pbs_geometry_out1p0_portlead0p5_wdm_1310top_1550bottom_linear_50step_full_20260714_1422/intermediate_steps.csv"
+      },
+      {"id": "unit_tests", "label": "WDM与VJP单元测试", "path": "tests"}
+    ],
+    "blocks": [
+      {"id": "title", "type": "markdown", "body": "# WDM 当前训练根因诊断"},
+      {
+        "id": "executive_summary",
+        "type": "markdown",
+        "sourceId": "diagnostic_synthesis",
+        "body": "## Executive Summary\n\n- **训练没有崩溃，但FOM高估了进展。** 截至第33步，训练FOM从0.00318升至0.02446；与此同时，用最终权重计算的严格最差margin仍为−0.00544，历史最佳也只有−0.00473。\n- **最主要的软件原因是目标与实际更新不一致。** 第33步soft-min把97.3%的分支权重给1310 nm，但`unit_pcgrad`随后把两路梯度分别单位化，使这项幅度优先级基本失效；复算显示实际引导方向与记录FOM的严格梯度平均偏离28.1°。\n- **最主要的调度原因是warmup奖励总吞吐而非最差通道。** 第33步85.4%的FOM来自吞吐奖励，其中96.4%来自1550 nm；因此1550 nm上升即可显著抬高FOM，而1310 nm仍只有0.0793%目标通光。\n- **物理功率去向仍未闭合。** 第33步已测目标、串扰、反射和输出高阶模合计只覆盖1310 nm的2.55%和1550 nm的5.97%；剩余部分很可能进入未覆盖的slab/辐射/更高阶模式或受到模态归一化影响，需在安全断点做总flux审计才能定量归因。"
+      },
+      {"id": "metrics", "type": "metric-strip", "cardIds": ["completed_steps", "logged_fom", "strict_margin", "short_throughput", "long_throughput"]},
+      {
+        "id": "metric_finding",
+        "type": "markdown",
+        "sourceId": "current_metrics",
+        "body": "## FOM在上升，但严格器件质量没有同步转正\n\n第1→33步训练FOM增长7.70倍，但其定义随curriculum阶段变化，且第33步吞吐奖励0.02090占总FOM的85.4%。固定最终权重的`selection_fom`才适合跨阶段比较：它在第24步达到−0.00473后，第33步为−0.00544，仍未刷新最佳。第31–33步严格margin由−0.00802回升到−0.00544，说明constraint ramp开始产生作用，但证据只有三个完整步骤，尚不能称为稳定反转。"
+      },
+      {"id": "metric_chart", "type": "chart", "chartId": "metric_divergence_chart", "layout": "full"},
+      {
+        "id": "imbalance_finding",
+        "type": "markdown",
+        "sourceId": "current_metrics",
+        "body": "## 总吞吐奖励让容易的1550 nm通道主导训练\n\n第33步1310 nm目标通光为0.0793%，1550 nm为2.109%；后者占两个目标通光之和的96.4%。当前调度以两路desired之和作为额外奖励，没有对较差通道设置最低通光门槛，因此可以通过继续提高1550 nm来增加FOM。soft-min虽识别1310 nm为瓶颈，却无法阻止独立吞吐奖励被长波主导。"
+      },
+      {"id": "throughput_chart", "type": "chart", "chartId": "throughput_imbalance_chart", "layout": "full"},
+      {
+        "id": "gradient_finding",
+        "type": "markdown",
+        "sourceId": "diagnostic_synthesis",
+        "body": "## PCGrad避免局部牺牲，却没有在优化日志中的标量FOM\n\n33/33步两路原始梯度余弦均为负，均值−0.120，证明冲突持续存在；同时两路progress dot均为正，说明投影确实避免了局部一升一降。然而长波原始梯度范数中位数是短波的2.61倍，`unit_pcgrad`将二者单位化后等权相加。对当前记录的范数和余弦复算，单位化方向与标量FOM真实梯度平均相差28.1°、最大41.0°。这解释了为什么局部progress dot全为正，32次相邻转移中仍有10次FOM下降；扩散均值、噪声和固定上限的引导更新又进一步削弱了单调性。"
+      },
+      {
+        "id": "schedule_finding",
+        "type": "markdown",
+        "sourceId": "current_metrics",
+        "body": "## Warmup恰好忽略了当前最大的严格罚项\n\n前30步反射和高阶模权重均为0，串扰权重仅0.1；第33步ramp也只完成7.5%。但按最终权重分解，1310 nm严格损失主要来自反射：目标奖励0.000793，反射罚项0.004628、串扰罚项0.001461、高阶模罚项0.000146。1550 nm则主要受串扰罚项0.018708和高阶模罚项0.004067影响。训练先允许这些泄漏形成，再在后40步逐渐压制，优化路径天然较慢且可能需要返工。"
+      },
+      {"id": "cause_table", "type": "table", "tableId": "root_cause_table", "layout": "full"},
+      {
+        "id": "baseline_finding",
+        "type": "markdown",
+        "sourceId": "diagnostic_synthesis",
+        "body": "## 与旧直连实验的差距不只是FOM定义不同\n\n在约三分之一扩散进度，旧直连实验第17/50步的1310/1550 nm目标通光分别为10.90%/12.74%，当前第33/100步仅0.0793%/2.109%。这确认了真实光学效率存在数量级差距。不过两次实验同时改变了设计区、输出间距、taper、eta、步数和目标函数，不能把全部差距归咎于taper。当前12×12 µm区域仍使用64×64像素，物理像素由旧版93.75 nm扩大到187.5 nm，输出中心也由±2 µm移到±4 µm，路由任务明显更难。"
+      },
+      {"id": "baseline_table", "type": "table", "tableId": "matched_progress_table", "layout": "full"},
+      {
+        "id": "ruled_out",
+        "type": "markdown",
+        "sourceId": "unit_tests",
+        "body": "## 已排除的解释\n\n当前进程持续输出FDTD时间步，没有Traceback、NaN、OOM或进程退出。WDM几何、curriculum、模式监测、PCGrad局部不牺牲性质及exact VJP共11项单元测试通过。因此“训练没启动”“VJP链路计算错误”或“12×12设计体积未对齐”不是当前主因。日志仍有MPB监测体积像素取整警告，但设计区12.4 µm填充体积已通过resolution=20对齐测试；现有证据不足以把监测体积警告定为主要性能损失来源。"
+      },
+      {
+        "id": "recommendations",
+        "type": "markdown",
+        "body": "## 建议：在下一个安全断点修正目标一致性，再继续长跑\n\n1. 将成功指标改为固定权重的`selection_fom`、两路desired及消光比；不要用跨阶段变化的训练FOM决定是否成功。\n2. 做两个3–5步单变量pilot：一组使用记录FOM的真实梯度和；另一组使用保留soft-min幅度权重的冲突投影。用严格margin中位数和1310 nm desired选择方案，并增加有限差分测试验证“记录目标—实现梯度”一致。\n3. 把总吞吐奖励改成面向最差通道的平滑最小值或最低通光罚项，并保留较小的总吞吐项，避免1550 nm独占奖励。\n4. 缩短纯吞吐warmup，或从一开始给反射与高阶模非零权重；当前最强短波损失正是warmup未训练的反射。\n5. 取消`max_abs→1`后固定`eta=0.5`的更新方式，改为0.05–0.1像素上限的显式trust region，并记录实际更新范数与饱和像素比例。\n6. 训练进程占用约15 GiB内存，不应并行启动第二个3D Meep审计；待安全断点后，对当前best结构运行pre-taper/post-taper/output总flux、侧向/垂直flux和band 1–4分解，再做同一NPZ的直连/taper A/B。"
+      },
+      {
+        "id": "further_questions",
+        "type": "markdown",
+        "body": "## 后续需要验证的问题\n\n- 采用保留soft-min幅度的梯度后，1310 nm目标通光能否连续5步增长，而不是只保证局部方向导数为正？\n- 当前94%–97%的未闭合功率由总输出flux、侧向/垂直PML flux及更多模式能否闭合？\n- 同一结构去掉4 µm taper后，1310/1550 nm目标TE0效率分别改变多少？\n- constraint ramp推进到10–15个完整步骤后，严格margin是否能超过第24步的−0.00473？"
+      },
+      {
+        "id": "caveats",
+        "type": "markdown",
+        "body": "## 限制与假设\n\n本报告是截至2026年8月3日14:43完整写入第33步的静态快照，第34步当时仍在运行。所谓“未闭合功率”是1减去不同监测截面上的目标、串扰、反射和已选高阶模系数之和，并非严格的Poynting功率守恒审计，不能直接称为辐射损耗。梯度方向偏角由日志中的两路范数与余弦复算，准确描述`unit_pcgrad`相对原始梯度和的方向变化，但它本身不能量化每个原因对最终效率差距的独立贡献。旧版对照只按计划进度匹配，因多项参数同时变化而不具备因果识别能力。"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-03T16:41:47+08:00",
+    "status": "ready",
+    "datasets": {
+      "summary": [{
+        "completed_steps": 33,
+        "plan_progress": 0.33,
+        "latest_fom": 0.024458860148913412,
+        "max_fom": 0.025387727731472142,
+        "latest_strict_margin": -0.0054421906700704605,
+        "best_strict_margin": -0.004733334891708006,
+        "short_desired": 0.000793474210469635,
+        "short_il_db": 31.00467184136281,
+        "long_desired": 0.021087678498641755,
+        "long_il_db": 16.75971228260694
+      }],
+      "metric_trend": [
+        {"step":1,"series":"训练FOM","value":0.003177302,"short_desired":0.000016057,"long_desired":0.002200748,"curriculum_stage":"throughput_warmup"},
+        {"step":1,"series":"吞吐奖励","value":0.002216805,"short_desired":0.000016057,"long_desired":0.002200748,"curriculum_stage":"throughput_warmup"},
+        {"step":1,"series":"严格最差margin","value":-0.006573623,"short_desired":0.000016057,"long_desired":0.002200748,"curriculum_stage":"throughput_warmup"},
+        {"step":3,"series":"训练FOM","value":0.001782708,"short_desired":0.000016496,"long_desired":0.001217041,"curriculum_stage":"throughput_warmup"},
+        {"step":3,"series":"吞吐奖励","value":0.001233536,"short_desired":0.000016496,"long_desired":0.001217041,"curriculum_stage":"throughput_warmup"},
+        {"step":3,"series":"严格最差margin","value":-0.010571321,"short_desired":0.000016496,"long_desired":0.001217041,"curriculum_stage":"throughput_warmup"},
+        {"step":6,"series":"训练FOM","value":0.001170683,"short_desired":0.000017234,"long_desired":0.000797282,"curriculum_stage":"throughput_warmup"},
+        {"step":6,"series":"吞吐奖励","value":0.000814516,"short_desired":0.000017234,"long_desired":0.000797282,"curriculum_stage":"throughput_warmup"},
+        {"step":6,"series":"严格最差margin","value":-0.012700814,"short_desired":0.000017234,"long_desired":0.000797282,"curriculum_stage":"throughput_warmup"},
+        {"step":9,"series":"训练FOM","value":0.002753862,"short_desired":0.000074702,"long_desired":0.00185538,"curriculum_stage":"throughput_warmup"},
+        {"step":9,"series":"吞吐奖励","value":0.001930083,"short_desired":0.000074702,"long_desired":0.00185538,"curriculum_stage":"throughput_warmup"},
+        {"step":9,"series":"严格最差margin","value":-0.010279198,"short_desired":0.000074702,"long_desired":0.00185538,"curriculum_stage":"throughput_warmup"},
+        {"step":12,"series":"训练FOM","value":0.00508556,"short_desired":0.000122709,"long_desired":0.003513383,"curriculum_stage":"throughput_warmup"},
+        {"step":12,"series":"吞吐奖励","value":0.003636092,"short_desired":0.000122709,"long_desired":0.003513383,"curriculum_stage":"throughput_warmup"},
+        {"step":12,"series":"严格最差margin","value":-0.00923529,"short_desired":0.000122709,"long_desired":0.003513383,"curriculum_stage":"throughput_warmup"},
+        {"step":15,"series":"训练FOM","value":0.007574239,"short_desired":0.000203035,"long_desired":0.005349682,"curriculum_stage":"throughput_warmup"},
+        {"step":15,"series":"吞吐奖励","value":0.005552718,"short_desired":0.000203035,"long_desired":0.005349682,"curriculum_stage":"throughput_warmup"},
+        {"step":15,"series":"严格最差margin","value":-0.009884177,"short_desired":0.000203035,"long_desired":0.005349682,"curriculum_stage":"throughput_warmup"},
+        {"step":18,"series":"训练FOM","value":0.012244575,"short_desired":0.000396597,"long_desired":0.008922611,"curriculum_stage":"throughput_warmup"},
+        {"step":18,"series":"吞吐奖励","value":0.009319209,"short_desired":0.000396597,"long_desired":0.008922611,"curriculum_stage":"throughput_warmup"},
+        {"step":18,"series":"严格最差margin","value":-0.007607287,"short_desired":0.000396597,"long_desired":0.008922611,"curriculum_stage":"throughput_warmup"},
+        {"step":21,"series":"训练FOM","value":0.015542788,"short_desired":0.000458347,"long_desired":0.011762682,"curriculum_stage":"throughput_warmup"},
+        {"step":21,"series":"吞吐奖励","value":0.012221029,"short_desired":0.000458347,"long_desired":0.011762682,"curriculum_stage":"throughput_warmup"},
+        {"step":21,"series":"严格最差margin","value":-0.007061338,"short_desired":0.000458347,"long_desired":0.011762682,"curriculum_stage":"throughput_warmup"},
+        {"step":24,"series":"训练FOM","value":0.02021682,"short_desired":0.00064045,"long_desired":0.015805872,"curriculum_stage":"throughput_warmup"},
+        {"step":24,"series":"吞吐奖励","value":0.016446323,"short_desired":0.00064045,"long_desired":0.015805872,"curriculum_stage":"throughput_warmup"},
+        {"step":24,"series":"严格最差margin","value":-0.004733335,"short_desired":0.00064045,"long_desired":0.015805872,"curriculum_stage":"throughput_warmup"},
+        {"step":27,"series":"训练FOM","value":0.021529796,"short_desired":0.000613309,"long_desired":0.017130201,"curriculum_stage":"throughput_warmup"},
+        {"step":27,"series":"吞吐奖励","value":0.01774351,"short_desired":0.000613309,"long_desired":0.017130201,"curriculum_stage":"throughput_warmup"},
+        {"step":27,"series":"严格最差margin","value":-0.005938685,"short_desired":0.000613309,"long_desired":0.017130201,"curriculum_stage":"throughput_warmup"},
+        {"step":30,"series":"训练FOM","value":0.022248051,"short_desired":0.000636312,"long_desired":0.017787476,"curriculum_stage":"throughput_warmup"},
+        {"step":30,"series":"吞吐奖励","value":0.018423788,"short_desired":0.000636312,"long_desired":0.017787476,"curriculum_stage":"throughput_warmup"},
+        {"step":30,"series":"严格最差margin","value":-0.00780049,"short_desired":0.000636312,"long_desired":0.017787476,"curriculum_stage":"throughput_warmup"},
+        {"step":31,"series":"训练FOM","value":0.025387728,"short_desired":0.000519825,"long_desired":0.021616351,"curriculum_stage":"constraint_ramp"},
+        {"step":31,"series":"吞吐奖励","value":0.021804133,"short_desired":0.000519825,"long_desired":0.021616351,"curriculum_stage":"constraint_ramp"},
+        {"step":31,"series":"严格最差margin","value":-0.008022243,"short_desired":0.000519825,"long_desired":0.021616351,"curriculum_stage":"constraint_ramp"},
+        {"step":33,"series":"训练FOM","value":0.02445886,"short_desired":0.000793474,"long_desired":0.021087678,"curriculum_stage":"constraint_ramp"},
+        {"step":33,"series":"吞吐奖励","value":0.020896501,"short_desired":0.000793474,"long_desired":0.021087678,"curriculum_stage":"constraint_ramp"},
+        {"step":33,"series":"严格最差margin","value":-0.005442191,"short_desired":0.000793474,"long_desired":0.021087678,"curriculum_stage":"constraint_ramp"}
+      ],
+      "throughput_trend": [
+        {"step":1,"wavelength":"1310 nm","value":0.000016057,"cross":0.000037508,"reflection":0.020760902,"higher_mode":0.001190331},
+        {"step":1,"wavelength":"1550 nm","value":0.002200748,"cross":0.000691511,"reflection":0.008720254,"higher_mode":0.023972213},
+        {"step":3,"wavelength":"1310 nm","value":0.000016496,"cross":0.000095308,"reflection":0.02628195,"higher_mode":0.00130019},
+        {"step":3,"wavelength":"1550 nm","value":0.001217041,"cross":0.000596317,"reflection":0.016511869,"higher_mode":0.030366052},
+        {"step":6,"wavelength":"1310 nm","value":0.000017234,"cross":0.000056488,"reflection":0.024558017,"higher_mode":0.001761778},
+        {"step":6,"wavelength":"1550 nm","value":0.000797282,"cross":0.000710175,"reflection":0.016408074,"higher_mode":0.036604878},
+        {"step":9,"wavelength":"1310 nm","value":0.000074702,"cross":0.00005573,"reflection":0.03215715,"higher_mode":0.001425608},
+        {"step":9,"wavelength":"1550 nm","value":0.00185538,"cross":0.001424514,"reflection":0.011873866,"higher_mode":0.030492136},
+        {"step":12,"wavelength":"1310 nm","value":0.000122709,"cross":0.000128482,"reflection":0.026213899,"higher_mode":0.001562616},
+        {"step":12,"wavelength":"1550 nm","value":0.003513383,"cross":0.002285234,"reflection":0.003067187,"higher_mode":0.034829542},
+        {"step":15,"wavelength":"1310 nm","value":0.000203035,"cross":0.000170219,"reflection":0.031950527,"higher_mode":0.001993528},
+        {"step":15,"wavelength":"1550 nm","value":0.005349682,"cross":0.003973186,"reflection":0.002159376,"higher_mode":0.03536882},
+        {"step":18,"wavelength":"1310 nm","value":0.000396597,"cross":0.000230685,"reflection":0.031670747,"higher_mode":0.001126129},
+        {"step":18,"wavelength":"1550 nm","value":0.008922611,"cross":0.00515621,"reflection":0.005620108,"higher_mode":0.030686247},
+        {"step":21,"wavelength":"1310 nm","value":0.000458347,"cross":0.000404232,"reflection":0.032657354,"higher_mode":0.001098681},
+        {"step":21,"wavelength":"1550 nm","value":0.011762682,"cross":0.006989919,"reflection":0.002886803,"higher_mode":0.031047124},
+        {"step":24,"wavelength":"1310 nm","value":0.00064045,"cross":0.00058712,"reflection":0.021913068,"higher_mode":0.000441965},
+        {"step":24,"wavelength":"1550 nm","value":0.015805872,"cross":0.008969656,"reflection":0.005722626,"higher_mode":0.021252574},
+        {"step":27,"wavelength":"1310 nm","value":0.000613309,"cross":0.000745702,"reflection":0.023798133,"higher_mode":0.000871368},
+        {"step":27,"wavelength":"1550 nm","value":0.017130201,"cross":0.010417875,"reflection":0.012466902,"higher_mode":0.019794772},
+        {"step":30,"wavelength":"1310 nm","value":0.000636312,"cross":0.000844984,"reflection":0.035430809,"higher_mode":0.000332657},
+        {"step":30,"wavelength":"1550 nm","value":0.017787476,"cross":0.010675178,"reflection":0.009381626,"higher_mode":0.017537352},
+        {"step":31,"wavelength":"1310 nm","value":0.000519825,"cross":0.000915847,"reflection":0.034740096,"higher_mode":0.000881114},
+        {"step":31,"wavelength":"1550 nm","value":0.021616351,"cross":0.012474272,"reflection":0.010490691,"higher_mode":0.01730964},
+        {"step":33,"wavelength":"1310 nm","value":0.000793474,"cross":0.000974234,"reflection":0.023142407,"higher_mode":0.000583331},
+        {"step":33,"wavelength":"1550 nm","value":0.021087678,"cross":0.012471906,"reflection":0.009896294,"higher_mode":0.016268696}
+      ],
+      "root_causes": [
+        {"order":1,"cause":"训练FOM由总吞吐主导","evidence":"第33步85.4%的FOM是吞吐奖励；其中1550 nm占96.4%","confidence":"高","implication":"FOM可在1310 nm仍失败时继续上涨"},
+        {"order":2,"cause":"单位化抹平soft-min分支幅度","evidence":"soft-min短波权重97.3%，但两路梯度在合成前各自单位化；方向平均偏离标量梯度28.1°","confidence":"高","implication":"实现更新不再是记录FOM的严格梯度"},
+        {"order":3,"cause":"warmup忽略主要泄漏","evidence":"前30步反射/高阶模权重为0；第33步1310 nm最大严格罚项是反射0.00463","confidence":"高","implication":"ramp阶段需要返工压制已形成的泄漏"},
+        {"order":4,"cause":"输出功率覆盖不闭合","evidence":"四类已测功率仅覆盖1310/1550 nm输入的2.55%/5.97%","confidence":"中","implication":"可能存在slab、辐射、更多模式或归一化问题"},
+        {"order":5,"cause":"当前几何比旧直连任务更难","evidence":"物理像素翻倍、输出间距翻倍并增加4 µm taper；相近进度实际通光显著更低","confidence":"中","implication":"旧版FOM和效率不能直接作为单变量基线"}
+      ],
+      "matched_progress": [
+        {"order":1,"run":"旧版直连输出","progress":0.34,"short_desired":0.10904938546016378,"long_desired":0.1274084807261318,"geometry":"6×6 µm，64×64，输出±2 µm，直连1.0 µm，eta=1.0"},
+        {"order":2,"run":"当前12×12+taper","progress":0.33,"short_desired":0.000793474210469635,"long_desired":0.021087678498641755,"geometry":"12×12 µm，64×64，输出±4 µm，4 µm taper，eta=0.5"}
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "current_metrics",
+      "label": "当前WDM逐步指标",
+      "path": "logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/intermediate_steps.csv",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/intermediate_steps.csv') WHERE step <= 33 ORDER BY step",
+        "description": "读取第1–33个完整采样步，分解训练FOM、固定最终权重selection_fom及两波长目标/串扰/反射功率。",
+        "executed_at": "2026-08-03T16:41:47+08:00",
+        "tables_used": ["intermediate_steps.csv"],
+        "filters": ["step <= 33", "仅使用完整写入CSV和resume checkpoint的行"],
+        "metric_definitions": [
+          "training_fom = scheduled softmin margin + scheduled throughput bonus",
+          "selection_fom = min(final-weight short margin, final-weight long margin)",
+          "desired/cross/reflection are normalized eigenmode powers"
+        ]
+      }
+    },
+    {
+      "id": "gradient_metrics",
+      "label": "当前WDM梯度诊断",
+      "path": "logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/wdm_gradient_diagnostics.csv",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/wdm_gradient_diagnostics.csv') WHERE step <= 33 ORDER BY step",
+        "description": "读取第1–33步两路梯度范数、余弦、soft-min权重和progress dot。",
+        "executed_at": "2026-08-03T16:41:47+08:00",
+        "tables_used": ["wdm_gradient_diagnostics.csv"],
+        "filters": ["1 <= step <= 33"],
+        "metric_definitions": [
+          "gradient_cosine = dot(g_short,g_long)/(norm(g_short)*norm(g_long))",
+          "objective angle = angle(g_short+g_long, g_short/norm(g_short)+g_long/norm(g_long))"
+        ]
+      }
+    },
+    {
+      "id": "mode_metrics",
+      "label": "当前WDM高阶模诊断",
+      "path": "logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/wdm_mode_mismatch_diagnostics.csv",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/wdm_mode_mismatch_diagnostics.csv') WHERE step <= 33 ORDER BY step",
+        "description": "读取两个输出端口band 2–4功率之和，并与目标、串扰和反射模态系数组合为描述性的覆盖检查。",
+        "executed_at": "2026-08-03T16:41:47+08:00",
+        "tables_used": ["wdm_mode_mismatch_diagnostics.csv"],
+        "filters": ["1 <= step <= 33"],
+        "metric_definitions": ["unaccounted = 1 - desired - cross - reflection - measured higher modes"]
+      }
+    },
+    {
+      "id": "diagnostic_synthesis",
+      "label": "当前训练诊断复算脚本",
+      "path": "reports/wdm_pcgrad_v4_diagnosis_20260803/analysis.py",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "WITH current AS (SELECT * FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/intermediate_steps.csv') WHERE step <= 33), gradients AS (SELECT * FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/wdm_gradient_diagnostics.csv') WHERE step <= 33), modes AS (SELECT * FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_12x12_taper_if1p8_2p2_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_12x12_curriculum_pcgrad_v4_if1p8_2p2_finalxtalk1p5_ref0p2_hom0p25_tau0p005_eta0p5_res20_100step_20260729_230145/wdm_mode_mismatch_diagnostics.csv') WHERE step <= 33), old AS (SELECT * FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_out1p0_img=64_tsr=50_class=0_eta=1_pbs_geometry_out1p0_portlead0p5_wdm_1310top_1550bottom_linear_50step_full_20260714_1422/intermediate_steps.csv') WHERE step = 17) SELECT c.*, g.wdm_short_grad_norm, g.wdm_long_grad_norm, g.wdm_grad_cosine, m.wdm_short_higher_mode, m.wdm_long_higher_mode, (SELECT wdm_short_desired FROM old) AS old_step17_short_desired, (SELECT wdm_long_desired FROM old) AS old_step17_long_desired FROM current c JOIN gradients g USING(step) JOIN modes m USING(step) ORDER BY c.step",
+        "description": "使用标准库CSV读取当前/旧版指标，复算FOM构成、严格margin、梯度方向偏角和相近进度对照。",
+        "executed_at": "2026-08-03T16:41:47+08:00",
+        "tables_used": ["intermediate_steps.csv", "wdm_gradient_diagnostics.csv", "wdm_mode_mismatch_diagnostics.csv"],
+        "filters": ["当前run steps 1–33", "旧版run step 17用于约三分之一进度对照"],
+        "metric_definitions": [
+          "throughput share of FOM = wdm_throughput_bonus/fom",
+          "long desired share = long_desired/(short_desired+long_desired)",
+          "strict wavelength margin = desired - 1.5*cross - 0.2*reflection - 0.25*higher_mode"
+        ]
+      }
+    },
+    {
+      "id": "objective_code",
+      "label": "WDM目标与梯度合成实现",
+      "path": "guided_diffusion/simulation.py",
+      "query": {
+        "engine": "filesystem",
+        "language": "python",
+        "description": "核对soft-min、curriculum、两路伴随梯度及unit_pcgrad的计算顺序。",
+        "executed_at": "2026-08-03T16:41:47+08:00"
+      }
+    },
+    {
+      "id": "guidance_code",
+      "label": "DPS更新与梯度归一化实现",
+      "path": "guided_diffusion/gaussian_diffusion.py",
+      "query": {
+        "engine": "filesystem",
+        "language": "python",
+        "description": "核对exact VJP、max-abs归一化、eta更新、扩散均值/噪声与clamp。",
+        "executed_at": "2026-08-03T16:41:47+08:00"
+      }
+    },
+    {
+      "id": "geometry_code",
+      "label": "WDM平台几何配置",
+      "path": "guided_diffusion/pbs_platform.py",
+      "query": {
+        "engine": "filesystem",
+        "language": "python",
+        "description": "比较旧版6×6直连平台与当前12×12、±4 µm输出和4 µm taper平台。",
+        "executed_at": "2026-08-03T16:41:47+08:00"
+      }
+    },
+    {
+      "id": "old_metrics",
+      "label": "旧版直连WDM逐步指标",
+      "path": "logs/sim-guided/wdm_tfln_70_wdm_out1p0_img=64_tsr=50_class=0_eta=1_pbs_geometry_out1p0_portlead0p5_wdm_1310top_1550bottom_linear_50step_full_20260714_1422/intermediate_steps.csv",
+      "query": {
+        "engine": "filesystem",
+        "language": "python",
+        "description": "读取第17/50步作为与当前第33/100步相近计划进度的描述性对照。",
+        "executed_at": "2026-08-03T16:41:47+08:00",
+        "tables_used": ["intermediate_steps.csv"],
+        "filters": ["step = 17"]
+      }
+    },
+    {
+      "id": "unit_tests",
+      "label": "WDM与VJP单元测试",
+      "path": "tests",
+      "query": {
+        "engine": "unittest",
+        "language": "python",
+        "description": "运行tests.test_wdm_mode_mismatch（8项）和tests.test_guidance_utils（3项），共11项通过。",
+        "executed_at": "2026-08-03T16:41:47+08:00",
+        "tables_used": ["tests/test_wdm_mode_mismatch.py", "tests/test_guidance_utils.py"]
+      }
+    }
+  ]
+}

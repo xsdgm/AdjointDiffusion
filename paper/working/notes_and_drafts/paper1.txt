@@ -1,0 +1,638 @@
+第 4X 卷第 X 期光 子 学 报 Vol. 4XNo.X
+20X 年 X 月 ACTA PHOTONICA SINICAJanuary 20XX
+
+
+
+基于物理引导扩散模型拓扑优化的片上偏振分束
+        器逆向设计
+章启凌，李鑫宇，李文韬，黄安旭，刘恩彤，李青原，冯迪，周震，焦洪臣，
+               冯丽爽
+                     （北京航空航天大学 仪器科学与光电工程学院, 北京 100191）
+
+
+
+    摘 要：针对片上偏振分束器传统拓扑优化方法易陷入局部最优、难以同时兼顾高
+    性能与可制造性的问题，提出了一种基于物理引导扩散模型拓扑优化的片上偏振分
+    束器逆向设计方法。该方法将生成式扩散模型的高维拓扑生成能力与麦克斯韦方程
+    约束下的伴随灵敏度分析相结合，在逆向采样过程中引入物理梯度反馈，实现了制
+    造约束、全局结构探索与局部性能优化的协同统一；同时引入基于水平集的二次边
+    界优化策略，以补偿后处理过程中因二值化和平滑操作带来的性能损失。以尺寸为
+    3μm×3μm的硅基片上偏振分束器为例，采用三维时域有限差分方法进行仿真验证。
+    结果表明，所设计器件在1.55μm通信波长附近实现了良好的偏振分离性能，TE和
+    TM模式的插入损耗分别约为0.5dB和0.8dB，消光比分别约为17.7dB和14.6dB，并在
+    一定带宽范围内保持较低损耗和较高隔离度。加工容差分析进一步表明，该器件在
+    ±10nm边界偏移范围内仍具有较好的传输效率与鲁棒性。研究结果表明，所提出方
+    法能够有效提升片上偏振分束器逆向设计的性能上限与制造可行性，为复杂纳米光
+    子器件的智能化设计提供了一种新思路。
+    关键词：偏振分束器；片上光子器件；逆向设计；扩散模型；拓扑优化
+    中图分类号：TP18 文献标识码：A
+
+
+0 引言
+    纳米光子学(Nanophotonics)能够在纳米尺度上增强光与物质的相互作用，现已成为现代光学与光子
+学领域的研究重点，为诸多应用领域奠定了坚实基础，包括高速数据通信[1]、数据中心[2,3]、计算[4–7]、
+节能[8–10]、医疗保健[11–13]以及传感[14–17]等。随着光通信容量以及光互连带宽需求呈指数级增长态势，偏
+振复用(Polarization Division Multiplexing, PDM)技术已然成为提升片上集成光子系统(PICs)信息传输密
+度的核心方法[18,19]。在 PDM 系统里，片上偏振分束器(Polarization Beam Splitter, PBS)属于不可或缺的关
+键器件，传统的 PBS 器件通常借助定向耦合器(Directional Couplers)、马赫-曾德尔干涉仪(MZIs)或多模
+干涉效应(MMI)来达成偏振分离。然而，这些基于直观经验的经典设计往往致使器件尺寸较大，近年来，
+逆向设计推动了超紧凑光子器件发展，基于伴随方法的拓扑优化被广泛应用[20-23]为超紧凑片上 PBS 的设
+计提供了新思路。SHEN Bing 等人[24]研究了利用直接二元搜索(Direct Binary Search, DBS)算法进行像素
+化逆向设计的超紧凑偏振分束器，SU L 等人 [25] 研究了利用连续伴随灵敏度分析(Continuous Adjoint
+Sensitivity Analysis) 进 行 形 状 优 化 的 硅 光 集 成 PBS ， FRELLSEN L F 等 人 [26] 研 究 了 基 于 密 度 法
+(Density-based)拓扑优化的光子集成器件。JENSEN J S 等人[27]深入探讨了拓扑优化在纳米光子学中的应
+用，详细推导了材料插值模型与基于伴随方法的灵敏度分析机制，OLESKY S 等[28]系统性总结纳米光子
+学逆向设计范式，指出伴随方法仅需一次正向和一次伴随模拟，就能获整个设计空间梯度信息，打破传
+统基于物理直觉的几何设计限制。PIGGOTT A Y 等[29]利用该方法成功设计并实验验证了超紧凑、宽带
+
+
+    基金项目：国家重点研发计划颠覆性技术创新课题（2025YFF1500101）
+    第一作者：章启凌，Email: kylin@buaa.edu.cn
+    通讯作者：冯迪，Email: fengdi@buaa.edu.cn
+    收稿日期：202X-XX-XX；录用日期：202X-XX-XX
+的片上波分复用器(WDM)。但传统拓扑优化设计高性能器件面临挑战，光子芯片器件设计是严苛多目标
+优化问题，高度非凸的设计空间使传统局部寻优算法易陷入局部最优解。生成式人工智能发展为解决高
+维空间非凸优化和制造约束难题提供思路[30,31]，HERTLEIN N 等人[32]研究了基于生成对抗网络(GAN)的
+早期拓扑优化设计灵活性探索方法，WANG Jun 等人[33]研究了由深度神经网络(DNN)驱动的隐式拓扑优
+化框架，GREMINGER M 等人[34]研究了利用 GAN 在拓扑优化中强制执行特定制造约束的通用映射方法。
+BANGA S 等人[35]研究了将增材制造中的“无支撑/自支撑悬垂约束”无缝嵌入生成式模型的方法。近期，
+扩散模型在图像生成领域成功并被引入光学逆向设计，MAZE F 等人[36]在计算几何与设计优化领域，研
+究了条件扩散模型在三维拓扑优化中的应用，并证明了其对传统 GAN 的优越性，ZHANG W 等人[37]研
+究了基于潜在扩散模型(Latent Diffusion Model, LDM)的多阶段拓扑优化方法。
+   近年来，生成式深度学习方法为光子器件逆向设计提供了新的思路，能够在高维拓扑空间中快速生
+成多样化候选结构。然而，现有纯数据驱动模型通常依赖预先构建的静态仿真数据集，其设计能力受训
+练样本覆盖范围、逆散射问题非唯一性以及数据生成成本的限制[22,38]。当目标器件同时要求超小尺寸、
+高消光比、低插入损耗和宽工作带宽时，仅依靠生成模型学习到的几何先验，往往难以在生成阶段实时
+判断候选结构是否满足严格的电磁边界条件和偏振传输约束[39]。因此，将生成模型的全局拓扑探索能力
+与基于 Maxwell 方程的物理反馈机制相结合，已成为提高光子器件逆向设计可靠性的重要方向[40]。针对
+上述问题，本文面向超紧凑片上偏振分束器的极端性能需求，提出一种物理引导的生成式逆向设计方法。
+该方法以去噪扩散概率模型作为拓扑生成器，在反向采样过程中引入基于伴随灵敏度分析的物理梯度反
+馈，使候选结构在逐步去噪生成的同时，持续受到插入损耗、消光比、串扰和带宽等电磁性能指标的引
+导。与传统“先生成、后筛选”或“生成后再局部优化”的流程相比，该策略将物理约束前移至生成过
+程内部，使生成轨迹能够动态偏向高性能区域，从而减少物理无效结构的产生，并提高获得满足严苛偏
+振分束指标结构的概率[41]。进一步地，本文结合二值化、最小特征尺寸约束和边界平滑处理，使生成结
+构在性能优化的同时兼顾基本加工可行性[42]。本文的主要工作包括：构建了融合物理约束的去噪扩散概
+率模型架构并且设计了基于伴随方法的梯度注入策略。后续章节将详细阐述该方法的基本原理（第 1 节）、
+模型训练与仿真验证（第 2 节），并总结研究结论与展望（第 3 节）。
+
+1 基本原理
+1.1   去噪扩散概率模型的架构及数据集构建
+
+      扩散模型主要聚焦于学习目标数据分布 q ( 0 ) 的马尔可夫演化轨迹，在本研究中，无噪声的真实数
+据样本  0 表征了符合制造约束条件的二值化几何掩膜图像。去噪扩散概率模型有前向加噪和逆向去噪两
+个过程，前向过程为一个预先设定、不包含任何可学习参数的马尔可夫链(Markov Chain)。给定一个纯
+净的光子结构掩膜  0 ，算法在 T 个离散的时间步(Timesteps)内，依据给定的方差调度表 1 ,  2 , ,  T ，
+向结构中逐步注入高斯噪声。参照 Sohl-Dickstein 等和 Ho 等提出的扩散概率模型框架，前向扩散过程
+可被建模为固定方差调度下的马尔可夫高斯加噪过程，其单步状态转移概率可表示为式(1)[43,44]。
+
+                                                                          
+                          q ( t |  t 1 )  N  t ; 1   t  t 1,  t I ,   (1)
+                                      t
+定义  t  1   t 以及累积乘积参数  t       ，根据高斯噪声逐步叠加的可加性性质，可由式(1)进一
+                                     s 1
+                                            s
+
+
+步得到任意时间步 t 下含噪样本关于初始样本的边缘分布，如式(2)所示[43,44]。
+
+                                                                      
+                       q ( t |  0 )  N  t ;  t  0 , (1   t ) I ,        (2)
+
+利用重参数化技巧，含噪状态  t 可以被确定性地表达为原始结构与纯噪声的线性组合[44]：
+
+                        t   t  0  1   t z, z ~ N (0, I),                 (3)
+
+由于设置了足够大的总时间步 T 和衰减曲线使得  T  0 ，在前向过程的终点，原始的结构信息被消除，
+ T 依分布收敛于一个标准的多维各向同性高斯白噪声 N (0, I) 。
+      逆向过程的目标是从纯随机噪声  T ~ N ( 0, I) 出发，逐步近似真实的后向转移概率 q ( t 1 |  t ) ，从
+而生成出有意义的物理结构。当扩散步长足够小时，反向去噪转移过程同样可近似为高斯分布，因此可
+采用神经网络参数化的高斯模型进行描述，如式(4)所示[44,45]。
+                      p ( t 1 |  t )  N   t 1 ; μ ( t , t ), Σ ( t , t )  ,       (4)
+为简化模型，在标准去噪扩散模型配置下，将模型协方差矩阵固定为非学习常数项，把表达能力集中于
+拟合分布的均值向量 μ ( t , t ) 。通过推导与简化变分下界(ELBO)，将预测真实状态均值问题转化为噪声
+预测问题。具体来说，训练基于 U-Net 架构的深度神经网络 z ( t , t , c) ，使其在给定时间步 t 、含噪图
+像  t 和条件标签 c 时，能精准预测叠加到原始图像上的初始高斯噪声项 z 。在固定模型方差设置下，反
+向去噪分布的均值项可由噪声预测网络进行参数化，并可写成式(5)所示形式[45]。
+                                        1          t                     
+                     μ ( t , t )          t        z ( t , t ,  )  ,                 (5)
+                                         t      1 t                   
+                                                                           
+在训练阶段，神经网络的权重更新目标采用了均方误差损失(MSE)，即在整个时间序列和噪声空间上执
+行随机梯度下降，最小化注入的真实噪声与网络预测噪声之间的欧几里得距离：
+                                          
+                                                          1   z, t,   ,
+                                                                                           2
+             Lsimple ( )   0 ,z ,t ,  z  z           t   0             t               (6)
+                                                                                          2
+
+网络 z 收敛之后，在参数空间中内化训练数据集的全局统计分布规律。即使输入纯随机噪声图像，网络
+也能够在序列化的祖先采样(Ancestral Sampling)过程中，将随机噪声像素矩阵转化为为拓扑结构完整、
+且符合特定特征尺寸约束的二值化光子掩膜。
+  基础通道数、注意力层位置、条件嵌入方式以及 EMA 衰减率等关键参数并非直接经验设定，而是
+通过系统的参数筛选与消融实验确定。首先以训练损失收敛稳定性、验证集噪声预测误差和生成结构连
+通性作为初步评价指标，对不同网络宽度、深度和注意力嵌入位置进行比较；随后结合生成结构的最小
+特征尺寸满足情况、边界平滑性以及电磁仿真得到的 FoM 指标，对候选参数进行进一步筛选。最终，
+综合计算开销、生成质量和物理性能，确定基础特征通道数为 128，并在 16  16 和 8  8 低分辨率特征层
+引入注意力机制。对于条件控制变量，根据不同制造工艺下的最小特征尺寸要求设定候选范围，并通过
+比较不同条件参数下的结构可制造性和器件性能确定最终取值。本文进一步比较了不同 EMA 衰减率对
+生成结果波动的影响，最终选取 0.9999 作为模型参数滑动平均系数，并在所有物理推理实验中调用 EMA
+参数副本。
+
+
+
+
+                 图1     使用U-Net深度卷积架构的扩散模型
+        Fig.1 Diffusion Model Using U-Net Deep Convolution Architecture
+  传统基于深度学习（尤其是变分自编码器和基于条件生成的生成对抗网络模型）的逆向设计方法，
+其数据集构建过程往往极为烦琐。本文所提出的算法，解耦扩散模型预训练过程与物理仿真计算器之间
+的关联，模型在训练阶段不涉及任何电磁学法则和光学性能指标，仅学习合理的几何拓扑结构，使生成
+框架具备制造感知能力。本文设计了一套相应零物理仿真成本的纯合成数据集生成方法。首先，在高维
+随机初始化阶段，在尺寸为 n  n 的二维空间内，生成 30 000 个像素值为 0 或 1 的纯随机二值化矩阵，
+以此构建无偏差的全集参数搜索空间，确保生成样本的多样性，并体现两种不同折射率的极端分布。接
+着进入高频空间滤波阶段，由于初始随机矩阵中存在大量物理尺寸仅为数纳米的微小孤立像素，这些像
+素在实际光刻和反应离子刻蚀工艺中，会因衍射极限等效应无法成型。因此，引入具有不同方差 k 的二
+维高斯滤波器对其进行卷积平滑，以消除这些不可加工的高频突变。最后在特征尺寸类别分配阶段，将
+这 30 000 个样本均分为三个独立子集，并分别施加方差为 k  2 、 k  5 和 k  8 的高斯滤波器。通过这
+种方法，构建了一个包含 30 000 张几何结构的数据集。随后，去噪神经网络 p 仅在这些图像上进行无
+监督的生成流形学习。
+1.2   基于麦克斯韦方程的伴随梯度输入
+
+      在光子学逆向设计中，核心任务是改变介质空间中每点的相对介电常数  (r ) ，以最大化系统在特定
+工作波长下的光学性能（品质因数 FoM），FoM 在数学上可抽象为对设计域内或目标探测面上频域电场
+E 的泛函。借助麦克斯韦算子在互易介质中的复对称特性，引入伴随变量法，在给定介电常数分布  (t )
+时，施加实际物理输入源 J src ，求解麦克斯韦方程得正向稳态电场分布 E fwd (r ) ，同时提取目标区域场
+量计算品质因数 FoM。依据电磁逆向设计中的伴随灵敏度分析理论，目标函数对介电常数分布的梯度可
+由正向电场与伴随电场的局域内积表示[28,46]。
+                          FoM(r)  Re E fwd (r)  Eadj (r)  ,              (7)
+在本文提出的算法中，   FoM 作为直接输入到扩散模型的物理引导。
+      常规的无条件逆向采样仅借助噪声网络对 z 进行预测，随后使图像沿着概率梯度朝着数据流形的高
+密度区域推进。为在该过程中实现改变更新方向，使其朝着使品质因数最大化的物理区域演化，一种直
+观的方法是直接计算目标函数关于当前含噪图像  t 的梯度  t FoM( t ) ，并将其添加至更新公式中。然
+而，在扩散过程的大部分时间步 t 里，隐变量图像  t 充斥高斯噪声，其折射率分布极为不光滑。为避免
+直接在高噪声结构上进行电磁仿真，本文参考 Tweedie 公式及扩散后验采样思想，由当前含噪状态估计
+对应的清洁结构，其表达式如式(8)所示[47,48]。
+                                               1
+                ˆ0 ( t )  [ 0 |  t ] 
+                                               t
+                                                      1   z ( , t, ) ,
+                                                        t        t      t       (8)
+
+在此处 ˆ0 ( t ) 并不是最终生成的结果，而是一个经过瞬时降噪的物理代理平滑分布。由于 ˆ0 是网络剥离
+了高斯抖动后得到的清晰结构，它完全可以作为介电常数分布输入到麦克斯韦方程组中。因此，接下来
+使用 FDTD 对 ˆ0 ( t ) 执行一次正向仿真与一次伴随仿真，利用前文提及的公式(7)，计算出针对这幅图像
+的精确性能梯度：
+                               g physical  ˆ0 FoM  ˆ0 ( t )  ,            (9)
+      尽管已获取物理梯度 g physical ，但是当前马尔可夫演化状态仍处于高度含噪的隐空间层级  t 。为使
+物理梯度能对隐层演化产生准确的干预效应，本文参考扩散后验采样中的梯度回传思想，并依据多元微
+分链式法则，将 FoM 对估计结构的梯度映射为对当前含噪变量的梯度，如式(10)所示[48]。
+                                                    T
+                             ˆ ( ) 
+                  t FoM   0 t  ˆ0 FoM  ˆ0 ( t )  , (10)
+                              t 
+通过对 Tweedie 公式表达式的组成可知，ˆ0 关于  t 的偏导数在宏观线性项上受主导因子 1 /  t 的影响。
+借助这个链式投射，物理仿真器所计算出的关于介电常数的优化方向，被转化为对当前时间步扩散变量
+的牵引力场。为确保系统在长达几十步的高维变迁过程中的稳定性，特别是在扩散时间步较大（例如接
+近 T 时）、图像近乎为白噪声的极不确定早期阶段，经雅可比映射后的物理梯度可能会出现数值爆炸或
+尺度坍缩现象。鉴于此，本文针对引导梯度采用了无穷大范数(Infinity Norm)归一化策略[49]：
+                                                           t FoM
+                                        t FoM                         ,                 (11)
+                                                           t FoM
+                                                                     
+
+无穷大范数归一化仅保留了像素间相对优化的相对方向，使得梯度的每个元素被强制压缩在 [1,1] 的安
+全区间内，从而剥离了复杂的目标函数尺度对优化器步长的干扰，使得引导系数超参数具备了普适性。
+结合反向去噪更新、随机高斯扰动项以及伴随物理梯度引导项，本文参考分类器引导扩散、分数随机微
+分方程以及扩散后验采样方法，构建式(12)所示的物理引导逆向采样更新方程[44,48–50]。
+             t 1  μ ( t , t ,  )  Σ1/ 2 ( t , t )z  t  FoM (z ~ N (0, I )),
+                                                               t
+                                                                                           (12)
+公式(12)的第一部分借助无监督训练的 U-Net，使演化轨迹维持在满足指定制造约束(MFS)、拓扑边缘连
+续的合规流形表面；第二部分为通过引入布朗高斯噪声实现随机游走，该随机项为状态向量持续赋予局
+部扰动变量，进而避免伴随优化过程中陷入局部最优；第三部分依据伴随算子所提供明确指向，t 表征
+干预强度步长。在确保结构满足要求并持续开展更广泛空间探索的同时，逆向回溯成几何图案。
+1.3   算法的后处理机制与基于水平集的二次边界优化
+  在逆向生成过程的末端，由于直接生成连续图谱在转化为代工厂可制造的绝对二值化掩膜时，通常
+需要经历绝对阈值截断以及孤岛删除(Island Deletion)等后处理步骤。虽然扩散模型的保证了主体拓扑的
+鲁棒性，但这些硬性几何修剪不可避免地会轻微扰动原器件对电磁场极度敏感的共振相位匹配条件，从
+而可能导致 FoM 发生局部的性能损失。本文在针对复杂器件引入了基于水平集(Level Set)与伴随梯度的
+二次边界优化(Boundary-only Shape Re-Optimization)机制，以剥离不合规孤岛的结构(Polished Structure)
+为基底，在保持宏观拓扑连通性和内外部大面积材质不变的前提下，对器件的边界像素行微纳尺度的连
+续弛豫与梯度再寻优。
+      首先，将 经过初级优化的 离散二值化光子 结构矩阵  binary 转换为连 续的符号距离函 数(Signed
+Distance Function, SDF)  (r ) 。为通过伴随方法进行微分的连续介电常数计算引入离散体系，本文使用带
+有陡度参数  (Steepness Parameter)的 Sigmoid 激活函数，将水平集隐变量  投影到连续的介电常数插值
+权重空间 w 中，如式(13)所示[53–55]。
+                                                     1
+                                         w                    ,                           (13)
+                                               1  exp(   )
+同时，为了防止梯度更新破坏原结构内部的主体拓扑，本文基于符号距离函数动态构造了一个专用的窄
+带边界掩膜(Boundary Mask)。系统仅在极窄环形区域内赋予掩膜值为 1.0，内部或外部区域掩膜值均强
+制置为 0。在每一轮迭代中，算法首先对当前计算所得的平滑权重分布矩阵 w 执行 FDTD 正向与双通道
+伴随仿真，从而获取联合目标函数关于全空间每个介电常数权重的原始物理梯度  w FoM 。随后，利用
+多元微积分链式法则，算法将其转换为目标函数关于底层水平集参数场  的偏导数：
+                                       FoM FoM  w
+                                                   ,                                     (14)
+                                           w 
+由于采用了 Sigmoid 映射，此处的雅可比导数可以变换为如下解析形式：
+                                        w
+                                              w  (1  w),                              (15)
+                                        
+这一解析导数项在物理上起到了拓扑正则化作用——当像素远离边界域（即 w 趋近于 0 或 1）时，该导
+数项急剧衰减至 0 ，梯度被自动截断；而当像素正好位于交界边缘( w  0.5 )时，物理梯度的传递效率最
+高。
+      计算得到水平集梯度后，算法将预先准备好的边界掩膜施引入梯度张量(  FoM  mask )，并进行
+常规的无穷大范数归一化，最后使用梯度上升法则更新整个水平集分布：
+                                                           FoM  mask
+                             (it 1)   (it )  lr                                      (16)
+                                                          FoM  mask           ò
+                                                                             
+
+在边界寻优过程中，本文采用了退火策略(Annealing Strategy)：将控制映射陡度的参数  从一个较小的
+初始值随着迭代次数的增加，线性拉升至一个较高的硬化阈值。这种退火机制使得在优化的早期较为缓
+和，允许光场平滑地感知边界附近微小拓扑的变形趋势；在优化后期，边界被逐渐冻结，有效防止了无
+法加工的连续灰阶(Gray-area artifacts)的大面积残留，循环结束后，利用最佳迭代步所对应的连续权重图
+谱 wbest 。这一套通过水平集限定自由度、仅作用于狭窄边缘的微扰补偿算法，在不影响制造友好流形
+(Fabrication-friendly Manifolds)的前提下，凭借局部伴随梯度将由于离散后处理而剥落的微弱电磁效率弥
+补回来。完整的处理流程如图 2 所示：
+
+
+
+
+                       图2    基于物理引导生成式的片上光子器件器件逆向设计方法
+      Fig.2   ArchitecturePhysical-guided generative in-silicon photonic device reverse engineering method
+
+2 模型训练和仿真结果
+2.1    模型预训练
+  为了建立一个满足制造约束（例如最小特征尺寸和连通拓扑结构）的鲁棒生成先验结构，在引入基
+于伴随梯度的逆向设计之前，在具备可制造性的结构数据集上对扩散模型进行了严格的预训练。图3展
+示了生成的一批满足制造约束的结构。
+
+
+
+
+                       图3   通过算法生成的满足制造约束结构
+         Fig.3 Algorithm-generated structures satisfying manufacturing constraints
+   如图4所示，在扩散模型训练过程中，结构总损失、均方误差损失以及变分下界损失均呈现出明显
+的收敛趋势。训练初期，总损失由初始阶段约3.5–4.0快速下降，在约50个训练步后降低至0.2以下，并在
+约100个训练步后趋于稳定；MSE损失由初始阶段接近1.0快速下降至0.1以下，随后进一步缓慢减小并稳
+定在较低水平，表明网络对扩散过程中加入的高斯噪声具有较好的预测能力。与此同时，VB损失在训
+练初期存在少量尖峰波动，但其主要数值区间迅速下降并在后续训练过程中接近于0，说明模型的变分
+优化过程逐渐稳定。总体来看，三类损失函数在约100个训练步后均进入低幅波动区间，未出现持续震
+荡或发散现象，表明所构建的U-Net扩散模型已较好地学习到训练数据中可制造拓扑结构的统计分布特
+征。
+
+
+
+
+                     图4     结构总损失、均方误差以及变分下界
+            Fig.4 Total Loss, Mean Square Error, and Variational Lower Bound
+2.2   算法采样和结构生成
+   偏振分束器的电磁仿真基于三维时域有限差分法(FDTD)，采用Meep软件实现，参数设置如图5所示：
+空间网格分辨率为21 pixels/μm（网格间距约47.6nm）。设计区域位于器件中心，尺寸为3μm×3μm，离散
+化为64×64的设计像素网格。器件材料采用硅和二氧化硅仿真边界采用厚度为2.0μm的PML以吸收出射电
+磁波并抑制数值反射。光源设置为中心波长1.55μm的高斯脉冲，频谱宽度为0.2×fcen，通过本征模激发
+方式耦合到输入波导中。输入波导宽度为1.0μm.输出端包含两个波导通道：TE模输出波导位于右侧上方，
+TM模输出波导位于右侧下方，输出波导宽度均为0.5μm，输出波导中心之间的距离为1.6μm，波导部分
+厚度为220nm，偏振态通过设置本征模的宇称条件区分，为抑制亚像素效应，仿真中启用了介电常数平
+                    4
+均化并设置亚像素容差为 10 。优化目标函数定义定义如下：
+                 FOM  TTE, up  TTM, down  0.5  (TTE, down  TTM, up )      (17)
+
+
+
+
+                        图5     结构的物理参数设置
+               Fig.5 Setting physical parameters of the structure
+  采样阶段采用基于预训练扩散模型的仿真引导反演流程，将优化区域矩阵化之后传入预训练的扩散
+模型，之后使用指数滑动平均权重模型，在余弦噪声调度与可学习方差设定下执行反向扩散，并通过时
+间步重采样参数将1000步扩散过程压缩为100步采样以提升效率；采样时启用类别条件生成，每次生成
+一个候选结构，同时引入FDTD即计算出的伴随梯度，利用归一化梯度对每一步去噪更新进行物理约束
+修正。如图6(a)所示，在未进行伴随梯度注入的采样过程中，系统的FOM始终维持在极低的水平。如图
+      6(b)所示，在实施伴随梯度采样的过程中，随着扩散过程的推进，在伴随梯度所提供的物理先验信息的
+      有效引导下，系统的FOM值随之呈现出显著且持续的上升。
+      (a)                      (b)
+
+
+
+
+        图6     (a) 无伴随梯度注入的采样过程的FOM变化趋势；(b) 采样过程的FOM变化趋势
+        (a) Trend of FOM changes during the sampling process without gradient injection; (b) Trend of FOM
+       Fig.6
+                                  changes during the sampling process
+      输出的设计结构如图7(a)所示，在平滑后（图7(b)）FOM从初始结构的1.88下降到1.249，但是在经
+    过二次优化之后，FOM回到了1.567（图7(c)）                。优化之后，结果表明只增加了三个像素点（图7(d)），对
+    结构的修改在可控范围之内并且尽可能不破坏结构的可制造性。
+(a)                                             (b)
+
+
+
+
+(c)                                                     (d)
+
+
+
+
+        图7 偏振分束器逆向设计结构。(a) 原始结构图；(b) 平滑后的结构图；(c) 二次优化后的结构图；
+                                             (d) 二次优化的像素变化量；
+              Fig. 7 Reverse design structure of a polarization beam splitter. (a) Original structural diagram;
+        (b) Smoothing-processed structural diagram; (c) Structure after secondary optimization; (d) Pixel variation
+                                          amount after secondary optimization.
+          如图8所示，本文进一步开展了不同设计网格解析度下的二维网格收敛性测试，为检验该提升是否
+      依赖粗网格上的孤立像素扰动，进一步将设计解析度提高至40、60和80 pixels/μm，分别对应 120 120 、
+      180 180 和 240  240 的设计网格。结果表明，在40 pixels/μm和60 pixels/μm下，FoM任然有10%和5%
+      的提升。在更高的80 pixels/μm下，没有任何像素变化。上述结果说明，二次优化能够在一定程度上弥补
+      粗网格设计中由于解析度受限所造成的性能损失，但其优化空间与设计网格解析度密切相关。当网格较
+      粗时，结构自由度受限，局部边界或像素调整仍可能带来明显性能改善；而随着网格解析度提高，初始
+    结构已经能够更充分地表达精细几何特征，可供进一步调整的空间逐渐减小。因此，二次优化在不同工
+    艺解析度约束下具有一定的适应性，但在高解析度或结构已接近收敛的情况下，其带来的额外性能提升
+    将趋于有限。
+
+
+
+
+                  图8      40 pixels/μm、60 pixels/μm和80 pixels/μm二次优化的像素变化量
+    Fig.8 Pixel variation amounts after secondary optimization at 40 pixels/μm, 60 pixels/μm, and 80 pixels/μm
+    2.3 器件仿真性能
+        图9展示了器件在中心波长(1.55µm)处输入TE基模和TM基模时的稳态光场分布情况。如图9所示，
+    基于伴随优化算法和扩散生成模型生成的器件结构能够精准实现偏振态的解耦与路由。两种模态下的光
+    场能量在非目标端口的泄露与内部散射现象均被抑制到了较低的水平。
+(a)                                                         (b)
+
+
+
+
+              图9      片上偏振分束器的稳态光场分布。(a) TE模式仿真；(b) TM模式仿真；
+         Steady-state light field distribution of on-chip polarizing beam splitter. (a) TE mode simulation; (b) TM
+     Fig.9
+                                                   mode simulation;
+        结合光场分布结果，图10进一步给出了器件关键性能指标随波长变化的谱线，包括消光比、插入损
+    耗和传输效率。为了定量评估器件的宽带工作能力，本文将有效工作带宽定义为 TE 和 TM 两种输入
+    偏振均满足目标端口插入损耗低于3 dB，且对应消光比高于10dB的连续波长范围。由图10可见，在1.55μm
+    通信波长附近，器件具有较优的偏振分离性能，其中TE和TM模式的插入损耗分别约为0.5dB和1.0dB，
+    消光比分别约为17.7dB和14.6dB。谱线变化趋势进一步表明，在中心波长附近的一段连续波长范围内，
+    TE/TM 两种模式的插入损耗均保持在3dB阈值以下，同时消光比维持在10dB以上，说明该结构并非仅
+    在单一波长点取得最优性能，而是在有限工作带宽内保持了稳定的偏振分束能力。根据上述结果，器件
+    的有效工作带宽约为50nm，覆盖了1.55μm附近的典型通信工作区间。
+(a)                                                                (b)
+
+
+
+
+(c)
+
+
+
+
+                 图10 PBS关键性能指标随波长变化。(a) 消光比；(b) 插入损耗；(c) 传输效率；
+        Fig. 10 Variation of key performance indicators of PBS with wavelength. (a) Extinction ratio; (b) Insertion
+                                           loss; (c) Transmission efficiency;
+      2.4 与传统方法对比
+           为全面验证本文所提出的生成式逆向设计框架在偏振分束器设计任务中的性能，本文选取光子学逆
+      向设计领域中两种具有代表性的传统优化算法作为对照。这两种算法分别代表无梯度的全域启发式搜索
+      (Global Heuristic Search)与基于梯度的局部连续拓扑优化(Local Continuous Topology Optimization)。
+           遗传算法(GA)作为无梯度启发式算法，可避免梯度优化中的连续函数松弛和二值投影问题，直接在
+      离散设计空间全局寻优。通过FDTD仿真器评估每个个体的目标函数作为适应度，每代采用锦标赛选择
+      优质父代，以0.9概率单点交叉和0.01突变率维持多样性，并辅以精英保留策略保障演化单调非递减。尽
+      管GA理论上无局部极值限制，但维数灾难使其面对大量参数时易收敛至次优解。
+           基于伴随梯度的拓扑优化是目前计算光子学的主流方法，能在高维参数空间下实现高效计算。该模
+      型将二值介电分布松弛为连续伪密度空间。为符合制造规则，本文引入密度滤波：先通过锥形滤波强制
+      最小特征尺寸，再采用双曲正切投影获得高对比度二值化图案。优化过程使用NLopt库的MMA方法沿梯
+      度求解。但其作为局部搜索算法，高度依赖初始拓扑猜测。
+           如图11所示，由于缺乏有效的全局先验引导，即便引入连续密度投影，典型的局部梯度算法在优化
+      早期便迅速陷入深层次的局部最优。相比之下，全局启发式搜索虽理论上可规避梯度塌陷，但受器件高
+      维参数空间的维度灾难制约，其演化代数内的种群平均表现(Mean FOM≈1.48)提升极为缓慢，且最终优
+      化效能受限。与之相较，本文所提出的算法框架呈现出显著优势。
+                   图11     本文算法与GA和传统伴随法的FOM曲线对比图
+  Fig.11   Comparison of FOM curves between the proposed algorithm and GA as well as traditional
+                                     companion methods
+  此外，与近年来的紧凑型逆向设计PBS相比，本文工作同样具有竞争力。本文器件面积仅为3μm×3μm，
+属于超紧凑型片上PBS。如表1所示，从近期结果看，Xu H等通过边界形状优化在1.7μm×16μm尺寸下实
+现了65nm带宽内插入损耗低于1.4dB、消光比高于9.2dB的实验结果；YAO J等基于偏振选择超材料实现
+了约3μm×20.3μm的PBS，在1.2–1.8μm范围内获得23dB以上的消光比，并实现极宽带工作；CONG Y等
+则提出了尺寸为2.4 μm × 4.8 μm的紧凑型逆向设计PBS，在1525–1575nm范围内获得TE/TM平均消光比分
+别为13.24 dB和14.15 dB，对应插入损耗分别低于0.89 dB和1.21dB；Pita R等进一步在SiN平台上通过密
+度法拓扑优化实现了24 μm×12 μm的PBS，并在整个 C 波段内获得约 0.8/0.9 dB 的插入损耗和18 dB 的
+消光比。相比之下，本文提出的器件尺寸仅为3μm×3μm，在1.55 μm附近可实现TE峰值约18 dB、TM 峰
+值约15 dB的消光比，以及较低的插入损耗，体现出明显的超紧凑优势。
+                                         表 1 本文方法和其他方法的对比
+                 Table 1 Comparison of the methodology presented in this paper with other approaches
+
+  文献      年份                设计方法                            尺寸                    插入损耗                    消光比
+                                                                                TE 约 0.5dB              TE 约 18dB
+  本文       —                    —                       3μm×3μm
+                                                                                TM 约 0.8dB              TM 约 15dB
+  [51]    2024     边界形状优化/逆向设计                        1.7μm×16μm                   <1.4dB                 >9.2dB
+                                                                                 TE<0.41dB
+  [52]    2025 偏振选择超材料/SWG 工程                         3μm×20.3μm                                       TE/TM 均>23dB
+                                                                                  TM<1dB
+                                                                                 TE<0.89dB             TE 平均 13.24dB
+  [53]    2025     nonlinear DBS 逆向设计                2.4μm×4.8μm
+                                                                                TM<1.21dB              TM 平均 14.15dB
+                                                                                TE 约 0.8dB
+  [54]    2025    密度法拓扑优化/逆向设计                         24μm×12μm                                          约 18dB
+                                                                                TM 约 0.9dB
+2.5制备容差分析
+   由于实际半导体微纳加工技术在电子束曝光与反应离子刻蚀过程中存在固有偏差，所制备结构的边
+界往往会出现过刻蚀或欠刻蚀现象。为评估结合所得偏振分束器在实际流片中的稳健性，本文在Δ=-20nm
+至Δ=+20nm的结构边界偏移范围内，对器件进行了系统的制造容差仿真。其中四个关键光学性能：器件
+工作带宽、最小消光比曲线、设计区硅材料占比演变及两偏振态极值透射率。
+(a)                                                   (b)
+
+
+
+
+(c)                                                    (d)
+
+
+
+
+图12 PBS关键参数分析与加工容差。(a) 3-dB带宽；(b) 消光比；(c) 硅材料填充率；(d) 峰值透过率；
+ Fig. 12 Fabrication tolerance analysis of the PBS. (a) 3-dB bandwidth; (b) Minimum extinction ratio; (c) Si
+                                      fill ratio; (d) Peak transmission;
+     如图12(c)所示，随着边界缩放偏移量Δ的均匀增加，设计区域内硅的面积占比呈现近似线性的正相
+关增长趋势。当Δ=-20 nm时，占比为44.2%；当Δ=+20 nm时，占比稳步上升至58.1%。这一结果证实了几
+何边界微扰规则被一致且均匀地施加于整个结构边界。在此几何参数偏移作用下，优化后的器件光学网
+络展现出优异的容错鲁棒性。如图12(d)所示，透射率曲线整体呈现倒U型抛物线形态，两个波段的最高
+透射效率峰值点精确重合于标称设计点(Δ=0)。在Δ∈[-10 nm, +10 nm]范围内，TE波的峰值透射率维持
+在80.0%至89.1%的区间内，TM波的透射效率也保持在75.8%至85.0%之间，均未出现显著的效率衰减，
+表明光场干涉网络能够容纳该尺度的边界膨胀或结构收缩。在偏振分束的关键隔离度指标方面，如图
+12(b)所示，在Δ∈[-5nm, +5nm]的微扰中心区段，双偏振模式表现出卓越的低噪声抑制能力和隔离度增
+益；尽管TM模式的极限消光比在负向欠刻蚀区域出现最低值，但整体波段分离水平仍保持在功能良性
+阈值以上。进一步分析器件对多通道波分复用支撑能力的稳定性，如图12(a)所示，在标称设计(Δ=0 nm)
+下，带宽达到最大平坦度（49.6nm）。在工艺容差范围内±5nm的偏移下，带宽下降被严格控制在49.0 nm
+至31.0 nm之间，有效维持了系统的功能性。综上所述，该逆向设计框架在探索极限分束性能边界的同时，
+避免了高Q值共振结构体系常见的“孤点脆弱性”。在当前主流商业硅基制备工艺的标准实测容差范围内，
+该架构所生成的结构方案仍能维持优异的性能表现。如图12(c)所示，随着边界偏移量 Δ 的增加，设计
+区域内硅材料填充率由 Δ=-20 nm 时的 44.2% 逐渐增加至 Δ=+20 nm 时的 58.1%，说明所施加的边界
+扰动能够有效模拟过刻蚀和欠刻蚀引起的几何尺寸偏差。在光学性能方面，图12(d)显示，TE和TM模式
+的峰值透过率均在标称结构附近取得最大值，并随边界偏移增大而出现下降趋势。在Δ∈[-10 nm, +10 nm]
+范围内，TE 模式峰值透过率约保持在80.0%–89.1%，TM 模式峰值透过率约保持在75.8%–85.0%，表明
+器件在小范围工艺扰动下仍具有一定的传输稳定性。
+     然而，图12(a)和图12(b)表明，该器件的带宽和消光比对边界偏移较为敏感。标称结构下，器件的3-dB
+工作带宽约为49.6 nm；当边界偏移控制在±5 nm范围内时，工作带宽仍可保持在约31.0–49.0 nm，但当
+偏移进一步增大时，带宽明显收窄。同时，最小消光比曲线在部分负向或正向偏移条件下出现明显下降，
+说明偏振隔离性能会受到加工误差影响。该现象主要与本文器件尺寸仅为3μm×3μm有关：在超紧凑设计
+区域内，光场分布、相位匹配和局域散射路径均对边界形貌变化更加敏感，因此器件在获得小尺寸和较
+高中心波长性能的同时，也牺牲了一部分制备鲁棒性。
+
+3 结论
+  本文提出并验证了一种结合扩散模型与伴随灵敏度分析的物理引导拓扑优化方法，旨在缓解复杂光
+学器件逆向设计中局部最优解、全局探索不足以及制造规则约束难以兼顾等问题。通过将麦克斯韦方程
+组的伴随梯度嵌入扩散模型的反向去噪轨迹，本文方法能够在生成过程中持续引入物理性能反馈，从而
+实现兼具数据先验与电磁约束的光子结构优化。在偏振分束器设计任务中，最终生成的紧凑型器件表现
+出较高透射率、较低模态串扰以及良好的宽带鲁棒性。仿真结果表明，所生成的亚波长结构在1.55µm通
+信波长处实现了有效的光场定向操控，TE与TM模式的插入损耗分别低至约0.5dB与1.0dB，并在宽频段
+内保持了高于14dB的消光比。同时，该框架在生成过程中引入了制造约束，有助于提升所得结构的可制
+造性。需要指出的是，本文方法在性能提升的同时也引入了更高的计算开销。其计算成本主要来自两个
+方面：一是扩散模型反向采样过程中需要进行多次神经网络前向传播；二是在物理引导采样的每一个迭
+代步中，都需要通过FDTD计算目标函数及其伴随梯度，即通常包含一次正向仿真和一次伴随仿真。对
+于本文的TE/TM双偏振优化设置，每个采样步需要分别评估两个偏振，因此约对应196组伴随评估。按
+每组伴随评估包含一次正向FDTD和一次伴随FDTD计算，则总计约需要392次FDTD时域求解。相比之
+下，传统伴随优化方法通常不包含扩散模型采样过程，计算量主要由梯度迭代次数决定；以本文
+NLOPT-MMA伴随基线的典型设置为例，6个β阶段、每阶段最多10次目标函数评估并加上最终评估，约
+对应61次伴随优化评估。在相同双偏振口径下，本文方法的FDTD 调用次数明显更高。因此，本文方法
+更适合用于对器件性能、全局搜索能力和结构可制造性要求较高的设计任务，而其计算效率仍有进一步
+优化空间。
+   尽管本文在偏振分束器设计中取得了较优结果，基于伴随梯度引导的生成式物理优化框架仍有进一
+步拓展的潜力。未来工作可从两个方向展开：首先，在算法效率方面，可通过减少物理引导步数、采用
+自适应 FDTD 调用策略、构建代理模型或并行化多偏振/多波长仿真来降低计算成本；其次，在应用场
+景方面，该框架可进一步迁移至更复杂的集成光子器件设计，例如高密度波分复用器、多功能超构表面
+以及片上光计算结构等。更广义地看，该方法的核心思想是将生成模型的全局先验与偏微分方程约束下
+的伴随灵敏度分析相结合，因此也有望拓展至其他受物理场支配的逆向设计问题，包括射频无源器件、
+片上天线、电源分配网络以及电子设计自动化中的复杂电磁优化任务。综上，本文工作为高性能纳米光
+子器件的自动化逆向设计提供了一种新的生成式物理优化范式，同时也表明，在进一步降低计算成本后，
+生成式人工智能与底层物理法则的结合有望在复杂光学与工程设计问题中发挥更大作用。
+参考文献
+[1]    HAFFNER C, HENI W, FEDORYSHYN Y, et al. All-plasmonic Mach – Zehnder modulator enabling optical high-speed communication at the
+       microscale[J]. Nature Photonics, 2015, 9(8): 525～528
+[2]    BLUM R. Integrated silicon photonics for high-volume data center applications[C]. Optical Interconnects XX, 2020, 11286: 141～149
+[3]    LI Yu, ZHANG Yu, ZHANG Lei, et al. Silicon and hybrid silicon photonic devices for intra-datacenter applications: state of the art and
+       perspectives[J]. Photonics Research, 2015, 3(5): B10～B27
+[4]    MARING N, FYRILLAS A, PONT M, et al. A versatile single-photon-based quantum computing platform[J]. Nature Photonics, 2024, 18(6): 603～
+       609
+[5]    SHASTRI B J, TAIT A N, FERREIRA T, et al. Photonics for artificial intelligence and neuromorphic computing[J]. Nature Photonics, 2021, 15(2):
+       102～114
+[6]    LIAN C, VAGIONAS C, ALEXOUDI T, et al. Photonic (computational) memories: tunable nanophotonics for data storage and computing[J].
+       Nanophotonics, 2022, 11(17): 3823～3854
+[7]    XU Xiaoyun, JIN Xiaomin. Integrated Photonic Computing beyond the von Neumann Architecture[J]. ACS Photonics, 2023
+[8]    CHENG Penfei, AN Yidan, JEN A K, et al. New Nanophotonics Approaches for Enhancing the Efficiency and Stability of Perovskite Solar Cells[J].
+       Advanced Materials, 2024, 36(17): 2309459
+[9]    CHEN Changhao, XIA Xusheng, HU Jiaqi, et al. Zero-energy switchable radiative cooler for enhanced building energy efficiency[J]. Journal of
+       Photonics for Energy, 2024, 14(2): 028501
+[10]   GARNETT E C, EHRLER B, POLMAN A, et al. Photonics for Photovoltaics: Advances and Opportunities[J]. ACS Photonics, 2021, 8(1): 61～70
+[11]   Lee G H, Moon H, Kim H, et al. Multifunctional materials for implantable and wearable photonic healthcare devices[J]. Nature Reviews Materials,
+       2020, 5(2): 149～165
+[12]   ZHANG Shuyan, Wong C L, ZENG Shuwen, et al. Metasurfaces for biomedical applications: imaging and sensing from a nanophotonics
+       perspective[J]. Nanophotonics, 2020, 10(1): 259～293
+[13]   ALTUG H, OH S H, MAIER S A, et al. Advances and applications of nanophotonic biosensors[J]. Nature Nanotechnology, 2022, 17(1): 5～16
+[14]   BARULIN A, NGUYEN D D, KIM Y, et al. Metasurfaces for Quantitative Biosciences of Molecules, Cells, and Tissues: Sensing and Diagnostics[J].
+       ACS Photonics, 2024, 11(3): 904～916
+[15]   MIAO Xiaolong, YAN Lingyue, WU Yun, et al. High-sensitivity nanophotonic sensors with passive trapping of analyte molecules in hot spots[J].
+       Light: Science & Applications, 2021, 10(1): 5
+[16]   XAVIER J, YU D, JONES C, et al. Quantum nanophotonic and nanoplasmonic sensing: towards quantum optical bioscience laboratories on chip[J].
+       Nanophotonics, 2021, 10(5): 1387～1435
+[17]   MOHAMMADI E, TSAKMAKIDIS K L, ASKARPOUR A N, et al. Nanophotonic Platforms for Enhanced Chiral Sensing[J]. ACS Photonics, 2018,
+       5(7): 2669～2675
+[18]   DAI D, BAUTERS J, BOWERS J E. Passive technologies for future large-scale photonic integrated circuits on silicon[J]. Light: Science &
+       Applications, 2012, 1(3): e1
+[19]   DAI D, BOWERS J E. Silicon-based on-chip multiplexing technologies and devices for Peta-bit optical interconnects[J]. Nanophotonics, 2014,
+       3(4～5): 283～311
+[20]   WANG Q, MAKARENKO M, BURGUETE L A, et al. Advancing statistical learning and artificial intelligence in nanophotonics inverse design[J].
+       Nanophotonics, 2022, 11(11): 2483～2505
+[21]   SO S, BADLOE T, NOH J, et al. Deep learning enabled inverse design in nanophotonics[J]. Nanophotonics, 2020, 9(5): 1041～1057
+[22]   WIECHA P R, ARBOUET A, GIRARD C, et al. Deep learning in nano-photonics: inverse design and beyond[J]. Photonics Research, 2021, 9(5):
+       B182～B200
+[23]   JENSEN J S, SIGMUND O. Topology optimization for nano-photonics[J]. Laser & Photonics Reviews, 2011, 5(2): 308～321
+[24]   SHEN Bing, WANG Peng, POLSON R, et al. An integrated-nanophotonics polarization beamsplitter with 2.4 × 2.4 μ m ² footprint[J]. Nature
+       Photonics, 2015, 9(6): 378～382
+[25]   SU L, PIGGOTT A Y, SAPRA N V, et al. Inverse design and demonstration of a compact on-chip narrowband three-channel wavelength
+       demultiplexer[J]. ACS Photonics, 2018, 5(2): 301～305
+[26]   FRELLSEN L F, DING Y, SIGMUND O, et al. Topology optimized mode multiplexing in silicon-on-insulator photonic wire waveguides[J]. Optics
+       Express, 2016, 24(15): 16866～16873
+[27]   DHARIWAL P, NICHOL A. Diffusion models beat GANs on image synthesis[C]. Advances in Neural Information Processing Systems, 2021, 34:
+       8780～8794
+[28]   MOLESKY S, LIN Z, PIGGOTT A Y, et al. Inverse design in nanophotonics[J]. Nature Photonics, 2018, 12(11): 659～670
+[29]   PIGGOTT A Y, LU J, LAGOUDAKIS K G, et al. Inverse design and demonstration of a compact and broadband on-chip wavelength
+       demultiplexer[J]. Nature Photonics, 2015, 9(6): 374～377
+[30]   JIANG Jiaqi, CHEN Mingkun, FAN J A. Deep neural networks for the evaluation and design of photonic devices[J]. Nature Reviews Materials, 2021,
+       6(8): 679～700
+[31]   MA Wei, LIU Zhaocheng, KUDYSHEV Z A, et al. Deep learning for the design of photonic structures[J]. Nature Photonics, 2021, 15(2): 77～90
+[32]   HERTLEIN N, BUSKOHL P R, GILLMAN A, et al. Generative adversarial network for early-stage design flexibility in topology optimization for
+       additive manufacturing[J]. Journal of Manufacturing Systems, 2021, 59: 675～685
+[33]   WANG Jun, CHEN Wei W, DA Daicong, et al. IH-GAN: A conditional generative model for implicit surface-based inverse design of cellular
+       structures[J]. Computer Methods in Applied Mechanics and Engineering, 2022, 396: 115060
+[34]   GREMINGER M. Generative adversarial networks with synthetic training data for enforcing manufacturing constraints on topology
+       optimization[C]//International Design Engineering Technical Conferences and Computers and Information in Engineering Conference. 2020:
+       V11AT11A005
+[35]   BANGA S, GEHANI H, BHILARE S, et al. 3D topology optimization using convolutional neural networks[EB/OL]. arXiv:1808.07440, 2018
+[36]   Mazé F, Ahmed F. Diffusion models beat GANs on topology optimization[C]. Proceedings of the AAAI Conference on Artificial Intelligence, 2023:
+       9108～9116
+[37]   ZHANG Wei, GUO Zhaodong, SU Lijie. Research on multi-stage topology optimization method based on latent diffusion model[J]. Advanced
+       Engineering Informatics, 2025, 63: 102966
+[38]   LIU Dianjing., TAN Yixuan., Khoram E., Yu Z. Training Deep Neural Networks for the Inverse Design of Nanophotonic Structures. ACS Photonics,
+       2018.
+[39]   HUGHES T. W., MINKOV M., WILLIAMSON I., et al. Adjoint Method and Inverse Design for Nonlinear Nanophotonic Devices[J]. ACS Photonics,
+       2018.
+[40]   YEUNG C., PHAM B., TSAI R., et al. DeepAdjoint: An All-in-One Photonic Inverse Design Framework Integrating Data-Driven Machine Learning
+       with Optimization Algorithms[J]. arXiv, 2022.
+[41]   SEO D., UM S., LEE S., YE J. C., et al. Physics-guided and fabrication-aware inverse design of photonic devices using diffusion models[J]. ACS
+       Photonics, 2025.
+[42]   HAMMOND A. M., OSKOOI A., JOHNSON S. G., et al. Photonic topology optimization with semiconductor-foundry design-rule constraints[J].
+       Optics Express, 2021.
+[43]   SOHL-DICKSTEIN J, WEISS E A, MAHESWARANATHAN N, et al. Deep Unsupervised Learning using Nonequilibrium
+       Thermodynamics[C]//Proceedings of the 32nd International Conference on Machine Learning. 2015: 2256-2265.
+[44]   HO J, JAIN A, ABBEEL P. Denoising Diffusion Probabilistic Models[C]//Advances in Neural Information Processing Systems. 2020, 33:
+       6840-6851.
+[45]   NICHOL A Q, DHARIWAL P. Improved Denoising Diffusion Probabilistic Models[C]//Proceedings of the 38th International Conference on
+       Machine Learning. 2021: 8162-8171.
+[46]   LALAU-KERALY C M, BHARGAVA S, MILLER O D, et al. Adjoint shape optimization applied to electromagnetic design[J]. Optics Express, 2013,
+       21(18): 21693-21701.
+[47]   EFRON B. Tweedie's formula and selection bias[J]. Journal of the American Statistical Association, 2011, 106(496): 1602-1614.
+[48]   CHUNG H, KIM J, MCCANN M T, et al. Diffusion Posterior Sampling for General Noisy Inverse Problems[C]//International Conference on
+       Learning Representations. 2023.
+[49]   DHARIWAL P, NICHOL A. Diffusion Models Beat GANs on Image Synthesis[C]//Advances in Neural Information Processing Systems. 2021, 34:
+       8780-8794.
+[50]   SONG Y, SOHL-DICKSTEIN J, KINGMA D P, et al. Score-Based Generative Modeling through Stochastic Differential Equations[C]//International
+       Conference on Learning Representations. 2021.
+[51]   XU Haoda, TIAN Ye, LI Yan, et al. Inverse design of highly-efficient and broadband polarization beam splitter on SOI platform[J]. Optics
+       Communications, 2024, 572: 130986
+[52]   YAO Junqi, YU Yaxin, ZHANG Jiao, et al. Silicon photonic polarization beam splitter assisted by polarization-selective metamaterials with 600 nm
+       bandwidth[J]. Optics & Laser Technology, 2025, 181: 111985
+[53]   YANG Cong, LV Huanlin, LIANG Yanfeng, et al. Inverse design of an ultra-compact polarization beam splitter[J]. Applied Optics, 2025, 64(5):
+       1288-1294
+[54]   PITARUIZ J L, DALVAND N, MÉNARD M. Integrated silicon nitride devices via inverse design[J]. Nature Communications, 2025, 16(1): 9307
+Inverse Design of On-Chip Polarization Beam Splitters Using Physics-Guided
+                   Diffusion Model Topology Optimization
+     ZHANG Qiling, LI Xinyu, LI Wentao, HUANG Anxu, LIU Entong, Li Qingyuan, FENG Di, ZHOU
+                             Zhen, JIAO Hongchen, FENG Lishuang
+          (School of Instrumentation and Optoelectronic Engineering, Beihang University, Beijing 100191, China)
+
+
+          Abstract: To address the limitations of conventional topology optimization methods for on-chip
+    polarization beam splitters (PBS), which are prone to being trapped in local optima and struggle to
+    simultaneously achieve high performance and manufacturability, an inverse design approach based
+    on a physics-guided diffusion model is proposed. This method integrates the high-dimensional
+    topology generation capability of generative diffusion models with adjoint sensitivity analysis
+    constrained by Maxwell’s equations. By introducing physics-based gradient feedback during the
+    inverse sampling process, the proposed framework enables a synergistic balance among fabrication
+    constraints, global structural exploration, and local performance optimization. Furthermore, a
+    level-set-based secondary boundary optimization strategy is incorporated to compensate for
+    performance degradation caused by binarization and smoothing operations during post-processing. A
+    silicon-based on-chip PBS with a footprint of 3 μm × 3 μm is taken as a demonstration example, and
+    its performance is validated using three-dimensional finite-difference time-domain (FDTD)
+    simulations.The results show that the designed device achieves efficient polarization splitting
+    performance around the 1.55 μm communication wavelength. The insertion losses for the TE and TM
+    modes are approximately 0.5 dB and 0.8 dB, respectively, while the corresponding extinction ratios
+    reach about 17.7 dB and 14.6 dB. In addition, the device maintains low loss and high isolation over a
+    certain bandwidth range. Fabrication tolerance analysis further indicates that the device preserves
+    good transmission efficiency and robustness under boundary deviations within ±10 nm.These
+    findings demonstrate that the proposed method effectively enhances both the performance upper
+    bound and manufacturability of inverse-designed on-chip PBS devices, providing a promising new
+    paradigm for the intelligent design of complex nanophotonic components.
+    Keywords: Polarizing Beam Splitter; Integrated photonic devices; Inverse design; Diffusion
+    model; Topology optimization
+    OCIS Codes: 080.1753; 230.1360; 130.3120;
+
+Foundation item: Disruptive Technology Innovation Project of the National Key R&D Program
+(2025YFF1500101)
+

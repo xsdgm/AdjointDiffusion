@@ -1,0 +1,374 @@
+{
+  "structure_path": "/home/kylin/AdjointDiffusion/logs/refine/wdm_12x12_1310_1550_bei_paper_500plus100_from_diffusion_best_20260905_202221/final_structure_bin_3pixel_solid_void_cleaned.npz",
+  "structure_sha256": "031c6fb5d044d9484b0a782000771245f462a1e3091e8325d0b0ea2e5dd975b8",
+  "structure_shape": [
+    128,
+    128
+  ],
+  "platform": "tfln_xcut_300_150_wdm_12x12_128_1310_1550_midplane63_3d",
+  "resolution": 20,
+  "max_bands": 1,
+  "source_width_fraction": 0.8,
+  "post_source_run_time": 120.0,
+  "intermediate_mode_decomposition": false,
+  "channels": [
+    {
+      "wavelength_um": 1.31,
+      "polarization": "TE",
+      "input": {
+        "selected_band": 1,
+        "forward_mode_power": 2.705170742226678,
+        "backward_mode_power": 0.0018264748018922197,
+        "selected_mode_reflection": 0.0006751791202609316,
+        "net_full_plane_flux": 2.679819281196878,
+        "net_full_plane_over_forward_mode": 0.9906285172192374
+      },
+      "plane_x_um": {
+        "input": -7.0,
+        "pre_taper": 5.75,
+        "post_taper": 6.25,
+        "output": 7.0
+      },
+      "full_plane_flux": {
+        "input": {
+          "raw": 2.679819281196878,
+          "over_input_mode": 0.9906285172192374,
+          "over_net_input_flux": 1.0
+        },
+        "pre_taper": {
+          "raw": 1.7657901553123658,
+          "over_input_mode": 0.6527462861212634,
+          "over_net_input_flux": 0.6589213562653812
+        },
+        "post_taper": {
+          "raw": 1.7302118287540114,
+          "over_input_mode": 0.639594315340643,
+          "over_net_input_flux": 0.6456449660222062
+        },
+        "output": {
+          "raw": 1.6889096187507653,
+          "over_input_mode": 0.6243264398758768,
+          "over_net_input_flux": 0.6302326543439354
+        }
+      },
+      "local_port_flux": {
+        "pre_taper": {
+          "top": {
+            "raw": 0.33148982732663274,
+            "over_input_mode": 0.12253933629852032,
+            "over_net_input_flux": 0.12369857536758248
+          },
+          "bottom": {
+            "raw": 0.9089072402965586,
+            "over_input_mode": 0.33598886240667364,
+            "over_net_input_flux": 0.33916736351363835
+          }
+        },
+        "post_taper": {
+          "top": {
+            "raw": 0.28683998476747263,
+            "over_input_mode": 0.1060339668361817,
+            "over_net_input_flux": 0.10703706282737183
+          },
+          "bottom": {
+            "raw": 0.9020527852998723,
+            "over_input_mode": 0.3334550278912803,
+            "over_net_input_flux": 0.33660955857328995
+          }
+        },
+        "output": {
+          "top": {
+            "raw": 0.24643119252478252,
+            "over_input_mode": 0.09109635435504534,
+            "over_net_input_flux": 0.09195813846623263
+          },
+          "bottom": {
+            "raw": 0.8871754043369514,
+            "over_input_mode": 0.3279554190382453,
+            "over_net_input_flux": 0.33105792265988754
+          }
+        }
+      },
+      "outward_side_flux": {
+        "y_plus": {
+          "raw": 0.05264286778633519,
+          "over_input_mode": 0.019460090620011597
+        },
+        "y_minus": {
+          "raw": 0.04811680110235168,
+          "over_input_mode": 0.017786973794765286
+        },
+        "z_plus": {
+          "raw": 0.2772505819427357,
+          "over_input_mode": 0.10248912485077574
+        },
+        "z_minus": {
+          "raw": 0.6094703342771559,
+          "over_input_mode": 0.225298287004054
+        },
+        "total": {
+          "raw": 0.9874805851085785,
+          "over_input_mode": 0.3650344762696066
+        }
+      },
+      "power_closure": {
+        "outward_sum_raw": -0.00342907733753417,
+        "outward_sum_over_input_mode": -0.0012676010737538992,
+        "note": "A small value is expected after DFT convergence; material absorption inside the box appears as a negative outward sum."
+      },
+      "segment_change_over_net_input_flux": {
+        "design_to_pre_taper": 0.34107864373461877,
+        "taper": 0.013276390243174998,
+        "post_taper_lead": 0.015412311678270865
+      },
+      "mode_decomposition": {
+        "output_top_production": {
+          "selected_band": 1,
+          "modes": [
+            {
+              "band": 1,
+              "forward_power": 0.17601562723834338,
+              "backward_power": 2.3193903281162036e-05,
+              "forward_over_input_mode": 0.06506636512468766,
+              "backward_over_input_mode": 8.573914732668847e-06
+            }
+          ],
+          "mode_metadata": [],
+          "selected_forward_over_input_mode": 0.06506636512468766,
+          "sum_forward_over_input_mode": 0.06506636512468766
+        },
+        "output_bottom_production": {
+          "selected_band": 1,
+          "modes": [
+            {
+              "band": 1,
+              "forward_power": 0.7860201444504694,
+              "backward_power": 0.00027534248886045785,
+              "forward_over_input_mode": 0.290562119492495,
+              "backward_over_input_mode": 0.00010178377451835743
+            }
+          ],
+          "mode_metadata": [],
+          "selected_forward_over_input_mode": 0.290562119492495,
+          "sum_forward_over_input_mode": 0.290562119492495
+        },
+        "output_top_wide": {
+          "selected_band": 1,
+          "modes": [
+            {
+              "band": 1,
+              "forward_power": 0.1947240249225074,
+              "backward_power": 4.3437903979475135e-05,
+              "forward_over_input_mode": 0.07198215694223659,
+              "backward_over_input_mode": 1.6057361297542555e-05
+            }
+          ],
+          "mode_metadata": [],
+          "selected_forward_over_input_mode": 0.07198215694223659,
+          "sum_forward_over_input_mode": 0.07198215694223659
+        },
+        "output_bottom_wide": {
+          "selected_band": 1,
+          "modes": [
+            {
+              "band": 1,
+              "forward_power": 0.783822350530633,
+              "backward_power": 0.00015953537031606184,
+              "forward_over_input_mode": 0.28974967764343545,
+              "backward_over_input_mode": 5.897423324368251e-05
+            }
+          ],
+          "mode_metadata": [],
+          "selected_forward_over_input_mode": 0.28974967764343545,
+          "sum_forward_over_input_mode": 0.28974967764343545
+        }
+      },
+      "production_aperture_summary": {
+        "desired_port": "top",
+        "desired_selected_mode_transmission": 0.06506636512468766,
+        "cross_selected_mode_transmission": 0.290562119492495,
+        "desired_wide_multiband_sum": 0.07198215694223659,
+        "cross_wide_multiband_sum": 0.28974967764343545
+      }
+    },
+    {
+      "wavelength_um": 1.55,
+      "polarization": "TE",
+      "input": {
+        "selected_band": 1,
+        "forward_mode_power": 3.708357171973758,
+        "backward_mode_power": 0.005811005231194452,
+        "selected_mode_reflection": 0.0015670025732989383,
+        "net_full_plane_flux": 3.7268833466396343,
+        "net_full_plane_over_forward_mode": 1.0049957902668842
+      },
+      "plane_x_um": {
+        "input": -7.0,
+        "pre_taper": 5.75,
+        "post_taper": 6.25,
+        "output": 7.0
+      },
+      "full_plane_flux": {
+        "input": {
+          "raw": 3.7268833466396343,
+          "over_input_mode": 1.0049957902668842,
+          "over_net_input_flux": 1.0
+        },
+        "pre_taper": {
+          "raw": 2.7709197965346495,
+          "over_input_mode": 0.7472095237956378,
+          "over_net_input_flux": 0.7434951778227953
+        },
+        "post_taper": {
+          "raw": 2.7310717126999977,
+          "over_input_mode": 0.7364640421748793,
+          "over_net_input_flux": 0.7328031115227913
+        },
+        "output": {
+          "raw": 2.675163569473157,
+          "over_input_mode": 0.7213877858613366,
+          "over_net_input_flux": 0.7178017986222278
+        }
+      },
+      "local_port_flux": {
+        "pre_taper": {
+          "top": {
+            "raw": 1.1847014424891202,
+            "over_input_mode": 0.3194679982399235,
+            "over_net_input_flux": 0.31787993674589066
+          },
+          "bottom": {
+            "raw": 0.5187538672614685,
+            "over_input_mode": 0.13988778405219365,
+            "over_net_input_flux": 0.13919240797520693
+          }
+        },
+        "post_taper": {
+          "top": {
+            "raw": 1.2053303453134623,
+            "over_input_mode": 0.32503081267976414,
+            "over_net_input_flux": 0.3234150986776271
+          },
+          "bottom": {
+            "raw": 0.4921601051939028,
+            "over_input_mode": 0.13271647858341343,
+            "over_net_input_flux": 0.13205675075332363
+          }
+        },
+        "output": {
+          "top": {
+            "raw": 1.256677873397033,
+            "over_input_mode": 0.33887724809640474,
+            "over_net_input_flux": 0.3371927040673607
+          },
+          "bottom": {
+            "raw": 0.4171851965602658,
+            "over_input_mode": 0.11249865566164456,
+            "over_net_input_flux": 0.1119394297480288
+          }
+        }
+      },
+      "outward_side_flux": {
+        "y_plus": {
+          "raw": 0.06727161319518908,
+          "over_input_mode": 0.018140543123407942
+        },
+        "y_minus": {
+          "raw": 0.10739617020033299,
+          "over_input_mode": 0.02896057882773245
+        },
+        "z_plus": {
+          "raw": 0.27211988869822445,
+          "over_input_mode": 0.07338017242643048
+        },
+        "z_minus": {
+          "raw": 0.6038328765459824,
+          "over_input_mode": 0.16283029075772515
+        },
+        "total": {
+          "raw": 1.0506205486397289,
+          "over_input_mode": 0.28331158513529603
+        }
+      },
+      "power_closure": {
+        "outward_sum_raw": -0.0010992285267483748,
+        "outward_sum_over_input_mode": -0.00029641927025149926,
+        "note": "A small value is expected after DFT convergence; material absorption inside the box appears as a negative outward sum."
+      },
+      "segment_change_over_net_input_flux": {
+        "design_to_pre_taper": 0.25650482217720466,
+        "taper": 0.010692066300004003,
+        "post_taper_lead": 0.015001312900563571
+      },
+      "mode_decomposition": {
+        "output_top_production": {
+          "selected_band": 1,
+          "modes": [
+            {
+              "band": 1,
+              "forward_power": 1.14906127101869,
+              "backward_power": 0.0004486628911963942,
+              "forward_over_input_mode": 0.3098572272657078,
+              "backward_over_input_mode": 0.00012098696818828678
+            }
+          ],
+          "mode_metadata": [],
+          "selected_forward_over_input_mode": 0.3098572272657078,
+          "sum_forward_over_input_mode": 0.3098572272657078
+        },
+        "output_bottom_production": {
+          "selected_band": 1,
+          "modes": [
+            {
+              "band": 1,
+              "forward_power": 0.1828913799126974,
+              "backward_power": 3.538255349481148e-05,
+              "forward_over_input_mode": 0.049318706756435286,
+              "backward_over_input_mode": 9.54130140489657e-06
+            }
+          ],
+          "mode_metadata": [],
+          "selected_forward_over_input_mode": 0.049318706756435286,
+          "sum_forward_over_input_mode": 0.049318706756435286
+        },
+        "output_top_wide": {
+          "selected_band": 1,
+          "modes": [
+            {
+              "band": 1,
+              "forward_power": 1.1415554792766849,
+              "backward_power": 0.000137029973763853,
+              "forward_over_input_mode": 0.30783320654873614,
+              "backward_over_input_mode": 3.695166549745243e-05
+            }
+          ],
+          "mode_metadata": [],
+          "selected_forward_over_input_mode": 0.30783320654873614,
+          "sum_forward_over_input_mode": 0.30783320654873614
+        },
+        "output_bottom_wide": {
+          "selected_band": 1,
+          "modes": [
+            {
+              "band": 1,
+              "forward_power": 0.17880908981797305,
+              "backward_power": 3.169398177727344e-05,
+              "forward_over_input_mode": 0.04821787156030676,
+              "backward_over_input_mode": 8.546636774042035e-06
+            }
+          ],
+          "mode_metadata": [],
+          "selected_forward_over_input_mode": 0.04821787156030676,
+          "sum_forward_over_input_mode": 0.04821787156030676
+        }
+      },
+      "production_aperture_summary": {
+        "desired_port": "bottom",
+        "desired_selected_mode_transmission": 0.049318706756435286,
+        "cross_selected_mode_transmission": 0.3098572272657078,
+        "desired_wide_multiband_sum": 0.04821787156030676,
+        "cross_wide_multiband_sum": 0.30783320654873614
+      }
+    }
+  ]
+}

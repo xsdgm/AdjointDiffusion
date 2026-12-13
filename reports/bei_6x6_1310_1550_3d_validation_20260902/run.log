@@ -1,0 +1,534 @@
+Using MPI version 4.1, 8 processes
+-----------
+Initializing structure...
+Splitting into 8 chunks by voxels
+time for choose_chunkdivision = 0.00106849 s
+Working in 3D dimensions.
+Computational cell is 14 x 14 x 4 with resolution 20
+     block, center = (0,0,-1.35)
+          size (14,14,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,1.35)
+          size (14,14,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,-0.075)
+          size (14,14,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (-3.5,0,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-7.03821,-0.538214,0)
+          (0.0382144,-0.538214,0)
+          (0.0382144,0.538214,0)
+          (-7.03821,0.538214,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (3.5,2,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0382144,1.46179,0)
+          (7.03821,1.46179,0)
+          (7.03821,2.53821,0)
+          (-0.0382144,2.53821,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (3.5,-2,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0382144,-2.53821,0)
+          (7.03821,-2.53821,0)
+          (7.03821,-1.46179,0)
+          (-0.0382144,-1.46179,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     block, center = (0,0,0.075)
+          size (6.1875,6.1875,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+subpixel-averaging is 79.3645% done, 1.05496 s remaining
+subpixel-averaging is 70.207% done, 1.70043 s remaining
+subpixel-averaging is 98.2897% done, 0.0698958 s remaining
+subpixel-averaging is 68.3755% done, 1.85147 s remaining
+subpixel-averaging is 78.6316% done, 1.76641 s remaining
+time for set_epsilon = 32.9828 s
+time for set_conductivity = 0.0485378 s
+time for set_conductivity = 0.0489867 s
+time for set_conductivity = 0.0521725 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.596003 after 19 iters
+MPB solved for frequency_1(1.33597,0,0) = 0.757378 after 15 iters
+MPB solved for frequency_1(1.34874,0,0) = 0.763355 after 11 iters
+MPB solved for frequency_1(1.34875,0,0) = 0.763359 after 2 iters
+Dominant planewave for band 1: (1.348745,-0.000000,0.000000)
+MPB solved for frequency_1(1,0,0) = 0.596003 after 19 iters
+MPB solved for frequency_1(1.33597,0,0) = 0.757378 after 15 iters
+MPB solved for frequency_1(1.34874,0,0) = 0.763355 after 11 iters
+MPB solved for frequency_1(1.34875,0,0) = 0.763359 after 2 iters
+MPB solved for frequency_1(1,0,0) = 0.596003 after 19 iters
+MPB solved for frequency_1(1.33597,0,0) = 0.757378 after 15 iters
+MPB solved for frequency_1(1.34874,0,0) = 0.763355 after 11 iters
+MPB solved for frequency_1(1.34875,0,0) = 0.763359 after 2 iters
+Dominant planewave for band 1: (1.348745,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1,0,0) = 0.588974 after 16 iters
+MPB solved for frequency_1(1.34511,0,0) = 0.757489 after 12 iters
+MPB solved for frequency_1(1.35746,0,0) = 0.763355 after 10 iters
+MPB solved for frequency_1(1.35747,0,0) = 0.763359 after 3 iters
+Dominant planewave for band 1: (1.357466,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1,0,0) = 0.588974 after 16 iters
+MPB solved for frequency_1(1.34511,0,0) = 0.757489 after 12 iters
+MPB solved for frequency_1(1.35746,0,0) = 0.763355 after 10 iters
+MPB solved for frequency_1(1.35747,0,0) = 0.763359 after 3 iters
+Dominant planewave for band 1: (1.357466,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1,0,0) = 0.596003 after 19 iters
+MPB solved for frequency_1(1.33597,0,0) = 0.757378 after 15 iters
+MPB solved for frequency_1(1.34874,0,0) = 0.763355 after 11 iters
+MPB solved for frequency_1(1.34875,0,0) = 0.763359 after 2 iters
+Dominant planewave for band 1: (1.348745,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1,0,0) = 0.596003 after 19 iters
+MPB solved for frequency_1(1.33597,0,0) = 0.757378 after 15 iters
+MPB solved for frequency_1(1.34874,0,0) = 0.763355 after 11 iters
+MPB solved for frequency_1(1.34875,0,0) = 0.763359 after 2 iters
+Dominant planewave for band 1: (1.348745,-0.000000,0.000000)
+Starting forward run...
+-----------
+Initializing structure...
+Splitting into 8 chunks by voxels
+time for choose_chunkdivision = 0.000951142 s
+Working in 3D dimensions.
+Computational cell is 14 x 14 x 4 with resolution 20
+     block, center = (0,0,-1.35)
+          size (14,14,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,1.35)
+          size (14,14,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,-0.075)
+          size (14,14,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (-3.5,0,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-7.03821,-0.538214,0)
+          (0.0382144,-0.538214,0)
+          (0.0382144,0.538214,0)
+          (-7.03821,0.538214,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (3.5,2,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0382144,1.46179,0)
+          (7.03821,1.46179,0)
+          (7.03821,2.53821,0)
+          (-0.0382144,2.53821,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     prism, center = (3.5,-2,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0382144,-2.53821,0)
+          (7.03821,-2.53821,0)
+          (7.03821,-1.46179,0)
+          (-0.0382144,-1.46179,0)
+          dielectric constant epsilon diagonal = (4.90446,4.60727,4.90446)
+     block, center = (0,0,0.075)
+          size (6.1875,6.1875,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+subpixel-averaging is 63.4915% done, 2.3398 s remaining
+subpixel-averaging is 91.4521% done, 0.375442 s remaining
+subpixel-averaging is 57.9969% done, 2.91572 s remaining
+subpixel-averaging is 82.0504% done, 0.879049 s remaining
+subpixel-averaging is 65.9335% done, 2.07054 s remaining
+subpixel-averaging is 25.6402% done, 11.6867 s remaining
+time for set_epsilon = 39.798 s
+time for set_conductivity = 0.0490136 s
+time for set_conductivity = 0.0494513 s
+time for set_conductivity = 0.0474068 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.596003 after 19 iters
+MPB solved for frequency_1(1.33597,0,0) = 0.757378 after 15 iters
+MPB solved for frequency_1(1.34874,0,0) = 0.763355 after 11 iters
+MPB solved for frequency_1(1.34875,0,0) = 0.763359 after 2 iters
+on time step 1 (time=0.025), 7.07876 s/step
+on time step 41 (time=1.025), 0.101189 s/step
+on time step 81 (time=2.025), 0.10146 s/step
+on time step 121 (time=3.025), 0.101278 s/step
+on time step 162 (time=4.05), 0.0994234 s/step
+on time step 186 (time=4.65), 0.222408 s/step
+on time step 226 (time=5.65), 0.101729 s/step
+on time step 266 (time=6.65), 0.100271 s/step
+on time step 306 (time=7.65), 0.101556 s/step
+on time step 346 (time=8.65), 0.10002 s/step
+on time step 386 (time=9.65), 0.102578 s/step
+on time step 426 (time=10.65), 0.101201 s/step
+on time step 467 (time=11.675), 0.0997977 s/step
+on time step 506 (time=12.65), 0.174028 s/step
+on time step 546 (time=13.65), 0.100503 s/step
+on time step 586 (time=14.65), 0.101622 s/step
+on time step 626 (time=15.65), 0.100883 s/step
+on time step 666 (time=16.65), 0.10064 s/step
+on time step 706 (time=17.65), 0.101355 s/step
+on time step 746 (time=18.65), 0.100529 s/step
+on time step 785 (time=19.625), 0.103524 s/step
+on time step 825 (time=20.625), 0.101678 s/step
+on time step 837 (time=20.925), 0.340171 s/step
+on time step 877 (time=21.925), 0.100386 s/step
+on time step 917 (time=22.925), 0.100451 s/step
+on time step 956 (time=23.9), 0.103616 s/step
+on time step 993 (time=24.825), 0.10937 s/step
+on time step 1033 (time=25.825), 0.102093 s/step
+on time step 1072 (time=26.8), 0.103277 s/step
+on time step 1112 (time=27.8), 0.10218 s/step
+on time step 1141 (time=28.525), 0.202405 s/step
+on time step 1180 (time=29.5), 0.10441 s/step
+on time step 1218 (time=30.45), 0.108372 s/step
+on time step 1256 (time=31.4), 0.105716 s/step
+on time step 1293 (time=32.325), 0.108586 s/step
+on time step 1331 (time=33.275), 0.106501 s/step
+on time step 1368 (time=34.2), 0.109103 s/step
+on time step 1405 (time=35.125), 0.111026 s/step
+on time step 1443 (time=36.075), 0.183305 s/step
+on time step 1482 (time=37.05), 0.104521 s/step
+on time step 1520 (time=38), 0.108073 s/step
+on time step 1559 (time=38.975), 0.104404 s/step
+on time step 1598 (time=39.95), 0.10265 s/step
+on time step 1638 (time=40.95), 0.102267 s/step
+on time step 1678 (time=41.95), 0.102504 s/step
+on time step 1717 (time=42.925), 0.103656 s/step
+on time step 1755 (time=43.875), 0.181467 s/step
+on time step 1795 (time=44.875), 0.102176 s/step
+on time step 1833 (time=45.825), 0.106515 s/step
+on time step 1872 (time=46.8), 0.103109 s/step
+on time step 1911 (time=47.775), 0.103179 s/step
+on time step 1951 (time=48.775), 0.102347 s/step
+on time step 1991 (time=49.775), 0.101582 s/step
+on time step 2030 (time=50.75), 0.103992 s/step
+on time step 2070 (time=51.75), 0.176904 s/step
+on time step 2110 (time=52.75), 0.101724 s/step
+on time step 2149 (time=53.725), 0.102665 s/step
+on time step 2189 (time=54.725), 0.101529 s/step
+on time step 2227 (time=55.675), 0.106844 s/step
+on time step 2265 (time=56.625), 0.107425 s/step
+on time step 2304 (time=57.6), 0.103725 s/step
+on time step 2344 (time=58.6), 0.102018 s/step
+on time step 2382 (time=59.55), 0.178993 s/step
+on time step 2422 (time=60.55), 0.102349 s/step
+on time step 2462 (time=61.55), 0.101919 s/step
+on time step 2502 (time=62.55), 0.101409 s/step
+on time step 2542 (time=63.55), 0.10134 s/step
+on time step 2581 (time=64.525), 0.103076 s/step
+run 0 finished at t = 65.5 (2620 timesteps)
+MPB solved for frequency_1(0.763359,0,0) = 0.472624 after 19 iters
+MPB solved for frequency_1(1.29272,0,0) = 0.73707 after 16 iters
+MPB solved for frequency_1(1.34858,0,0) = 0.763282 after 13 iters
+MPB solved for frequency_1(1.34875,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.34875,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.348745,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(0.763359,0,0) = 0.465047 after 15 iters
+MPB solved for frequency_1(1.31059,0,0) = 0.741037 after 12 iters
+MPB solved for frequency_1(1.35734,0,0) = 0.763297 after 11 iters
+MPB solved for frequency_1(1.35747,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.35747,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.357466,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(0.763359,0,0) = 0.465047 after 15 iters
+MPB solved for frequency_1(1.31059,0,0) = 0.741037 after 12 iters
+MPB solved for frequency_1(1.35734,0,0) = 0.763297 after 11 iters
+MPB solved for frequency_1(1.35747,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(1.35747,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (1.357466,-0.000000,0.000000)
+MPB solved for frequency_1(-0.763359,0,0) = 0.472623 after 24 iters
+MPB solved for frequency_1(-1.29272,0,0) = 0.73707 after 17 iters
+MPB solved for frequency_1(-1.34858,0,0) = 0.763282 after 13 iters
+MPB solved for frequency_1(-1.34875,0,0) = 0.763359 after 6 iters
+MPB solved for frequency_1(-1.34875,0,0) = 0.763359 after 1 iters
+Dominant planewave for band 1: (-1.348749,0.000000,0.000000)
+-----------
+Initializing structure...
+Splitting into 8 chunks by voxels
+time for choose_chunkdivision = 0.000910743 s
+Working in 3D dimensions.
+Computational cell is 14 x 14 x 4 with resolution 20
+     block, center = (0,0,-1.35)
+          size (14,14,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,1.35)
+          size (14,14,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,-0.075)
+          size (14,14,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (4.873,4.585,4.873)
+     prism, center = (-3.5,0,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-7.03821,-0.538214,0)
+          (0.0382144,-0.538214,0)
+          (0.0382144,0.538214,0)
+          (-7.03821,0.538214,0)
+          dielectric constant epsilon diagonal = (4.873,4.585,4.873)
+     prism, center = (3.5,2,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0382144,1.46179,0)
+          (7.03821,1.46179,0)
+          (7.03821,2.53821,0)
+          (-0.0382144,2.53821,0)
+          dielectric constant epsilon diagonal = (4.873,4.585,4.873)
+     prism, center = (3.5,-2,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0382144,-2.53821,0)
+          (7.03821,-2.53821,0)
+          (7.03821,-1.46179,0)
+          (-0.0382144,-1.46179,0)
+          dielectric constant epsilon diagonal = (4.873,4.585,4.873)
+     block, center = (0,0,0.075)
+          size (6.1875,6.1875,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+subpixel-averaging is 63.4915% done, 2.30608 s remaining
+subpixel-averaging is 22.2214% done, 14.1156 s remaining
+subpixel-averaging is 58.6074% done, 2.85506 s remaining
+subpixel-averaging is 81.1957% done, 0.92803 s remaining
+subpixel-averaging is 62.881% done, 2.36589 s remaining
+subpixel-averaging is 88.888% done, 0.507574 s remaining
+time for set_epsilon = 37.8121 s
+time for set_conductivity = 0.0506632 s
+time for set_conductivity = 0.0477743 s
+time for set_conductivity = 0.0450238 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.596992 after 19 iters
+MPB solved for frequency_1(1.09638,0,0) = 0.64452 after 12 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 8 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.097702,-0.000000,0.000000)
+MPB solved for frequency_1(1,0,0) = 0.596992 after 19 iters
+MPB solved for frequency_1(1.09638,0,0) = 0.64452 after 12 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 8 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 1 iters
+MPB solved for frequency_1(1,0,0) = 0.596992 after 19 iters
+MPB solved for frequency_1(1.09638,0,0) = 0.64452 after 12 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 8 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.097702,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1,0,0) = 0.589942 after 16 iters
+MPB solved for frequency_1(1.10896,0,0) = 0.644458 after 11 iters
+MPB solved for frequency_1(1.11038,0,0) = 0.645161 after 7 iters
+MPB solved for frequency_1(1.11038,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.110383,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1,0,0) = 0.589942 after 16 iters
+MPB solved for frequency_1(1.10896,0,0) = 0.644458 after 11 iters
+MPB solved for frequency_1(1.11038,0,0) = 0.645161 after 7 iters
+MPB solved for frequency_1(1.11038,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.110383,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1,0,0) = 0.596992 after 19 iters
+MPB solved for frequency_1(1.09638,0,0) = 0.64452 after 12 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 8 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.097702,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1,0,0) = 0.596992 after 19 iters
+MPB solved for frequency_1(1.09638,0,0) = 0.64452 after 12 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 8 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.097702,-0.000000,0.000000)
+Starting forward run...
+-----------
+Initializing structure...
+Splitting into 8 chunks by voxels
+time for choose_chunkdivision = 0.00105707 s
+Working in 3D dimensions.
+Computational cell is 14 x 14 x 4 with resolution 20
+     block, center = (0,0,-1.35)
+          size (14,14,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,1.35)
+          size (14,14,1.3)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (2.085,2.085,2.085)
+     block, center = (0,0,-0.075)
+          size (14,14,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (4.873,4.585,4.873)
+     prism, center = (-3.5,0,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-7.03821,-0.538214,0)
+          (0.0382144,-0.538214,0)
+          (0.0382144,0.538214,0)
+          (-7.03821,0.538214,0)
+          dielectric constant epsilon diagonal = (4.873,4.585,4.873)
+     prism, center = (3.5,2,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0382144,1.46179,0)
+          (7.03821,1.46179,0)
+          (7.03821,2.53821,0)
+          (-0.0382144,2.53821,0)
+          dielectric constant epsilon diagonal = (4.873,4.585,4.873)
+     prism, center = (3.5,-2,0.075)
+          height 0.15, axis (0,0,1), sidewall angle: 0.471239 radians, 4 vertices:
+          (-0.0382144,-2.53821,0)
+          (7.03821,-2.53821,0)
+          (7.03821,-1.46179,0)
+          (-0.0382144,-1.46179,0)
+          dielectric constant epsilon diagonal = (4.873,4.585,4.873)
+     block, center = (0,0,0.075)
+          size (6.1875,6.1875,0.15)
+          axes (1,0,0), (0,1,0), (0,0,1)
+subpixel-averaging is 62.881% done, 3.99668 s remaining
+subpixel-averaging is 94.8709% done, 0.219701 s remaining
+subpixel-averaging is 60.4389% done, 2.64373 s remaining
+subpixel-averaging is 82.0504% done, 0.875436 s remaining
+subpixel-averaging is 61.0495% done, 2.56692 s remaining
+subpixel-averaging is 71.794% done, 1.58788 s remaining
+time for set_epsilon = 45.2492 s
+time for set_conductivity = 0.0616669 s
+time for set_conductivity = 0.0584783 s
+time for set_conductivity = 0.0612706 s
+-----------
+MPB solved for frequency_1(1,0,0) = 0.596992 after 19 iters
+MPB solved for frequency_1(1.09638,0,0) = 0.64452 after 12 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 8 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 1 iters
+on time step 1 (time=0.025), 9.84514 s/step
+on time step 37 (time=0.925), 0.114372 s/step
+on time step 72 (time=1.8), 0.116577 s/step
+on time step 107 (time=2.675), 0.114673 s/step
+on time step 145 (time=3.625), 0.10532 s/step
+on time step 176 (time=4.4), 0.203875 s/step
+on time step 214 (time=5.35), 0.106167 s/step
+on time step 252 (time=6.3), 0.105872 s/step
+on time step 291 (time=7.275), 0.105033 s/step
+on time step 329 (time=8.225), 0.105878 s/step
+on time step 366 (time=9.15), 0.110409 s/step
+on time step 401 (time=10.025), 0.115282 s/step
+on time step 438 (time=10.95), 0.110572 s/step
+on time step 475 (time=11.875), 0.186986 s/step
+on time step 513 (time=12.825), 0.107645 s/step
+on time step 551 (time=13.775), 0.106234 s/step
+on time step 589 (time=14.725), 0.106937 s/step
+on time step 627 (time=15.675), 0.106862 s/step
+on time step 665 (time=16.625), 0.106164 s/step
+on time step 703 (time=17.575), 0.106614 s/step
+on time step 741 (time=18.525), 0.105796 s/step
+on time step 779 (time=19.475), 0.184694 s/step
+on time step 817 (time=20.425), 0.105672 s/step
+on time step 855 (time=21.375), 0.106961 s/step
+on time step 894 (time=22.35), 0.105075 s/step
+on time step 932 (time=23.3), 0.106654 s/step
+on time step 965 (time=24.125), 0.122334 s/step
+on time step 996 (time=24.9), 0.130785 s/step
+on time step 1033 (time=25.825), 0.109162 s/step
+on time step 1068 (time=26.7), 0.194166 s/step
+on time step 1102 (time=27.55), 0.118518 s/step
+on time step 1137 (time=28.425), 0.11765 s/step
+on time step 1173 (time=29.325), 0.113058 s/step
+on time step 1208 (time=30.2), 0.114619 s/step
+on time step 1241 (time=31.025), 0.123502 s/step
+on time step 1281 (time=32.025), 0.102194 s/step
+on time step 1316 (time=32.9), 0.116799 s/step
+on time step 1348 (time=33.7), 0.212377 s/step
+on time step 1375 (time=34.375), 0.150093 s/step
+on time step 1402 (time=35.05), 0.14981 s/step
+on time step 1429 (time=35.725), 0.149541 s/step
+on time step 1457 (time=36.425), 0.146858 s/step
+on time step 1484 (time=37.1), 0.149702 s/step
+on time step 1511 (time=37.775), 0.149246 s/step
+on time step 1538 (time=38.45), 0.148651 s/step
+on time step 1565 (time=39.125), 0.2607 s/step
+on time step 1592 (time=39.8), 0.149778 s/step
+on time step 1619 (time=40.475), 0.154234 s/step
+on time step 1646 (time=41.15), 0.152422 s/step
+on time step 1672 (time=41.8), 0.155478 s/step
+on time step 1699 (time=42.475), 0.150177 s/step
+on time step 1726 (time=43.15), 0.153119 s/step
+on time step 1753 (time=43.825), 0.148897 s/step
+on time step 1774 (time=44.35), 0.31469 s/step
+on time step 1797 (time=44.925), 0.179537 s/step
+on time step 1820 (time=45.5), 0.174729 s/step
+on time step 1844 (time=46.1), 0.166841 s/step
+on time step 1869 (time=46.725), 0.166502 s/step
+on time step 1894 (time=47.35), 0.166442 s/step
+on time step 1919 (time=47.975), 0.165951 s/step
+on time step 1944 (time=48.6), 0.166632 s/step
+on time step 1966 (time=49.15), 0.29414 s/step
+on time step 1990 (time=49.75), 0.171305 s/step
+on time step 2014 (time=50.35), 0.170466 s/step
+on time step 2038 (time=50.95), 0.168491 s/step
+on time step 2063 (time=51.575), 0.163441 s/step
+on time step 2087 (time=52.175), 0.167175 s/step
+on time step 2112 (time=52.8), 0.164663 s/step
+on time step 2136 (time=53.4), 0.169258 s/step
+on time step 2159 (time=53.975), 0.287966 s/step
+on time step 2184 (time=54.6), 0.167525 s/step
+on time step 2208 (time=55.2), 0.171608 s/step
+on time step 2231 (time=55.775), 0.175562 s/step
+on time step 2255 (time=56.375), 0.169126 s/step
+on time step 2279 (time=56.975), 0.166993 s/step
+on time step 2304 (time=57.6), 0.166369 s/step
+on time step 2328 (time=58.2), 0.168026 s/step
+on time step 2350 (time=58.75), 0.291099 s/step
+on time step 2372 (time=59.3), 0.182521 s/step
+on time step 2395 (time=59.875), 0.176562 s/step
+on time step 2419 (time=60.475), 0.170832 s/step
+on time step 2443 (time=61.075), 0.168192 s/step
+on time step 2467 (time=61.675), 0.167964 s/step
+on time step 2491 (time=62.275), 0.167731 s/step
+on time step 2514 (time=62.85), 0.174164 s/step
+on time step 2535 (time=63.375), 0.195398 s/step
+on time step 2543 (time=63.575), 0.514836 s/step
+on time step 2567 (time=64.175), 0.170991 s/step
+on time step 2591 (time=64.775), 0.171183 s/step
+on time step 2615 (time=65.375), 0.171749 s/step
+on time step 2639 (time=65.975), 0.172055 s/step
+on time step 2663 (time=66.575), 0.169464 s/step
+on time step 2687 (time=67.175), 0.167673 s/step
+on time step 2711 (time=67.775), 0.167529 s/step
+on time step 2727 (time=68.175), 0.34021 s/step
+on time step 2749 (time=68.725), 0.189298 s/step
+on time step 2770 (time=69.25), 0.190706 s/step
+on time step 2794 (time=69.85), 0.173033 s/step
+on time step 2820 (time=70.5), 0.15819 s/step
+on time step 2844 (time=71.1), 0.172513 s/step
+on time step 2869 (time=71.725), 0.166359 s/step
+on time step 2892 (time=72.3), 0.179445 s/step
+on time step 2912 (time=72.8), 0.305195 s/step
+on time step 2936 (time=73.4), 0.167914 s/step
+on time step 2960 (time=74), 0.172993 s/step
+on time step 2983 (time=74.575), 0.175414 s/step
+on time step 3005 (time=75.125), 0.184066 s/step
+on time step 3028 (time=75.7), 0.176545 s/step
+on time step 3049 (time=76.225), 0.19662 s/step
+on time step 3073 (time=76.825), 0.171917 s/step
+on time step 3095 (time=77.375), 0.292998 s/step
+run 0 finished at t = 77.5 (3100 timesteps)
+MPB solved for frequency_1(0.645161,0,0) = 0.406273 after 17 iters
+MPB solved for frequency_1(1.05592,0,0) = 0.62471 after 14 iters
+MPB solved for frequency_1(1.09749,0,0) = 0.645057 after 12 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 6 iters
+MPB solved for frequency_1(1.0977,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.097702,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(0.645161,0,0) = 0.399597 after 13 iters
+MPB solved for frequency_1(1.07487,0,0) = 0.627543 after 12 iters
+MPB solved for frequency_1(1.11025,0,0) = 0.645096 after 10 iters
+MPB solved for frequency_1(1.11038,0,0) = 0.645161 after 6 iters
+MPB solved for frequency_1(1.11038,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.110383,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(0.645161,0,0) = 0.399597 after 13 iters
+MPB solved for frequency_1(1.07487,0,0) = 0.627543 after 12 iters
+MPB solved for frequency_1(1.11025,0,0) = 0.645096 after 10 iters
+MPB solved for frequency_1(1.11038,0,0) = 0.645161 after 6 iters
+MPB solved for frequency_1(1.11038,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (1.110383,-0.000000,0.000000)
+MPB solved for frequency_1(-0.645161,0,0) = 0.406272 after 25 iters
+MPB solved for frequency_1(-1.05592,0,0) = 0.62471 after 16 iters
+MPB solved for frequency_1(-1.09749,0,0) = 0.645057 after 12 iters
+MPB solved for frequency_1(-1.0977,0,0) = 0.645161 after 7 iters
+MPB solved for frequency_1(-1.0977,0,0) = 0.645161 after 1 iters
+Dominant planewave for band 1: (-1.097705,0.000000,0.000000)
+WDM_FIXED_STRUCTURE_RESULT={"structure": "/home/kylin/AdjointDiffusion/logs/sim-guided/wdm_tfln_xcut_bei_300_150_wdm_6x6_1310_1550_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_bei_1310_1550_seed20260902_100step_20260902_124244/best_structure_bin.npz", "platform": "tfln_xcut_300_150_wdm_6x6_1310_1550_midplane63_3d", "crystal_cut": "x-cut", "optic_axis": [0.0, 1.0, 0.0], "polarization": "TE", "dominant_field": "Ey", "weights": {"desired": 1.0, "cross": 1.5, "reflection": 0.2, "higher_mode": 0.0}, "short": {"wavelength_um": 1.31, "desired_port": "top", "desired": 0.16225159395745722, "cross": 0.08601215383892644, "reflection": 0.0005304682153295725, "higher_mode": 0, "margin_fom": 0.03312726955600167, "extinction_ratio_db": 2.756291489826933, "reflection_bands": [1], "top_higher_mode_bands": [], "bottom_higher_mode_bands": []}, "long": {"wavelength_um": 1.55, "desired_port": "bottom", "desired": 0.1704291612085508, "cross": 0.06298119012282036, "reflection": 0.003070982506872347, "higher_mode": 0, "margin_fom": 0.07534317952294581, "extinction_ratio_db": 4.323330435446843, "reflection_bands": [1], "top_higher_mode_bands": [], "bottom_higher_mode_bands": []}, "total_fom": 0.10847044907894748, "worst_margin": 0.03312726955600167, "elapsed_seconds": 950.6430780887604}
+
+Elapsed run time = 950.8753 s

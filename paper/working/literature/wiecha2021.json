@@ -1,0 +1,1941 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        8
+      ]
+    ],
+    "date-time": "2026-09-08T15:38:17Z",
+    "timestamp": 1788881897624,
+    "version": "build-2803163510"
+  },
+  "reference-count": 160,
+  "publisher": "Optica Publishing Group",
+  "issue": "5",
+  "funder": [
+    {
+      "name": "CALMIP Toulouse",
+      "award": [
+        "p20010"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "p20010"
+          ]
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100000266",
+      "name": "Engineering and Physical Sciences Research Council",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "EP/M009122/1"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "EP/M009122/1"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100000266",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001659",
+      "name": "Deutsche Forschungsgemeinschaft",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "WI 5261/1-1"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "WI 5261/1-1"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001659",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "opg.optica.org"
+    ],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "Photon. Res."
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2021,
+        5,
+        1
+      ]
+    ]
+  },
+  "abstract": "<jats:p>Deep learning in the context of nano-photonics is mostly discussed in terms of its potential for inverse design of photonic devices or nano-structures. Many of the recent works on machine-learning inverse design are highly specific, and the drawbacks of the respective approaches are often not immediately clear. In this review we want therefore to provide a critical review on the capabilities of deep learning for inverse design and the progress which has been made so far. We classify the different deep-learning-based inverse design approaches at a higher level as well as by the context of their respective applications and critically discuss their strengths and weaknesses. While a significant part of the community’s attention lies on nano-photonic inverse design, deep learning has evolved as a tool for a large variety of applications. The second part of the review will focus therefore on machine learning research in nano-photonics “beyond inverse design.” This spans from physics-informed neural networks for tremendous acceleration of photonics simulations, over sparse data reconstruction, imaging and “knowledge discovery” to experimental applications.</jats:p>",
+  "DOI": "10.1364/prj.415960",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2021,
+        1,
+        29
+      ]
+    ],
+    "date-time": "2021-01-29T12:30:19Z",
+    "timestamp": 1611923419000
+  },
+  "page": "B182",
+  "update-policy": "https://doi.org/10.1364/crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 495,
+  "title": [
+    "Deep learning in nano-photonics: inverse design and beyond"
+  ],
+  "prefix": "10.1364",
+  "volume": "9",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0002-4571-0116",
+      "authenticated-orcid": true,
+      "given": "Peter R.",
+      "family": "Wiecha",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Université de Toulouse"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Arnaud",
+      "family": "Arbouet",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Université de Toulouse"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Christian",
+      "family": "Girard",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Université de Toulouse"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-0693-5504",
+      "authenticated-orcid": true,
+      "given": "Otto L.",
+      "family": "Muskens",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "University of Southampton"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "285",
+  "published-online": {
+    "date-parts": [
+      [
+        2021,
+        4,
+        14
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "prj-9-5-B182-R1",
+      "doi-asserted-by": "publisher",
+      "first-page": "1607",
+      "DOI": "10.1126/science.1111886",
+      "volume": "308",
+      "author": "Mühlschlegel",
+      "year": "2005",
+      "journal-title": "Science"
+    },
+    {
+      "key": "prj-9-5-B182-R2",
+      "doi-asserted-by": "publisher",
+      "first-page": "aag2472",
+      "DOI": "10.1126/science.aag2472",
+      "volume": "354",
+      "author": "Kuznetsov",
+      "year": "2016",
+      "journal-title": "Science"
+    },
+    {
+      "key": "prj-9-5-B182-R3",
+      "doi-asserted-by": "publisher",
+      "first-page": "1883",
+      "DOI": "10.1088/0034-4885/68/8/R05",
+      "volume": "68",
+      "author": "Girard",
+      "year": "2005",
+      "journal-title": "Rep. Prog. Phys."
+    },
+    {
+      "key": "prj-9-5-B182-R4",
+      "doi-asserted-by": "publisher",
+      "first-page": "737",
+      "DOI": "10.1038/nphoton.2012.244",
+      "volume": "6",
+      "author": "Kauranen",
+      "year": "2012",
+      "journal-title": "Nat. Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R5",
+      "doi-asserted-by": "publisher",
+      "first-page": "094005",
+      "DOI": "10.1088/2040-8978/18/9/094005",
+      "volume": "18",
+      "author": "des Francs",
+      "year": "2016",
+      "journal-title": "J. Opt."
+    },
+    {
+      "key": "prj-9-5-B182-R6",
+      "doi-asserted-by": "publisher",
+      "first-page": "273",
+      "DOI": "10.1038/s41566-019-0532-1",
+      "volume": "14",
+      "author": "Wang",
+      "year": "2020",
+      "journal-title": "Nat. Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R7",
+      "doi-asserted-by": "publisher",
+      "first-page": "3966",
+      "DOI": "10.1103/PhysRevLett.85.3966",
+      "volume": "85",
+      "author": "Pendry",
+      "year": "2000",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R8",
+      "doi-asserted-by": "publisher",
+      "first-page": "139",
+      "DOI": "10.1364/OPTICA.4.000139",
+      "volume": "4",
+      "author": "Genevet",
+      "year": "2017",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "prj-9-5-B182-R9",
+      "doi-asserted-by": "publisher",
+      "first-page": "1333",
+      "DOI": "10.1126/science.aaw2498",
+      "volume": "363",
+      "author": "Estakhri",
+      "year": "2019",
+      "journal-title": "Science"
+    },
+    {
+      "key": "prj-9-5-B182-R10",
+      "doi-asserted-by": "publisher",
+      "first-page": "1460",
+      "DOI": "10.1364/OPTICA.3.001460",
+      "volume": "3",
+      "author": "Clements",
+      "year": "2016",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "prj-9-5-B182-R11",
+      "doi-asserted-by": "publisher",
+      "first-page": "207",
+      "DOI": "10.1038/s41578-020-00243-2",
+      "volume": "6",
+      "author": "Zangeneh-Nejad",
+      "year": "2021",
+      "journal-title": "Nat. Rev. Mater."
+    },
+    {
+      "key": "prj-9-5-B182-R12",
+      "doi-asserted-by": "publisher",
+      "first-page": "510",
+      "DOI": "10.1038/237510a0",
+      "volume": "237",
+      "author": "Ash",
+      "year": "1972",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "prj-9-5-B182-R13",
+      "doi-asserted-by": "publisher",
+      "first-page": "651",
+      "DOI": "10.1063/1.94865",
+      "volume": "44",
+      "author": "Pohl",
+      "year": "1984",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R14",
+      "doi-asserted-by": "publisher",
+      "first-page": "1890",
+      "DOI": "10.1364/AO.25.001890",
+      "volume": "25",
+      "author": "Betzig",
+      "year": "1986",
+      "journal-title": "Appl. Opt."
+    },
+    {
+      "key": "prj-9-5-B182-R15",
+      "doi-asserted-by": "publisher",
+      "first-page": "577",
+      "DOI": "10.1002/lpor.201500122",
+      "volume": "9",
+      "author": "Gallinet",
+      "year": "2015",
+      "journal-title": "Laser Photonics Rev."
+    },
+    {
+      "key": "prj-9-5-B182-R16",
+      "doi-asserted-by": "publisher",
+      "first-page": "436",
+      "DOI": "10.1038/nature14539",
+      "volume": "521",
+      "author": "LeCun",
+      "year": "2015",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "prj-9-5-B182-R17",
+      "volume-title": "Deep Learning",
+      "author": "Goodfellow",
+      "year": "2016"
+    },
+    {
+      "key": "prj-9-5-B182-R18",
+      "doi-asserted-by": "publisher",
+      "first-page": "20180416",
+      "DOI": "10.1259/bjr.20180416",
+      "volume": "92",
+      "author": "Chan",
+      "year": "2018",
+      "journal-title": "Br. J. Radiol."
+    },
+    {
+      "key": "prj-9-5-B182-R19",
+      "doi-asserted-by": "publisher",
+      "first-page": "102",
+      "DOI": "10.1016/j.zemedi.2018.11.002",
+      "volume": "29",
+      "author": "Lundervold",
+      "year": "2019",
+      "journal-title": "Z. Med. Phys."
+    },
+    {
+      "key": "prj-9-5-B182-R20",
+      "doi-asserted-by": "publisher",
+      "first-page": "148",
+      "DOI": "10.1016/S0165-9936(97)00007-1",
+      "volume": "16",
+      "author": "Cirovic",
+      "year": "1997",
+      "journal-title": "TRAC Trends Anal. Chem."
+    },
+    {
+      "key": "prj-9-5-B182-R21",
+      "first-page": "1877",
+      "article-title": "Language models are few-shot learners",
+      "volume-title": "Proceedings of Advances in Neural Information Processing System",
+      "author": "Brown",
+      "year": "2020"
+    },
+    {
+      "key": "prj-9-5-B182-R22",
+      "first-page": "4278",
+      "article-title": "Inception-v4, inception-ResNet and the impact of residual connections on learning",
+      "volume-title": "Proceedings of the Thirty-First AAAI Conference on Artificial Intelligence",
+      "author": "Szegedy",
+      "year": "2016"
+    },
+    {
+      "key": "prj-9-5-B182-R23",
+      "doi-asserted-by": "publisher",
+      "first-page": "1004",
+      "DOI": "10.1126/science.aat8084",
+      "volume": "361",
+      "author": "Lin",
+      "year": "2018",
+      "journal-title": "Science"
+    },
+    {
+      "key": "prj-9-5-B182-R24",
+      "doi-asserted-by": "publisher",
+      "first-page": "eaay6946",
+      "DOI": "10.1126/sciadv.aay6946",
+      "volume": "5",
+      "author": "Hughes",
+      "year": "2019",
+      "journal-title": "Sci. Adv."
+    },
+    {
+      "key": "prj-9-5-B182-R25",
+      "doi-asserted-by": "publisher",
+      "first-page": "324",
+      "DOI": "10.1021/acsphotonics.0c01583",
+      "volume": "8",
+      "author": "Mengu",
+      "year": "2021",
+      "journal-title": "ACS Photon."
+    },
+    {
+      "key": "prj-9-5-B182-R26",
+      "doi-asserted-by": "publisher",
+      "first-page": "1007",
+      "DOI": "10.1039/C9NA00656G",
+      "volume": "2",
+      "author": "Hegde",
+      "year": "2020",
+      "journal-title": "Nanoscale Adv."
+    },
+    {
+      "key": "prj-9-5-B182-R27",
+      "doi-asserted-by": "publisher",
+      "first-page": "77",
+      "DOI": "10.1038/s41566-020-0685-y",
+      "volume": "15",
+      "author": "Ma",
+      "year": "2020",
+      "journal-title": "Nat. Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R28",
+      "doi-asserted-by": "publisher",
+      "first-page": "1041",
+      "DOI": "10.1515/nanoph-2019-0474",
+      "volume": "9",
+      "author": "So",
+      "year": "2020",
+      "journal-title": "Nanophotonics"
+    },
+    {
+      "key": "prj-9-5-B182-R30",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.5772/intechopen.93289",
+      "article-title": "Deep learning enabled nanophotonics",
+      "volume-title": "Advances in Deep Learning",
+      "author": "Huang",
+      "year": "2020"
+    },
+    {
+      "key": "prj-9-5-B182-R31",
+      "doi-asserted-by": "publisher",
+      "first-page": "1900445",
+      "DOI": "10.1002/lpor.201900445",
+      "volume": "14",
+      "author": "Elsawy",
+      "year": "2020",
+      "journal-title": "Laser Photonics Rev."
+    },
+    {
+      "key": "prj-9-5-B182-R32",
+      "doi-asserted-by": "publisher",
+      "first-page": "659",
+      "DOI": "10.1038/s41566-018-0246-9",
+      "volume": "12",
+      "author": "Molesky",
+      "year": "2018",
+      "journal-title": "Nat. Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R33",
+      "doi-asserted-by": "publisher",
+      "first-page": "452002",
+      "DOI": "10.1088/0957-4484/24/45/452002",
+      "volume": "24",
+      "author": "Sacha",
+      "year": "2013",
+      "journal-title": "Nanotechnology"
+    },
+    {
+      "key": "prj-9-5-B182-R34",
+      "doi-asserted-by": "publisher",
+      "first-page": "339",
+      "DOI": "10.1515/nanoph-2018-0183",
+      "volume": "8",
+      "author": "Yao",
+      "year": "2019",
+      "journal-title": "Nanophotonics"
+    },
+    {
+      "key": "prj-9-5-B182-R35",
+      "doi-asserted-by": "publisher",
+      "first-page": "1",
+      "DOI": "10.1038/s41377-018-0109-7",
+      "volume": "8",
+      "author": "Zhou",
+      "year": "2019",
+      "journal-title": "Light Sci. Appl."
+    },
+    {
+      "key": "prj-9-5-B182-R36",
+      "doi-asserted-by": "publisher",
+      "first-page": "012401",
+      "DOI": "10.1088/1361-6633/abb4c7",
+      "volume": "84",
+      "author": "Piccinotti",
+      "year": "2020",
+      "journal-title": "Rep. Prog. Phys."
+    },
+    {
+      "key": "prj-9-5-B182-R37",
+      "doi-asserted-by": "publisher",
+      "first-page": "640",
+      "DOI": "10.1364/OPTICA.388205",
+      "volume": "7",
+      "author": "Moughames",
+      "year": "2020",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "prj-9-5-B182-R39",
+      "doi-asserted-by": "publisher",
+      "first-page": "6390",
+      "DOI": "10.1021/nn501889s",
+      "volume": "8",
+      "author": "Black",
+      "year": "2014",
+      "journal-title": "ACS Nano"
+    },
+    {
+      "key": "prj-9-5-B182-R40",
+      "doi-asserted-by": "publisher",
+      "first-page": "412",
+      "DOI": "10.1038/nnano.2015.69",
+      "volume": "10",
+      "author": "Celebrano",
+      "year": "2015",
+      "journal-title": "Nat. Nanotechnol."
+    },
+    {
+      "key": "prj-9-5-B182-R41",
+      "doi-asserted-by": "publisher",
+      "first-page": "308",
+      "DOI": "10.1002/lpor.201000014",
+      "volume": "5",
+      "author": "Jensen",
+      "year": "2011",
+      "journal-title": "Laser Photonics Rev."
+    },
+    {
+      "key": "prj-9-5-B182-R42",
+      "doi-asserted-by": "publisher",
+      "first-page": "1842",
+      "DOI": "10.1364/OME.9.001842",
+      "volume": "9",
+      "author": "Campbell",
+      "year": "2019",
+      "journal-title": "Opt. Mater. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R43",
+      "doi-asserted-by": "publisher",
+      "first-page": "393",
+      "DOI": "10.1016/j.jcp.2015.09.010",
+      "volume": "302",
+      "author": "Meng",
+      "year": "2015",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "prj-9-5-B182-R44",
+      "doi-asserted-by": "publisher",
+      "first-page": "12",
+      "DOI": "10.1016/0021-9991(88)90002-2",
+      "volume": "79",
+      "author": "Osher",
+      "year": "1988",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "prj-9-5-B182-R45",
+      "doi-asserted-by": "publisher",
+      "first-page": "127701",
+      "DOI": "10.1103/PhysRevLett.109.127701",
+      "volume": "109",
+      "author": "Feichtner",
+      "year": "2012",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R46",
+      "doi-asserted-by": "publisher",
+      "first-page": "29069",
+      "DOI": "10.1364/OE.27.029069",
+      "volume": "27",
+      "author": "Wiecha",
+      "year": "2019",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R47",
+      "doi-asserted-by": "publisher",
+      "first-page": "163",
+      "DOI": "10.1038/nnano.2016.224",
+      "volume": "12",
+      "author": "Wiecha",
+      "year": "2017",
+      "journal-title": "Nat. Nanotechnol."
+    },
+    {
+      "key": "prj-9-5-B182-R48",
+      "doi-asserted-by": "publisher",
+      "first-page": "2741",
+      "DOI": "10.1021/acsphotonics.9b00717",
+      "volume": "6",
+      "author": "Zhu",
+      "year": "2019",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R49",
+      "doi-asserted-by": "publisher",
+      "first-page": "2190",
+      "DOI": "10.1021/acsphotonics.0c00699",
+      "volume": "7",
+      "author": "Augenstein",
+      "year": "2020",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R50",
+      "doi-asserted-by": "publisher",
+      "first-page": "023810",
+      "DOI": "10.1103/PhysRevA.76.023810",
+      "volume": "76",
+      "author": "Selle",
+      "year": "2007",
+      "journal-title": "Phys. Rev. A"
+    },
+    {
+      "key": "prj-9-5-B182-R51",
+      "doi-asserted-by": "publisher",
+      "first-page": "074019",
+      "DOI": "10.1088/0953-4075/41/7/074019",
+      "volume": "41",
+      "author": "Selle",
+      "year": "2008",
+      "journal-title": "J. Phys. B"
+    },
+    {
+      "key": "prj-9-5-B182-R52",
+      "doi-asserted-by": "publisher",
+      "first-page": "60",
+      "DOI": "10.1038/s41377-018-0060-7",
+      "volume": "7",
+      "author": "Malkiel",
+      "year": "2018",
+      "journal-title": "Light Sci. Appl."
+    },
+    {
+      "key": "prj-9-5-B182-R53",
+      "doi-asserted-by": "publisher",
+      "first-page": "3196",
+      "DOI": "10.1021/acsphotonics.9b00966",
+      "volume": "6",
+      "author": "An",
+      "year": "2019",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R55",
+      "doi-asserted-by": "publisher",
+      "first-page": "139983",
+      "DOI": "10.1109/ACCESS.2020.3012132",
+      "volume": "8",
+      "author": "Li",
+      "year": "2020",
+      "journal-title": "IEEE Access"
+    },
+    {
+      "key": "prj-9-5-B182-R56",
+      "doi-asserted-by": "publisher",
+      "first-page": "24264",
+      "DOI": "10.1021/acsami.9b05857",
+      "volume": "11",
+      "author": "So",
+      "year": "2019",
+      "journal-title": "ACS Appl. Mater. Interfaces"
+    },
+    {
+      "key": "prj-9-5-B182-R57",
+      "doi-asserted-by": "publisher",
+      "first-page": "2922",
+      "DOI": "10.1364/OL.390600",
+      "volume": "45",
+      "author": "Blanchard-Dionne",
+      "year": "2020",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R58",
+      "doi-asserted-by": "publisher",
+      "first-page": "329",
+      "DOI": "10.1021/acs.nanolett.9b03971",
+      "volume": "20",
+      "author": "Wiecha",
+      "year": "2020",
+      "journal-title": "Nano Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R59",
+      "doi-asserted-by": "publisher",
+      "first-page": "56",
+      "DOI": "10.1016/j.jcp.2019.05.024",
+      "volume": "394",
+      "author": "Zhu",
+      "year": "2019",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "prj-9-5-B182-R60",
+      "doi-asserted-by": "crossref",
+      "first-page": "165",
+      "DOI": "10.1007/978-3-030-18764-4",
+      "article-title": "Surrogate-assisted evolutionary optimization of large problems",
+      "volume-title": "High-Performance Simulation-Based Optimization",
+      "author": "ChughBartz-Beielstein",
+      "year": "2020"
+    },
+    {
+      "key": "prj-9-5-B182-R61",
+      "doi-asserted-by": "publisher",
+      "first-page": "107190U",
+      "DOI": "10.1117/12.2321159",
+      "volume": "10719",
+      "author": "Campbell",
+      "year": "2018",
+      "journal-title": "Proc. SPIE"
+    },
+    {
+      "key": "prj-9-5-B182-R62",
+      "doi-asserted-by": "publisher",
+      "first-page": "79",
+      "DOI": "10.1364/JOSAA.36.000079",
+      "volume": "36",
+      "author": "Kalt",
+      "year": "2019",
+      "journal-title": "J. Opt. Soc. Am. A"
+    },
+    {
+      "key": "prj-9-5-B182-R63",
+      "doi-asserted-by": "publisher",
+      "first-page": "89",
+      "DOI": "10.1364/OL.45.000089",
+      "volume": "45",
+      "author": "González-Alcalde",
+      "year": "2020",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R65",
+      "doi-asserted-by": "publisher",
+      "first-page": "7700908",
+      "DOI": "10.1109/JSTQE.2019.2933796",
+      "volume": "26",
+      "author": "Hegde",
+      "year": "2020",
+      "journal-title": "IEEE J. Sel. Top. Quantum Electron."
+    },
+    {
+      "key": "prj-9-5-B182-R66",
+      "doi-asserted-by": "publisher",
+      "first-page": "371",
+      "DOI": "10.1515/nanoph-2020-0376",
+      "volume": "10",
+      "author": "Kudyshev",
+      "year": "2020",
+      "journal-title": "Nanophotonics"
+    },
+    {
+      "key": "prj-9-5-B182-R67",
+      "doi-asserted-by": "publisher",
+      "first-page": "828",
+      "DOI": "10.1109/TEVC.2019.2890858",
+      "volume": "23",
+      "author": "Su",
+      "year": "2019",
+      "journal-title": "IEEE Trans. Evol. Comput."
+    },
+    {
+      "key": "prj-9-5-B182-R68",
+      "doi-asserted-by": "publisher",
+      "first-page": "8872",
+      "DOI": "10.1021/acsnano.9b02371",
+      "volume": "13",
+      "author": "Jiang",
+      "year": "2019",
+      "journal-title": "ACS Nano"
+    },
+    {
+      "key": "prj-9-5-B182-R69",
+      "doi-asserted-by": "publisher",
+      "first-page": "19728",
+      "DOI": "10.1038/s41598-019-56212-5",
+      "volume": "9",
+      "author": "Trivedi",
+      "year": "2019",
+      "journal-title": "Sci. Rep."
+    },
+    {
+      "key": "prj-9-5-B182-R70",
+      "doi-asserted-by": "publisher",
+      "first-page": "1365",
+      "DOI": "10.1021/acsphotonics.7b01377",
+      "volume": "5",
+      "author": "Liu",
+      "year": "2018",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R71",
+      "doi-asserted-by": "publisher",
+      "first-page": "6326",
+      "DOI": "10.1021/acsnano.8b03569",
+      "volume": "12",
+      "author": "Ma",
+      "year": "2018",
+      "journal-title": "ACS Nano"
+    },
+    {
+      "key": "prj-9-5-B182-R72",
+      "doi-asserted-by": "publisher",
+      "first-page": "1905467",
+      "DOI": "10.1002/adma.201905467",
+      "volume": "31",
+      "author": "Gao",
+      "year": "2019",
+      "journal-title": "Adv. Mater."
+    },
+    {
+      "key": "prj-9-5-B182-R74",
+      "doi-asserted-by": "publisher",
+      "first-page": "6570",
+      "DOI": "10.1021/acs.nanolett.8b03171",
+      "volume": "18",
+      "author": "Liu",
+      "year": "2018",
+      "journal-title": "Nano Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R75",
+      "doi-asserted-by": "publisher",
+      "first-page": "1255",
+      "DOI": "10.1515/nanoph-2019-0117",
+      "volume": "8",
+      "author": "So",
+      "year": "2019",
+      "journal-title": "Nanophotonics"
+    },
+    {
+      "key": "prj-9-5-B182-R76",
+      "doi-asserted-by": "publisher",
+      "first-page": "49L",
+      "DOI": "10.1088/1361-6463/abb33c",
+      "volume": "53",
+      "author": "Mall",
+      "year": "2020",
+      "journal-title": "J. Phys. D"
+    },
+    {
+      "key": "prj-9-5-B182-R77",
+      "doi-asserted-by": "publisher",
+      "first-page": "126",
+      "DOI": "10.1109/JETCAS.2020.2970080",
+      "volume": "10",
+      "author": "Liu",
+      "year": "2020",
+      "journal-title": "IEEE J. Emerging Sel. Top. Circuits Syst."
+    },
+    {
+      "key": "prj-9-5-B182-R78",
+      "doi-asserted-by": "publisher",
+      "first-page": "1901111",
+      "DOI": "10.1002/adma.201901111",
+      "volume": "31",
+      "author": "Ma",
+      "year": "2019",
+      "journal-title": "Adv. Mater."
+    },
+    {
+      "key": "prj-9-5-B182-R79",
+      "doi-asserted-by": "publisher",
+      "first-page": "275105",
+      "DOI": "10.1088/1361-6463/ab8036",
+      "volume": "53",
+      "author": "Shi",
+      "year": "2020",
+      "journal-title": "J. Phys. D"
+    },
+    {
+      "key": "prj-9-5-B182-R80",
+      "doi-asserted-by": "publisher",
+      "first-page": "284212",
+      "DOI": "10.1007/s11433-020-1575-2",
+      "volume": "63",
+      "author": "Ma",
+      "year": "2020",
+      "journal-title": "Sci. China Phys. Mech. Astron."
+    },
+    {
+      "key": "prj-9-5-B182-R81",
+      "doi-asserted-by": "publisher",
+      "first-page": "307",
+      "DOI": "10.1561/2200000056",
+      "volume": "12",
+      "author": "Kingma",
+      "year": "2019",
+      "journal-title": "Found. Trends Mach. Learn."
+    },
+    {
+      "key": "prj-9-5-B182-R82",
+      "doi-asserted-by": "publisher",
+      "first-page": "2337",
+      "DOI": "10.1039/C9CP05621A",
+      "volume": "22",
+      "author": "Badloe",
+      "year": "2020",
+      "journal-title": "Phys. Chem. Chem. Phys."
+    },
+    {
+      "key": "prj-9-5-B182-R84",
+      "doi-asserted-by": "publisher",
+      "first-page": "025013",
+      "DOI": "10.1088/2632-2153/abc327",
+      "volume": "2",
+      "author": "Wang",
+      "year": "2021",
+      "journal-title": "Mach. Learn. Sci. Technol."
+    },
+    {
+      "key": "prj-9-5-B182-R85",
+      "doi-asserted-by": "publisher",
+      "first-page": "1213",
+      "DOI": "10.1364/PRJ.388253",
+      "volume": "8",
+      "author": "Ashalley",
+      "year": "2020",
+      "journal-title": "Photon. Res."
+    },
+    {
+      "key": "prj-9-5-B182-R86",
+      "doi-asserted-by": "publisher",
+      "first-page": "2000068",
+      "DOI": "10.1002/adpr.202000068",
+      "volume": "1",
+      "author": "Trisno",
+      "year": "2020",
+      "journal-title": "Adv. Photonics Res."
+    },
+    {
+      "key": "prj-9-5-B182-R87",
+      "doi-asserted-by": "publisher",
+      "first-page": "eaar4206",
+      "DOI": "10.1126/sciadv.aar4206",
+      "volume": "4",
+      "author": "Peurifoy",
+      "year": "2018",
+      "journal-title": "Sci. Adv."
+    },
+    {
+      "key": "prj-9-5-B182-R88",
+      "doi-asserted-by": "publisher",
+      "first-page": "024054",
+      "DOI": "10.1103/PhysRevApplied.14.024054",
+      "volume": "14",
+      "author": "Sheverdin",
+      "year": "2020",
+      "journal-title": "Phys. Rev. Appl."
+    },
+    {
+      "key": "prj-9-5-B182-R89",
+      "doi-asserted-by": "publisher",
+      "first-page": "87",
+      "DOI": "10.1364/OSAC.413394",
+      "volume": "4",
+      "author": "Blanchard-Dionne",
+      "year": "2021",
+      "journal-title": "OSA Contin."
+    },
+    {
+      "key": "prj-9-5-B182-R90",
+      "doi-asserted-by": "publisher",
+      "first-page": "11618",
+      "DOI": "10.1364/OE.384875",
+      "volume": "28",
+      "author": "Chen",
+      "year": "2020",
+      "journal-title": "Opt Express"
+    },
+    {
+      "key": "prj-9-5-B182-R91",
+      "doi-asserted-by": "publisher",
+      "first-page": "10899",
+      "DOI": "10.1038/s41598-019-47154-z",
+      "volume": "9",
+      "author": "Sajedian",
+      "year": "2019",
+      "journal-title": "Sci. Rep."
+    },
+    {
+      "key": "prj-9-5-B182-R92",
+      "doi-asserted-by": "publisher",
+      "first-page": "125",
+      "DOI": "10.3390/cryst10020125",
+      "volume": "10",
+      "author": "Phan",
+      "year": "2020",
+      "journal-title": "Crystals"
+    },
+    {
+      "key": "prj-9-5-B182-R93",
+      "doi-asserted-by": "publisher",
+      "first-page": "1133",
+      "DOI": "10.1515/nanoph-2020-0549",
+      "volume": "10",
+      "author": "Yeung",
+      "year": "2021",
+      "journal-title": "Nanophotonics"
+    },
+    {
+      "key": "prj-9-5-B182-R94",
+      "doi-asserted-by": "publisher",
+      "first-page": "2243",
+      "DOI": "10.1515/nanoph-2019-0308",
+      "volume": "8",
+      "author": "Asano",
+      "year": "2019",
+      "journal-title": "Nanophotonics"
+    },
+    {
+      "key": "prj-9-5-B182-R95",
+      "doi-asserted-by": "publisher",
+      "first-page": "2098",
+      "DOI": "10.1021/acsphotonics.0c00539",
+      "volume": "7",
+      "author": "Wen",
+      "year": "2020",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R96",
+      "doi-asserted-by": "publisher",
+      "first-page": "4354",
+      "DOI": "10.1038/s41467-019-12342-y",
+      "volume": "10",
+      "author": "Wang",
+      "year": "2019",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "prj-9-5-B182-R97",
+      "doi-asserted-by": "publisher",
+      "first-page": "361",
+      "DOI": "10.1515/nanoph-2020-0407",
+      "volume": "10",
+      "author": "Jiang",
+      "year": "2020",
+      "journal-title": "Nanophotonics"
+    },
+    {
+      "key": "prj-9-5-B182-R98",
+      "doi-asserted-by": "publisher",
+      "first-page": "5366",
+      "DOI": "10.1021/acs.nanolett.9b01857",
+      "volume": "19",
+      "author": "Jiang",
+      "year": "2019",
+      "journal-title": "Nano Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R99",
+      "volume-title": "Multi-Objective Optimization Using Evolutionary Algorithms",
+      "volume": "16",
+      "author": "Deb",
+      "year": "2001"
+    },
+    {
+      "key": "prj-9-5-B182-R100",
+      "doi-asserted-by": "publisher",
+      "first-page": "2703",
+      "DOI": "10.1021/acsphotonics.0c00630",
+      "volume": "7",
+      "author": "Unni",
+      "year": "2020",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R101",
+      "doi-asserted-by": "publisher",
+      "first-page": "36276",
+      "DOI": "10.1364/OE.27.036276",
+      "volume": "27",
+      "author": "Hu",
+      "year": "2019",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R102",
+      "doi-asserted-by": "publisher",
+      "first-page": "24506",
+      "DOI": "10.1109/ACCESS.2019.2963375",
+      "volume": "8",
+      "author": "Fang",
+      "year": "2020",
+      "journal-title": "IEEE Access"
+    },
+    {
+      "key": "prj-9-5-B182-R104",
+      "doi-asserted-by": "publisher",
+      "first-page": "960",
+      "DOI": "10.1364/OPTICA.5.000960",
+      "volume": "5",
+      "author": "Borhani",
+      "year": "2018",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "prj-9-5-B182-R105",
+      "doi-asserted-by": "publisher",
+      "first-page": "867",
+      "DOI": "10.1109/TMTT.2008.919078",
+      "volume": "56",
+      "author": "Kabir",
+      "year": "2008",
+      "journal-title": "IEEE Trans. Microwave Theory Tech."
+    },
+    {
+      "key": "prj-9-5-B182-R106",
+      "doi-asserted-by": "publisher",
+      "first-page": "3781",
+      "DOI": "10.1109/TMTT.2018.2841889",
+      "volume": "66",
+      "author": "Zhang",
+      "year": "2018",
+      "journal-title": "IEEE Trans. Microwave Theory Tech."
+    },
+    {
+      "key": "prj-9-5-B182-R107",
+      "doi-asserted-by": "publisher",
+      "first-page": "8757403",
+      "DOI": "10.34133/2020/8757403",
+      "volume": "2020",
+      "author": "Luo",
+      "year": "2020",
+      "journal-title": "Research"
+    },
+    {
+      "key": "prj-9-5-B182-R108",
+      "first-page": "341",
+      "article-title": "Image denoising and inpainting with deep neural networks",
+      "volume-title": "Advances in Neural Information Processing Systems",
+      "volume": "25",
+      "author": "XiePereira",
+      "year": "2012"
+    },
+    {
+      "key": "prj-9-5-B182-R109",
+      "doi-asserted-by": "publisher",
+      "first-page": "110079",
+      "DOI": "10.1016/j.jcp.2020.110079",
+      "volume": "428",
+      "author": "Gao",
+      "year": "2020",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "prj-9-5-B182-R110",
+      "doi-asserted-by": "publisher",
+      "first-page": "4825",
+      "DOI": "10.1364/OE.387504",
+      "volume": "28",
+      "author": "Liu",
+      "year": "2020",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R111",
+      "doi-asserted-by": "publisher",
+      "first-page": "27523",
+      "DOI": "10.1364/OE.27.027523",
+      "volume": "27",
+      "author": "Nadell",
+      "year": "2019",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R112",
+      "doi-asserted-by": "publisher",
+      "first-page": "1168",
+      "DOI": "10.1021/acsphotonics.8b01526",
+      "volume": "6",
+      "author": "Qu",
+      "year": "2019",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R113",
+      "doi-asserted-by": "publisher",
+      "first-page": "4923",
+      "DOI": "10.1038/s41467-018-07355-y",
+      "volume": "9",
+      "author": "Närhi",
+      "year": "2018",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "prj-9-5-B182-R114",
+      "doi-asserted-by": "publisher",
+      "first-page": "686",
+      "DOI": "10.1016/j.jcp.2018.10.045",
+      "volume": "378",
+      "author": "Raissi",
+      "year": "2019",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "prj-9-5-B182-R115",
+      "doi-asserted-by": "publisher",
+      "first-page": "1026",
+      "DOI": "10.1126/science.aaw4741",
+      "volume": "367",
+      "author": "Raissi",
+      "year": "2020",
+      "journal-title": "Science"
+    },
+    {
+      "key": "prj-9-5-B182-R117",
+      "doi-asserted-by": "publisher",
+      "first-page": "1900088",
+      "DOI": "10.1002/adts.201900088",
+      "volume": "2",
+      "author": "Kiarashinejad",
+      "year": "2019",
+      "journal-title": "Adv. Theor. Simul."
+    },
+    {
+      "key": "prj-9-5-B182-R119",
+      "doi-asserted-by": "publisher",
+      "first-page": "2309",
+      "DOI": "10.1021/acsphotonics.0c01067",
+      "volume": "7",
+      "author": "Yeung",
+      "year": "2020",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R120",
+      "doi-asserted-by": "publisher",
+      "first-page": "010508",
+      "DOI": "10.1103/PhysRevLett.124.010508",
+      "volume": "124",
+      "author": "Iten",
+      "year": "2020",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R121",
+      "doi-asserted-by": "publisher",
+      "first-page": "1900132",
+      "DOI": "10.1002/aisy.201900132",
+      "volume": "2",
+      "author": "Kiarashinejad",
+      "year": "2020",
+      "journal-title": "Adv. Intell. Syst."
+    },
+    {
+      "key": "prj-9-5-B182-R122",
+      "doi-asserted-by": "publisher",
+      "first-page": "31932",
+      "DOI": "10.1364/OE.401960",
+      "volume": "28",
+      "author": "An",
+      "year": "2020",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R126",
+      "doi-asserted-by": "publisher",
+      "first-page": "12742",
+      "DOI": "10.1021/acsnano.7b07504",
+      "volume": "11",
+      "author": "Ziatdinov",
+      "year": "2017",
+      "journal-title": "ACS Nano"
+    },
+    {
+      "key": "prj-9-5-B182-R127",
+      "doi-asserted-by": "publisher",
+      "first-page": "2987",
+      "DOI": "10.1364/OE.379480",
+      "volume": "28",
+      "author": "Shao",
+      "year": "2020",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R128",
+      "doi-asserted-by": "publisher",
+      "first-page": "913",
+      "DOI": "10.1038/s41592-018-0153-5",
+      "volume": "15",
+      "author": "Zhang",
+      "year": "2018",
+      "journal-title": "Nat. Methods"
+    },
+    {
+      "key": "prj-9-5-B182-R129",
+      "doi-asserted-by": "publisher",
+      "first-page": "20",
+      "DOI": "10.1038/s41534-020-0248-6",
+      "volume": "6",
+      "author": "Palmieri",
+      "year": "2020",
+      "journal-title": "npj Quantum Inf."
+    },
+    {
+      "key": "prj-9-5-B182-R130",
+      "doi-asserted-by": "publisher",
+      "first-page": "237",
+      "DOI": "10.1038/s41565-018-0346-1",
+      "volume": "14",
+      "author": "Wiecha",
+      "year": "2019",
+      "journal-title": "Nat. Nanotechnol."
+    },
+    {
+      "key": "prj-9-5-B182-R131",
+      "doi-asserted-by": "publisher",
+      "first-page": "e1700606",
+      "DOI": "10.1126/sciadv.1700606",
+      "volume": "3",
+      "author": "Jo",
+      "year": "2017",
+      "journal-title": "Sci. Adv."
+    },
+    {
+      "key": "prj-9-5-B182-R132",
+      "doi-asserted-by": "publisher",
+      "first-page": "26884",
+      "DOI": "10.1364/OE.22.026884",
+      "volume": "22",
+      "author": "Yevick",
+      "year": "2014",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R134",
+      "doi-asserted-by": "publisher",
+      "first-page": "041404",
+      "DOI": "10.1063/5.0019105",
+      "volume": "7",
+      "author": "Argun",
+      "year": "2020",
+      "journal-title": "Appl. Phys. Rev."
+    },
+    {
+      "key": "prj-9-5-B182-R135",
+      "doi-asserted-by": "publisher",
+      "first-page": "15221",
+      "DOI": "10.1364/OE.26.015221",
+      "volume": "26",
+      "author": "Hannel",
+      "year": "2018",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R136",
+      "doi-asserted-by": "publisher",
+      "first-page": "9026",
+      "DOI": "10.1073/pnas.1804420115",
+      "volume": "115",
+      "author": "Newby",
+      "year": "2018",
+      "journal-title": "Proc. Natl. Acad. Sci. USA"
+    },
+    {
+      "key": "prj-9-5-B182-R137",
+      "doi-asserted-by": "publisher",
+      "first-page": "506",
+      "DOI": "10.1364/OPTICA.6.000506",
+      "volume": "6",
+      "author": "Helgadottir",
+      "year": "2019",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "prj-9-5-B182-R138",
+      "doi-asserted-by": "publisher",
+      "first-page": "045009",
+      "DOI": "10.1088/2632-2153/abae76",
+      "volume": "1",
+      "author": "Lenton",
+      "year": "2020",
+      "journal-title": "Mach. Learn. Sci. Technol."
+    },
+    {
+      "key": "prj-9-5-B182-R139",
+      "doi-asserted-by": "publisher",
+      "first-page": "17141",
+      "DOI": "10.1038/lsa.2017.141",
+      "volume": "7",
+      "author": "Rivenson",
+      "year": "2018",
+      "journal-title": "Light Sci. Appl."
+    },
+    {
+      "key": "prj-9-5-B182-R140",
+      "doi-asserted-by": "publisher",
+      "first-page": "136",
+      "DOI": "10.1007/s10043-019-00574-8",
+      "volume": "27",
+      "author": "Nishizaki",
+      "year": "2020",
+      "journal-title": "Opt. Rev."
+    },
+    {
+      "key": "prj-9-5-B182-R141",
+      "doi-asserted-by": "publisher",
+      "first-page": "4509",
+      "DOI": "10.1109/TIP.2017.2713099",
+      "volume": "26",
+      "author": "Jin",
+      "year": "2017",
+      "journal-title": "IEEE Trans. Image Process."
+    },
+    {
+      "key": "prj-9-5-B182-R142",
+      "doi-asserted-by": "publisher",
+      "first-page": "39",
+      "DOI": "10.1109/JSAIT.2020.2991563",
+      "volume": "1",
+      "author": "Ongie",
+      "year": "2020",
+      "journal-title": "IEEE J. Sel. Areas Inform. Theor."
+    },
+    {
+      "key": "prj-9-5-B182-R143",
+      "doi-asserted-by": "publisher",
+      "first-page": "921",
+      "DOI": "10.1364/OPTICA.6.000921",
+      "volume": "6",
+      "author": "Barbastathis",
+      "year": "2019",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "prj-9-5-B182-R144",
+      "doi-asserted-by": "publisher",
+      "first-page": "1437",
+      "DOI": "10.1364/OPTICA.4.001437",
+      "volume": "4",
+      "author": "Rivenson",
+      "year": "2017",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "prj-9-5-B182-R145",
+      "doi-asserted-by": "publisher",
+      "first-page": "458",
+      "DOI": "10.1364/OPTICA.5.000458",
+      "volume": "5",
+      "author": "Nehme",
+      "year": "2018",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "prj-9-5-B182-R146",
+      "doi-asserted-by": "publisher",
+      "first-page": "460",
+      "DOI": "10.1038/nbt.4106",
+      "volume": "36",
+      "author": "Ouyang",
+      "year": "2018",
+      "journal-title": "Nat. Biotechnol."
+    },
+    {
+      "key": "prj-9-5-B182-R147",
+      "doi-asserted-by": "publisher",
+      "first-page": "734",
+      "DOI": "10.1038/s41592-020-0853-5",
+      "volume": "17",
+      "author": "Nehme",
+      "year": "2020",
+      "journal-title": "Nat. Methods"
+    },
+    {
+      "key": "prj-9-5-B182-R148",
+      "doi-asserted-by": "publisher",
+      "first-page": "2002886",
+      "DOI": "10.1002/advs.202002886",
+      "volume": "8",
+      "author": "Pu",
+      "year": "2020",
+      "journal-title": "Adv. Sci."
+    },
+    {
+      "key": "prj-9-5-B182-R149",
+      "doi-asserted-by": "publisher",
+      "first-page": "131105",
+      "DOI": "10.1063/5.0003330",
+      "volume": "116",
+      "author": "Pu",
+      "year": "2020",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R150",
+      "doi-asserted-by": "publisher",
+      "first-page": "254",
+      "DOI": "10.1364/OL.411339",
+      "volume": "46",
+      "author": "Bouchet",
+      "year": "2021",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R152",
+      "doi-asserted-by": "publisher",
+      "first-page": "20965",
+      "DOI": "10.1364/OE.27.020965",
+      "volume": "27",
+      "author": "Kürüm",
+      "year": "2019",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R153",
+      "doi-asserted-by": "publisher",
+      "first-page": "13738",
+      "DOI": "10.1364/OE.24.013738",
+      "volume": "24",
+      "author": "Horisaki",
+      "year": "2016",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R154",
+      "doi-asserted-by": "publisher",
+      "first-page": "1181",
+      "DOI": "10.1364/OPTICA.5.001181",
+      "volume": "5",
+      "author": "Yunzhe",
+      "year": "2018",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "prj-9-5-B182-R155",
+      "doi-asserted-by": "publisher",
+      "first-page": "69",
+      "DOI": "10.1038/s41377-018-0074-1",
+      "volume": "7",
+      "author": "Rahmani",
+      "year": "2018",
+      "journal-title": "Light Sci. Appl."
+    },
+    {
+      "key": "prj-9-5-B182-R156",
+      "doi-asserted-by": "publisher",
+      "first-page": "1926",
+      "DOI": "10.1364/OL.388960",
+      "volume": "45",
+      "author": "Bruce",
+      "year": "2020",
+      "journal-title": "Opt. Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R157",
+      "doi-asserted-by": "publisher",
+      "first-page": "81",
+      "DOI": "10.1038/ncomms1078",
+      "volume": "1",
+      "author": "Popoff",
+      "year": "2010",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "key": "prj-9-5-B182-R158",
+      "doi-asserted-by": "publisher",
+      "first-page": "32302",
+      "DOI": "10.1364/OE.26.032302",
+      "volume": "26",
+      "author": "French",
+      "year": "2018",
+      "journal-title": "Opt. Express"
+    },
+    {
+      "key": "prj-9-5-B182-R159",
+      "doi-asserted-by": "publisher",
+      "first-page": "794",
+      "DOI": "10.1364/OPTICA.6.000794",
+      "volume": "6",
+      "author": "Pinkard",
+      "year": "2019",
+      "journal-title": "Optica"
+    },
+    {
+      "key": "prj-9-5-B182-R160",
+      "doi-asserted-by": "publisher",
+      "first-page": "184003",
+      "DOI": "10.1063/1.5143786",
+      "volume": "116",
+      "author": "Cortes",
+      "year": "2020",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R161",
+      "doi-asserted-by": "publisher",
+      "first-page": "2000067",
+      "DOI": "10.1002/qute.202000067",
+      "volume": "3",
+      "author": "Kudyshev",
+      "year": "2020",
+      "journal-title": "Adv. Quantum Technol."
+    },
+    {
+      "key": "prj-9-5-B182-R162",
+      "doi-asserted-by": "publisher",
+      "first-page": "021404",
+      "DOI": "10.1063/1.5133846",
+      "volume": "7",
+      "author": "You",
+      "year": "2020",
+      "journal-title": "Appl. Phys. Rev."
+    },
+    {
+      "key": "prj-9-5-B182-R163",
+      "doi-asserted-by": "publisher",
+      "first-page": "2354",
+      "DOI": "10.1021/acsphotonics.8b00146",
+      "volume": "5",
+      "author": "Rivenson",
+      "year": "2018",
+      "journal-title": "ACS Photonics"
+    },
+    {
+      "key": "prj-9-5-B182-R164",
+      "first-page": "1",
+      "article-title": "Fast confocal microscopy imaging based on deep learning",
+      "volume-title": "IEEE International Conference on Computational Photography (ICCP)",
+      "author": "Li",
+      "year": "2020"
+    },
+    {
+      "key": "prj-9-5-B182-R165",
+      "doi-asserted-by": "publisher",
+      "first-page": "8332",
+      "DOI": "10.1038/s41598-020-65261-0",
+      "volume": "10",
+      "author": "Ede",
+      "year": "2020",
+      "journal-title": "Sci. Rep."
+    },
+    {
+      "key": "prj-9-5-B182-R166",
+      "doi-asserted-by": "publisher",
+      "first-page": "464",
+      "DOI": "10.1109/JSTQE.2014.2336538",
+      "volume": "20",
+      "author": "Brunton",
+      "year": "2014",
+      "journal-title": "IEEE J. Sel. Top. Quantum Electron."
+    },
+    {
+      "key": "prj-9-5-B182-R167",
+      "doi-asserted-by": "publisher",
+      "first-page": "459",
+      "DOI": "10.1515/nanoph-2015-0024",
+      "volume": "4",
+      "author": "Kutz",
+      "year": "2015",
+      "journal-title": "Nanophotonics"
+    },
+    {
+      "key": "prj-9-5-B182-R168",
+      "doi-asserted-by": "publisher",
+      "first-page": "617",
+      "DOI": "10.1364/JOSAB.35.000617",
+      "volume": "35",
+      "author": "Baumeister",
+      "year": "2018",
+      "journal-title": "J. Opt. Soc. Am. B"
+    },
+    {
+      "key": "prj-9-5-B182-R169",
+      "doi-asserted-by": "publisher",
+      "first-page": "025001",
+      "DOI": "10.1088/2058-9565/ab60de",
+      "volume": "5",
+      "author": "Youssry",
+      "year": "2020",
+      "journal-title": "Quantum Sci. Technol."
+    },
+    {
+      "key": "prj-9-5-B182-R170",
+      "doi-asserted-by": "publisher",
+      "first-page": "933",
+      "DOI": "10.1021/nl404335p",
+      "volume": "14",
+      "author": "Wang",
+      "year": "2014",
+      "journal-title": "Nano Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R172",
+      "doi-asserted-by": "publisher",
+      "first-page": "172",
+      "DOI": "10.1080/00107514.2014.964942",
+      "volume": "56",
+      "author": "Schuld",
+      "year": "2015",
+      "journal-title": "Contemp. Phys."
+    },
+    {
+      "key": "prj-9-5-B182-R173",
+      "doi-asserted-by": "publisher",
+      "first-page": "090405",
+      "DOI": "10.1103/PhysRevLett.116.090405",
+      "volume": "116",
+      "author": "Krenn",
+      "year": "2016",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "prj-9-5-B182-R174",
+      "doi-asserted-by": "publisher",
+      "first-page": "1221",
+      "DOI": "10.1073/pnas.1714936115",
+      "volume": "115",
+      "author": "Melnikov",
+      "year": "2018",
+      "journal-title": "Proc. Natl. Acad. Sci. USA"
+    },
+    {
+      "key": "prj-9-5-B182-R175",
+      "doi-asserted-by": "publisher",
+      "first-page": "649",
+      "DOI": "10.1038/s42254-020-0230-4",
+      "volume": "2",
+      "author": "Krenn",
+      "year": "2020",
+      "journal-title": "Nat. Rev. Phys."
+    }
+  ],
+  "container-title": [
+    "Photonics Research"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://opg.optica.org/viewmedia.cfm?URI=prj-9-5-B182&seq=0",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2022,
+        8,
+        11
+      ]
+    ],
+    "date-time": "2022-08-11T13:06:32Z",
+    "timestamp": 1660223192000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://opg.optica.org/abstract.cfm?URI=prj-9-5-B182"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2021,
+        4,
+        14
+      ]
+    ]
+  },
+  "references-count": 160,
+  "journal-issue": {
+    "issue": "5",
+    "published-online": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1364/prj.415960",
+  "relation": {},
+  "ISSN": [
+    "2327-9125"
+  ],
+  "issn-type": [
+    {
+      "value": "2327-9125",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2021,
+        4,
+        14
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "Optica Publishing Group",
+      "name": "publisher",
+      "label": "This article is maintained by"
+    },
+    {
+      "value": "https://doi.org/10.1364/PRJ.415960",
+      "name": "articlelink",
+      "label": "Crossref DOI link to publisher maintained version"
+    },
+    {
+      "value": "review-article",
+      "name": "content_type",
+      "label": "Article type"
+    },
+    {
+      "value": "Screened by Similarity Check",
+      "name": "cross_check",
+      "label": "Similarity check"
+    },
+    {
+      "value": "Yes",
+      "order": 0,
+      "name": "peer_reviewed",
+      "label": "Peer reviewed",
+      "group": {
+        "name": "peer_review",
+        "label": "Peer review"
+      }
+    },
+    {
+      "value": "Single blind",
+      "order": 1,
+      "name": "review_process",
+      "label": "Review process",
+      "group": {
+        "name": "peer_review",
+        "label": "Peer review"
+      }
+    },
+    {
+      "value": "2 December 2020",
+      "order": 0,
+      "name": "received",
+      "label": "Received",
+      "group": {
+        "name": "publication_history",
+        "label": "Publication History"
+      }
+    },
+    {
+      "value": "27 January 2021",
+      "order": 1,
+      "name": "accepted",
+      "label": "Accepted",
+      "group": {
+        "name": "publication_history",
+        "label": "Publication History"
+      }
+    },
+    {
+      "value": "14 April 2021",
+      "order": 2,
+      "name": "published",
+      "label": "Published",
+      "group": {
+        "name": "publication_history",
+        "label": "Publication History"
+      }
+    },
+    {
+      "value": "Published by The Optical Society under the terms of the Creative Commons Attribution 4.0 License. Further distribution of this work must maintain attribution to the author(s) and the published article's title, journal citation, and DOI.",
+      "name": "copyright",
+      "label": "Copyright"
+    }
+  ]
+}

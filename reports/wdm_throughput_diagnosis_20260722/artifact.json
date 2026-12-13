@@ -1,0 +1,345 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "WDM 通光效率偏低诊断",
+    "description": "诊断当前 1310/1550 nm TFLN WDM 的目标基模效率为何仍低，并与公开 WDM 器件基线比较。",
+    "generatedAt": "2026-07-22T19:21:12+08:00",
+    "cards": [
+      {
+        "id": "avg_efficiency",
+        "description": "第 37 步两个独立波长目标端口基模功率传输率的算术平均。",
+        "dataset": "summary",
+        "sourceId": "step_metrics",
+        "metrics": [
+          {"label": "平均目标基模效率", "field": "latest_avg_desired", "format": "percent"},
+          {"label": "1310 nm", "field": "latest_short_desired", "format": "percent"},
+          {"label": "1550 nm", "field": "latest_long_desired", "format": "percent"}
+        ]
+      },
+      {
+        "id": "same_progress_gap",
+        "description": "36% 扩散进度处，当前 taper run 与旧版直连输出 run 的平均目标基模效率差异。",
+        "dataset": "summary",
+        "sourceId": "run_comparison",
+        "metrics": [
+          {"label": "当前相对旧版差异", "field": "same_progress_gap", "format": "percent", "signed": true},
+          {"label": "当前 36%", "field": "current_36_avg", "format": "percent"},
+          {"label": "旧版 36%", "field": "old_36_avg", "format": "percent"}
+        ]
+      },
+      {
+        "id": "short_unaccounted",
+        "description": "1310 nm 输入功率中未被目标、串扰、反射三个所选基模系数计入的比例；不等同于已证明的物理损耗。",
+        "dataset": "summary",
+        "sourceId": "step_metrics",
+        "metrics": [
+          {"label": "1310 nm 未计入比例", "field": "latest_short_unaccounted", "format": "percent"}
+        ]
+      },
+      {
+        "id": "long_unaccounted",
+        "description": "1550 nm 输入功率中未被目标、串扰、反射三个所选基模系数计入的比例；需总 flux 审计确认去向。",
+        "dataset": "summary",
+        "sourceId": "step_metrics",
+        "metrics": [
+          {"label": "1550 nm 未计入比例", "field": "latest_long_unaccounted", "format": "percent"}
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "efficiency_trend_chart",
+        "title": "目标端口基模效率",
+        "subtitle": "第 1–37 步每 3 步抽样；两个波长都在上升，但仍停留在个位数百分比。",
+        "type": "line",
+        "intent": "trend",
+        "question": "效率是停滞不动，还是仍在随扩散进度改善？",
+        "rationale": "13 个有序进度点足以显示中期趋势并保留两个波长差异。",
+        "comparisonContext": {
+          "baseline": "第 1 步",
+          "grain": "每 3 个扩散采样步",
+          "normalization": "目标输出 eigenmode coefficient 相对输入 eigenmode coefficient 的功率比",
+          "semanticFamily": "WDM desired fundamental-mode transmission",
+          "unit": "fraction"
+        },
+        "dataset": "efficiency_trend",
+        "sourceId": "step_metrics",
+        "encodings": {
+          "x": {"field": "step", "type": "ordinal", "label": "扩散步"},
+          "y": {"field": "desired_efficiency", "type": "quantitative", "label": "目标基模效率", "format": "percent"},
+          "color": {"field": "wavelength", "type": "nominal", "label": "波长"},
+          "tooltip": [
+            {"field": "cross_power", "type": "quantitative", "label": "串扰基模", "format": "percent"},
+            {"field": "reflection", "type": "quantitative", "label": "反射基模", "format": "percent"},
+            {"field": "er_db", "type": "quantitative", "label": "消光比 (dB)", "format": "number"}
+          ]
+        },
+        "valueFormat": "percent",
+        "layout": "full",
+        "palette": {"kind": "categorical", "name": "blue-orange-neutral"},
+        "legend": {"position": "bottom", "sort": "spec", "title": "波长"},
+        "labels": {"values": "auto"}
+      },
+      {
+        "id": "power_accounting_chart",
+        "title": "第 37 步三项基模功率与未计入比例",
+        "subtitle": "未计入比例是 1−目标−串扰−反射；可能包含辐射、slab/高阶模或测量覆盖差异，不能直接称为吸收损耗。",
+        "type": "bar",
+        "intent": "comparison",
+        "question": "低通光效率主要是反射、串扰，还是功率没有进入三个被监测的基模？",
+        "rationale": "四个互斥的记账类别与两个波长适合分组柱图，能直接显示主导缺口。",
+        "comparisonContext": {
+          "baseline": "归一化输入基模功率 = 1",
+          "grain": "波长 × 功率记账类别",
+          "normalization": "相对输入 eigenmode coefficient 的功率比",
+          "semanticFamily": "WDM modal power accounting",
+          "unit": "fraction"
+        },
+        "dataset": "power_accounting",
+        "sourceId": "step_metrics",
+        "encodings": {
+          "x": {"field": "component", "type": "nominal", "label": "功率类别"},
+          "y": {"field": "fraction", "type": "quantitative", "label": "输入功率占比", "format": "percent"},
+          "color": {"field": "wavelength", "type": "nominal", "label": "波长"},
+          "tooltip": [
+            {"field": "fraction", "type": "quantitative", "label": "功率占比", "format": "percent"}
+          ]
+        },
+        "valueFormat": "percent",
+        "layout": "full",
+        "palette": {"kind": "categorical", "name": "blue-orange-neutral"},
+        "legend": {"position": "bottom", "sort": "spec", "title": "波长"},
+        "labels": {"values": "auto"},
+        "referenceLines": [
+          {"axis": "y", "value": 1, "label": "输入基模功率", "color": "neutral", "lineStyle": "dashed"}
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "id": "driver_table",
+        "title": "通光效率偏低的驱动因素",
+        "subtitle": "按当前证据强度排序；“未计入功率”的具体去向仍需总 flux 与多模分解确认。",
+        "dataset": "drivers",
+        "sourceId": "driver_assessment",
+        "defaultSort": {"field": "rank", "direction": "asc"},
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {"field": "rank", "label": "顺序", "format": "number"},
+          {"field": "driver", "label": "因素", "format": "text"},
+          {"field": "evidence", "label": "证据", "format": "text"},
+          {"field": "confidence", "label": "置信度", "format": "text"},
+          {"field": "action", "label": "验证/处理", "format": "text"}
+        ]
+      }
+    ],
+    "sources": [
+      {"id": "step_metrics", "label": "当前 WDM 逐步模态功率指标", "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv"},
+      {"id": "run_comparison", "label": "当前 taper 与旧版直连 WDM 同进度比较"},
+      {"id": "objective_code", "label": "WDM 目标函数、端口模态与 TFLN 几何实现", "path": "guided_diffusion/simulation.py"},
+      {"id": "driver_assessment", "label": "基于日志、实现与同进度对照的驱动因素评估"}
+    ],
+    "blocks": [
+      {"id": "title", "type": "markdown", "body": "# WDM 通光效率偏低诊断"},
+      {
+        "id": "technical_summary",
+        "type": "markdown",
+        "body": "## 技术结论：普通 WDM 不应只有几个百分点，当前主要是模态功率没有到达被监测的输出基模\n\n- **普通 WDM 并非天然低效。** 公开实验器件常见插损约 0.5–4 dB，对应约 40%–89% 的目标通道效率；当前第 37 步只有 4.50% / 9.82%，等效插损 13.47 / 10.08 dB。\n- **最大缺口不在反射。** 1310/1550 nm 反射基模仅 0.18%/0.11%，但分别有 92.3%/84.1% 的输入功率未被目标、串扰、反射三个所选基模系数计入。最可能是 slab/辐射/高阶模泄漏或模态测量覆盖问题。\n- **当前目标优先保证“desired 大于 cross”，没有强制绝对通光下限。** soft-min 在两个 margin 之间分配总权重，额外 throughput 权重只有 0.1；它能通过降低串扰或改善较差分支提高 FOM，却不保证每路达到 30% 或 50%。\n- **当前仍在改善，但比旧版同期慢。** 相同 36% 扩散进度，当前平均目标效率 7.16%，旧版直连输出为 12.79%，当前低 44.1%。"
+      },
+      {"id": "metrics", "type": "metric-strip", "cardIds": ["avg_efficiency", "same_progress_gap", "short_unaccounted", "long_unaccounted"]},
+      {
+        "id": "metric_definition",
+        "type": "markdown",
+        "sourceId": "objective_code",
+        "body": "## 这里的“通光效率”只测一个选定输出基模\n\n日志中的 `desired` 不是输出截面的总 Poynting flux，而是目标端口所选 eigenmode coefficient 与输入 eigenmode coefficient 的幅度比平方。`cross` 和 `reflection` 也只对应所选基模。因此 `1−desired−cross−reflection` 只能称为“未被三项模态系数计入”，不能直接判定为材料吸收。"
+      },
+      {
+        "id": "trend_finding",
+        "type": "markdown",
+        "sourceId": "step_metrics",
+        "body": "## 效率在增长，但结构首先学会了路由差异，而不是高透射\n\n1310 nm 目标基模效率由第 1 步 2.25% 升到第 37 步 4.50%；1550 nm 由 6.16% 升到 9.82%。趋势为正，说明并非完全失效，但增长速度不足以在当前阶段接近常规 WDM 水平。"
+      },
+      {"id": "trend_chart", "type": "chart", "chartId": "efficiency_trend_chart", "layout": "full"},
+      {
+        "id": "balance_finding",
+        "type": "markdown",
+        "sourceId": "step_metrics",
+        "body": "## 功率记账显示反射不是主因\n\n第 37 步 1310 nm 的目标、串扰、反射基模合计只占 7.68%，1550 nm 合计占 15.89%。反射均低于 0.2%，所以把效率低归咎于端口回反是不成立的。大比例未计入项提示设计区把能量耦合到了未监测的 slab、辐射或高阶模式；也可能存在输入/输出模态归一化覆盖差异。"
+      },
+      {"id": "balance_chart", "type": "chart", "chartId": "power_accounting_chart", "layout": "full"},
+      {
+        "id": "ordinary_wdm",
+        "type": "markdown",
+        "body": "## 公开 WDM 基线远高于当前结果\n\n与本任务波长最接近的 1300/1550 nm 逆向设计硅 WDM 实验报告约 2 dB 插损和低于 −11 dB 串扰，即目标端口效率约 63%（[Nature Photonics, 2015](https://www.nature.com/articles/nphoton.2015.69)）。另一项实验六通道 CWDM 即使峰值插损达到 6 dB，目标效率仍约 25%，串扰低于 −20 dB（[Journal of Lightwave Technology, 2024](https://opg.optica.org/jlt/abstract.cfm?uri=jlt-42-14-4899)）。这些器件的平台、带宽和通道数不同，不能作为严格验收线，但足以说明 4.5%–9.8% 不是 WDM 的天然效率水平。"
+      },
+      {
+        "id": "objective_finding",
+        "type": "markdown",
+        "sourceId": "objective_code",
+        "body": "## 当前优化目标没有绝对通光约束\n\n每路 margin = desired − cross − 0.2×reflection；总体目标 = soft-min(两路 margin, tau=0.01) + 0.1×两路 desired 之和。soft-min 的两个分支权重之和为 1，而旧版线性目标给两个分支各 1；再叠加当前 eta=0.5、旧版 eta=1.0，当前绝对透射的推动速度更慢。第 37 步 throughput bonus 占总体 FOM 51.1%，但梯度中每路独立的额外 throughput 系数仍只有 0.1，也没有 `desired ≥ T_min` 之类的硬约束。"
+      },
+      {
+        "id": "geometry_finding",
+        "type": "markdown",
+        "sourceId": "objective_code",
+        "body": "## 全局 150 nm slab 让未监测模式成为高概率去向\n\n当前 300 nm TFLN 膜只刻蚀 150 nm，剩余 150 nm slab 覆盖整个计算域；设计区和 2 µm 固定 taper 都可能把光散射到横向 slab 模、辐射模或高阶模，而输出指标只读取 1.0 µm 输出波导的一个选定 TE 基模。材料传播损耗配置只有 0.2 dB/cm，在 18 µm 计算域上约 0.00036 dB，远不足以解释十几 dB 插损。"
+      },
+      {
+        "id": "driver_intro",
+        "type": "markdown",
+        "body": "## 证据最强的是模态/功率覆盖缺口，taper 影响仍未隔离\n\n现有日志能高置信度排除“大量反射”和“材料吸收”作为主因，但不能区分 slab 泄漏、自由空间辐射、高阶模与 eigenmode 归一化误差。taper 可能无反射地辐射，因此仍需同结构 A/B 与总 flux 审计。"
+      },
+      {"id": "driver_table_block", "type": "table", "tableId": "driver_table", "layout": "full"},
+      {
+        "id": "scope_method",
+        "type": "markdown",
+        "sourceId": "step_metrics",
+        "body": "## 范围、数据与方法\n\n报告使用截至 2026-07-22 19:21 完整写入的第 1–37 步。效率与串扰从 `intermediate_steps.csv` 的目标/错误端口模态系数读取；消光比按 10·log10(desired/cross) 计算；未计入比例按 1−desired−cross−reflection 计算。趋势图每 3 步抽样，所有摘要值使用未抽样原始行。"
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "body": "## 限制与稳健性\n\n“未计入比例很大”由两波长和完整 37 步趋势支持，结论稳健；但其物理去向尚未由封闭曲面 flux 或多阶 mode decomposition 测量，不能把 84%–92% 全部称为辐射损耗。同进度旧版对照同时改变了目标函数、eta、taper 和计算域，只能说明当前组合收敛更慢，不能单独证明 taper 的因果影响。公开器件基线跨材料与结构，仅用于量级判断。"
+      },
+      {
+        "id": "recommendation",
+        "type": "markdown",
+        "body": "## 建议：先做功率闭合审计，再改目标函数\n\n1. 对当前 best NPZ 增加输出截面总 flux、侧向/垂直 PML flux，并分解输出 band 1–4；确认 84%–92% 功率究竟进入 slab、辐射还是高阶模。\n2. 在同一平台跑直通参考波导；若直通参考的目标基模效率也远低于 1，优先修正端口模态归一化，而不是继续调结构。\n3. 用同一 NPZ 在直连输出与 taper 输出平台做前向 A/B，隔离 2 µm taper 和长 lead 的真实损失。\n4. 下一轮 pilot 将 throughput weight 从 0.1 提到 0.5，或加入每波长 `desired ≥ 0.3` 的平滑罚项；保持 strict margin 作为 best 选择，防止只追求总功率而失去分波。\n5. 若 flux 审计确认 slab 泄漏，优先增加刻蚀深度、加强 lateral confinement、延长/联合优化 taper，而不是继续增大 eta。"
+      },
+      {
+        "id": "further_questions",
+        "type": "markdown",
+        "body": "## 后续关键问题\n\n- 直通参考在 1310/1550 nm 的 band-1 归一化透射分别是多少？\n- 输出总 flux 与 band-1 desired+cross 的差额能否由 band 2–4 或侧向 slab flux 闭合？\n- 当前 best 结构在无 taper 平台上的效率是否显著高于 taper 平台？"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-22T19:21:12+08:00",
+    "status": "ready",
+    "datasets": {
+      "summary": [{
+        "latest_avg_desired": 0.07160697885284151,
+        "latest_short_desired": 0.045001893808003554,
+        "latest_long_desired": 0.09821206389767945,
+        "latest_short_unaccounted": 0.9231830225610015,
+        "latest_long_unaccounted": 0.8410594903465301,
+        "current_36_avg": 0.07155709127044653,
+        "old_36_avg": 0.127947633839717,
+        "same_progress_gap": -0.4407314217308014
+      }],
+      "efficiency_trend": [
+        {"step":1,"wavelength":"1310 nm","desired_efficiency":0.022455809894,"cross_power":0.025612683629,"reflection":0.010808080407,"accounted":0.05887657393,"unaccounted":0.94112342607,"er_db":-0.571264},
+        {"step":1,"wavelength":"1550 nm","desired_efficiency":0.061585669031,"cross_power":0.06006545583,"reflection":0.000545374637,"accounted":0.122196499497,"unaccounted":0.877803500503,"er_db":0.108549},
+        {"step":4,"wavelength":"1310 nm","desired_efficiency":0.026002229626,"cross_power":0.026997605169,"reflection":0.02666933117,"accounted":0.079669165965,"unaccounted":0.920330834035,"er_db":-0.163147},
+        {"step":4,"wavelength":"1550 nm","desired_efficiency":0.062719822963,"cross_power":0.062300680478,"reflection":0.001588642906,"accounted":0.126609146347,"unaccounted":0.873390853653,"er_db":0.02912},
+        {"step":7,"wavelength":"1310 nm","desired_efficiency":0.023712714089,"cross_power":0.023781005435,"reflection":0.018540718174,"accounted":0.066034437698,"unaccounted":0.933965562302,"er_db":-0.012489},
+        {"step":7,"wavelength":"1550 nm","desired_efficiency":0.061383752759,"cross_power":0.062907666854,"reflection":0.002604724224,"accounted":0.126896143838,"unaccounted":0.873103856162,"er_db":-0.106501},
+        {"step":10,"wavelength":"1310 nm","desired_efficiency":0.024019552507,"cross_power":0.024651062756,"reflection":0.007982978847,"accounted":0.05665359411,"unaccounted":0.94334640589,"er_db":-0.112707},
+        {"step":10,"wavelength":"1550 nm","desired_efficiency":0.062671787582,"cross_power":0.061497326086,"reflection":0.004044984928,"accounted":0.128214098596,"unaccounted":0.871785901404,"er_db":0.082158},
+        {"step":13,"wavelength":"1310 nm","desired_efficiency":0.02490018861,"cross_power":0.028188246241,"reflection":0.005891653608,"accounted":0.058980088459,"unaccounted":0.941019911541,"er_db":-0.538654},
+        {"step":13,"wavelength":"1550 nm","desired_efficiency":0.069459383407,"cross_power":0.058813866995,"reflection":0.002254652192,"accounted":0.130527902594,"unaccounted":0.869472097406,"er_db":0.722512},
+        {"step":16,"wavelength":"1310 nm","desired_efficiency":0.031309719585,"cross_power":0.025883362521,"reflection":0.00037876521,"accounted":0.057571847316,"unaccounted":0.942428152684,"er_db":0.826585},
+        {"step":16,"wavelength":"1550 nm","desired_efficiency":0.067743620288,"cross_power":0.066383171709,"reflection":0.000308531111,"accounted":0.134435323108,"unaccounted":0.865564676892,"er_db":0.088104},
+        {"step":19,"wavelength":"1310 nm","desired_efficiency":0.036034268245,"cross_power":0.026334900838,"reflection":0.001072143281,"accounted":0.063441312364,"unaccounted":0.936558687636,"er_db":1.36184},
+        {"step":19,"wavelength":"1550 nm","desired_efficiency":0.068755604483,"cross_power":0.070256572329,"reflection":0.002758503555,"accounted":0.141770680367,"unaccounted":0.858229319633,"er_db":-0.093789},
+        {"step":22,"wavelength":"1310 nm","desired_efficiency":0.028435711836,"cross_power":0.033824952078,"reflection":0.00151046344,"accounted":0.063771127353,"unaccounted":0.936228872647,"er_db":-0.753731},
+        {"step":22,"wavelength":"1550 nm","desired_efficiency":0.084445493106,"cross_power":0.057331941422,"reflection":0.001314148715,"accounted":0.143091583243,"unaccounted":0.856908416757,"er_db":1.681798},
+        {"step":25,"wavelength":"1310 nm","desired_efficiency":0.034497598217,"cross_power":0.029572832767,"reflection":0.000134858752,"accounted":0.064205289736,"unaccounted":0.935794710264,"er_db":0.668959},
+        {"step":25,"wavelength":"1550 nm","desired_efficiency":0.084433830077,"cross_power":0.06431222698,"reflection":0.001698394488,"accounted":0.150444451545,"unaccounted":0.849555548455,"er_db":1.182229},
+        {"step":28,"wavelength":"1310 nm","desired_efficiency":0.038485737637,"cross_power":0.024643564679,"reflection":0.003262113485,"accounted":0.066391415801,"unaccounted":0.933608584199,"er_db":1.935963},
+        {"step":28,"wavelength":"1550 nm","desired_efficiency":0.079010418365,"cross_power":0.066314416776,"reflection":0.000329561346,"accounted":0.145654396487,"unaccounted":0.854345603513,"er_db":0.760764},
+        {"step":31,"wavelength":"1310 nm","desired_efficiency":0.039661922614,"cross_power":0.029109582241,"reflection":0.002587827037,"accounted":0.071359331892,"unaccounted":0.928640668108,"er_db":1.343378},
+        {"step":31,"wavelength":"1550 nm","desired_efficiency":0.090527392394,"cross_power":0.061430482592,"reflection":0.000143686902,"accounted":0.152101561887,"unaccounted":0.847898438113,"er_db":1.683961},
+        {"step":34,"wavelength":"1310 nm","desired_efficiency":0.052003264227,"cross_power":0.02358345769,"reflection":0.002448418747,"accounted":0.078035140664,"unaccounted":0.921964859336,"er_db":3.434231},
+        {"step":34,"wavelength":"1550 nm","desired_efficiency":0.084110187146,"cross_power":0.071499077847,"reflection":0.000608513055,"accounted":0.156217778047,"unaccounted":0.843782221953,"er_db":0.705482},
+        {"step":37,"wavelength":"1310 nm","desired_efficiency":0.045001893808,"cross_power":0.030052535484,"reflection":0.001762548147,"accounted":0.076816977439,"unaccounted":0.923183022561,"er_db":1.753497},
+        {"step":37,"wavelength":"1550 nm","desired_efficiency":0.098212063898,"cross_power":0.05960781298,"reflection":0.001120632776,"accounted":0.158940509653,"unaccounted":0.841059490347,"er_db":2.168616}
+      ],
+      "power_accounting": [
+        {"component":"目标基模","wavelength":"1310 nm","fraction":0.045001893808},
+        {"component":"串扰基模","wavelength":"1310 nm","fraction":0.030052535484},
+        {"component":"反射基模","wavelength":"1310 nm","fraction":0.001762548147},
+        {"component":"未被三项模态系数计入","wavelength":"1310 nm","fraction":0.923183022561},
+        {"component":"目标基模","wavelength":"1550 nm","fraction":0.098212063898},
+        {"component":"串扰基模","wavelength":"1550 nm","fraction":0.05960781298},
+        {"component":"反射基模","wavelength":"1550 nm","fraction":0.001120632776},
+        {"component":"未被三项模态系数计入","wavelength":"1550 nm","fraction":0.841059490347}
+      ],
+      "drivers": [
+        {"rank":1,"driver":"输出功率未进入三个所选基模","evidence":"第 37 步未计入比例为 92.3% / 84.1%","confidence":"高（缺口）；中（具体去向）","action":"总 flux + band 1–4 + 侧向/垂直 flux 审计"},
+        {"rank":2,"driver":"目标函数没有绝对通光下限","evidence":"soft-min margin + 0.1×desired；无 desired≥T_min","confidence":"高","action":"throughput 0.5 pilot 或平滑最小透射约束"},
+        {"rank":3,"driver":"partial-etch 全局 slab 泄漏","evidence":"150 nm slab 覆盖全计算域；反射很小但未计入项很大","confidence":"中","action":"确认 slab flux；评估更深刻蚀/横向约束"},
+        {"rank":4,"driver":"taper/模式不匹配或高阶模转换","evidence":"2 µm 固定 taper；低反射不能排除无反射辐射","confidence":"中低","action":"同 NPZ 直连 vs taper A/B；多模分解"},
+        {"rank":5,"driver":"材料吸收","evidence":"0.2 dB/cm × 18 µm ≈ 0.00036 dB","confidence":"高置信度排除","action":"无需优先处理"}
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "step_metrics",
+      "label": "当前 WDM 逐步模态功率指标",
+      "path": "logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT step, wavelength, desired, cross, reflection, desired+cross+reflection AS accounted, 1-desired-cross-reflection AS unaccounted, 10*LOG10(desired/cross) AS er_db FROM (SELECT step, '1310 nm' AS wavelength, wdm_short_desired AS desired, wdm_short_cross AS cross, wdm_short_reflection AS reflection FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv') WHERE step<=37 UNION ALL SELECT step, '1550 nm', wdm_long_desired, wdm_long_cross, wdm_long_reflection FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv') WHERE step<=37) ORDER BY step,wavelength",
+        "description": "重算两个波长的目标、串扰、反射、未计入比例和消光比；摘要使用第 37 步，趋势图每 3 步抽样。",
+        "executed_at": "2026-07-22T19:21:12+08:00",
+        "tables_used": ["intermediate_steps.csv"],
+        "filters": ["step <= 37", "只使用完整写入的采样行"],
+        "metric_definitions": [
+          "desired efficiency = |desired eigenmode coefficient / input eigenmode coefficient|^2",
+          "ER_dB = 10*log10(desired/cross)",
+          "unaccounted = 1 - desired - cross - reflection"
+        ]
+      }
+    },
+    {
+      "id": "run_comparison",
+      "label": "当前 taper 与旧版直连 WDM 同进度比较",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT 'current taper' AS run, (wdm_short_desired+wdm_long_desired)/2 AS avg_desired FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_6x6_taper_if1p25_1p45_out1p0_img=64_tsr=100_class=0_eta=0.5_wdm_6x6_taper_if1p25_1p45_to1p0_strictmargin_ref0p2_softmin_tau0p01_throughput0p1_eta0p5_res20_100step_pilot5_20260719_235922/intermediate_steps.csv') WHERE step=36 UNION ALL SELECT 'old direct', (wdm_short_desired+wdm_long_desired)/2 FROM read_csv_auto('logs/sim-guided/wdm_tfln_70_wdm_out1p0_img=64_tsr=50_class=0_eta=1_pbs_geometry_out1p0_portlead0p5_wdm_1310top_1550bottom_linear_50step_full_20260714_1422/intermediate_steps.csv') WHERE step=18",
+        "description": "在共同 36% 计划进度比较两次 run 的平均目标基模效率。",
+        "executed_at": "2026-07-22T19:21:12+08:00",
+        "tables_used": ["当前 intermediate_steps.csv", "旧版 intermediate_steps.csv"],
+        "filters": ["当前 step=36/100", "旧版 step=18/50"],
+        "metric_definitions": ["average desired efficiency = (short desired + long desired)/2"]
+      }
+    },
+    {
+      "id": "objective_code",
+      "label": "WDM 目标函数、端口模态与 TFLN 几何实现",
+      "path": "guided_diffusion/simulation.py",
+      "query": {
+        "engine": "filesystem",
+        "language": "python",
+        "description": "核对 eigenmode coefficient 归一化、soft-min/throughput 目标、全局 slab、taper 和端口模态选择。",
+        "executed_at": "2026-07-22T19:21:12+08:00",
+        "tables_used": ["guided_diffusion/simulation.py", "guided_diffusion/pbs_builder.py", "guided_diffusion/pbs_platform.py", "run_tfln_wdm_6x6_taper_strict_margin_100step.sh"],
+        "metric_definitions": [
+          "margin = desired - cross - 0.2*reflection",
+          "FOM = softmin(short margin,long margin;tau=0.01)+0.1*(short desired+long desired)"
+        ]
+      }
+    },
+    {
+      "id": "driver_assessment",
+      "label": "基于日志、实现与同进度对照的驱动因素评估",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM (VALUES (1,'输出功率未进入三个所选基模','第37步未计入比例92.3%/84.1%','高（缺口）；中（具体去向）','总flux+band1-4+侧向/垂直flux审计'),(2,'目标函数没有绝对通光下限','soft-min margin + 0.1×desired；无desired≥T_min','高','throughput 0.5 pilot或平滑最小透射约束'),(3,'partial-etch全局slab泄漏','150nm slab覆盖全域；反射小但未计入项大','中','确认slab flux；评估更深刻蚀/横向约束'),(4,'taper/模式不匹配或高阶模转换','2µm固定taper；低反射不能排除辐射','中低','同NPZ直连vs taper A/B；多模分解'),(5,'材料吸收','0.2dB/cm×18µm≈0.00036dB','高置信度排除','无需优先处理')) AS t(rank,driver,evidence,confidence,action) ORDER BY rank",
+        "description": "将已验证、可能与已排除因素按证据强度排序。",
+        "executed_at": "2026-07-22T19:21:12+08:00",
+        "tables_used": ["intermediate_steps.csv", "simulation.py", "pbs_builder.py", "pbs_platform.py"],
+        "metric_definitions": ["confidence reflects evidence strength, not causal probability"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,606 @@
+{
+  "facets": {},
+  "total-results": 5046741,
+  "items": [
+    {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            9,
+            8
+          ]
+        ],
+        "date-time": "2026-09-08T17:31:15Z",
+        "timestamp": 1788888675820,
+        "version": "build-2803163510"
+      },
+      "reference-count": 19,
+      "publisher": "American Chemical Society (ACS)",
+      "issue": "4",
+      "funder": [
+        {
+          "DOI": "10.13039/100000185",
+          "name": "Defense Advanced Research Projects Agency",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "YFA17 N66001-17-1- 4049"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "YFA17 N66001-17-1- 4049"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/100000185",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "ACS Photonics"
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            2018,
+            4,
+            18
+          ]
+        ]
+      },
+      "DOI": "10.1021/acsphotonics.7b01377",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2018,
+            2,
+            25
+          ]
+        ],
+        "date-time": "2018-02-25T11:20:11Z",
+        "timestamp": 1519557611000
+      },
+      "page": "1365-1369",
+      "source": "Crossref",
+      "is-referenced-by-count": 1101,
+      "title": [
+        "Training Deep Neural Networks for the Inverse Design of Nanophotonic Structures"
+      ],
+      "prefix": "10.1021",
+      "volume": "5",
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0002-5893-4039",
+          "authenticated-orcid": true,
+          "given": "Dianjing",
+          "family": "Liu",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Department of Electrical and Computer Engineering, University of Wisconsin, Madison, Wisconsin 53706, United States"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Yixuan",
+          "family": "Tan",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Electrical and Computer Engineering, University of Wisconsin, Madison, Wisconsin 53706, United States"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Erfan",
+          "family": "Khoram",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Electrical and Computer Engineering, University of Wisconsin, Madison, Wisconsin 53706, United States"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Zongfu",
+          "family": "Yu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Electrical and Computer Engineering, University of Wisconsin, Madison, Wisconsin 53706, United States"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "316",
+      "published-online": {
+        "date-parts": [
+          [
+            2018,
+            2,
+            25
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "ref1/cit1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.16.017689"
+        },
+        {
+          "key": "ref2/cit2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s00340-005-1877-3"
+        },
+        {
+          "key": "ref3/cit3",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/nphoton.2015.69"
+        },
+        {
+          "key": "ref4/cit4",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1063/1.2221497"
+        },
+        {
+          "key": "ref5/cit5",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/OE.20.021558"
+        },
+        {
+          "key": "ref6/cit6",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/nphoton.2015.80"
+        },
+        {
+          "issue": "3",
+          "key": "ref7/cit7",
+          "first-page": "1",
+          "volume": "5",
+          "author": "Rumelhart D. E.",
+          "year": "1988",
+          "journal-title": "Cogn. Model."
+        },
+        {
+          "key": "ref8/cit8",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/0893-6080(89)90020-8"
+        },
+        {
+          "key": "ref9/cit9",
+          "first-page": "411",
+          "volume-title": "Spin Glass Theory and Beyond: An Introduction to the Replica Method and Its Applications",
+          "author": "Hopfield J. J.",
+          "year": "1987"
+        },
+        {
+          "key": "ref10/cit10",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1364/AO.24.001469"
+        },
+        {
+          "key": "ref11/cit11",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/nphoton.2017.93"
+        },
+        {
+          "key": "ref12/cit12",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/ncomms7729"
+        },
+        {
+          "key": "ref13/cit13",
+          "first-page": "FTh4A-4",
+          "volume-title": "Frontiers in Optics",
+          "author": "Peurifoy J. E.",
+          "year": "2017"
+        },
+        {
+          "key": "ref14/cit14",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/22.721152"
+        },
+        {
+          "key": "ref15/cit15",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TMTT.2008.919078"
+        },
+        {
+          "key": "ref16/cit16",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1002/mmce.7001"
+        },
+        {
+          "key": "ref17/cit17",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/nmat3839"
+        },
+        {
+          "key": "ref18/cit18",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1038/nnano.2015.2"
+        },
+        {
+          "key": "ref19/cit19",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/j.cpc.2012.04.026"
+        }
+      ],
+      "container-title": [
+        "ACS Photonics"
+      ],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://pubs.acs.org/doi/pdf/10.1021/acsphotonics.7b01377",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2023,
+            4,
+            15
+          ]
+        ],
+        "date-time": "2023-04-15T20:22:20Z",
+        "timestamp": 1681590140000
+      },
+      "score": 51.448895,
+      "resource": {
+        "primary": {
+          "URL": "https://pubs.acs.org/doi/10.1021/acsphotonics.7b01377"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            2018,
+            2,
+            25
+          ]
+        ]
+      },
+      "references-count": 19,
+      "journal-issue": {
+        "issue": "4",
+        "published-print": {
+          "date-parts": [
+            [
+              2018,
+              4,
+              18
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "10.1021/acsphotonics.7b01377"
+      ],
+      "URL": "https://doi.org/10.1021/acsphotonics.7b01377",
+      "ISSN": [
+        "2330-4022",
+        "2330-4022"
+      ],
+      "issn-type": [
+        {
+          "value": "2330-4022",
+          "type": "print"
+        },
+        {
+          "value": "2330-4022",
+          "type": "electronic"
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2018,
+            2,
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            9,
+            8
+          ]
+        ],
+        "date-time": "2026-09-08T15:07:34Z",
+        "timestamp": 1788880054726,
+        "version": "build-2803163510"
+      },
+      "publisher-location": "Washington, D.C.",
+      "reference-count": 2,
+      "publisher": "OSA",
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2019
+          ]
+        ]
+      },
+      "DOI": "10.1364/cleo_at.2019.jf2f.4",
+      "type": "proceedings-article",
+      "created": {
+        "date-parts": [
+          [
+            2019,
+            5,
+            7
+          ]
+        ],
+        "date-time": "2019-05-07T20:06:23Z",
+        "timestamp": 1557259583000
+      },
+      "page": "JF2F.4",
+      "source": "Crossref",
+      "is-referenced-by-count": 10,
+      "title": [
+        "Training deep neural networks for the inverse design of nanophotonic structures"
+      ],
+      "prefix": "10.1364",
+      "author": [
+        {
+          "given": "Dianjing",
+          "family": "Liu",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Yixuan",
+          "family": "Tan",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Erfan",
+          "family": "Khoram",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Zongfu",
+          "family": "Yu",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "285",
+      "reference": [
+        {
+          "key": "CLEO_AT-2019-JF2F.4-R1",
+          "doi-asserted-by": "crossref",
+          "first-page": "867",
+          "DOI": "10.1109/TMTT.2008.919078",
+          "volume": "56",
+          "author": "Kabir",
+          "year": "2008",
+          "journal-title": "IEEE Trans. Microw. Theory Tech."
+        },
+        {
+          "key": "CLEO_AT-2019-JF2F.4-R2",
+          "doi-asserted-by": "crossref",
+          "first-page": "90",
+          "DOI": "10.1002/mmce.7001",
+          "volume": "12",
+          "author": "Selleri",
+          "year": "2002",
+          "journal-title": "Int. J. RF Microw. Comput.-Aided Eng."
+        }
+      ],
+      "event": {
+        "name": "CLEO: Applications and Technology",
+        "location": "San Jose, California",
+        "acronym": "CLEO_AT",
+        "sponsor": [
+          "The Optical Society"
+        ],
+        "start": {
+          "date-parts": [
+            [
+              2019
+            ]
+          ]
+        }
+      },
+      "container-title": [
+        "Conference on Lasers and Electro-Optics"
+      ],
+      "link": [
+        {
+          "URL": "https://www.osapublishing.org/viewmedia.cfm?URI=CLEO_AT-2019-JF2F.4&seq=0",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2022,
+            1,
+            26
+          ]
+        ],
+        "date-time": "2022-01-26T19:01:36Z",
+        "timestamp": 1643223696000
+      },
+      "score": 51.43779,
+      "resource": {
+        "primary": {
+          "URL": "https://opg.optica.org/abstract.cfm?URI=CLEO_AT-2019-JF2F.4"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            2019
+          ]
+        ]
+      },
+      "references-count": 2,
+      "URL": "https://doi.org/10.1364/cleo_at.2019.jf2f.4",
+      "published": {
+        "date-parts": [
+          [
+            2019
+          ]
+        ]
+      }
+    },
+    {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            2,
+            26
+          ]
+        ],
+        "date-time": "2026-02-26T18:45:15Z",
+        "timestamp": 1772131515459,
+        "version": "3.50.1"
+      },
+      "description": "Supplemental Information for 10.1021/acsphotonics.7b01377",
+      "reference-count": 0,
+      "publisher": "American Chemical Society (ACS)",
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "DOI": "10.1021/acsphotonics.7b01377.s001",
+      "type": "component",
+      "created": {
+        "date-parts": [
+          [
+            2020,
+            4,
+            4
+          ]
+        ],
+        "date-time": "2020-04-04T08:52:55Z",
+        "timestamp": 1585990375000
+      },
+      "source": "Crossref",
+      "is-referenced-by-count": 0,
+      "title": [
+        "Training Deep Neural Networks for the Inverse Design of Nanophotonic Structures"
+      ],
+      "prefix": "10.1021",
+      "member": "316",
+      "deposited": {
+        "date-parts": [
+          [
+            2020,
+            4,
+            4
+          ]
+        ],
+        "date-time": "2020-04-04T08:52:55Z",
+        "timestamp": 1585990375000
+      },
+      "score": 51.189205,
+      "resource": {
+        "primary": {
+          "URL": "https://pubs.acs.org/doi/suppl/10.1021/acsphotonics.7b01377/suppl_file/ph7b01377_si_001.pdf"
+        }
+      },
+      "issued": {
+        "date-parts": [
+          [
+            null
+          ]
+        ]
+      },
+      "references-count": 0,
+      "URL": "https://doi.org/10.1021/acsphotonics.7b01377.s001",
+      "relation": {
+        "is-component-of": [
+          {
+            "id-type": "doi",
+            "id": "10.1021/acsphotonics.7b01377",
+            "asserted-by": "object"
+          }
+        ]
+      }
+    }
+  ],
+  "items-per-page": 3,
+  "query": {
+    "start-index": 0,
+    "search-terms": null
+  }
+}

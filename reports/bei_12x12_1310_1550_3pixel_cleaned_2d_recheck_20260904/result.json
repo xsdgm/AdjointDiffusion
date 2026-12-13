@@ -1,0 +1,73 @@
+{
+  "structure": "/mnt/c/Users/kylin/Desktop/Lumerical_WDM_12x12_Adjoint400/best_structure_bin_top150nm_cleaned.npz",
+  "platform": "tfln_xcut_bei_300_150_wdm_12x12_128_1310_1550",
+  "crystal_cut": "x-cut-bei",
+  "optic_axis": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "polarization": "TE",
+  "dominant_field": "Ey",
+  "weights": {
+    "desired": 1.0,
+    "cross": 1.0,
+    "reflection": 0.0,
+    "higher_mode": 0.0
+  },
+  "short": {
+    "wavelength_um": 1.31,
+    "desired_port": "bottom",
+    "desired": 0.4600124766725073,
+    "cross": 0.16506644283874447,
+    "reflection": 0.009847021172049306,
+    "higher_mode": 0.12931012525557617,
+    "margin_fom": 0.29494603383376283,
+    "extinction_ratio_db": 4.451108185831975,
+    "reflection_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "top_higher_mode_bands": [
+      2,
+      3,
+      4
+    ],
+    "bottom_higher_mode_bands": [
+      2,
+      3,
+      4
+    ]
+  },
+  "long": {
+    "wavelength_um": 1.55,
+    "desired_port": "top",
+    "desired": 0.4824281169255188,
+    "cross": 0.08420287694069611,
+    "reflection": 0.009756846595799238,
+    "higher_mode": 0.1925745254186292,
+    "margin_fom": 0.3982252399848227,
+    "extinction_ratio_db": 7.58105681271032,
+    "reflection_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "top_higher_mode_bands": [
+      2,
+      3,
+      4
+    ],
+    "bottom_higher_mode_bands": [
+      2,
+      3,
+      4
+    ]
+  },
+  "total_fom": 0.6931712738185856,
+  "worst_margin": 0.29494603383376283,
+  "elapsed_seconds": 8.16468358039856
+}

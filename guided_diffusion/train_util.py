@@ -41,6 +41,7 @@ class TrainLoop:
         weight_decay=0.0,
         lr_anneal_steps=0,
         print_fom=False,
+        reset_optimizer=False,
     ):
         self.model = model
         self.diffusion = diffusion
@@ -62,6 +63,7 @@ class TrainLoop:
         self.weight_decay = weight_decay
         self.lr_anneal_steps = lr_anneal_steps
         self.print_fom = print_fom
+        self.reset_optimizer = bool(reset_optimizer)
 
         self.step = 0
         self.resume_step = 0
@@ -81,7 +83,12 @@ class TrainLoop:
             self.mp_trainer.master_params, lr=self.lr, weight_decay=self.weight_decay
         )
         if self.resume_step:
-            self._load_optimizer_state()
+            if self.reset_optimizer:
+                logger.log(
+                    "resetting optimizer state while retaining resumed model and EMA parameters"
+                )
+            else:
+                self._load_optimizer_state()
             # Model was resumed, either due to a restart or a checkpoint
             # being specified at the command line.
             self.ema_params = [
