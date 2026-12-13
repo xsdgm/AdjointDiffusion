@@ -1016,6 +1016,67 @@ PBS_PLATFORM_CONFIGS["tfln_70_wdm_12x12_out1p0_vertical90_64_xcut_zprop"] = repl
     optic_axis=(1.0, 0.0, 0.0),
 )
 
+# 600-nm X-cut TFLN (Y-propagating) 3-D PBS platform.  Increasing the film from
+# 300 nm (150/150) to 600 nm (400-nm etch / 200-nm slab) raises the 1550-nm TM0
+# ridge confinement margin over the residual slab TE0 from +0.0046 to +0.2282,
+# eliminating chronic TM slab-mode leakage while keeping integer 50-nm Yee grid
+# alignment at resolution=20 and bridging fixed port lead-ins across the 70-deg
+# sidewall flare margin.
+PBS_PLATFORM_CONFIGS["tfln_xcut_600_pbs"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_70"],
+    name="tfln_xcut_600_pbs",
+    resolution=20,
+    cell_size_x=14.0,
+    cell_size_y=14.0,
+    cell_size_z=4.6,
+    source_x=-4.2,
+    source_span_y=2.4,
+    source_span_z=2.2,
+    design_region_size_um=6.0,
+    design_region_thickness_um=0.40,
+    film_thickness_um=0.60,
+    etch_depth_um=0.40,
+    slab_thickness_um=0.20,
+    top_cladding_thickness_um=2.0,
+    bottom_cladding_thickness_um=2.0,
+    input_wg_width=1.0,
+    output_wg_width=1.2,
+    waveguide_thickness_um=0.40,
+    output_offset_y=1.6,
+    monitor_x_in=-3.6,
+    monitor_x_out=3.6,
+    monitor_span_y_in=2.4,
+    monitor_span_y_out=1.8,
+    monitor_span_z=2.2,
+    fixed_port_extension_um=0.5,
+    slab_confinement_width_um=8.0,
+    snap_padded_design_extent_to_fdtd_grid=True,
+    crystal_cut="x-cut",
+    sidewall_angle_deg=20.0,
+    optic_axis=(0.0, 1.0, 0.0),
+    pml_x=2.0,
+    pml_y=2.0,
+    pml_z=1.0,
+)
+
+# 1550-nm single-wavelength X-cut TFLN 50:50 power-splitter platforms (2-D BEI
+# fast topology generation and matching 3-D full-vector FDTD counterpart).
+PBS_PLATFORM_CONFIGS["tfln_xcut_bei_300_150_splitter_6x6_1550"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_bei_300_150_wdm_6x6_1310_1550"],
+    name="tfln_xcut_bei_300_150_splitter_6x6_1550",
+    objective_wavelengths_um=(1.55,),
+    objective_wavelength_weights=(1.0,),
+)
+
+PBS_PLATFORM_CONFIGS["tfln_xcut_300_150_splitter_6x6_3d"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_300_150_wdm_6x6_1310_1550_midplane63_3d"],
+    name="tfln_xcut_300_150_splitter_6x6_3d",
+    objective_wavelengths_um=(1.55,),
+    objective_wavelength_weights=(1.0,),
+    slab_confinement_width_um=8.0,
+    snap_padded_design_extent_to_fdtd_grid=True,
+)
+
 
 def get_pbs_platform_config(platform: str = "soi") -> PBSPlatformConfig:
     platform_key = (platform or "soi").lower()

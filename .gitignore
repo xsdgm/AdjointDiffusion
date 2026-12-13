@@ -2,18 +2,19 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
 
 # Local editor / tooling
 /.vscode/
 .codex
 
 # Experiment artifacts
-logs/
-figures/
-results/
+/logs/
+/figures/
+/results/
 
 # Generated datasets
-datasets/
+/datasets/
 
 # Run-specific root artifacts
 final.npy
@@ -25,10 +26,9 @@ lists.pkl
 # OS files
 .DS_Store
 
-# AI / CLI tooling & experiment tracking
+# AI / CLI tooling
 .claude/
 .agents/
-wandb/
 
 # Paper compiler binary & LaTeX build output
 paper/.tools/

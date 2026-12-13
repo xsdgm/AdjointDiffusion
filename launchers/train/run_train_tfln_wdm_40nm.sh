@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WORKSPACE=${WORKSPACE:-/home/kylin/AdjointDiffusion}
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+WORKSPACE="${WORKSPACE:-${REPO_ROOT}}"
 CONDA_ENV=${CONDA_ENV:-adjoint_diffusion_cpu}
 DATA_DIR=${DATA_DIR:-${WORKSPACE}/datasets/400x300/sigma2/struct}
 LOG_DIR=${LOG_DIR:-${WORKSPACE}/logs/train/train_logs_wdm_40nm}

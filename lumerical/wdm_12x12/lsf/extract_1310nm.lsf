@@ -1,0 +1,7 @@
+# Run with working directory set to lumerical/wdm_12x12/lsf/.
+clear;
+out_dir = "../results/";
+load(out_dir+"wdm_1310nm.fsp");
+R_top = getresult("top_mode","expansion for top_TE0");
+R_bottom = getresult("bottom_mode","expansion for bottom_TE0");
+matlabsave(out_dir+"mode_results_1310nm.mat",R_top,R_bottom);

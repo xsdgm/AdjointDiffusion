@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WORKSPACE=${WORKSPACE:-/home/kylin/AdjointDiffusion}
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+WORKSPACE="${WORKSPACE:-${REPO_ROOT}}"
 PIPELINE_STAMP=${PIPELINE_STAMP:-wdm_12x12_img64_original_attention_vertical90_train25k_then_sample100_$(date +%Y%m%d_%H%M%S)}
 TRAIN_CPU_THREADS=${TRAIN_CPU_THREADS:-20}
 MPI_PROCS=${MPI_PROCS:-8}
@@ -29,6 +30,6 @@ MODEL_PATH="${MODEL_PATH}" \
 RUN_STAMP="${PIPELINE_STAMP}" \
 MPI_PROCS="${MPI_PROCS}" \
 SAMPLING_MAX_NEW_STEPS=100 \
-bash "${WORKSPACE}/launchers/legacy_3d/run_tfln_wdm_12x12_64_original_100step.sh"
+bash "${WORKSPACE}/launchers/legacy_3d/run_tfln_wdm_12x12_taper_100step.sh"
 
 echo "[pipeline] completed train64_to_25k_and_sample100"

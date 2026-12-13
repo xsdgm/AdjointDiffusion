@@ -379,7 +379,6 @@ def CIS_sim(struct_np, t, exp_name, prop_dir ='',
     import numpy as npa
     import os
     import matplotlib.pyplot as plt
-    import wandb
     struct_np [struct_np > 1] = 1
     struct_np [struct_np < 0 ] = 0
 
@@ -591,7 +590,6 @@ def waveguide_sim(struct_np, t, exp_name, prop_dir='top',
     import autograd.numpy as npa
     import os
     import matplotlib.pyplot as plt
-    import wandb
     
     assert prop_dir in ['top', 'bottom', 'front']
     mp.verbosity(1)
@@ -753,7 +751,7 @@ def waveguide_sim(struct_np, t, exp_name, prop_dir='top',
     
     #if save_inter and (t % interval == 0):
     #    os.makedirs(f'figures/{exp_name}', exist_ok=True)
-    #    plt.savefig(f'figures/{exp_name}/structure_t={wandb.config.tsr-t}.png')
+    #    plt.savefig(f'figures/{exp_name}/structure_t={t}.png')
             
     #if flag_last:
     #    os.makedirs(f'figures/{exp_name}', exist_ok=True)
@@ -781,7 +779,6 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
     import meep as mp
     import meep.adjoint as mpa
     import autograd.numpy as npa
-    import wandb
 
     mp.verbosity(1)
     struct_np = np.asarray(struct_np, dtype=float)
@@ -925,9 +922,6 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
         "tm_cross": float(tm_cross),
     })
 
-    if flag_last:
-        wandb.log({"fom_te": fom_te, "fom_tm": fom_tm, "fom_pbs": fom})
-
     return fom, g
 
 
@@ -938,7 +932,6 @@ def splitter_sim(struct_np, t, exp_name, prop_dir='split',
     import meep as mp
     import meep.adjoint as mpa
     import autograd.numpy as npa
-    import wandb
 
     mp.verbosity(1)
     struct_np = np.asarray(struct_np, dtype=float)
@@ -1059,9 +1052,6 @@ def splitter_sim(struct_np, t, exp_name, prop_dir='split',
         "tm_cross": float(bottom_acc) if pol == "TM" else "",
     })
 
-    if flag_last:
-        wandb.log({f"fom_splitter_{pol.lower()}": fom_acc})
-
     return fom_acc, grad_acc
 
 
@@ -1086,7 +1076,6 @@ def wdm_sim(struct_np, t, exp_name, prop_dir='wdm',
     import meep as mp
     import meep.adjoint as mpa
     import autograd.numpy as npa
-    import wandb
 
     mp.verbosity(1)
     struct_np = np.asarray(struct_np, dtype=float)
@@ -1784,12 +1773,6 @@ def wdm_sim(struct_np, t, exp_name, prop_dir='wdm',
         "selection_metric": selection_metric,
     })
 
-    if flag_last:
-        wandb.log({
-            "wdm_short_fom": short_fom,
-            "wdm_long_fom": long_fom,
-            "fom_wdm": fom,
-        })
     if transpose_model_image:
         # ``.T`` is a strided view; PyTorch's downstream ``view`` requires a
         # contiguous buffer when normalizing the adjoint gradient.
@@ -1804,7 +1787,6 @@ def polarizer_sim(struct_np, t, exp_name, prop_dir='te',
     import meep as mp
     import meep.adjoint as mpa
     import autograd.numpy as npa
-    import wandb
 
     mp.verbosity(1)
     struct_np = np.asarray(struct_np, dtype=float)
@@ -2143,14 +2125,5 @@ def polarizer_sim(struct_np, t, exp_name, prop_dir='te',
         "selection_reject_weight": float(selection_reject_weight),
         "selection_reflect_weight": float(selection_reflect_weight),
     })
-
-    if flag_last:
-        wandb.log({
-            f"polarizer_{pass_pol.lower()}_pass": pass_fom,
-            f"polarizer_{reject_pol.lower()}_through": reject_top,
-            f"polarizer_{reject_pol.lower()}_dump": reject_bottom,
-            f"polarizer_{reject_pol.lower()}_reflection": reject_refl,
-            "fom_polarizer": fom,
-        })
 
     return fom, g

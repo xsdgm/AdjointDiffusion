@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import signal
 import subprocess
+import sys
 import time
 import traceback
 
@@ -64,7 +65,7 @@ def main():
             or str(args.pilot).encode() not in original[0]):
         raise ValueError('Pilot PID does not match the requested MPI job')
     cfg = read_json(args.pilot / 'config.json')
-    env_dir = Path('/home/moems305/miniconda3/envs/meep/bin')
+    env_dir = Path(os.environ.get('MEEP_ENV_BIN') or Path(sys.executable).resolve().parent)
     command = [str(env_dir / 'mpirun'), '-np', '8', str(env_dir / 'python'), '-u',
                'scripts/wdm/refine_wdm_3d_adaptive.py', '--pilot', str(args.pilot),
                '--npz', cfg['npz'], '--out', str(args.out), '--steps', '20',

@@ -21,7 +21,6 @@ from autograd import numpy as npa
 
 import matplotlib.pyplot as plt
 import os
-import wandb
 import pickle
 from .diffusion_schedule import continuation, project_density
 
@@ -774,6 +773,8 @@ class GaussianDiffusion:
         xt_grad = 0.0
         eta = 0.0
         t_cur = t[0].item()
+        total_steps = int((my_kwargs or {}).get('_total_steps', self.num_timesteps))
+        step_id = total_steps - t_cur
         
         if my_kwargs['sim_guided'] and ( t_cur % my_kwargs['inter_rate'] == 0 ) and ( t_cur >= my_kwargs['stoptime'] * self.num_timesteps ):
             assert x.shape[0] == 1  # only support batch size 1 for now
@@ -851,7 +852,6 @@ class GaussianDiffusion:
                     eta = eta/adjgrad_norm 
 
                 end = time()
-                step_id = wandb.config.tsr - t_cur
                 _log_sampling_status(
                     f"[sampling] step={step_id} elapsed={end-start:.2f}s "
                     f"eta={eta:.6g} fom={float(fom):.6g} "
@@ -889,7 +889,7 @@ class GaussianDiffusion:
                                 'wdm_long_branch_weight',
                             ])
                         diagnostics_writer.writerow([
-                            wandb.config.tsr-t_cur, t_cur, adjgrad_norm,
+                            step_id, t_cur, adjgrad_norm,
                             xtgrad_norm, xtgrad_max_abs,
                             _pbs_m.get('wdm_short_grad_norm', ''),
                             _pbs_m.get('wdm_long_grad_norm', ''),
@@ -923,7 +923,7 @@ class GaussianDiffusion:
                                 'wdm_higher_mode_span_y_um',
                             ])
                         mode_writer.writerow([
-                            wandb.config.tsr-t_cur,
+                            step_id,
                             t_cur,
                             _pbs_m.get('wdm_short_higher_mode', ''),
                             _pbs_m.get('wdm_long_higher_mode', ''),
@@ -965,7 +965,7 @@ class GaussianDiffusion:
                                              'wdm_final_higher_mode_weight',
                                              'wdm_final_throughput_weight',
                                              'selection_fom'])
-                        writer.writerow([wandb.config.tsr-t_cur, fom,
+                        writer.writerow([step_id, fom,
                                          _pbs_m.get('fom_te', ''), _pbs_m.get('fom_tm', ''),
                                          _pbs_m.get('te_desired', ''), _pbs_m.get('te_cross', ''),
                                          _pbs_m.get('tm_desired', ''), _pbs_m.get('tm_cross', ''),
@@ -1005,18 +1005,11 @@ class GaussianDiffusion:
                 _maybe_update_best_structure(
                     my_kwargs=my_kwargs,
                     structure=evaluated_density,
-                    step=wandb.config.tsr-t_cur,
+                    step=step_id,
                     t_cur=t_cur,
                     fom=fom,
                     metrics=_pbs_m,
                 )
-
-                wandb.log({
-                    'fom': fom,
-                    'eta': eta,
-                    'adjgrad_norm': adjgrad_norm,
-                    'xtgrad_norm': xtgrad_norm,
-                }, step=wandb.config.tsr-t_cur)
 
                 if continuation_enabled:
                     step_number = self.num_timesteps - t_cur
@@ -1060,7 +1053,6 @@ class GaussianDiffusion:
                 end = time()
                 if my_kwargs['use_adjgrad_norm']:
                     eta = eta/adjgrad_norm 
-                step_id = wandb.config.tsr - t_cur
                 _log_sampling_status(
                     f"[sampling] step={step_id} elapsed={end-start:.2f}s "
                     f"eta={eta:.6g} fom={float(fom):.6g} "
@@ -1080,13 +1072,7 @@ class GaussianDiffusion:
                         writer = csv.writer(f)
                         if not file_exists:
                             writer.writerow(['step', 'fom', 'eta', 'adjgrad_norm'])
-                        writer.writerow([wandb.config.tsr-t_cur, fom, eta, adjgrad_norm])
-                        
-                wandb.log({
-                    'fom': fom,
-                    'eta': eta,
-                    'adjgrad_norm': adjgrad_norm,
-                }, step=wandb.config.tsr-t_cur)
+                        writer.writerow([step_id, fom, eta, adjgrad_norm])
                 
             if False and t_cur % my_kwargs.get('interval', 1) == 0:
                 hist_dir = os.path.join('figures', my_kwargs['exp_name'])
@@ -1094,14 +1080,12 @@ class GaussianDiffusion:
                 plt.figure()
                 
                 plt.hist(th.squeeze(xt.detach().cpu() * 0.5 + 0.5).numpy().reshape(-1), bins=100, density=True)
-                wandb.log({"pixel_dist_plot_xt": wandb.Image(plt, caption='step_'+str(wandb.config.tsr-t_cur)+'_fom_'+str(fom)[:5])}, step=wandb.config.tsr-t_cur)
-                plt.savefig(os.path.join(hist_dir, 'xt_pixel_dist_step_'+str(wandb.config.tsr-t_cur)+'.png'))
+                plt.savefig(os.path.join(hist_dir, 'xt_pixel_dist_step_'+str(step_id)+'.png'))
                 plt.close()
 
                 plt.figure()
                 plt.hist(th.squeeze(out['pred_xstart'].detach().cpu() * 0.5 + 0.5).numpy().reshape(-1), bins=100, density=True)
-                wandb.log({"pixel_dist_plot_x0": wandb.Image(plt, caption='step_'+str(wandb.config.tsr-t_cur)+'_fom_'+str(fom)[:5])}, step=wandb.config.tsr-t_cur)
-                plt.savefig(os.path.join(hist_dir, 'x0_pixel_dist_step_'+str(wandb.config.tsr-t_cur)+'.png'))
+                plt.savefig(os.path.join(hist_dir, 'x0_pixel_dist_step_'+str(step_id)+'.png'))
                 plt.close()
                     
         sample = out["mean"] + nonzero_mask * th.exp(0.5 * out["log_variance"]) * noise + eta * xt_grad
@@ -1132,7 +1116,7 @@ class GaussianDiffusion:
             _maybe_update_best_structure(
                 my_kwargs=my_kwargs,
                 structure=prepared_binary,
-                step=wandb.config.tsr,
+                step=total_steps,
                 t_cur=t_cur,
                 fom=fom,
                 metrics=final_binary_metrics,
@@ -1148,21 +1132,9 @@ class GaussianDiffusion:
                 plt.ylabel("y")
                 sensitivity_path = os.path.join(my_kwargs["log_dir"], "sensitivity.png")
                 plt.savefig(sensitivity_path)
-                cmap = plt.get_cmap()
-                colormapping = plt.cm.ScalarMappable(cmap=cmap)
-                fig.colorbar(colormapping, ax=plt.gca())
-                wandb.log({"sensitivity": plt})
                 plt.close(fig)
 
-            x_image_ = 1-x_image
-
-            wandb.log({
-                'fom (binarized)': fom,
-                "generated_binarized": [wandb.Image(x_image_)],
-            }, step=wandb.config.tsr-t_cur)
-            
             island_deleted = delete_islands_with_size_1(x_image.copy())
-            min_feature_size, min_feature_label, labeled_array = find_minimum_feature_size(island_deleted)
             
             # The first one-pixel cleanup is only a morphology diagnostic for WDM;
             # evaluating both intermediate cleanups adds an unnecessary multi-hour
@@ -1180,24 +1152,10 @@ class GaussianDiffusion:
                     flag_last=True
                 )
             
-            wandb.log({
-                'fom (binarized, island deleted1)': fom_island,
-                "generated, island deleted1": [wandb.Image(1-island_deleted)],
-            })
-            
             array_converted_processed = delete_islands_with_size_1(1-island_deleted.copy())
             array_original = _prepare_structure_for_artifact(
                 1 - array_converted_processed, my_kwargs
             )
-            min_feature_size2, min_feature_label2, labeled_array2 = find_minimum_feature_size(array_converted_processed)
-            plt2 = highlight_minimum_island(array_original, min_feature_label2, labeled_array2)
-            euler_number_original = euler_number(array_original, connectivity=1)
-            _, num_islands1 = label_(island_deleted, connectivity=1, return_num=True)
-            num_holes1 = num_islands1 - euler_number_original
-
-            euler_number_converted = euler_number(array_converted_processed, connectivity=1)
-            _, num_islands2 = label_(array_converted_processed, connectivity=1, return_num=True)
-            num_holes2 = num_islands2 - euler_number_converted
 
             fom_island2, _ = my_kwargs['simulation_'](
                 array_original.flatten(),
@@ -1213,38 +1171,14 @@ class GaussianDiffusion:
             _maybe_update_best_structure(
                 my_kwargs=my_kwargs,
                 structure=array_original,
-                step=wandb.config.tsr,
+                step=total_steps,
                 t_cur=t_cur,
                 fom=fom_island2,
                 metrics=processed_metrics,
                 candidate="final_binarized_island_cleaned",
             )
 
-            wandb.log({
-               "highlighted, island deleted2": [wandb.Image(plt2)],
-            })
-            
-            _, min_feature_label3, labeled_array3 = find_minimum_feature_size(array_original)
-            plt3 = highlight_minimum_island(array_original, min_feature_label3, labeled_array3)
-            
-            wandb.log({
-                'fom (final, binarized and island-deleted)': fom_island2,
-                "generated_fianl": [wandb.Image(1-array_original)],
-                "highlighted, final": [wandb.Image(plt3)]
-            })
-
             print("array 0,0: ", array_original[0,0], ' value')
-
-            wandb.log({
-                'mfs (original)': min_feature_size,
-                'mfs (converted)': min_feature_size2,
-                'number of islands (original)': num_islands1,
-                'number of islands (converted)': num_islands2,
-                'number of holes (original)' : num_holes1,
-                'number of holes (converted)': num_holes2,
-                'euler_number with 1 connectivity (original)': euler_number_original,
-                'euler_number with 1 connectivity (converted)': euler_number_converted,
-            })
 
             if dist_util.is_master():
                 final_array_path = os.path.join(my_kwargs["log_dir"], "final.npy")
@@ -1263,20 +1197,6 @@ class GaussianDiffusion:
                         "fixed_port_mask_applied=True\n"
                     )
                 print(f"Array saved as {final_array_path}.")
-
-            if my_kwargs['sim_type'] == "CIS_sim":
-                red_list, blue_list, green_list = load_lists()
-                fred = extract_elements(red_list)
-                fgreen = extract_elements(green_list)
-                fblue = extract_elements(blue_list)
-                
-                columns = ['red', 'green', 'blue']
-                wandb.log({"Intensity": wandb.plot.line_series(
-                        xs = range(len(fred)),
-                        ys = [fred, fgreen, fblue],
-                        keys = columns,
-                        xname = "Step"
-                    )})
 
         return {"sample": sample, "pred_xstart": out["pred_xstart"]}
 
@@ -1371,6 +1291,10 @@ class GaussianDiffusion:
                 )
             indices = list(range(init_timestep, -1, -1))
 
+        total_steps = len(indices)
+        if my_kwargs is not None:
+            my_kwargs['_total_steps'] = total_steps
+
         if progress:
             from tqdm.auto import tqdm
             indices = tqdm(indices)
@@ -1401,17 +1325,6 @@ class GaussianDiffusion:
                     platform=my_kwargs.get('pbs_platform', 'tfln_70'),
                 )
             _log_sampling_status(f"simulation backend: {my_kwargs['simulation_']}")
-            wandb.init(project=simulationlabel+"_diffusion")
-            wandb.run.name = "class"+str(my_kwargs['manual_class_id'])+"_eta"+str(my_kwargs['eta'])+"_tsr"+str(my_kwargs['tsr'])
-
-        cfg = {
-            'eta': my_kwargs['eta'],
-            'tsr': len(indices),
-            'class': model_kwargs['y'][0].item() if model_kwargs is not None and 'y' in model_kwargs else None,
-            'pbs_platform': my_kwargs.get('pbs_platform', 'soi'),
-            'pbs_dim': get_pbs_platform_config(my_kwargs.get('pbs_platform', 'soi')).simulation_dim,
-        }
-        wandb.config.update(cfg)
 
         expected_selection_metric = selection_metric_for_sim_type(
             my_kwargs.get('sim_type')
@@ -1725,6 +1638,10 @@ class GaussianDiffusion:
         else:
             img = th.randn(*shape, device=device)
         indices = list(range(self.num_timesteps))[::-1]
+
+        total_steps = len(indices)
+        if my_kwargs is not None:
+            my_kwargs['_total_steps'] = total_steps
 
         if progress:
             from tqdm.auto import tqdm

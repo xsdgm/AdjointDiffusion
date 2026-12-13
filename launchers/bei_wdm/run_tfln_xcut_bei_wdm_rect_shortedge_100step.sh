@@ -1,28 +1,40 @@
 #!/usr/bin/env bash
+# Unified rectangular (128x192 or 128x256) BEI / 3D-FDTD short-edge WDM launcher.
+# Consolidates:
+#   - run_tfln_xcut_bei_wdm_rect_shortedge_100step.sh
+#   - run_bei12x16_continuation_100step.sh       (CONTINUATION=1)
+#   - run_bei12x16_shared_mapping_100step.sh     (CONTINUATION=0)
+#   - run_tfln_xcut_bei_wdm_12x16_128x192_1310_1550_paper_minimax_100step.sh (PRIOR_MODE=cpu25k)
+#
+# Usage:
+#   bash launchers/bei_wdm/run_tfln_xcut_bei_wdm_rect_shortedge_100step.sh [192|256] [GPU_ID]
 set -euo pipefail
 
-if [ "$#" -ne 2 ]; then
-    echo "usage: $0 WIDTH PHYSICAL_GPU_ID (WIDTH: 192 or 256)" >&2
-    exit 2
-fi
+WIDTH="${1:-192}"
+PHYSICAL_GPU_ID="${2:-0}"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+SOLVER_KIND="${SOLVER_KIND:-bei}"
+PRIOR_MODE="${PRIOR_MODE:-gpu50k}"
+CONTINUATION="${CONTINUATION:-${WDM_DIFFUSION_CONTINUATION:-0}}"
 
-WIDTH=$1
-PHYSICAL_GPU_ID=$2
-WORKSPACE=/home/moems305/AdjointDiffusion
-SOLVER_KIND=${SOLVER_KIND:-bei}
-export LOG_PATH=${LOG_PATH:-${WORKSPACE}/logs}
-export CONDA_ENV=${CONDA_ENV:-meep}
-export MPI_PROCS=${MPI_PROCS:-1}
+export LOG_PATH="${LOG_PATH:-${REPO_ROOT}/logs}"
+export CONDA_ENV="${CONDA_ENV:-adjdiff}"
+export MPI_PROCS="${MPI_PROCS:-1}"
 
 case "${WIDTH}" in
     192)
-        export MODEL_PATH=${MODEL_PATH:-${LOG_PATH}/train/train_logs_128x192_gpu0_continue50k/ema_0.9999_050000.pt}
-        BEI_PLATFORM=tfln_xcut_bei_300_150_wdm_top12x16_128x192_1310_1550
+        if [[ "${PRIOR_MODE}" == "cpu25k" ]]; then
+            export MODEL_PATH="${MODEL_PATH:-${LOG_PATH}/train/train_logs_128x192_cpu/ema_0.9999_025000.pt}"
+            BEI_PLATFORM=tfln_xcut_bei_300_150_wdm_12x16_128x192_1310_1550
+        else
+            export MODEL_PATH="${MODEL_PATH:-${LOG_PATH}/train/train_logs_128x192_gpu0_continue50k/ema_0.9999_050000.pt}"
+            BEI_PLATFORM=tfln_xcut_bei_300_150_wdm_top12x16_128x192_1310_1550
+        fi
         FDTD3D_PLATFORM=tfln_xcut_300_150_wdm_top12x16_128x192_1310_1550_63_3d
         PHYSICAL_SIZE=12x16
         ;;
     256)
-        export MODEL_PATH=${MODEL_PATH:-${LOG_PATH}/train/train_logs_128x256_gpu1_25k/ema_0.9999_025000.pt}
+        export MODEL_PATH="${MODEL_PATH:-${LOG_PATH}/train/train_logs_128x256_gpu1_25k/ema_0.9999_025000.pt}"
         BEI_PLATFORM=tfln_xcut_bei_300_150_wdm_top12x24_128x256_1310_1550
         FDTD3D_PLATFORM=tfln_xcut_300_150_wdm_top12x24_128x256_1310_1550_63_3d
         PHYSICAL_SIZE=12x24
@@ -34,39 +46,47 @@ case "${WIDTH}" in
 esac
 
 case "${SOLVER_KIND}" in
-    bei) export PBS_PLATFORM=${BEI_PLATFORM} ;;
-    fdtd3d) export PBS_PLATFORM=${FDTD3D_PLATFORM} ;;
+    bei) export PBS_PLATFORM="${BEI_PLATFORM}" ;;
+    fdtd3d) export PBS_PLATFORM="${FDTD3D_PLATFORM}" ;;
     *) echo "SOLVER_KIND must be bei or fdtd3d" >&2; exit 2 ;;
 esac
 
-if [ "${PHYSICAL_GPU_ID}" != 0 ] && [ "${PHYSICAL_GPU_ID}" != 1 ]; then
-    echo "PHYSICAL_GPU_ID must be 0 or 1" >&2
-    exit 2
-fi
 [[ -s "${MODEL_PATH}" ]] || { echo "ERROR: missing ${MODEL_PATH}" >&2; exit 1; }
 
-# Each persistent job sees only its assigned physical 4090 as logical cuda:0.
-export CUDA_VISIBLE_DEVICES=${PHYSICAL_GPU_ID}
-export GPU_ID=0
+if [[ "${PHYSICAL_GPU_ID}" != "cpu" && -n "${PHYSICAL_GPU_ID}" ]]; then
+    export CUDA_VISIBLE_DEVICES="${PHYSICAL_GPU_ID}"
+    export GPU_ID=0
+else
+    export CUDA_VISIBLE_DEVICES=""
+    export GPU_ID=""
+fi
+
+if [[ "${CONTINUATION}" == "1" ]]; then
+    export WDM_DIFFUSION_CONTINUATION=1
+    MODE_TAG="continuation_v4"
+else
+    MODE_TAG="shortedge"
+fi
+
 export SIM_TYPE=wdm
 export PROP_DIR=wdm
 export TSR_LIST=100
-export SAMPLING_MAX_NEW_STEPS=${SAMPLING_MAX_NEW_STEPS:-100}
-export SAMPLE_SEED=${SAMPLE_SEED:-$((20260909 + WIDTH))}
+export SAMPLING_MAX_NEW_STEPS="${SAMPLING_MAX_NEW_STEPS:-100}"
+export SAMPLE_SEED="${SAMPLE_SEED:-$((20260909 + WIDTH))}"
 export IMAGE_SIZE=128
 export IMAGE_HEIGHT=128
-export IMAGE_WIDTH=${WIDTH}
+export IMAGE_WIDTH="${WIDTH}"
 export MODEL_NUM_CHANNELS=64
 export MODEL_NUM_RES_BLOCKS=2
 export MODEL_CHANNEL_MULT=1,2,3,4
 export MODEL_ATTENTION_RESOLUTIONS=32,16
 export CLASS_COND=False
-export ETA_LIST=${ETA_LIST:-0.5}
-export RESOLUTION=${RESOLUTION:-20}
-export RUN_STAMP=${RUN_STAMP:-wdm_top${PHYSICAL_SIZE}_img128x${WIDTH}_${SOLVER_KIND}_shortedge_seed${SAMPLE_SEED}_100step_$(date +%Y%m%d_%H%M%S)}
+export ETA_LIST="${ETA_LIST:-0.5}"
+export RESOLUTION="${RESOLUTION:-20}"
+export RUN_STAMP="${RUN_STAMP:-wdm_top${PHYSICAL_SIZE}_img128x${WIDTH}_${SOLVER_KIND}_${MODE_TAG}_seed${SAMPLE_SEED}_100step_$(date +%Y%m%d_%H%M%S)}"
 export GUIDANCE_TYPE=dps
 export ENABLE_RESUME_STATE=True
-export PBS_MAX_RUN_TIME=${PBS_MAX_RUN_TIME:-120}
+export PBS_MAX_RUN_TIME="${PBS_MAX_RUN_TIME:-120}"
 
 export WDM_OBJECTIVE=paper_minimax
 export WDM_POL=TE
@@ -93,17 +113,15 @@ export WDM_TOTAL_STEPS=100
 export WDM_CURRICULUM=False
 export WDM_GRADIENT_BALANCE=sum
 
-export INIT_NPZ_PATH=
-export INIT_TIMESTEP=
-export INIT_SOURCE_TAG=
-export WANDB_MODE=${WANDB_MODE:-disabled}
-export WANDB_DIR=${WANDB_DIR:-${WORKSPACE}/wandb}
-export MPLCONFIGDIR=${MPLCONFIGDIR:-/tmp/matplotlib-codex}
+export INIT_NPZ_PATH="${INIT_NPZ_PATH:-}"
+export INIT_TIMESTEP="${INIT_TIMESTEP:-}"
+export INIT_SOURCE_TAG="${INIT_SOURCE_TAG:-}"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/matplotlib-codex}"
 export DISABLE_TORCH_DISTRIBUTED=1
 export OPENAI_LOGGER_APPEND=1
-export OMP_NUM_THREADS=${OMP_NUM_THREADS:-1}
-export OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1}
-export MKL_NUM_THREADS=${MKL_NUM_THREADS:-1}
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
+export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}"
+export MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}"
 
-cd "${WORKSPACE}"
-exec bash "${WORKSPACE}/01-sample.sh"
+cd "${REPO_ROOT}"
+exec bash "${REPO_ROOT}/01-sample.sh"

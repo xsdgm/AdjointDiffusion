@@ -20,10 +20,9 @@ structural optimization using diffusion models](https://pubs.acs.org/doi/10.1021
 3. [Installation](#installation)  
 4. [Quick Start](#quick-start)  
 5. [Customize Your Simulation](#customize-your-simulation)  
-6. [Experiment Logging with Weights & Biases](#experiment-logging-with-weights--biases)
-7. [Results](#results)
-8. [Code Organization](#code-organization)
-9. [Citation](#citation)
+6. [Results](#results)
+7. [Code Organization](#code-organization)
+8. [Citation](#citation)
 
 ## TL;DR
 
@@ -36,7 +35,6 @@ Key features:
 - **Adjoint Sensitivity Integration**: Seamlessly incorporates adjoint gradients into the diffusion process.
 - **Fabrication Constraints**: Accounts for manufacturability, ensuring real-world feasibility.
 - **Extensibility**: Users can use their own datasets or simulations.
-- **Experiment Tracking & Visualization**: Integrates with [Weights & Biases](https://wandb.ai/home).
 
 ---
 
@@ -142,8 +140,8 @@ export GPU_ID=0
 ```
 
 - For detailed usage examples, including training and sampling with actual settings, see:
-  - [training_examples.ipynb](./training_examples.ipynb)
-  - [sampling_example.ipynb](./sampling_example.ipynb)
+  - [02-train.ipynb](./notebooks/02-train.ipynb)
+  - [02-sample.ipynb](./notebooks/02-sample.ipynb)
 
 3. **Train a diffusion model:**
 
@@ -151,7 +149,7 @@ export GPU_ID=0
 ./01-train.sh
 ```
 
-- Alternatively: run `02-train.ipynb`
+- Alternatively: run [notebooks/02-train.ipynb](./notebooks/02-train.ipynb)
 - Note: Set `--class_cond` to `False` if your dataset contains only a single structural condition (i.e., no class conditioning needed).
 If you have multiple structural conditions (e.g., different fabrication constraints), set it to `True` to enable class-conditional training.
 - Note: The training process will continue indefinitely unless manually stopped. In our setup, training for around 25,000 steps produced satisfactory results, though fewer steps may also be sufficient. If you are using a customized dataset, the optimal number of steps may vary.
@@ -163,7 +161,7 @@ If you have multiple structural conditions (e.g., different fabrication constrai
 ./01-sample.sh
 ```
 
-- Alternatively: run `02-sample.ipynb`
+- Alternatively: run [notebooks/02-sample.ipynb](./notebooks/02-sample.ipynb)
 - For PBS inverse design, the sampling script now supports `PBS_PLATFORM=soi`, `PBS_PLATFORM=sin`, `PBS_PLATFORM=sin2d`, `PBS_PLATFORM=tfln`, and `PBS_PLATFORM=tfln2d`. Example:
 ```bash
 PBS_PLATFORM=tfln ./01-sample.sh
@@ -193,7 +191,6 @@ If you have multiple structural conditions (e.g., different fabrication constrai
 
 
 5. **View outputs**
-- Every output (performance, structure) is logged in [wandb](#experiment-logging-with-weights--biases).
 - Logs and generated structures are saved in `./logs/<run_name>`
 
 
@@ -249,22 +246,6 @@ Now, your custom simulation will be used during the reverse diffusion process.
 
 ---
 
-
-## Experiment Logging with Weights & Biases
-
-We use [wandb](https://wandb.ai/home) for logging and visualization.
-
-1. Sign up at [wandb.ai](https://wandb.ai)
-2. Log in:
-```bash
-wandb login
-```
-3. Run any training/sampling script and it will automatically log data to wandb.
-
----
-
-
-
 ## Results
 
 We visualize the performance of AdjointDiffusion across different tasks and configurations.
@@ -306,17 +287,35 @@ We visualize the performance of AdjointDiffusion across different tasks and conf
 
 ```
 AdjointDiffusion/
+├── 01-train.sh / 01-sample.sh  # Portable top-level training & sampling entrypoints
+├── Dockerfile                  # Linux container build (Miniforge + pymeep + PyTorch)
 ├── dataset_generation.py       # Dataset generation entrypoint
 ├── image_train.py              # Main training entrypoint
 ├── image_sample.py             # Main sampling entrypoint
-├── guided_diffusion/           # Core diffusion and simulation code
+├── guided_diffusion/           # Core diffusion and Meep/BEI simulation code
+├── launchers/
+│   ├── bei_wdm/                # X-cut TFLN 2D BEI WDM sampling & refinement launchers
+│   ├── legacy_3d/              # Legacy 3D WDM launchers (--preset variants)
+│   ├── pbs/                    # Polarization beam splitter launchers
+│   ├── polarizer/              # Polarizer launchers (--preset variants)
+│   ├── splitter/               # Wavelength splitter launchers
+│   └── train/                  # Diffusion model training launchers
 ├── scripts/
-│   ├── pbs/                    # PBS-specific utilities and evaluations
-│   └── plotting/               # Plotting helpers for logs and optimization traces
-├── baseline_algorithms/        # Baseline algorithms (nlopt, Gradient Ascent)
+│   ├── diagnostics/            # PBS & WDM diagnostic / verification utilities
+│   ├── pbs/                    # PBS-specific evaluations, tolerance & visualization
+│   ├── plotting/               # Unified training/FoM progress plotter
+│   ├── wdm/                    # WDM 3D refinement, handoff, power audit & MPI scripts
+│   └── watch_wdm_pilot_resume.py # Pilot watcher & stage-switch utility
+├── baseline_algorithms/        # Unified baselines (common, pbs, cis, waveguide)
+├── lumerical/
+│   ├── wdm_12x12/              # Lumerical FDTD .lsf, .mat/.npz data, scripts & results
+│   └── meep_cross_check/       # Unified Meep-vs-Lumerical cross-check tool
+├── notebooks/                  # Training & sampling notebooks
+├── tests/                      # Unit tests
+├── paper/                      # Manuscript LaTeX source & references
 ├── logs/                       # Generated training / sampling runs
-├── figures/                    # Generated figures
-└── results/                    # Generated PBS artifacts
+├── reports/                    # Verification and audit reports
+└── results/                    # Saved figures and device outputs
 ```
 
 Generated artifacts, caches, datasets, and local editor files are ignored via `.gitignore` so the repository root stays focused on source code.

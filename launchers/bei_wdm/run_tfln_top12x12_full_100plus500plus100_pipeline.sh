@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WORKSPACE=${WORKSPACE:-/home/kylin/AdjointDiffusion}
-PIPELINE_STAMP=${PIPELINE_STAMP:-$(date +%Y%m%d_%H%M%S)}
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+WORKSPACE="${WORKSPACE:-${REPO_ROOT}}"
+PIPELINE_STAMP="${PIPELINE_STAMP:-$(date +%Y%m%d_%H%M%S)}"
 DIFFUSION_STAMP="top12x12_bei_1310_1550_diff100_seed20260906_${PIPELINE_STAMP}"
 PLATFORM=tfln_xcut_bei_300_150_wdm_top12x12_128_1310_1550
 DIFFUSION_DIR="${WORKSPACE}/logs/sim-guided/wdm_${PLATFORM}_img=128_tsr=100_class=0_eta=0.5_${DIFFUSION_STAMP}"
@@ -16,8 +17,9 @@ printf '%s\n' "${REFINE_DIR}" > "${PIPELINE_DIR}/refine_dir.txt"
 printf 'running-diffusion\n' > "${PIPELINE_DIR}/status.txt"
 
 cd "${WORKSPACE}"
+REFERENCE_PLANE=top OBJECTIVE_PRESET=paper_minimax \
 RUN_STAMP="${DIFFUSION_STAMP}" SAMPLE_SEED=20260906 \
-    bash "${WORKSPACE}/launchers/bei_wdm/run_tfln_xcut_bei_wdm_top12x12_128_1310_1550_paper_minimax_100step.sh" \
+    bash "${WORKSPACE}/launchers/bei_wdm/run_tfln_xcut_bei_wdm_12x12_100step.sh" \
     > "${PIPELINE_DIR}/diffusion_launcher.out" 2>&1
 
 if [[ ! -f "${DIFFUSION_DIR}/best_structure.npz" ]]; then

@@ -1,40 +1,45 @@
 #!/usr/bin/env python3
-"""Forward-only evaluation of one fixed WDM structure.
+"""Forward-only evaluation of one fixed WDM structure on one or multiple platforms.
 
-This intentionally skips the adjoint solve and diffusion update.  It evaluates
-the same modal terms and fixed scalar FOM used by the production WDM launcher,
-which makes crystal-orientation A/B tests both cheaper and scientifically
-controlled.
+Consolidates scripts/diagnostics/eval_wdm_fixed_structure.py (single platform)
+and scripts/diagnostics/eval_wdm_slabconf_ab.py (multi-platform A/B comparison).
 """
 
 import argparse
 import json
-import time
 from pathlib import Path
+import sys
+import time
 
 import autograd.numpy as npa
 import meep as mp
 import meep.adjoint as mpa
 import numpy as np
 
-import sys
-from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from guided_diffusion.pbs_builder import (
     build_pbs_input_reflection_ports,
     build_pbs_output_mode_mismatch_ports,
     build_pbs_ports,
     build_pbs_simulation,
-    get_monitor_volume,
-    get_transverse_port_layout,
 )
 from guided_diffusion.pbs_platform import get_pbs_platform_config
 
 
-def parse_args():
-    parser = argparse.ArgumentParser()
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--structure", type=Path, required=True)
-    parser.add_argument("--platform", required=True)
+    parser.add_argument(
+        "--platform",
+        default=None,
+        help="Single platform name to evaluate.",
+    )
+    parser.add_argument(
+        "--platforms",
+        nargs="+",
+        default=None,
+        help="Multiple platforms for side-by-side A/B comparison.",
+    )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--maximum-run-time", type=float, default=120.0)
     parser.add_argument("--desired-weight", type=float, default=1.0)
@@ -47,10 +52,13 @@ def parse_args():
     parser.add_argument("--long-wavelength", type=float, default=1.55)
     parser.add_argument("--short-port", choices=("top", "bottom"), default="top")
     parser.add_argument("--long-port", choices=("top", "bottom"), default="bottom")
-    return parser.parse_args()
+    args = parser.parse_args()
+    if not args.platform and not args.platforms:
+        parser.error("Provide either --platform or --platforms.")
+    return args
 
 
-def load_structure(path):
+def load_structure(path: Path) -> np.ndarray:
     with np.load(path) as data:
         structure = np.squeeze(data[data.files[0]]).astype(float)
     if structure.max(initial=0.0) > 1.0:
@@ -58,36 +66,25 @@ def load_structure(path):
     return np.clip(np.nan_to_num(structure, nan=0.5), 0.0, 1.0)
 
 
-def evaluate_channel(structure, cfg, wavelength, desired_port, args):
+def evaluate_channel(
+    structure: np.ndarray,
+    cfg,
+    wavelength: float,
+    desired_port: str,
+    args: argparse.Namespace,
+) -> dict:
     fcen = 1.0 / wavelength
-    sim_data = build_pbs_simulation(
-        mp, mpa, structure, "TE", platform=cfg.name, fcen=fcen
-    )
+    sim_data = build_pbs_simulation(mp, mpa, structure, "TE", platform=cfg.name, fcen=fcen)
     sim = sim_data["sim"]
     design_region = sim_data["design_region"]
     parity = sim_data["parity"]
     weights = sim_data["flattened_weights"]
 
-    source, top, bottom = build_pbs_ports(
-        mp, mpa, sim, cfg, parity, "TE", fcen
-    )
+    source, top, bottom = build_pbs_ports(mp, mpa, sim, cfg, parity, "TE", fcen)
     desired, cross = (top, bottom) if desired_port == "top" else (bottom, top)
 
-    layout = get_transverse_port_layout(cfg)
-    input_volume = get_monitor_volume(
-        mp,
-        cfg,
-        cfg.monitor_x_in,
-        layout["input_center_y"],
-        args.mode_span_y,
-    )
     reflections, reflection_bands = build_pbs_input_reflection_ports(
-        mp,
-        mpa,
-        sim,
-        cfg,
-        max_mode=args.mode_count,
-        monitor_span_y=args.mode_span_y,
+        mp, mpa, sim, cfg, max_mode=args.mode_count, monitor_span_y=args.mode_span_y
     )
     (
         top_higher,
@@ -125,10 +122,7 @@ def evaluate_channel(structure, cfg, wavelength, desired_port, args):
     try:
         problem([weights], need_gradient=False)
         coefficients = problem.get_objective_arguments()
-        amplitudes = [
-            float(np.abs(np.asarray(value).reshape(-1)[0]))
-            for value in coefficients
-        ]
+        amplitudes = [float(np.abs(np.asarray(value).reshape(-1)[0])) for value in coefficients]
         source_amplitude = amplitudes[0]
         if not np.isfinite(source_amplitude) or source_amplitude <= 1e-12:
             raise RuntimeError("Invalid source-mode amplitude")
@@ -139,6 +133,7 @@ def evaluate_channel(structure, cfg, wavelength, desired_port, args):
         cross_power = powers[1]
         reflection_power = sum(powers[reflection_start:reflection_end])
         higher_power = sum(powers[reflection_end:])
+        unaccounted = max(0.0, 1.0 - desired_power - cross_power - reflection_power)
         margin = (
             args.desired_weight * desired_power
             - args.cross_weight * cross_power
@@ -152,6 +147,7 @@ def evaluate_channel(structure, cfg, wavelength, desired_port, args):
             "cross": cross_power,
             "reflection": reflection_power,
             "higher_mode": higher_power,
+            "unaccounted": unaccounted,
             "margin_fom": margin,
             "extinction_ratio_db": 10.0
             * np.log10(max(desired_power, 1e-12) / max(cross_power, 1e-12)),
@@ -163,26 +159,18 @@ def evaluate_channel(structure, cfg, wavelength, desired_port, args):
         sim.reset_meep()
 
 
-def main():
-    args = parse_args()
-    cfg = get_pbs_platform_config(args.platform)
-    structure = load_structure(args.structure)
+def evaluate_platform(structure: np.ndarray, platform_name: str, args: argparse.Namespace) -> dict:
+    cfg = get_pbs_platform_config(platform_name)
     expected_shape = (cfg.grid_nx, cfg.grid_ny)
     if structure.shape != expected_shape:
-        raise ValueError(
-            f"Structure shape {structure.shape} does not match {expected_shape}"
-        )
-
+        raise ValueError(f"Structure shape {structure.shape} does not match {expected_shape}")
     started = time.time()
-    short = evaluate_channel(
-        structure, cfg, args.short_wavelength, args.short_port, args
-    )
-    long = evaluate_channel(
-        structure, cfg, args.long_wavelength, args.long_port, args
-    )
-    result = {
+    short = evaluate_channel(structure, cfg, args.short_wavelength, args.short_port, args)
+    long = evaluate_channel(structure, cfg, args.long_wavelength, args.long_port, args)
+    return {
         "structure": str(args.structure.resolve()),
         "platform": cfg.name,
+        "slab_confinement_width_um": cfg.slab_confinement_width_um,
         "crystal_cut": cfg.crystal_cut,
         "optic_axis": list(cfg.optic_axis),
         "polarization": "TE",
@@ -199,10 +187,39 @@ def main():
         "worst_margin": min(short["margin_fom"], long["margin_fom"]),
         "elapsed_seconds": time.time() - started,
     }
-    if mp.am_master():
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(result, indent=2) + "\n")
-        print("WDM_FIXED_STRUCTURE_RESULT=" + json.dumps(result), flush=True)
+
+
+def main() -> None:
+    args = parse_args()
+    structure = load_structure(args.structure)
+    platforms = args.platforms if args.platforms else [args.platform]
+
+    if len(platforms) == 1 and not args.platforms:
+        result = evaluate_platform(structure, platforms[0], args)
+        if mp.am_master():
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+            print("WDM_FIXED_STRUCTURE_RESULT=" + json.dumps(result), flush=True)
+    else:
+        results = {}
+        for pname in platforms:
+            results[pname] = evaluate_platform(structure, pname, args)
+        if mp.am_master():
+            print(
+                f"{'Platform':<55} {'Short des':>9} {'Short xtlk':>10} {'Short ER':>8} "
+                f"{'Short unacct':>12} | {'Long des':>8} {'Long xtlk':>9} {'Long ER':>8} {'Long unacct':>11}"
+            )
+            print("-" * 148)
+            for pname in platforms:
+                s = results[pname]["short"]
+                l = results[pname]["long"]
+                print(
+                    f"{pname:<55} {s['desired']:9.4f} {s['cross']:10.4f} {s['extinction_ratio_db']:7.2f}dB "
+                    f"{s['unaccounted']:12.4f} | {l['desired']:8.4f} {l['cross']:9.4f} "
+                    f"{l['extinction_ratio_db']:7.2f}dB {l['unaccounted']:11.4f}"
+                )
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
