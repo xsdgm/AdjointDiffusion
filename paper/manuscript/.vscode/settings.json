@@ -1,0 +1,29 @@
+{
+  // 本机未安装 TeX Live / MiKTeX，只安装了 tectonic（C:\Users\aa\tools\tectonic\tectonic.exe）。
+  // LaTeX Workshop 默认 recipe 会调用 xelatex，因此在 launch 阶段报 spawn xelatex ENOENT。
+  // 使用 tectonic（XeTeX 内核）和本机 Windows 中文字体。
+  "latex-workshop.latex.tools": [
+    {
+      "name": "tectonic",
+      "command": "tectonic",
+      "args": [
+        "--synctex",
+        "--keep-logs",
+        "--print",
+        "--outdir=%OUTDIR%",
+        "%DOC%.tex"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "tectonic",
+      "tools": ["tectonic"]
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "tectonic",
+  // 后续构建产物集中存放，避免与源文件混在一起。
+  "latex-workshop.latex.outDir": "%DIR%/.build",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab"
+}

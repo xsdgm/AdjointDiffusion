@@ -4,7 +4,7 @@ __pycache__/
 *$py.class
 
 # Local editor / tooling
-.vscode/
+/.vscode/
 .codex
 
 # Experiment artifacts
@@ -30,10 +30,6 @@ lists.pkl
 .agents/
 wandb/
 
-# Paper binary tooling, reference PDFs, build outputs, and page previews
+# Paper compiler binary & LaTeX build output
 paper/.tools/
-paper/references/*.pdf
-paper/working/page_previews/
-paper/working/**/*.png
-paper/working/**/*.log
 paper/manuscript/.build/
