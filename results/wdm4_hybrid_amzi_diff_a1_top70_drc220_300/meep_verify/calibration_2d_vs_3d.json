@@ -1,0 +1,88 @@
+{
+  "model_path": "/home/zhangqiling/AdjointDiffusion/logs/train/train_logs_128x256_gpu1_25k/ema_0.9999_025000.pt",
+  "device": "cuda:0",
+  "couplers": {
+    "1x2": {
+      "gap": {
+        "inband_2d": {
+          "il_mean_db": 0.107608594125135,
+          "il_min_db": 0.09760260744211109,
+          "il_max_db": 0.11672246519966885,
+          "max_abs_imbalance_db": 4.811272192804316e-07,
+          "phase_mean_deg": -2.821601301548071e-06,
+          "phase_min_deg": -4.4273140815676015e-06,
+          "phase_max_deg": -9.203640445321071e-07,
+          "max_refl_db": -30.69546087669483
+        },
+        "inband_3d": {
+          "il_mean_db": 0.14093900108871765,
+          "il_min_db": 0.127684635960333,
+          "il_max_db": 0.15821694051472182,
+          "max_abs_imbalance_db": 0.0005125235587340495,
+          "phase_mean_deg": -0.007371674028720463,
+          "phase_min_deg": -0.00789652813600128,
+          "phase_max_deg": -0.006833291624218418,
+          "max_refl_db": -33.141062197465295
+        },
+        "delta_3d_minus_2d": {
+          "il_mean_db": 0.03333040696358265,
+          "il_max_db": 0.04149447531505297,
+          "max_abs_imbalance_db": 0.000512042431514769,
+          "phase_mean_deg": -0.007368852427418915,
+          "max_refl_db": -2.4456013207704643,
+          "max_abs_t_diff_inband": 0.004653139819842833,
+          "mean_abs_t_diff_inband": 0.003728427260422563
+        }
+      },
+      "grad_check": {
+        "fom0": -0.0053563890857963575,
+        "adj_dir": 0.03526983986362862,
+        "fd_dir": 0.035036706486765365,
+        "rel_err": 0.0066099924968377,
+        "cpu_fb": 0
+      },
+      "vjp_smoke_norm": 0.009188092313706875
+    },
+    "2x2": {
+      "gap": {
+        "inband_2d": {
+          "il_mean_db": 0.3919827454883451,
+          "il_min_db": 0.332103131740267,
+          "il_max_db": 0.4600602226688665,
+          "max_abs_imbalance_db": 0.33258702116445293,
+          "phase_mean_deg": 90.9310744236046,
+          "phase_min_deg": 90.701758116213,
+          "phase_max_deg": 91.13132995605122,
+          "max_refl_db": -29.431799293153766
+        },
+        "inband_3d": {
+          "il_mean_db": 0.44073931543371975,
+          "il_min_db": 0.4075551263727403,
+          "il_max_db": 0.4885210989722704,
+          "max_abs_imbalance_db": 0.44652658269975076,
+          "phase_mean_deg": 91.2512692405899,
+          "phase_min_deg": 91.15058420368467,
+          "phase_max_deg": 91.3333421330808,
+          "max_refl_db": -30.302715486474504
+        },
+        "delta_3d_minus_2d": {
+          "il_mean_db": 0.04875656994537464,
+          "il_max_db": 0.028460876303403937,
+          "max_abs_imbalance_db": 0.11393956153529783,
+          "phase_mean_deg": 0.3201948169852926,
+          "max_refl_db": -0.8709161933207383,
+          "max_abs_t_diff_inband": 0.013631701667732032,
+          "mean_abs_t_diff_inband": 0.005111545662032259
+        }
+      },
+      "grad_check": {
+        "fom0": -0.04085059615126332,
+        "adj_dir": 1.4910012013023966,
+        "fd_dir": 1.4615568406123636,
+        "rel_err": 0.01974804625530361,
+        "cpu_fb": 0
+      },
+      "vjp_smoke_norm": 0.7496532797813416
+    }
+  }
+}

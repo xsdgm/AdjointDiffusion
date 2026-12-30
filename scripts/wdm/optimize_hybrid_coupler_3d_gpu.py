@@ -864,6 +864,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--gradient-check-step", type=float, default=2e-3)
     p.add_argument("--gradient-check-max-rel-err", type=float, default=0.10)
     p.add_argument("--verify-after", action="store_true")
+    p.add_argument("--init-npz", type=Path, default=None)
+    p.add_argument("--init-soft-lo", type=float, default=0.15)
+    p.add_argument("--init-soft-hi", type=float, default=0.85)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--dry-run", action="store_true")
     return p.parse_args()
@@ -902,7 +905,25 @@ def main() -> None:
         filt = filter_f(x_sym)
         return mpa.tanh_projection(filt, beta_val, 0.5).reshape(shape).flatten()
 
-    initial_latent = build_mmi_warm_start(cfg, args.kind)
+    if args.init_npz is not None:
+        with np.load(args.init_npz) as z_init:
+            arr_init = np.squeeze(np.asarray(z_init["arr_0"], dtype=np.float64))
+        if arr_init.ndim != 2:
+            raise ValueError(f"--init-npz must contain a 2D mask (got shape {arr_init.shape}) from {args.init_npz}")
+        if float(np.max(arr_init)) > 1.5:
+            arr_init = arr_init / 255.0
+        if arr_init.shape != shape:
+            factors = (shape[0] / float(arr_init.shape[0]), shape[1] / float(arr_init.shape[1]))
+            arr_init = ndimage.zoom(arr_init, factors, order=1)
+        arr_init = np.clip(arr_init, 0.0, 1.0)
+        lo = float(args.init_soft_lo)
+        hi = float(args.init_soft_hi)
+        initial_latent = lo + (hi - lo) * arr_init
+        initial_latent = 0.5 * (initial_latent + initial_latent[:, ::-1])
+        initial_latent[fixed_mask] = 1.0
+        print(f"[init-{args.kind}] loaded --init-npz {args.init_npz} soft=[{lo},{hi}] shape={shape}", flush=True)
+    else:
+        initial_latent = build_mmi_warm_start(cfg, args.kind)
     lower_2d = np.zeros(shape, dtype=np.float64)
     upper_2d = np.ones(shape, dtype=np.float64)
     lower_2d[fixed_mask] = 1.0
