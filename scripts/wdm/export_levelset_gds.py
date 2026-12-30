@@ -153,6 +153,7 @@ def write_gds(
     datatype: int = 0,
     user_unit_um: float = 1.0,
     dbu_nm: float = 1.0,
+    texts: list[dict] | None = None,
 ) -> int:
     """Write simple hole-free polygons (in um) to a standard GDSII stream file."""
     out_path = Path(out_path)
@@ -190,6 +191,24 @@ def write_gds(
             _gds_record(0x11, 0x00),                                # ENDEL
         ])
         written += 1
+
+    for t in (texts or ()):
+        t_layer = int(t.get("layer", 10))
+        t_type = int(t.get("texttype", 0))
+        t_mag = float(t.get("mag", 1.0))
+        tx_dbu = int(round(float(t["x_um"]) * scale_to_dbu))
+        ty_dbu = int(round(float(t["y_um"]) * scale_to_dbu))
+        chunks.extend([
+            _gds_record(0x0C, 0x00),                                        # TEXT
+            _gds_record(0x0D, 0x02, struct.pack(">h", t_layer)),            # LAYER
+            _gds_record(0x16, 0x02, struct.pack(">h", t_type)),             # TEXTTYPE
+            _gds_record(0x17, 0x01, struct.pack(">H", 0x0005)),             # PRESENTATION (middle-center)
+            _gds_record(0x1A, 0x01, struct.pack(">H", 0)),                  # STRANS
+            _gds_record(0x1B, 0x05, _float_to_gds_real(t_mag)),             # MAG
+            _gds_record(0x10, 0x03, struct.pack(">2i", tx_dbu, ty_dbu)),    # XY
+            _gds_record(0x19, 0x06, _gds_ascii(str(t["text"]))),            # STRING
+            _gds_record(0x11, 0x00),                                        # ENDEL
+        ])
 
     chunks.extend([
         _gds_record(0x07, 0x00),  # ENDSTR
@@ -236,6 +255,50 @@ def read_gds_polygons(gds_path: Path) -> tuple[list[Polygon], tuple[float, float
             break
 
     return polygons, units, cell_name
+
+
+def read_gds_texts(gds_path: Path) -> list[dict]:
+    """Read back TEXT elements (coordinates in um) from a GDSII stream file."""
+    raw = Path(gds_path).read_bytes()
+    pos = 0
+    units = (0.0, 0.0)
+    texts: list[dict] = []
+    in_text = False
+    cur: dict | None = None
+
+    while pos < len(raw):
+        length, rec_type, data_type = struct.unpack(">HBB", raw[pos:pos + 4])
+        if length < 4 or pos + length > len(raw):
+            raise ValueError(f"Malformed GDSII record at offset {pos}")
+        payload = raw[pos + 4:pos + length]
+        pos += length
+        if rec_type == 0x03:  # UNITS
+            units = (_gds_real_to_float(payload[:8]), _gds_real_to_float(payload[8:16]))
+        elif rec_type == 0x0C:  # TEXT
+            in_text = True
+            cur = {"text": "", "x_um": 0.0, "y_um": 0.0, "layer": 0, "texttype": 0, "mag": 1.0}
+        elif rec_type == 0x0D and in_text and cur is not None:  # LAYER
+            cur["layer"] = int(struct.unpack(">h", payload[:2])[0])
+        elif rec_type == 0x16 and in_text and cur is not None:  # TEXTTYPE
+            cur["texttype"] = int(struct.unpack(">h", payload[:2])[0])
+        elif rec_type == 0x1B and in_text and cur is not None:  # MAG
+            cur["mag"] = float(_gds_real_to_float(payload[:8]))
+        elif rec_type == 0x10 and in_text and cur is not None:  # XY
+            tx_dbu, ty_dbu = struct.unpack(">2i", payload[:8])
+            dbu_um = units[1] * 1e6
+            cur["x_um"] = float(tx_dbu * dbu_um)
+            cur["y_um"] = float(ty_dbu * dbu_um)
+        elif rec_type == 0x19 and in_text and cur is not None:  # STRING
+            cur["text"] = payload.rstrip(b"\x00").decode("ascii")
+        elif rec_type == 0x11 and in_text:  # ENDEL
+            if cur is not None:
+                texts.append(cur)
+            in_text = False
+            cur = None
+        elif rec_type == 0x04:  # ENDLIB
+            break
+
+    return texts
 
 
 def _extract_phi_polygons(

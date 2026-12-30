@@ -1,0 +1,1892 @@
+{
+  "pipeline_dir": "/home/zhangqiling/AdjointDiffusion/logs/pipelines/wdm4_300_150_hybrid_amzi_3d_20261230_182756",
+  "reference_plane": "top (z = +150 nm)",
+  "propagation_axis": "Y-prop",
+  "text_annotation_layer": [
+    10,
+    0
+  ],
+  "platform": "tfln_xcut_300_150_wdm4_hybrid_amzi",
+  "film_thickness_nm": 300.0,
+  "etch_depth_nm": 150.0,
+  "slab_thickness_nm": 150.0,
+  "sidewall_from_horiz_deg": 70.0,
+  "wg_top_width_um": 0.8,
+  "r_bend_um": 35.0,
+  "gap_stage_um": 28.5,
+  "port_ext_um": 5.0,
+  "n_slices": 8,
+  "min_line_nm": 220.0,
+  "min_gap_nm": 300.0,
+  "gap_stage2a_2b_um": 5.800061938280523,
+  "layout": {
+    "x_shift_um": -171.08940754678048,
+    "x_s1_left_um": -171.08940754678048,
+    "x_s1_right_um": 2.66898628782846,
+    "x_s2_left_um": 31.16898628782846,
+    "x_out_right_um": 171.08940754678048,
+    "x_in_src_um": -173.58940754678048,
+    "x_in_mon_um": -172.28940754678047,
+    "x_out_mon_um": 172.28940754678047,
+    "y2a_in_um": 6.0,
+    "y2b_in_um": -6.0,
+    "stage2b_mirrored_y": true,
+    "ports_um": {
+      "IN": [
+        -176.08940754678048,
+        0.0
+      ],
+      "P1_1530": [
+        176.08940754678048,
+        7.2
+      ],
+      "P3_1570": [
+        176.08940754678048,
+        4.8
+      ],
+      "P4_1590": [
+        176.08940754678048,
+        -4.8
+      ],
+      "P2_1550": [
+        176.08940754678048,
+        -7.2
+      ]
+    }
+  },
+  "drc": {
+    "coupler_1x2": {
+      "passes": 7,
+      "changed_area_pct": 0.5579241365331314,
+      "raw": {
+        "solid_components": 1,
+        "enclosed_holes_top": 2,
+        "enclosed_holes_70deg_bottom": 2,
+        "line_req_nm": 220.0,
+        "gap_req_nm": 300.0,
+        "line_err_um2": 0.06660217067490737,
+        "gap_err_um2": 0.28678228666085837,
+        "sidewall_70deg_bias_per_side_nm": 54.595535139930355,
+        "bottom_void_survival_pct": 96.74401753127756
+      },
+      "repaired_220_300": {
+        "solid_components": 1,
+        "enclosed_holes_top": 1,
+        "enclosed_holes_70deg_bottom": 1,
+        "line_req_nm": 220.0,
+        "gap_req_nm": 300.0,
+        "line_err_um2": 0.0010568801932408977,
+        "gap_err_um2": 0.0017524667479282192,
+        "sidewall_70deg_bias_per_side_nm": 54.595535139930355,
+        "bottom_void_survival_pct": 96.97884486829356
+      },
+      "repaired_230_310_margin": {
+        "solid_components": 1,
+        "enclosed_holes_top": 1,
+        "enclosed_holes_70deg_bottom": 1,
+        "line_req_nm": 230.0,
+        "gap_req_nm": 310.0,
+        "line_err_um2": 0.001251080329546929,
+        "gap_err_um2": 0.0020298184186469392,
+        "sidewall_70deg_bias_per_side_nm": 54.595535139930355,
+        "bottom_void_survival_pct": 96.97884486829356
+      }
+    },
+    "coupler_2x2": {
+      "passes": 7,
+      "changed_area_pct": 0.35231536342694914,
+      "raw": {
+        "solid_components": 1,
+        "enclosed_holes_top": 2,
+        "enclosed_holes_70deg_bottom": 2,
+        "line_req_nm": 220.0,
+        "gap_req_nm": 300.0,
+        "line_err_um2": 0.05526804513541923,
+        "gap_err_um2": 0.4374480812747447,
+        "sidewall_70deg_bias_per_side_nm": 54.595535139930355,
+        "bottom_void_survival_pct": 96.7951856929282
+      },
+      "repaired_220_300": {
+        "solid_components": 1,
+        "enclosed_holes_top": 2,
+        "enclosed_holes_70deg_bottom": 2,
+        "line_req_nm": 220.0,
+        "gap_req_nm": 300.0,
+        "line_err_um2": 0.000999530709972555,
+        "gap_err_um2": 0.0024729066629703474,
+        "sidewall_70deg_bias_per_side_nm": 54.595535139930355,
+        "bottom_void_survival_pct": 96.94381232901785
+      },
+      "repaired_230_310_margin": {
+        "solid_components": 1,
+        "enclosed_holes_top": 2,
+        "enclosed_holes_70deg_bottom": 2,
+        "line_req_nm": 230.0,
+        "gap_req_nm": 310.0,
+        "line_err_um2": 0.0011034614768869197,
+        "gap_err_um2": 0.0028213989105592857,
+        "sidewall_70deg_bias_per_side_nm": 54.595535139930355,
+        "bottom_void_survival_pct": 96.94381232901785
+      },
+      "bridge_info": {
+        "left_center_solid_length_nm": 834.4520457912665,
+        "right_center_solid_length_nm": 884.4387585041442,
+        "right_bridge_present_at_10p9": true
+      }
+    },
+    "full_chip_220_300": {
+      "solid_components": 1,
+      "enclosed_holes_top": 12,
+      "enclosed_holes_70deg_bottom": 12,
+      "line_req_nm": 220.0,
+      "gap_req_nm": 300.0,
+      "line_err_um2": 0.009823367405732466,
+      "gap_err_um2": 0.13583315907808838,
+      "sidewall_70deg_bias_per_side_nm": 54.595535139930355,
+      "bottom_void_survival_pct": 99.5797325328201
+    }
+  },
+  "stages": {
+    "stage1": {
+      "dL_geom_um": 27.805801037106704,
+      "Lx_um": 139.75839383460894,
+      "H_upper_um": 40.88424755118781,
+      "H_bow_um": 1.5,
+      "theta_deg": 45.0,
+      "L_diag_um": 28.824108008192155,
+      "peak_top_wl_nm": 1530.0,
+      "peak_bot_wl_nm": 1550.0
+    },
+    "stage2a": {
+      "dL_geom_um": 13.547048631390666,
+      "Lx_um": 105.3659957169871,
+      "H_upper_um": 23.688048492376904,
+      "H_bow_um": 1.5,
+      "theta_deg": 45.0,
+      "L_diag_um": 4.505010077954308,
+      "peak_top_wl_nm": 1530.0,
+      "peak_bot_wl_nm": 1570.0
+    },
+    "stage2b": {
+      "dL_geom_um": 13.776974694848462,
+      "Lx_um": 105.92042125895205,
+      "H_upper_um": 23.965261263359377,
+      "H_bow_um": 1.5,
+      "theta_deg": 45.0,
+      "L_diag_um": 4.897048138340749,
+      "peak_top_wl_nm": 1550.0,
+      "peak_bot_wl_nm": 1590.0
+    }
+  },
+  "blocks_ports_um": {
+    "coupler_1x2": {
+      "x_left_core": -6.0,
+      "x_right_core": 6.0,
+      "x_in_src": -8.0,
+      "x_in_mon": -7.0,
+      "x_out_mon": 7.0,
+      "in_ys": [
+        0.0
+      ],
+      "out_ys": [
+        1.2,
+        -1.2
+      ],
+      "out_labels": [
+        "top",
+        "bot"
+      ],
+      "slab_y_span": 8.0
+    },
+    "coupler_2x2": {
+      "x_left_core": -11.0,
+      "x_right_core": 11.0,
+      "x_in_src": -13.0,
+      "x_in_mon": -12.0,
+      "x_out_mon": 12.0,
+      "in_ys": [
+        1.2,
+        -1.2
+      ],
+      "out_ys": [
+        1.2,
+        -1.2
+      ],
+      "out_labels": [
+        "bar",
+        "cross"
+      ],
+      "slab_y_span": 9.0
+    },
+    "stage1": {
+      "x_left_core": 0.0,
+      "x_right_core": 173.75839383460894,
+      "x_in_src": -2.5,
+      "x_in_mon": -1.2,
+      "x_out_mon": 174.95839383460893,
+      "in_ys": [
+        0.0
+      ],
+      "out_ys": [
+        1.2,
+        -1.2
+      ],
+      "out_labels": [
+        "top_1530_1570",
+        "bot_1550_1590"
+      ],
+      "dL_geom_um": 27.805801037106704
+    },
+    "stage2a": {
+      "x_left_core": 0.0,
+      "x_right_core": 139.3659957169871,
+      "x_in_src": -2.5,
+      "x_in_mon": -1.2,
+      "x_out_mon": 140.5659957169871,
+      "in_ys": [
+        0.0
+      ],
+      "out_ys": [
+        1.2,
+        -1.2
+      ],
+      "out_labels": [
+        "P1_1530",
+        "P3_1570"
+      ],
+      "dL_geom_um": 13.547048631390666
+    },
+    "stage2b": {
+      "x_left_core": 0.0,
+      "x_right_core": 139.92042125895205,
+      "x_in_src": -2.5,
+      "x_in_mon": -1.2,
+      "x_out_mon": 141.12042125895204,
+      "in_ys": [
+        0.0
+      ],
+      "out_ys": [
+        1.2,
+        -1.2
+      ],
+      "out_labels": [
+        "P2_1550",
+        "P4_1590"
+      ],
+      "dL_geom_um": 13.776974694848462
+    }
+  },
+  "gds_top": {
+    "full_chip": {
+      "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/wdm4_hybrid_amzi_top70_drc220_300.gds",
+      "rel_path": "wdm4_hybrid_amzi_top70_drc220_300.gds",
+      "cell_name": "WDM4_HYBRID_AMZI_TOP70",
+      "layer": 1,
+      "datatype": 0,
+      "units": [
+        0.001,
+        1e-09
+      ],
+      "polygon_count": 13,
+      "hole_polygons": 0,
+      "max_vertices": 817,
+      "bounds_um": [
+        -176.089,
+        -31.564,
+        176.089,
+        42.484
+      ],
+      "area_um2": 1038.5115215000005,
+      "split_area_diff_um2": 2.1827872842550278e-11,
+      "readback_area_diff_um2": 0.03628735408051398,
+      "file_size_bytes": 40042,
+      "texts": [
+        {
+          "text": "Y-prop",
+          "x_um": 0.0,
+          "y_um": 48.408,
+          "layer": 10,
+          "texttype": 0,
+          "mag": 6.0
+        }
+      ]
+    },
+    "coupler_1x2": {
+      "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/coupler_1x2_drc220_300_top.gds",
+      "rel_path": "coupler_1x2_drc220_300_top.gds",
+      "cell_name": "COUPLER_1X2_TOP70",
+      "layer": 1,
+      "datatype": 0,
+      "units": [
+        0.001,
+        1e-09
+      ],
+      "polygon_count": 2,
+      "hole_polygons": 0,
+      "max_vertices": 253,
+      "bounds_um": [
+        -11.0,
+        -2.0,
+        11.0,
+        2.0
+      ],
+      "area_um2": 48.321437999999986,
+      "split_area_diff_um2": 2.1316282072803006e-14,
+      "readback_area_diff_um2": 0.002079899958879139,
+      "file_size_bytes": 4254,
+      "texts": [
+        {
+          "text": "Y-prop",
+          "x_um": 0.0,
+          "y_um": 4.0,
+          "layer": 10,
+          "texttype": 0,
+          "mag": 1.5
+        }
+      ]
+    },
+    "coupler_2x2": {
+      "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/coupler_2x2_drc220_300_top.gds",
+      "rel_path": "coupler_2x2_drc220_300_top.gds",
+      "cell_name": "COUPLER_2X2_TOP70",
+      "layer": 1,
+      "datatype": 0,
+      "units": [
+        0.001,
+        1e-09
+      ],
+      "polygon_count": 3,
+      "hole_polygons": 0,
+      "max_vertices": 316,
+      "bounds_um": [
+        -16.0,
+        -2.4,
+        16.0,
+        2.4
+      ],
+      "area_um2": 101.43185949999994,
+      "split_area_diff_um2": 8.526512829121202e-14,
+      "readback_area_diff_um2": 0.00035511251709863245,
+      "file_size_bytes": 5334,
+      "texts": [
+        {
+          "text": "Y-prop",
+          "x_um": 0.0,
+          "y_um": 4.4,
+          "layer": 10,
+          "texttype": 0,
+          "mag": 1.5
+        }
+      ]
+    },
+    "stage1": {
+      "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/stage1_amzi_top70_drc220_300.gds",
+      "rel_path": "stage1_amzi_top70_drc220_300.gds",
+      "cell_name": "AMZI_STAGE1_TOP70",
+      "layer": 1,
+      "datatype": 0,
+      "units": [
+        0.001,
+        1e-09
+      ],
+      "polygon_count": 5,
+      "hole_polygons": 0,
+      "max_vertices": 474,
+      "bounds_um": [
+        -5.0,
+        -3.1,
+        178.758,
+        42.483000000000004
+      ],
+      "area_um2": 379.6288009999985,
+      "split_area_diff_um2": 9.890754881780595e-12,
+      "readback_area_diff_um2": 0.030095098927006347,
+      "file_size_bytes": 12742,
+      "texts": [
+        {
+          "text": "Y-prop",
+          "x_um": 86.879,
+          "y_um": 46.131,
+          "layer": 10,
+          "texttype": 0,
+          "mag": 3.5
+        }
+      ]
+    },
+    "stage2a": {
+      "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/stage2a_amzi_top70_drc220_300.gds",
+      "rel_path": "stage2a_amzi_top70_drc220_300.gds",
+      "cell_name": "AMZI_STAGE2A_TOP70",
+      "layer": 1,
+      "datatype": 0,
+      "units": [
+        0.001,
+        1e-09
+      ],
+      "polygon_count": 5,
+      "hole_polygons": 0,
+      "max_vertices": 492,
+      "bounds_um": [
+        -5.0,
+        -3.099,
+        144.366,
+        25.288
+      ],
+      "area_um2": 313.2077910000021,
+      "split_area_diff_um2": 5.684341886080802e-14,
+      "readback_area_diff_um2": 0.0079858645754598,
+      "file_size_bytes": 13062,
+      "texts": [
+        {
+          "text": "Y-prop",
+          "x_um": 69.683,
+          "y_um": 27.559,
+          "layer": 10,
+          "texttype": 0,
+          "mag": 3.5
+        }
+      ]
+    },
+    "stage2b": {
+      "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/stage2b_amzi_top70_drc220_300.gds",
+      "rel_path": "stage2b_amzi_top70_drc220_300.gds",
+      "cell_name": "AMZI_STAGE2B_TOP70",
+      "layer": 1,
+      "datatype": 0,
+      "units": [
+        0.001,
+        1e-09
+      ],
+      "polygon_count": 5,
+      "hole_polygons": 0,
+      "max_vertices": 493,
+      "bounds_um": [
+        -5.0,
+        -3.099,
+        144.92000000000002,
+        25.565
+      ],
+      "area_um2": 314.28167950000307,
+      "split_area_diff_um2": 3.979039320256561e-13,
+      "readback_area_diff_um2": 0.012261098424062311,
+      "file_size_bytes": 13070,
+      "texts": [
+        {
+          "text": "Y-prop",
+          "x_um": 69.96000000000001,
+          "y_um": 27.858,
+          "layer": 10,
+          "texttype": 0,
+          "mag": 3.5
+        }
+      ]
+    }
+  },
+  "lumerical_slices": {
+    "full_chip": [
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/full_chip/slice_0.gds",
+        "rel_path": "lumerical_slices/full_chip/slice_0.gds",
+        "cell_name": "WDM4_HYBRID_AMZI_TOP70_S0",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 13,
+        "hole_polygons": 0,
+        "max_vertices": 811,
+        "bounds_um": [
+          -176.089,
+          -31.616,
+          176.089,
+          42.534
+        ],
+        "area_um2": 1139.8206625000012,
+        "split_area_diff_um2": 1.887201506178826e-11,
+        "readback_area_diff_um2": 0.033802469098645815,
+        "file_size_bytes": 39044,
+        "slice_index": 0,
+        "z0_nm": 0.0,
+        "z1_nm": 18.75,
+        "z_mid_nm": 9.375,
+        "flare_nm": 51.1833141936847
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/full_chip/slice_1.gds",
+        "rel_path": "lumerical_slices/full_chip/slice_1.gds",
+        "cell_name": "WDM4_HYBRID_AMZI_TOP70_S1",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 13,
+        "hole_polygons": 0,
+        "max_vertices": 810,
+        "bounds_um": [
+          -176.089,
+          -31.609,
+          176.089,
+          42.527
+        ],
+        "area_um2": 1126.3114515000234,
+        "split_area_diff_um2": 2.4556356947869062e-11,
+        "readback_area_diff_um2": 0.06103707013380699,
+        "file_size_bytes": 39100,
+        "slice_index": 1,
+        "z0_nm": 18.75,
+        "z1_nm": 37.5,
+        "z_mid_nm": 28.125,
+        "flare_nm": 44.35887230119341
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/full_chip/slice_2.gds",
+        "rel_path": "lumerical_slices/full_chip/slice_2.gds",
+        "cell_name": "WDM4_HYBRID_AMZI_TOP70_S2",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 13,
+        "hole_polygons": 0,
+        "max_vertices": 814,
+        "bounds_um": [
+          -176.089,
+          -31.603,
+          176.089,
+          42.52
+        ],
+        "area_um2": 1112.873419999984,
+        "split_area_diff_um2": 1.5234036254696548e-11,
+        "readback_area_diff_um2": 0.007447573077115521,
+        "file_size_bytes": 39420,
+        "slice_index": 2,
+        "z0_nm": 37.5,
+        "z1_nm": 56.25,
+        "z_mid_nm": 46.875,
+        "flare_nm": 37.534430408702114
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/full_chip/slice_3.gds",
+        "rel_path": "lumerical_slices/full_chip/slice_3.gds",
+        "cell_name": "WDM4_HYBRID_AMZI_TOP70_S3",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 13,
+        "hole_polygons": 0,
+        "max_vertices": 811,
+        "bounds_um": [
+          -176.089,
+          -31.596,
+          176.089,
+          42.513
+        ],
+        "area_um2": 1099.3730560000076,
+        "split_area_diff_um2": 1.6370904631912708e-11,
+        "readback_area_diff_um2": 0.02256724815947564,
+        "file_size_bytes": 39356,
+        "slice_index": 3,
+        "z0_nm": 56.25,
+        "z1_nm": 75.0,
+        "z_mid_nm": 65.625,
+        "flare_nm": 30.70998851621082
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/full_chip/slice_4.gds",
+        "rel_path": "lumerical_slices/full_chip/slice_4.gds",
+        "cell_name": "WDM4_HYBRID_AMZI_TOP70_S4",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 13,
+        "hole_polygons": 0,
+        "max_vertices": 805,
+        "bounds_um": [
+          -176.089,
+          -31.589000000000002,
+          176.089,
+          42.506
+        ],
+        "area_um2": 1085.865302499998,
+        "split_area_diff_um2": 5.4569682106375694e-12,
+        "readback_area_diff_um2": 0.030423189713928878,
+        "file_size_bytes": 39308,
+        "slice_index": 4,
+        "z0_nm": 75.0,
+        "z1_nm": 93.75,
+        "z_mid_nm": 84.375,
+        "flare_nm": 23.885546623719527
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/full_chip/slice_5.gds",
+        "rel_path": "lumerical_slices/full_chip/slice_5.gds",
+        "cell_name": "WDM4_HYBRID_AMZI_TOP70_S5",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 13,
+        "hole_polygons": 0,
+        "max_vertices": 808,
+        "bounds_um": [
+          -176.089,
+          -31.582,
+          176.089,
+          42.5
+        ],
+        "area_um2": 1072.3041925000075,
+        "split_area_diff_um2": 5.6843418860808015e-12,
+        "readback_area_diff_um2": 0.004826659886020934,
+        "file_size_bytes": 39740,
+        "slice_index": 5,
+        "z0_nm": 93.75,
+        "z1_nm": 112.5,
+        "z_mid_nm": 103.125,
+        "flare_nm": 17.061104731228234
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/full_chip/slice_6.gds",
+        "rel_path": "lumerical_slices/full_chip/slice_6.gds",
+        "cell_name": "WDM4_HYBRID_AMZI_TOP70_S6",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 13,
+        "hole_polygons": 0,
+        "max_vertices": 811,
+        "bounds_um": [
+          -176.089,
+          -31.575,
+          176.089,
+          42.493
+        ],
+        "area_um2": 1058.7400234999866,
+        "split_area_diff_um2": 1.2960299500264227e-11,
+        "readback_area_diff_um2": 0.0440473914377435,
+        "file_size_bytes": 39884,
+        "slice_index": 6,
+        "z0_nm": 112.5,
+        "z1_nm": 131.25,
+        "z_mid_nm": 121.875,
+        "flare_nm": 10.23666283873694
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/full_chip/slice_7.gds",
+        "rel_path": "lumerical_slices/full_chip/slice_7.gds",
+        "cell_name": "WDM4_HYBRID_AMZI_TOP70_S7",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 13,
+        "hole_polygons": 0,
+        "max_vertices": 813,
+        "bounds_um": [
+          -176.089,
+          -31.568,
+          176.089,
+          42.487
+        ],
+        "area_um2": 1045.2268950000284,
+        "split_area_diff_um2": 8.640199666842818e-12,
+        "readback_area_diff_um2": 0.03574309427381195,
+        "file_size_bytes": 39924,
+        "slice_index": 7,
+        "z0_nm": 131.25,
+        "z1_nm": 150.0,
+        "z_mid_nm": 140.625,
+        "flare_nm": 3.4122209462456468
+      }
+    ],
+    "coupler_1x2": [
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_1x2/slice_0.gds",
+        "rel_path": "lumerical_slices/coupler_1x2/slice_0.gds",
+        "cell_name": "COUPLER_1X2_TOP70_S0",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 2,
+        "hole_polygons": 0,
+        "max_vertices": 250,
+        "bounds_um": [
+          -11.0,
+          -2.051,
+          11.0,
+          2.051
+        ],
+        "area_um2": 51.654911500000026,
+        "split_area_diff_um2": 2.1316282072803006e-14,
+        "readback_area_diff_um2": 0.005505659972364185,
+        "file_size_bytes": 4054,
+        "slice_index": 0,
+        "z0_nm": 0.0,
+        "z1_nm": 18.75,
+        "z_mid_nm": 9.375,
+        "flare_nm": 51.1833141936847
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_1x2/slice_1.gds",
+        "rel_path": "lumerical_slices/coupler_1x2/slice_1.gds",
+        "cell_name": "COUPLER_1X2_TOP70_S1",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 2,
+        "hole_polygons": 0,
+        "max_vertices": 247,
+        "bounds_um": [
+          -11.0,
+          -2.044,
+          11.0,
+          2.044
+        ],
+        "area_um2": 51.20854299999997,
+        "split_area_diff_um2": 7.105427357601002e-15,
+        "readback_area_diff_um2": 0.007976278939970882,
+        "file_size_bytes": 4046,
+        "slice_index": 1,
+        "z0_nm": 18.75,
+        "z1_nm": 37.5,
+        "z_mid_nm": 28.125,
+        "flare_nm": 44.35887230119341
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_1x2/slice_2.gds",
+        "rel_path": "lumerical_slices/coupler_1x2/slice_2.gds",
+        "cell_name": "COUPLER_1X2_TOP70_S2",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 2,
+        "hole_polygons": 0,
+        "max_vertices": 247,
+        "bounds_um": [
+          -11.0,
+          -2.0380000000000003,
+          11.0,
+          2.037
+        ],
+        "area_um2": 50.78320250000003,
+        "split_area_diff_um2": 2.1316282072803006e-14,
+        "readback_area_diff_um2": 0.011382781837269818,
+        "file_size_bytes": 4078,
+        "slice_index": 2,
+        "z0_nm": 37.5,
+        "z1_nm": 56.25,
+        "z_mid_nm": 46.875,
+        "flare_nm": 37.534430408702114
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_1x2/slice_3.gds",
+        "rel_path": "lumerical_slices/coupler_1x2/slice_3.gds",
+        "cell_name": "COUPLER_1X2_TOP70_S3",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 2,
+        "hole_polygons": 0,
+        "max_vertices": 247,
+        "bounds_um": [
+          -11.0,
+          -2.031,
+          11.0,
+          2.031
+        ],
+        "area_um2": 50.332210000000025,
+        "split_area_diff_um2": 6.394884621840902e-14,
+        "readback_area_diff_um2": 0.005386277297617426,
+        "file_size_bytes": 4070,
+        "slice_index": 3,
+        "z0_nm": 56.25,
+        "z1_nm": 75.0,
+        "z_mid_nm": 65.625,
+        "flare_nm": 30.70998851621082
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_1x2/slice_4.gds",
+        "rel_path": "lumerical_slices/coupler_1x2/slice_4.gds",
+        "cell_name": "COUPLER_1X2_TOP70_S4",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 2,
+        "hole_polygons": 0,
+        "max_vertices": 247,
+        "bounds_um": [
+          -11.0,
+          -2.024,
+          11.0,
+          2.024
+        ],
+        "area_um2": 49.88395350000003,
+        "split_area_diff_um2": 4.263256414560601e-14,
+        "readback_area_diff_um2": 0.00203494664984305,
+        "file_size_bytes": 4078,
+        "slice_index": 4,
+        "z0_nm": 75.0,
+        "z1_nm": 93.75,
+        "z_mid_nm": 84.375,
+        "flare_nm": 23.885546623719527
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_1x2/slice_5.gds",
+        "rel_path": "lumerical_slices/coupler_1x2/slice_5.gds",
+        "cell_name": "COUPLER_1X2_TOP70_S5",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 2,
+        "hole_polygons": 0,
+        "max_vertices": 250,
+        "bounds_um": [
+          -11.0,
+          -2.017,
+          11.0,
+          2.017
+        ],
+        "area_um2": 49.43491050000003,
+        "split_area_diff_um2": 2.842170943040401e-14,
+        "readback_area_diff_um2": 0.0012040502780408247,
+        "file_size_bytes": 4150,
+        "slice_index": 5,
+        "z0_nm": 93.75,
+        "z1_nm": 112.5,
+        "z_mid_nm": 103.125,
+        "flare_nm": 17.061104731228234
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_1x2/slice_6.gds",
+        "rel_path": "lumerical_slices/coupler_1x2/slice_6.gds",
+        "cell_name": "COUPLER_1X2_TOP70_S6",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 2,
+        "hole_polygons": 0,
+        "max_vertices": 253,
+        "bounds_um": [
+          -11.0,
+          -2.0100000000000002,
+          11.0,
+          2.0100000000000002
+        ],
+        "area_um2": 48.981299999999976,
+        "split_area_diff_um2": 4.263256414560601e-14,
+        "readback_area_diff_um2": 0.008602001415781046,
+        "file_size_bytes": 4166,
+        "slice_index": 6,
+        "z0_nm": 112.5,
+        "z1_nm": 131.25,
+        "z_mid_nm": 121.875,
+        "flare_nm": 10.23666283873694
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_1x2/slice_7.gds",
+        "rel_path": "lumerical_slices/coupler_1x2/slice_7.gds",
+        "cell_name": "COUPLER_1X2_TOP70_S7",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 2,
+        "hole_polygons": 0,
+        "max_vertices": 254,
+        "bounds_um": [
+          -11.0,
+          -2.003,
+          11.0,
+          2.003
+        ],
+        "area_um2": 48.53798700000005,
+        "split_area_diff_um2": 0.0,
+        "readback_area_diff_um2": 0.004972800498805441,
+        "file_size_bytes": 4206,
+        "slice_index": 7,
+        "z0_nm": 131.25,
+        "z1_nm": 150.0,
+        "z_mid_nm": 140.625,
+        "flare_nm": 3.4122209462456468
+      }
+    ],
+    "coupler_2x2": [
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_2x2/slice_0.gds",
+        "rel_path": "lumerical_slices/coupler_2x2/slice_0.gds",
+        "cell_name": "COUPLER_2X2_TOP70_S0",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 3,
+        "hole_polygons": 0,
+        "max_vertices": 302,
+        "bounds_um": [
+          -16.0,
+          -2.451,
+          16.0,
+          2.451
+        ],
+        "area_um2": 106.71254500000009,
+        "split_area_diff_um2": 1.4210854715202004e-14,
+        "readback_area_diff_um2": 0.008420543957825544,
+        "file_size_bytes": 5062,
+        "slice_index": 0,
+        "z0_nm": 0.0,
+        "z1_nm": 18.75,
+        "z_mid_nm": 9.375,
+        "flare_nm": 51.1833141936847
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_2x2/slice_1.gds",
+        "rel_path": "lumerical_slices/coupler_2x2/slice_1.gds",
+        "cell_name": "COUPLER_2X2_TOP70_S1",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 3,
+        "hole_polygons": 0,
+        "max_vertices": 303,
+        "bounds_um": [
+          -16.0,
+          -2.444,
+          16.0,
+          2.444
+        ],
+        "area_um2": 106.00232350000003,
+        "split_area_diff_um2": 2.842170943040401e-14,
+        "readback_area_diff_um2": 0.016100872657503373,
+        "file_size_bytes": 5086,
+        "slice_index": 1,
+        "z0_nm": 18.75,
+        "z1_nm": 37.5,
+        "z_mid_nm": 28.125,
+        "flare_nm": 44.35887230119341
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_2x2/slice_2.gds",
+        "rel_path": "lumerical_slices/coupler_2x2/slice_2.gds",
+        "cell_name": "COUPLER_2X2_TOP70_S2",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 3,
+        "hole_polygons": 0,
+        "max_vertices": 309,
+        "bounds_um": [
+          -16.0,
+          -2.438,
+          16.0,
+          2.438
+        ],
+        "area_um2": 105.32313100000003,
+        "split_area_diff_um2": 2.842170943040401e-14,
+        "readback_area_diff_um2": 0.007637018546887475,
+        "file_size_bytes": 5182,
+        "slice_index": 2,
+        "z0_nm": 37.5,
+        "z1_nm": 56.25,
+        "z_mid_nm": 46.875,
+        "flare_nm": 37.534430408702114
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_2x2/slice_3.gds",
+        "rel_path": "lumerical_slices/coupler_2x2/slice_3.gds",
+        "cell_name": "COUPLER_2X2_TOP70_S3",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 3,
+        "hole_polygons": 0,
+        "max_vertices": 308,
+        "bounds_um": [
+          -16.0,
+          -2.431,
+          16.0,
+          2.431
+        ],
+        "area_um2": 104.62544499999993,
+        "split_area_diff_um2": 9.947598300641403e-14,
+        "readback_area_diff_um2": 0.014026218144763902,
+        "file_size_bytes": 5158,
+        "slice_index": 3,
+        "z0_nm": 56.25,
+        "z1_nm": 75.0,
+        "z_mid_nm": 65.625,
+        "flare_nm": 30.70998851621082
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_2x2/slice_4.gds",
+        "rel_path": "lumerical_slices/coupler_2x2/slice_4.gds",
+        "cell_name": "COUPLER_2X2_TOP70_S4",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 3,
+        "hole_polygons": 0,
+        "max_vertices": 307,
+        "bounds_um": [
+          -16.0,
+          -2.424,
+          16.0,
+          2.424
+        ],
+        "area_um2": 103.91131850000016,
+        "split_area_diff_um2": 0.0,
+        "readback_area_diff_um2": 0.003768795886657017,
+        "file_size_bytes": 5142,
+        "slice_index": 4,
+        "z0_nm": 75.0,
+        "z1_nm": 93.75,
+        "z_mid_nm": 84.375,
+        "flare_nm": 23.885546623719527
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_2x2/slice_5.gds",
+        "rel_path": "lumerical_slices/coupler_2x2/slice_5.gds",
+        "cell_name": "COUPLER_2X2_TOP70_S5",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 3,
+        "hole_polygons": 0,
+        "max_vertices": 312,
+        "bounds_um": [
+          -16.0,
+          -2.4170000000000003,
+          16.0,
+          2.4170000000000003
+        ],
+        "area_um2": 103.2007275,
+        "split_area_diff_um2": 5.684341886080802e-14,
+        "readback_area_diff_um2": 0.0005255260950747243,
+        "file_size_bytes": 5222,
+        "slice_index": 5,
+        "z0_nm": 93.75,
+        "z1_nm": 112.5,
+        "z_mid_nm": 103.125,
+        "flare_nm": 17.061104731228234
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_2x2/slice_6.gds",
+        "rel_path": "lumerical_slices/coupler_2x2/slice_6.gds",
+        "cell_name": "COUPLER_2X2_TOP70_S6",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 3,
+        "hole_polygons": 0,
+        "max_vertices": 314,
+        "bounds_um": [
+          -16.0,
+          -2.41,
+          16.0,
+          2.41
+        ],
+        "area_um2": 102.48517350000002,
+        "split_area_diff_um2": 8.526512829121202e-14,
+        "readback_area_diff_um2": 0.009582286955193808,
+        "file_size_bytes": 5270,
+        "slice_index": 6,
+        "z0_nm": 112.5,
+        "z1_nm": 131.25,
+        "z_mid_nm": 121.875,
+        "flare_nm": 10.23666283873694
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/coupler_2x2/slice_7.gds",
+        "rel_path": "lumerical_slices/coupler_2x2/slice_7.gds",
+        "cell_name": "COUPLER_2X2_TOP70_S7",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 3,
+        "hole_polygons": 0,
+        "max_vertices": 314,
+        "bounds_um": [
+          -16.0,
+          -2.403,
+          16.0,
+          2.403
+        ],
+        "area_um2": 101.770726,
+        "split_area_diff_um2": 5.684341886080802e-14,
+        "readback_area_diff_um2": 0.01636550663575065,
+        "file_size_bytes": 5294,
+        "slice_index": 7,
+        "z0_nm": 131.25,
+        "z1_nm": 150.0,
+        "z_mid_nm": 140.625,
+        "flare_nm": 3.4122209462456468
+      }
+    ],
+    "stage1": [
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage1/slice_0.gds",
+        "rel_path": "lumerical_slices/stage1/slice_0.gds",
+        "cell_name": "AMZI_STAGE1_TOP70_S0",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 454,
+        "bounds_um": [
+          -5.0,
+          -3.15,
+          178.758,
+          42.535000000000004
+        ],
+        "area_um2": 417.67566599999464,
+        "split_area_diff_um2": 5.229594535194337e-12,
+        "readback_area_diff_um2": 0.011057171131710675,
+        "file_size_bytes": 12270,
+        "slice_index": 0,
+        "z0_nm": 0.0,
+        "z1_nm": 18.75,
+        "z_mid_nm": 9.375,
+        "flare_nm": 51.1833141936847
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage1/slice_1.gds",
+        "rel_path": "lumerical_slices/stage1/slice_1.gds",
+        "cell_name": "AMZI_STAGE1_TOP70_S1",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 456,
+        "bounds_um": [
+          -5.0,
+          -3.1430000000000002,
+          178.758,
+          42.529
+        ],
+        "area_um2": 412.59276150000096,
+        "split_area_diff_um2": 6.252776074688882e-13,
+        "readback_area_diff_um2": 0.03421323787279107,
+        "file_size_bytes": 12294,
+        "slice_index": 1,
+        "z0_nm": 18.75,
+        "z1_nm": 37.5,
+        "z_mid_nm": 28.125,
+        "flare_nm": 44.35887230119341
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage1/slice_2.gds",
+        "rel_path": "lumerical_slices/stage1/slice_2.gds",
+        "cell_name": "AMZI_STAGE1_TOP70_S2",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 461,
+        "bounds_um": [
+          -5.0,
+          -3.137,
+          178.758,
+          42.522
+        ],
+        "area_um2": 407.53578750000224,
+        "split_area_diff_um2": 2.8990143619012088e-12,
+        "readback_area_diff_um2": 0.01759777694218201,
+        "file_size_bytes": 12398,
+        "slice_index": 2,
+        "z0_nm": 37.5,
+        "z1_nm": 56.25,
+        "z_mid_nm": 46.875,
+        "flare_nm": 37.534430408702114
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage1/slice_3.gds",
+        "rel_path": "lumerical_slices/stage1/slice_3.gds",
+        "cell_name": "AMZI_STAGE1_TOP70_S3",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 462,
+        "bounds_um": [
+          -5.0,
+          -3.13,
+          178.758,
+          42.515
+        ],
+        "area_um2": 402.4833955000022,
+        "split_area_diff_um2": 1.7053025658242404e-12,
+        "readback_area_diff_um2": 0.004790269663146773,
+        "file_size_bytes": 12390,
+        "slice_index": 3,
+        "z0_nm": 56.25,
+        "z1_nm": 75.0,
+        "z_mid_nm": 65.625,
+        "flare_nm": 30.70998851621082
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage1/slice_4.gds",
+        "rel_path": "lumerical_slices/stage1/slice_4.gds",
+        "cell_name": "AMZI_STAGE1_TOP70_S4",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 460,
+        "bounds_um": [
+          -5.0,
+          -3.123,
+          178.758,
+          42.508
+        ],
+        "area_um2": 397.4062634999964,
+        "split_area_diff_um2": 3.694822225952521e-12,
+        "readback_area_diff_um2": 0.003935921235949991,
+        "file_size_bytes": 12358,
+        "slice_index": 4,
+        "z0_nm": 75.0,
+        "z1_nm": 93.75,
+        "z_mid_nm": 84.375,
+        "flare_nm": 23.885546623719527
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage1/slice_5.gds",
+        "rel_path": "lumerical_slices/stage1/slice_5.gds",
+        "cell_name": "AMZI_STAGE1_TOP70_S5",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 468,
+        "bounds_um": [
+          -5.0,
+          -3.116,
+          178.758,
+          42.501
+        ],
+        "area_um2": 392.335164000001,
+        "split_area_diff_um2": 1.1368683772161603e-12,
+        "readback_area_diff_um2": 0.011156728637104152,
+        "file_size_bytes": 12478,
+        "slice_index": 5,
+        "z0_nm": 93.75,
+        "z1_nm": 112.5,
+        "z_mid_nm": 103.125,
+        "flare_nm": 17.061104731228234
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage1/slice_6.gds",
+        "rel_path": "lumerical_slices/stage1/slice_6.gds",
+        "cell_name": "AMZI_STAGE1_TOP70_S6",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 471,
+        "bounds_um": [
+          -5.0,
+          -3.109,
+          178.758,
+          42.494
+        ],
+        "area_um2": 387.22969399999147,
+        "split_area_diff_um2": 6.821210263296962e-12,
+        "readback_area_diff_um2": 0.014606904664390186,
+        "file_size_bytes": 12558,
+        "slice_index": 6,
+        "z0_nm": 112.5,
+        "z1_nm": 131.25,
+        "z_mid_nm": 121.875,
+        "flare_nm": 10.23666283873694
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage1/slice_7.gds",
+        "rel_path": "lumerical_slices/stage1/slice_7.gds",
+        "cell_name": "AMZI_STAGE1_TOP70_S7",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 471,
+        "bounds_um": [
+          -5.0,
+          -3.102,
+          178.758,
+          42.488
+        ],
+        "area_um2": 382.1486475000024,
+        "split_area_diff_um2": 6.423306331271306e-12,
+        "readback_area_diff_um2": 0.017529576495803667,
+        "file_size_bytes": 12590,
+        "slice_index": 7,
+        "z0_nm": 131.25,
+        "z1_nm": 150.0,
+        "z_mid_nm": 140.625,
+        "flare_nm": 3.4122209462456468
+      }
+    ],
+    "stage2a": [
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2a/slice_0.gds",
+        "rel_path": "lumerical_slices/stage2a/slice_0.gds",
+        "cell_name": "AMZI_STAGE2A_TOP70_S0",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 482,
+        "bounds_um": [
+          -5.0,
+          -3.15,
+          144.366,
+          25.338
+        ],
+        "area_um2": 342.77865500000075,
+        "split_area_diff_um2": 2.1032064978498966e-12,
+        "readback_area_diff_um2": 0.010966425797846568,
+        "file_size_bytes": 12680,
+        "slice_index": 0,
+        "z0_nm": 0.0,
+        "z1_nm": 18.75,
+        "z_mid_nm": 9.375,
+        "flare_nm": 51.1833141936847
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2a/slice_1.gds",
+        "rel_path": "lumerical_slices/stage2a/slice_1.gds",
+        "cell_name": "AMZI_STAGE2A_TOP70_S1",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 483,
+        "bounds_um": [
+          -5.0,
+          -3.144,
+          144.366,
+          25.332
+        ],
+        "area_um2": 338.83820650000007,
+        "split_area_diff_um2": 1.5916157281026244e-12,
+        "readback_area_diff_um2": 0.021224403524229274,
+        "file_size_bytes": 12704,
+        "slice_index": 1,
+        "z0_nm": 18.75,
+        "z1_nm": 37.5,
+        "z_mid_nm": 28.125,
+        "flare_nm": 44.35887230119341
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2a/slice_2.gds",
+        "rel_path": "lumerical_slices/stage2a/slice_2.gds",
+        "cell_name": "AMZI_STAGE2A_TOP70_S2",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 489,
+        "bounds_um": [
+          -5.0,
+          -3.137,
+          144.366,
+          25.325
+        ],
+        "area_um2": 334.93073899999877,
+        "split_area_diff_um2": 2.8990143619012088e-12,
+        "readback_area_diff_um2": 0.01186473349531525,
+        "file_size_bytes": 12816,
+        "slice_index": 2,
+        "z0_nm": 37.5,
+        "z1_nm": 56.25,
+        "z_mid_nm": 46.875,
+        "flare_nm": 37.534430408702114
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2a/slice_3.gds",
+        "rel_path": "lumerical_slices/stage2a/slice_3.gds",
+        "cell_name": "AMZI_STAGE2A_TOP70_S3",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 490,
+        "bounds_um": [
+          -5.0,
+          -3.13,
+          144.366,
+          25.318
+        ],
+        "area_um2": 330.98732849999806,
+        "split_area_diff_um2": 1.3642420526593924e-12,
+        "readback_area_diff_um2": 0.0101448481871671,
+        "file_size_bytes": 12808,
+        "slice_index": 3,
+        "z0_nm": 56.25,
+        "z1_nm": 75.0,
+        "z_mid_nm": 65.625,
+        "flare_nm": 30.70998851621082
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2a/slice_4.gds",
+        "rel_path": "lumerical_slices/stage2a/slice_4.gds",
+        "cell_name": "AMZI_STAGE2A_TOP70_S4",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 488,
+        "bounds_um": [
+          -5.0,
+          -3.123,
+          144.366,
+          25.311
+        ],
+        "area_um2": 327.0485680000013,
+        "split_area_diff_um2": 1.3073986337985843e-12,
+        "readback_area_diff_um2": 0.014552361920493695,
+        "file_size_bytes": 12792,
+        "slice_index": 4,
+        "z0_nm": 75.0,
+        "z1_nm": 93.75,
+        "z_mid_nm": 84.375,
+        "flare_nm": 23.885546623719527
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2a/slice_5.gds",
+        "rel_path": "lumerical_slices/stage2a/slice_5.gds",
+        "cell_name": "AMZI_STAGE2A_TOP70_S5",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 497,
+        "bounds_um": [
+          -5.0,
+          -3.116,
+          144.366,
+          25.304000000000002
+        ],
+        "area_um2": 323.0845290000011,
+        "split_area_diff_um2": 2.4442670110147446e-12,
+        "readback_area_diff_um2": 0.004129927169572056,
+        "file_size_bytes": 12912,
+        "slice_index": 5,
+        "z0_nm": 93.75,
+        "z1_nm": 112.5,
+        "z_mid_nm": 103.125,
+        "flare_nm": 17.061104731228234
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2a/slice_6.gds",
+        "rel_path": "lumerical_slices/stage2a/slice_6.gds",
+        "cell_name": "AMZI_STAGE2A_TOP70_S6",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 498,
+        "bounds_um": [
+          -5.0,
+          -3.11,
+          144.366,
+          25.298000000000002
+        ],
+        "area_um2": 319.1381230000038,
+        "split_area_diff_um2": 1.1368683772161603e-12,
+        "readback_area_diff_um2": 0.0042499100093778,
+        "file_size_bytes": 12968,
+        "slice_index": 6,
+        "z0_nm": 112.5,
+        "z1_nm": 131.25,
+        "z_mid_nm": 121.875,
+        "flare_nm": 10.23666283873694
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2a/slice_7.gds",
+        "rel_path": "lumerical_slices/stage2a/slice_7.gds",
+        "cell_name": "AMZI_STAGE2A_TOP70_S7",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 498,
+        "bounds_um": [
+          -5.0,
+          -3.103,
+          144.366,
+          25.291
+        ],
+        "area_um2": 315.185252499997,
+        "split_area_diff_um2": 1.8758328224066645e-12,
+        "readback_area_diff_um2": 0.011215426425110309,
+        "file_size_bytes": 12992,
+        "slice_index": 7,
+        "z0_nm": 131.25,
+        "z1_nm": 150.0,
+        "z_mid_nm": 140.625,
+        "flare_nm": 3.4122209462456468
+      }
+    ],
+    "stage2b": [
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2b/slice_0.gds",
+        "rel_path": "lumerical_slices/stage2b/slice_0.gds",
+        "cell_name": "AMZI_STAGE2B_TOP70_S0",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 482,
+        "bounds_um": [
+          -5.0,
+          -3.15,
+          144.92000000000002,
+          25.616
+        ],
+        "area_um2": 343.98544950000087,
+        "split_area_diff_um2": 1.0800249583553523e-12,
+        "readback_area_diff_um2": 0.011819281357361433,
+        "file_size_bytes": 12672,
+        "slice_index": 0,
+        "z0_nm": 0.0,
+        "z1_nm": 18.75,
+        "z_mid_nm": 9.375,
+        "flare_nm": 51.1833141936847
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2b/slice_1.gds",
+        "rel_path": "lumerical_slices/stage2b/slice_1.gds",
+        "cell_name": "AMZI_STAGE2B_TOP70_S1",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 483,
+        "bounds_um": [
+          -5.0,
+          -3.144,
+          144.92000000000002,
+          25.609
+        ],
+        "area_um2": 340.03662349999877,
+        "split_area_diff_um2": 1.7621459846850485e-12,
+        "readback_area_diff_um2": 0.012234179134338774,
+        "file_size_bytes": 12696,
+        "slice_index": 1,
+        "z0_nm": 18.75,
+        "z1_nm": 37.5,
+        "z_mid_nm": 28.125,
+        "flare_nm": 44.35887230119341
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2b/slice_2.gds",
+        "rel_path": "lumerical_slices/stage2b/slice_2.gds",
+        "cell_name": "AMZI_STAGE2B_TOP70_S2",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 489,
+        "bounds_um": [
+          -5.0,
+          -3.137,
+          144.92000000000002,
+          25.602
+        ],
+        "area_um2": 336.09614500000316,
+        "split_area_diff_um2": 6.821210263296962e-13,
+        "readback_area_diff_um2": 0.0060010397108385405,
+        "file_size_bytes": 12808,
+        "slice_index": 2,
+        "z0_nm": 37.5,
+        "z1_nm": 56.25,
+        "z_mid_nm": 46.875,
+        "flare_nm": 37.534430408702114
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2b/slice_3.gds",
+        "rel_path": "lumerical_slices/stage2b/slice_3.gds",
+        "cell_name": "AMZI_STAGE2B_TOP70_S3",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 490,
+        "bounds_um": [
+          -5.0,
+          -3.13,
+          144.92000000000002,
+          25.595
+        ],
+        "area_um2": 332.12886099999787,
+        "split_area_diff_um2": 5.684341886080801e-13,
+        "readback_area_diff_um2": 0.0005571294233845947,
+        "file_size_bytes": 12792,
+        "slice_index": 3,
+        "z0_nm": 56.25,
+        "z1_nm": 75.0,
+        "z_mid_nm": 65.625,
+        "flare_nm": 30.70998851621082
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2b/slice_4.gds",
+        "rel_path": "lumerical_slices/stage2b/slice_4.gds",
+        "cell_name": "AMZI_STAGE2B_TOP70_S4",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 488,
+        "bounds_um": [
+          -5.0,
+          -3.123,
+          144.92000000000002,
+          25.588
+        ],
+        "area_um2": 328.1821944999979,
+        "split_area_diff_um2": 2.2737367544323206e-12,
+        "readback_area_diff_um2": 0.014327083656723971,
+        "file_size_bytes": 12776,
+        "slice_index": 4,
+        "z0_nm": 75.0,
+        "z1_nm": 93.75,
+        "z_mid_nm": 84.375,
+        "flare_nm": 23.885546623719527
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2b/slice_5.gds",
+        "rel_path": "lumerical_slices/stage2b/slice_5.gds",
+        "cell_name": "AMZI_STAGE2B_TOP70_S5",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 497,
+        "bounds_um": [
+          -5.0,
+          -3.116,
+          144.92000000000002,
+          25.582
+        ],
+        "area_um2": 324.20792249999727,
+        "split_area_diff_um2": 2.0463630789890885e-12,
+        "readback_area_diff_um2": 0.0035708577472064462,
+        "file_size_bytes": 12896,
+        "slice_index": 5,
+        "z0_nm": 93.75,
+        "z1_nm": 112.5,
+        "z_mid_nm": 103.125,
+        "flare_nm": 17.061104731228234
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2b/slice_6.gds",
+        "rel_path": "lumerical_slices/stage2b/slice_6.gds",
+        "cell_name": "AMZI_STAGE2B_TOP70_S6",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 498,
+        "bounds_um": [
+          -5.0,
+          -3.11,
+          144.92000000000002,
+          25.575
+        ],
+        "area_um2": 320.23358350000035,
+        "split_area_diff_um2": 1.7053025658242404e-13,
+        "readback_area_diff_um2": 0.0062106632047402854,
+        "file_size_bytes": 12952,
+        "slice_index": 6,
+        "z0_nm": 112.5,
+        "z1_nm": 131.25,
+        "z_mid_nm": 121.875,
+        "flare_nm": 10.23666283873694
+      },
+      {
+        "path": "/home/zhangqiling/AdjointDiffusion/results/wdm4_hybrid_amzi_300_150_top70_drc220_300/lumerical_slices/stage2b/slice_7.gds",
+        "rel_path": "lumerical_slices/stage2b/slice_7.gds",
+        "cell_name": "AMZI_STAGE2B_TOP70_S7",
+        "layer": 1,
+        "datatype": 0,
+        "units": [
+          0.001,
+          1e-09
+        ],
+        "polygon_count": 5,
+        "hole_polygons": 0,
+        "max_vertices": 498,
+        "bounds_um": [
+          -5.0,
+          -3.103,
+          144.92000000000002,
+          25.568
+        ],
+        "area_um2": 316.2607289999985,
+        "split_area_diff_um2": 3.524291969370097e-12,
+        "readback_area_diff_um2": 0.014903201425227053,
+        "file_size_bytes": 12976,
+        "slice_index": 7,
+        "z0_nm": 131.25,
+        "z1_nm": 150.0,
+        "z_mid_nm": 140.625,
+        "flare_nm": 3.4122209462456468
+      }
+    ]
+  },
+  "elapsed_s": 10.39595916797407
+}

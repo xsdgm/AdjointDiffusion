@@ -1,0 +1,37 @@
+{
+  "shape": [
+    440,
+    120
+  ],
+  "pixel_size_nm": [
+    50.0,
+    50.0
+  ],
+  "edt_pixel_size_nm": [
+    25.0,
+    25.0
+  ],
+  "solid_fraction": 0.6466666666666666,
+  "solid_components": 1,
+  "void_components": 5,
+  "small_solid_islands_le4px": 0,
+  "small_void_holes_le4px": 1,
+  "solid_ge_200nm_frac": 0.998813847235239,
+  "void_ge_200nm_frac": 0.9974003001715266,
+  "solid_ge_220nm_frac": 0.9981255857544518,
+  "void_ge_220nm_frac": 0.9959262435677531,
+  "solid_ge_300nm_frac": 0.9985795454545454,
+  "void_ge_300nm_frac": 0.9964354631217839,
+  "sidewalls": {
+    "70deg": {
+      "lateral_bias_per_side_nm": 54.595535139930355,
+      "euclid_bottom_void_survival": 0.9302369210977701,
+      "euclid_bottom_solid_fraction": 0.6713162878787878
+    },
+    "63deg": {
+      "lateral_bias_per_side_nm": 76.42881742416431,
+      "euclid_bottom_void_survival": 0.8988797169811321,
+      "euclid_bottom_solid_fraction": 0.6823958333333333
+    }
+  }
+}
