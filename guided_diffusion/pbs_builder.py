@@ -2,7 +2,28 @@ import os
 
 import numpy as np
 from scipy.ndimage import distance_transform_edt
-from skimage.transform import resize
+try:
+    from skimage.transform import resize as _skimage_resize
+except ImportError:
+    _skimage_resize = None
+
+
+def _resize_array(arr, target_shape, *, order=1, anti_aliasing=True, preserve_range=True):
+    target_shape = tuple(target_shape)
+    if tuple(arr.shape) == target_shape:
+        return arr
+    if _skimage_resize is not None:
+        return _skimage_resize(
+            arr,
+            target_shape,
+            order=order,
+            anti_aliasing=anti_aliasing,
+            preserve_range=preserve_range,
+        )
+    from scipy.ndimage import zoom
+
+    factors = tuple(t / float(s) for t, s in zip(target_shape, arr.shape))
+    return zoom(arr, factors, order=order)
 
 from .bei import (
     extract_axis_aligned_2d_effective_epsilons,
@@ -675,7 +696,7 @@ def resize_structure_to_design_grid(struct, cfg):
     if struct.shape == (cfg.grid_nx, cfg.grid_ny):
         return np.clip(struct, 0.0, 1.0)
     return np.clip(
-        resize(
+        _resize_array(
             struct,
             (cfg.grid_nx, cfg.grid_ny),
             order=1,
@@ -753,7 +774,7 @@ def resize_gradient_to_structure_grid(grad, target_shape):
     grad = np.squeeze(grad)
     if grad.shape == tuple(target_shape):
         return grad
-    return resize(
+    return _resize_array(
         grad,
         tuple(target_shape),
         order=1,
@@ -790,7 +811,7 @@ def project_design_gradient_to_structure(grad, cfg, target_shape, struct=None):
     grad = resize_gradient_to_structure_grid(grad, target_shape)
     mask = get_fixed_port_mask(cfg)
     if mask.any():
-        mask_on_target = resize(
+        mask_on_target = _resize_array(
             mask.astype(float),
             tuple(target_shape),
             order=0,

@@ -757,6 +757,17 @@ PBS_PLATFORM_CONFIGS["tfln_xcut_300_150_wdm_top12x12_128_1310_1550_63_3d"] = rep
     wdm_short_output_port="bottom",
 )
 
+# 70-degree-from-horizontal (20 degrees from vertical) top-referenced 3-D WDM
+# counterpart for the 12x12-um 1310/1550-nm TFLN 300/150/150-nm stack.
+PBS_PLATFORM_CONFIGS["tfln_xcut_300_150_wdm_top12x12_128_1310_1550_70_3d"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_300_150_wdm_top12x12_128_1310_1550_63_3d"],
+    name="tfln_xcut_300_150_wdm_top12x12_128_1310_1550_70_3d",
+    sidewall_angle_deg=20.0,
+    bei_sidewall_angle_from_horizontal_deg=70.0,
+    sidewall_reference_plane="top",
+    wdm_short_output_port="bottom",
+)
+
 # Full-vector 3-D FDTD counterparts of the rectangular short-edge BEI runs.
 # The diffusion arrays remain HxW and are transposed only at the simulator API.
 PBS_PLATFORM_CONFIGS["tfln_xcut_300_150_wdm_top12x16_128x192_1310_1550_63_3d"] = replace(

@@ -1,0 +1,33 @@
+{
+  "score": 0.22573448067270616,
+  "softmin_weights": [
+    0.7212152817402815,
+    0.27878471825971857
+  ],
+  "channels": [
+    {
+      "wavelength_nm": 1310,
+      "sampled_wavelength_nm": 1310.0000000000002,
+      "desired_port": "bottom",
+      "desired": 0.2650797443063038,
+      "cross": 0.059081471353971834,
+      "desired_total": 0.3089077354584052,
+      "cross_total": 0.07769370673812638,
+      "extinction_ratio_db": 6.519252406388746,
+      "margin": 0.2355390086293179,
+      "forward_time_s": 1050.1266653000057
+    },
+    {
+      "wavelength_nm": 1550,
+      "sampled_wavelength_nm": 1550.0,
+      "desired_port": "top",
+      "desired": 0.2915377434646094,
+      "cross": 0.054967600734635996,
+      "desired_total": 0.3047455628916844,
+      "cross_total": 0.10276405686112998,
+      "extinction_ratio_db": 7.245880069892454,
+      "margin": 0.2640539430972914,
+      "forward_time_s": 829.5564393999957
+    }
+  ]
+}

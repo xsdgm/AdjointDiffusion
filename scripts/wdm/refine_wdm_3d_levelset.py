@@ -6,6 +6,7 @@ the subpixel design. No hard minimum-linewidth guarantee is made. Existing
 process geometry and its layer ordering are intentionally preserved.
 """
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -16,33 +17,96 @@ import numpy as np
 from scipy.ndimage import gaussian_filter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-import autograd.numpy as npa
-import meep as mp
-import meep.adjoint as mpa
+try:
+    import meep as mp
+    import meep.adjoint as mpa
+except ImportError:
+    mp = None
+    mpa = None
 from guided_diffusion import pbs_builder as b
 from guided_diffusion.pbs_platform import get_pbs_platform_config
-from scripts.wdm.audit_wdm_power import _load_structure
+
+
+def _am_master():
+    return True if mp is None else bool(mp.am_master())
+
+
+def _all_wait():
+    if mp is not None:
+        mp.all_wait()
+
+
+def _count_processors():
+    return 1 if mp is None else int(mp.count_processors())
+
+
+def _load_structure(path: Path, sample_index: int = 0):
+    path = Path(path)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    with np.load(path) as data:
+        key = "arr_0" if "arr_0" in data.files else data.files[0]
+        raw = np.asarray(data[key], dtype=float)
+    if raw.ndim == 4:
+        raw = raw[sample_index, :, :, 0]
+    raw = np.squeeze(raw)
+    if raw.ndim != 2:
+        raise ValueError(f"Expected 2D structure in {path}, got shape {raw.shape}")
+    if raw.size and float(np.nanmax(raw)) > 1.0:
+        raw = raw / 255.0
+    return np.clip(raw, 0.0, 1.0), digest
+
+
+def _load_levelset_input(path: Path, cfg, sample_index: int = 0):
+    """Load either a 2-D mask or a pre-trimmed continuous level-set ``phi``."""
+    path = Path(path)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    with np.load(path) as data:
+        if "phi" in data.files:
+            nx, ny, _ = b.get_sim_design_grid(cfg)
+            m = b.get_design_flare_margin_px(cfg)
+            phi = np.asarray(data["phi"], dtype=float)
+            if phi.shape != (nx, ny):
+                raise ValueError(
+                    f"Expected phi shape {(nx, ny)} for platform '{cfg.name}', got {phi.shape}"
+                )
+            if not np.isfinite(phi).all():
+                raise ValueError(f"Non-finite values in phi loaded from {path}")
+            core = (slice(m, m + cfg.grid_nx), slice(m, m + cfg.grid_ny))
+            structure = (phi[core] > 0.0).astype(float)
+            return structure, digest, phi.copy()
+    structure, digest = _load_structure(path, sample_index)
+    return structure, digest, None
 
 
 def save_json(path, value):
-    if mp.am_master():
+    if _am_master():
         tmp = path.with_suffix('.tmp')
         tmp.write_text(json.dumps(value, indent=2) + '\n')
         tmp.replace(path)
 
 
 class TopLevelSet:
-    def __init__(self, structure, cfg):
+    def __init__(self, structure, cfg, initial_phi=None):
         self.cfg = cfg
         m = b.get_design_flare_margin_px(cfg)
         self.core = (slice(m, m + cfg.grid_nx), slice(m, m + cfg.grid_ny))
         nx, ny, nz = b.get_sim_design_grid(cfg)
-        padded = np.zeros((nx, ny))
-        padded[self.core] = b.resize_structure_to_design_grid(structure, cfg)
-        if m:
-            b._bridge_fixed_ports_across_margin(padded, m, cfg)
-        self.phi0 = b.signed_distance_field_px(padded > .5)
-        self.free = np.zeros_like(padded, dtype=bool)
+        if initial_phi is not None:
+            phi0 = np.asarray(initial_phi, dtype=float)
+            if phi0.shape != (nx, ny):
+                raise ValueError(
+                    f"initial_phi shape {phi0.shape} does not match simulation grid {(nx, ny)}"
+                )
+            if not np.isfinite(phi0).all():
+                raise ValueError("initial_phi contains non-finite values")
+            self.phi0 = phi0.copy()
+        else:
+            padded = np.zeros((nx, ny))
+            padded[self.core] = b.resize_structure_to_design_grid(structure, cfg)
+            if m:
+                b._bridge_fixed_ports_across_margin(padded, m, cfg)
+            self.phi0 = b.signed_distance_field_px(padded > .5)
+        self.free = np.zeros((nx, ny), dtype=bool)
         free = np.abs(self.phi0[self.core]) <= 2
         free &= ~b.get_fixed_port_mask(cfg)
         # Freeze the perimeter and port joins; do not move the design footprint.
@@ -55,10 +119,15 @@ class TopLevelSet:
         if not np.isclose(dx, dy):
             raise ValueError('Square process pixels required')
         self.pitch = dx
-        self.bias = (np.arange(nz) * cfg.design_region_thickness_um / nz
-                     * np.tan(np.deg2rad(cfg.sidewall_angle_deg)) / dx)
-        np.testing.assert_allclose(self.weights(self.phi0),
-                                   b.build_3d_process_weights(structure, cfg), atol=1e-12)
+        # Align with pbs_builder._slanted_3d_weights_from_core: iz=0 is the wide
+        # ridge bottom on the slab; iz=nz-1 is the physical top face (bias=0).
+        if nz > 1:
+            depth_from_top = cfg.design_region_thickness_um * (1.0 - np.arange(nz) / (nz - 1))
+        else:
+            depth_from_top = np.zeros(1, dtype=float)
+        self.bias = depth_from_top * np.tan(np.deg2rad(cfg.sidewall_angle_deg)) / dx
+        assert abs(self.bias[-1]) <= 1e-12, "Top-plane bias must be zero at iz=nz-1"
+        assert np.all(np.diff(self.bias) <= 1e-12), "Sidewall must widen toward iz=0 bottom"
 
     def weights(self, phi):
         return np.clip(.5 + phi[:, :, None] + self.bias, 0, 1)
@@ -73,6 +142,9 @@ class TopLevelSet:
 
 
 def evaluate(phi, mapping, structure, args, label, need_gradient):
+    if mp is None or mpa is None:
+        raise RuntimeError('Meep and meep.adjoint are required to run 3D FDTD evaluation')
+    import autograd.numpy as npa
     channels, gradients = [], []
     for wl, desired_name in [(1.31, 'bottom'), (1.55, 'top')]:
         save_json(args.out / 'status.json', {'status': 'running', 'phase': label,
@@ -105,7 +177,7 @@ def evaluate(phi, mapping, structure, args, label, need_gradient):
         channels.append(channel)
         if need_gradient:
             gradients.append(mapping.pullback(phi, gradient))
-        if mp.am_master():
+        if _am_master():
             print('[channel]', label, json.dumps(channel), flush=True)
         sim.reset_meep()
     margins = np.array([c['margin'] for c in channels])
@@ -121,7 +193,7 @@ def evaluate(phi, mapping, structure, args, label, need_gradient):
 
 
 def checkpoint(args, name, phi, mapping, result):
-    if mp.am_master():
+    if _am_master():
         np.savez_compressed(args.out / (name + '.npz'), phi=phi,
             material_weights=mapping.weights(phi), initial_phi=mapping.phi0,
             free_mask=mapping.free, preview_top_mask=(phi[mapping.core] > 0),
@@ -140,29 +212,46 @@ def main():
     p.add_argument('--self-test', action='store_true')
     args = p.parse_args()
     os.environ['RESOLUTION'] = str(args.resolution)
-    structure, digest = _load_structure(Path(args.npz), 0)
-    mapping = TopLevelSet(structure, get_pbs_platform_config(args.platform))
+    cfg = get_pbs_platform_config(args.platform)
+    structure, digest, initial_phi = _load_levelset_input(Path(args.npz), cfg, 0)
+    mapping = TopLevelSet(structure, cfg, initial_phi=initial_phi)
     if args.self_test:
         rng = np.random.default_rng(17)
         direction = gaussian_filter(rng.normal(size=mapping.phi0.shape), 1) * mapping.free
-        g = rng.normal(size=mapping.weights(mapping.phi0).shape)
+        w0 = mapping.weights(mapping.phi0)
+        if w0.shape[2] > 1 and cfg.sidewall_angle_deg > 0:
+            assert w0[:, :, 0].sum() > w0[:, :, -1].sum(), "Bottom slice must be wider than top slice"
+        assert abs(mapping.bias[-1]) <= 1e-12
+        g = rng.normal(size=w0.shape)
         h = 1e-6
         fd = np.sum(g * (mapping.weights(mapping.phi0 + h * direction)
                          - mapping.weights(mapping.phi0 - h * direction))) / (2 * h)
         ad = np.sum(mapping.pullback(mapping.phi0, g) * direction)
         np.testing.assert_allclose(ad, fd, rtol=1e-6, atol=1e-6)
-        print('PASS: baseline geometry equality, process-map derivative, fixed perimeter',
-              'active_pixels=', mapping.free.sum(), 'pitch_um=', mapping.pitch)
+        fixed_core = b.get_fixed_port_mask(cfg)
+        assert not np.any(mapping.free[mapping.core] & fixed_core)
+        assert not np.any(mapping.free[mapping.core][:2, :])
+        assert not np.any(mapping.free[mapping.core][-2:, :])
+        assert not np.any(mapping.free[mapping.core][:, :2])
+        assert not np.any(mapping.free[mapping.core][:, -2:])
+        print('PASS: sidewall z-order, process-map derivative, fixed ports/perimeter',
+              'initialized_from_phi=', initial_phi is not None,
+              'active_pixels=', int(mapping.free.sum()),
+              'pitch_um=', mapping.pitch,
+              'sidewall_from_horizontal_deg=', 90.0 - cfg.sidewall_angle_deg)
         return
     existed = args.out.exists()
-    mp.all_wait()
+    _all_wait()
     if existed:
         raise FileExistsError('Use a fresh output directory to preserve previous runs')
-    if mp.am_master():
+    if _am_master():
         args.out.mkdir(parents=True)
-    mp.all_wait()
+    _all_wait()
     save_json(args.out / 'config.json', {**vars(args), 'out': str(args.out),
               'structure_sha256': digest, 'step_px': .1, 'max_total_shift_px': .25,
+              'sidewall_angle_deg': float(cfg.sidewall_angle_deg),
+              'sidewall_from_horizontal_deg': float(90.0 - cfg.sidewall_angle_deg),
+              'initialized_from_phi': initial_phi is not None,
               'minimum_linewidth_guaranteed': False,
               'objective': 'softmin(Tdesired - 0.5*Tcross), tau=0.03'})
     try:

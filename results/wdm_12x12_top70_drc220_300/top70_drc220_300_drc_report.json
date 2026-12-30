@@ -1,0 +1,102 @@
+{
+  "source_path": "D:\\Desktop\\AdjointDiffusion\\logs\\refine\\wdm_12x12_1310_1550_bei_paper_500plus100_from_diffusion_best_20260905_202221\\final_structure_bin_3pixel_solid_void_cleaned.npz",
+  "source_sha256": "92030f7b2fc2856d68b64d1ac0f1e4e579c6555aeb857a8c547a951c9b7368d8",
+  "source_plane": "midplane",
+  "platform": "tfln_xcut_300_150_wdm_top12x12_128_1310_1550_70_3d",
+  "output_phi_npz": "D:\\Desktop\\AdjointDiffusion\\results\\wdm_12x12_top70_drc220_300\\top70_drc220_300_init_phi.npz",
+  "grid_shape_core": [
+    128,
+    128
+  ],
+  "grid_shape_padded": [
+    130,
+    130
+  ],
+  "flare_margin_px": 1,
+  "pitch_nm": 93.75,
+  "upsample": 4,
+  "edt_pitch_nm": 23.4375,
+  "etch_depth_nm": 150.0,
+  "sidewall_from_horizontal_deg": 70.0,
+  "sidewall_from_vertical_deg": 20.0,
+  "mid_to_top_bias_per_side_nm": 27.297767569965174,
+  "top_to_bottom_bias_per_side_nm": 54.59553513993035,
+  "min_line_nm": 220.0,
+  "min_gap_nm": 300.0,
+  "nominal_bottom_min_gap_nm": 190.8089297201393,
+  "repair_margin_nm": 25.0,
+  "repair_iterations": 8,
+  "three_port_connected": true,
+  "solid_fraction": {
+    "source_mask": 0.489013671875,
+    "top_raw_continuous": 0.45746084131473036,
+    "top_repaired_continuous": 0.4748258325442034,
+    "bottom_repaired_continuous": 0.5538211976327733,
+    "changed_fraction_vs_top_raw": 0.03326961060237772
+  },
+  "components_in_core": {
+    "top_raw": {
+      "ln": 16,
+      "air": 9
+    },
+    "top_repaired": {
+      "ln": 16,
+      "air": 7
+    }
+  },
+  "continuous_shapely_drc_inner_box": {
+    "inner_box_um": [
+      -5.8,
+      -5.8,
+      5.8,
+      5.8
+    ],
+    "line_violation_area_um2": 0.008617495835404963,
+    "gap_violation_area_um2": 0.12143543658720767,
+    "raw_void_area_um2": 78.12563885067874,
+    "repaired_void_area_um2": 75.62508011363484,
+    "bottom_void_area_um2": 64.24974754088073,
+    "bottom_void_survival_ratio": 0.8495825385485682
+  },
+  "edt_4x_retention_core": {
+    "top_raw": {
+      "line_ge_min": 0.9585268090877099,
+      "gap_ge_min": 0.9624197480001373
+    },
+    "top_repaired_4x": {
+      "line_ge_min": 0.9973310256140663,
+      "gap_ge_min": 0.9962166338149183
+    },
+    "phi_zoom4x_reconstructed": {
+      "line_ge_min": 0.997369273109924,
+      "gap_ge_min": 0.9942209460044443,
+      "euclid_bottom_void_survival": 0.9997474820351505
+    }
+  },
+  "geometry_guard_baseline": {
+    "guard_ok": true,
+    "budget_defect_pixels_4x": [
+      285,
+      796
+    ],
+    "roi_solid_retention_4x": 0.9975546555925455,
+    "roi_void_retention_4x": 0.9938731527093596,
+    "active_levelset_pixels": 11038,
+    "info": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.0
+    }
+  }
+}

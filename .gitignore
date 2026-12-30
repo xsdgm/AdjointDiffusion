@@ -22,6 +22,20 @@ __pycache__/
 !/results/**/final*.npz
 !/results/**/optimized*.npz
 !/results/**/polished*.npz
+!/results/**/*.gds
+!/results/**/*trimmed.npz
+!/results/**/*init_phi.npz
+!/results/**/*spectrum_data.npz
+!/results/**/drc_report.json
+!/results/**/*drc_report.json
+!/results/**/*eval*.json
+!/results/**/*preview.png
+!/results/**/*spectrum.png
+!/results/**/*fields_z0.png
+
+# Lumerical FDTD project & MPI engine logs (large binary/temp files)
+*.fsp
+*_p0.log
 
 # Generated datasets
 /datasets/

@@ -7,6 +7,7 @@ are authoritative; the binary preview is not an equivalent simulation input.
 """
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -16,13 +17,35 @@ import numpy as np
 from scipy.ndimage import (binary_opening, distance_transform_edt, gaussian_filter,
                            label, zoom)
 from scipy.spatial import cKDTree
-from skimage.measure import find_contours
+try:
+    from skimage.measure import find_contours
+except ImportError:
+    find_contours = None
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.wdm.refine_wdm_3d_levelset import (
-    TopLevelSet, evaluate, checkpoint, save_json, mp, b,
-    get_pbs_platform_config, _load_structure,
+    TopLevelSet, evaluate, checkpoint, save_json, _all_wait, _am_master,
+    _count_processors, b, get_pbs_platform_config, _load_levelset_input,
 )
+
+
+def _make_disk(radius_px):
+    k = int(math.ceil(radius_px))
+    y, x = np.ogrid[-k:k + 1, -k:k + 1]
+    return (x * x + y * y) <= (radius_px * radius_px + 1e-12)
+
+
+def _find_zero_contours(phi):
+    arr = np.asarray(phi, dtype=float)
+    if find_contours is not None:
+        contours = find_contours(arr, 0.0)
+        return np.concatenate(contours) if contours else np.empty((0, 2), dtype=float)
+    import contourpy
+    cg = contourpy.contour_generator(z=arr)
+    lines = cg.lines(0.0)
+    if not lines:
+        return np.empty((0, 2), dtype=float)
+    return np.concatenate([line[:, ::-1] for line in lines])
 
 
 def validate_gate(pilot, args, digest):
@@ -55,42 +78,67 @@ def component_correspondence(old, new):
 
 
 class GeometryGuard:
-    def __init__(self, mapping):
+    def __init__(self, mapping, min_line_nm=None, min_gap_nm=None, upsample=4,
+                 strict_zero_drc=False):
         self.mapping = mapping
-        # Sample at 4x along each axis; do not claim this is a continuous DRC.
-        self.initial = zoom(mapping.phi0, 4, order=1) > 0
-        self.roi = zoom(mapping.allowed.astype(float), 4, order=0) > .5
-        y, x = np.ogrid[-4:5, -4:5]
-        self.disk = x*x + y*y <= 16  # diameter two native pixels
+        self.upsample = int(upsample)
+        self.strict_zero_drc = bool(strict_zero_drc)
+        pitch_nm = float(mapping.pitch) * 1000.0
+        self.min_line_nm = float(2.0 * pitch_nm if min_line_nm is None else min_line_nm)
+        self.min_gap_nm = float(self.min_line_nm if min_gap_nm is None else min_gap_nm)
+        if self.min_line_nm <= 0.0 or self.min_gap_nm <= 0.0:
+            raise ValueError('min_line_nm and min_gap_nm must be positive')
+        dx_hi_nm = pitch_nm / self.upsample
+        self.disk_line = _make_disk(0.5 * self.min_line_nm / dx_hi_nm)
+        self.disk_gap = _make_disk(0.5 * self.min_gap_nm / dx_hi_nm)
+        self.bottom_min_gap_nm = float(
+            self.min_gap_nm
+            - 2.0 * float(mapping.cfg.design_region_thickness_um) * 1000.0
+            * math.tan(math.radians(float(mapping.cfg.sidewall_angle_deg)))
+        )
+        # Sample at upsample x along each axis; do not claim this is a continuous DRC.
+        self.initial = zoom(mapping.phi0, self.upsample, order=1) > 0
+        self.roi = zoom(mapping.allowed.astype(float), self.upsample, order=0) > .5
         self.budget = self.defects(self.initial)
         self.points0 = self.contours(mapping.phi0)
         self.tree0 = cKDTree(self.points0)
 
     def contours(self, phi):
-        contours = find_contours(phi, 0)
-        if not contours:
+        points = _find_zero_contours(phi)
+        if points.size == 0:
             raise ValueError('No boundary in level set')
-        return np.concatenate(contours) * self.mapping.pitch
+        return points * self.mapping.pitch
 
     def defects(self, solid):
-        return [int(np.count_nonzero(phase & ~binary_opening(phase, self.disk)
-                                     & self.roi)) for phase in (solid, ~solid)]
+        return [
+            int(np.count_nonzero(solid & ~binary_opening(solid, self.disk_line) & self.roi)),
+            int(np.count_nonzero((~solid) & ~binary_opening(~solid, self.disk_gap) & self.roi)),
+        ]
 
     def check(self, phi, limit_um):
-        current = zoom(phi, 4, order=1) > 0
+        current = zoom(phi, self.upsample, order=1) > 0
         defects = self.defects(current)
         topology_ok = (component_correspondence(self.initial, current)
                        and component_correspondence(~self.initial, ~current))
         points = self.contours(phi)
         displacement = float(max(self.tree0.query(points)[0].max(),
                                  cKDTree(points).query(self.points0)[0].max()))
+        if self.strict_zero_drc:
+            drc_ok = (defects[0] == 0 and defects[1] == 0)
+        else:
+            drc_ok = all(n <= o for n, o in zip(defects, self.budget))
         # Sparse contour samples give a conservative sampled-distance check.
-        valid = (topology_ok and displacement <= limit_um + 1e-12
-                 and all(n <= o for n, o in zip(defects, self.budget)))
-        return valid, {'topology_preserved_sampled': bool(topology_ok),
-                       'feature_defect_pixels_4x': defects,
-                       'initial_feature_defect_pixels_4x': self.budget,
-                       'sampled_boundary_distance_um': displacement}
+        valid = bool(topology_ok and displacement <= limit_um + 1e-12 and drc_ok)
+        return valid, {
+            'topology_preserved_sampled': bool(topology_ok),
+            'feature_defect_pixels_4x': defects,
+            'initial_feature_defect_pixels_4x': self.budget,
+            'min_line_nm': self.min_line_nm,
+            'min_gap_nm': self.min_gap_nm,
+            'bottom_min_gap_nm': self.bottom_min_gap_nm,
+            'strict_zero_drc': self.strict_zero_drc,
+            'sampled_boundary_distance_um': displacement,
+        }
 
 
 def prepare_mapping(mapping):
@@ -125,6 +173,13 @@ def load_resume(directory, mapping, guard, args, digest):
     for key in ['platform', 'resolution', 'run_time', 'max_displacement_nm', 'max_step_nm']:
         if cfg[key] != getattr(args, key):
             raise ValueError(f'Resume configuration mismatch: {key}')
+    for key in ['min_line_nm', 'min_gap_nm']:
+        if key in cfg and cfg[key] is not None:
+            expected = getattr(args, key)
+            if expected is not None and not math.isclose(
+                float(cfg[key]), float(expected), rel_tol=0.0, abs_tol=1e-9
+            ):
+                raise ValueError(f'Resume configuration mismatch: {key}')
     if cfg['structure_sha256'] != digest:
         raise ValueError('Resume initial structure mismatch')
     history = json.loads((directory / 'history.json').read_text())
@@ -166,16 +221,25 @@ def main():
     p.add_argument('--initial-step-nm', type=float, default=25)
     p.add_argument('--max-step-nm', type=float, default=40)
     p.add_argument('--max-displacement-nm', type=float, default=100)
+    p.add_argument('--min-line-nm', type=float, default=None)
+    p.add_argument('--min-gap-nm', type=float, default=None)
+    p.add_argument('--strict-zero-drc', action='store_true')
     p.add_argument('--resume-dir', type=Path)
     p.add_argument('--validate-resume-only', action='store_true')
     p.add_argument('--self-test', action='store_true')
     args = p.parse_args()
     os.environ['RESOLUTION'] = str(args.resolution)
-    structure, digest = _load_structure(Path(args.npz), 0)
-    mapping = TopLevelSet(structure, get_pbs_platform_config(args.platform))
+    cfg = get_pbs_platform_config(args.platform)
+    structure, digest, initial_phi = _load_levelset_input(Path(args.npz), cfg, 0)
+    mapping = TopLevelSet(structure, cfg, initial_phi=initial_phi)
     prepare_mapping(mapping)
     update_band(mapping, mapping.phi0)
-    guard = GeometryGuard(mapping)
+    guard = GeometryGuard(
+        mapping,
+        min_line_nm=args.min_line_nm,
+        min_gap_nm=args.min_gap_nm,
+        strict_zero_drc=args.strict_zero_drc,
+    )
     if args.self_test:
         assert guard.check(mapping.phi0, .1)[0]
         toy = np.zeros((20, 20), bool); toy[2:18, 9:11] = True
@@ -183,6 +247,16 @@ def main():
         assert not component_correspondence(toy, broken)
         wider = toy.copy(); wider[2:18, 8:12] = True
         assert component_correspondence(toy, wider)
+        # Asymmetric disk sanity check on a synthetic 220/300 nm ROI.
+        dx_hi_nm = (mapping.pitch * 1000.0) / guard.upsample
+        thin_ridge = np.zeros((80, 80), dtype=bool)
+        thin_px = max(1, int(math.floor(guard.min_line_nm * 0.85 / dx_hi_nm)))
+        thin_ridge[20:60, 40:40 + thin_px] = True
+        assert np.count_nonzero(thin_ridge & ~binary_opening(thin_ridge, guard.disk_line)) > 0
+        narrow_gap = np.ones((80, 80), dtype=bool)
+        gap_px = max(1, int(math.floor(guard.min_gap_nm * 0.85 / dx_hi_nm)))
+        narrow_gap[20:60, 40:40 + gap_px] = False
+        assert np.count_nonzero((~narrow_gap) & ~binary_opening(~narrow_gap, guard.disk_gap)) > 0
         phi = mapping.phi0.copy()
         before = mapping.free.copy()
         phi[mapping.allowed] += 1
@@ -190,7 +264,11 @@ def main():
         assert np.any(before != mapping.free)
         velocity = boundary_direction(mapping, phi, np.ones_like(phi))
         assert np.all(velocity[~mapping.allowed] == 0)
-        print('PASS baseline guard, split rejection, component match, moving band, frozen ports')
+        print('PASS baseline guard, split rejection, asymmetric DRC disks, moving band, frozen ports')
+        print(
+            f'DRC rule: min_line_nm={guard.min_line_nm:.2f}, min_gap_nm={guard.min_gap_nm:.2f}, '
+            f'bottom_min_gap_nm={guard.bottom_min_gap_nm:.2f}, strict_zero_drc={guard.strict_zero_drc}'
+        )
         print('Initial sampled solid/void feature-defect pixels:', guard.budget)
         return
     check = validate_gate(args.pilot, args, digest)
@@ -201,17 +279,29 @@ def main():
         print('PASS resume checkpoint:', 'completed=', resume[2], 'next_step_nm=', resume[3])
         return
     existed = args.out.exists()
-    mp.all_wait()
+    _all_wait()
     if existed:
         raise FileExistsError('Output must be new')
-    if mp.am_master():
+    if _am_master():
         args.out.mkdir(parents=True)
-    mp.all_wait()
+    _all_wait()
+    guard_desc = (
+        f'4x sampled solid>={guard.min_line_nm:.1f}nm / void>={guard.min_gap_nm:.1f}nm '
+        f'({"strict zero defects" if guard.strict_zero_drc else "non-worsening vs baseline"}); '
+        'topology preserved'
+    )
     save_json(args.out / 'config.json', {**vars(args), 'out': str(args.out),
         'pilot': str(args.pilot), 'resume_dir': str(args.resume_dir) if args.resume_dir else None,
-        'mpi_ranks': mp.count_processors(), 'structure_sha256': digest, 'gradient_check': check,
+        'mpi_ranks': _count_processors(), 'structure_sha256': digest, 'gradient_check': check,
+        'sidewall_angle_deg': float(cfg.sidewall_angle_deg),
+        'sidewall_from_horizontal_deg': float(90.0 - cfg.sidewall_angle_deg),
+        'initialized_from_phi': initial_phi is not None,
+        'min_line_nm': guard.min_line_nm,
+        'min_gap_nm': guard.min_gap_nm,
+        'bottom_min_gap_nm': guard.bottom_min_gap_nm,
+        'strict_zero_drc': guard.strict_zero_drc,
         'minimum_linewidth_guaranteed': False,
-        'manufacturing_guard': '4x sampled solid/void opening defects may not increase from baseline; topology preserved',
+        'manufacturing_guard': guard_desc,
         'initial_feature_defect_pixels_4x': guard.budget,
         'objective': 'softmin(Tdesired - 0.5*Tcross), tau=0.03'})
     try:

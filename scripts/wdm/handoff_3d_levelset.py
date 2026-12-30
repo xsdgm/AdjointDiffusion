@@ -5,7 +5,6 @@ Never interrupts the check. Only terminates the explicitly identified MPI
 launcher after a passing result; preserves every pilot file.
 """
 import argparse
-import fcntl
 import json
 import math
 import os
@@ -57,6 +56,7 @@ def main():
         tmp.replace(status_path)
         print(json.dumps(data), flush=True)
 
+    import fcntl
     lock = (args.pilot / 'handoff.lock').open('a')
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     original = identity(args.pilot_pid)

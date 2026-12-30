@@ -1,0 +1,173 @@
+{
+  "source_npz": "D:\\Desktop\\AdjointDiffusion\\logs\\pipelines\\wdm4_300_150_64x36_3d_posttrim_drc220_300_20261230_112430\\stage2_posttrim_12freq\\best_binary_verified.npz",
+  "source_sha256": "f9b969c824aa464ea04d57fb1600a5dfb4c17182f195a0b6d32db030b7b85d40",
+  "repaired_ref_npz": "D:\\Desktop\\AdjointDiffusion\\logs\\pipelines\\wdm4_300_150_64x36_3d_posttrim_drc220_300_20261230_112430\\stage2_posttrim_12freq\\best_binary_drc_repaired.npz",
+  "platform": "tfln_xcut_300_150_wdm4_64x36_3d",
+  "design_size_xy_um": [
+    64.0,
+    36.0
+  ],
+  "sidewall_from_horiz_deg": 70.0,
+  "etch_depth_nm": 150.0,
+  "min_line_nm": 220.0,
+  "min_gap_nm": 300.0,
+  "repair_margin_nm": 15.0,
+  "target_buffer_line_nm": 235.0,
+  "target_buffer_gap_nm": 315.0,
+  "passes_done": 6,
+  "pass_symdiff_area_um2": [
+    26.317605977502396,
+    2.385567916219352,
+    2.2186229605121968,
+    2.1257384017058474,
+    2.0131777850813237,
+    2.0535845133724924
+  ],
+  "changed_area_pct_vs_raw": 2.161946614583333,
+  "changed_area_pct_vs_raw_smooth": 1.5219455295138888,
+  "changed_area_pct_vs_drc_repaired": 1.9558376736111112,
+  "continuous_shapely_area_um2": {
+    "raw_smooth": 1071.9687500000014,
+    "trimmed": 1086.9659946356483,
+    "symdiff": 36.67759470193761,
+    "symdiff_pct": 1.5919094922715975,
+    "interior_line_220nm_err_um2": 0.17423537918899512,
+    "interior_gap_300nm_err_um2": 1.0725239047130035
+  },
+  "port_check_raw_smooth": {
+    "ok": true,
+    "left_in_solid": true,
+    "right_ports_solid": {
+      "+9.0": true,
+      "+3.0": true,
+      "-3.0": true,
+      "-9.0": true
+    },
+    "agreement_vs_raw_25nm": 0.9909030490451389
+  },
+  "port_check_trimmed": {
+    "ok": true,
+    "left_in_solid": true,
+    "right_ports_solid": {
+      "+9.0": true,
+      "+3.0": true,
+      "-3.0": true,
+      "-9.0": true
+    },
+    "agreement_vs_raw_25nm": 0.9783805338541667
+  },
+  "audit_raw_staircase_25nm": {
+    "solid_fraction": 0.46542100694444444,
+    "solid_components": 152,
+    "void_components": 80,
+    "min_solid_island_area_um2": 0.05000000000000001,
+    "min_void_hole_area_um2": 0.06000000000000001,
+    "solid_ge_220nm": {
+      "retention_pct": 97.90333899079575,
+      "defect_25nm_px": 35973,
+      "full_100nm_px_lost": 178,
+      "clusters_ge_24subpx": 65,
+      "clusters_ge_64subpx": 20,
+      "max_cluster_subpx": 318
+    },
+    "gap_ge_300nm": {
+      "retention_pct": 98.26470361379266,
+      "defect_25nm_px": 34197,
+      "full_100nm_px_lost": 397,
+      "clusters_ge_24subpx": 116,
+      "clusters_ge_64subpx": 49,
+      "max_cluster_subpx": 307
+    },
+    "sidewall_70deg": {
+      "etch_nm": 150.0,
+      "lateral_bias_per_side_nm": 54.59553513993035,
+      "bottom_void_survival_pct": 88.47007518247582,
+      "closed_void_components_at_bottom": 0
+    }
+  },
+  "audit_raw_smooth_25nm": {
+    "solid_fraction": 0.46472629123263887,
+    "solid_components": 152,
+    "void_components": 79,
+    "min_solid_island_area_um2": 0.04437500000000001,
+    "min_void_hole_area_um2": 0.05250000000000001,
+    "solid_ge_220nm": {
+      "retention_pct": 99.42270660128288,
+      "defect_25nm_px": 9890,
+      "full_100nm_px_lost": 41,
+      "clusters_ge_24subpx": 32,
+      "clusters_ge_64subpx": 11,
+      "max_cluster_subpx": 241
+    },
+    "gap_ge_300nm": {
+      "retention_pct": 99.29410262244753,
+      "defect_25nm_px": 13929,
+      "full_100nm_px_lost": 118,
+      "clusters_ge_24subpx": 69,
+      "clusters_ge_64subpx": 33,
+      "max_cluster_subpx": 302
+    },
+    "sidewall_70deg": {
+      "etch_nm": 150.0,
+      "lateral_bias_per_side_nm": 54.59553513993035,
+      "bottom_void_survival_pct": 90.13071441639178,
+      "closed_void_components_at_bottom": 0
+    }
+  },
+  "audit_trimmed_25nm": {
+    "solid_fraction": 0.47178114149305556,
+    "solid_components": 151,
+    "void_components": 63,
+    "min_solid_island_area_um2": 0.05375000000000001,
+    "min_void_hole_area_um2": 0.0006250000000000001,
+    "solid_ge_220nm": {
+      "retention_pct": 99.75407866032955,
+      "defect_25nm_px": 4277,
+      "full_100nm_px_lost": 0,
+      "clusters_ge_24subpx": 0,
+      "clusters_ge_64subpx": 0,
+      "max_cluster_subpx": 5
+    },
+    "gap_ge_300nm": {
+      "retention_pct": 99.8571814468377,
+      "defect_25nm_px": 2781,
+      "full_100nm_px_lost": 0,
+      "clusters_ge_24subpx": 21,
+      "clusters_ge_64subpx": 0,
+      "max_cluster_subpx": 32
+    },
+    "sidewall_70deg": {
+      "etch_nm": 150.0,
+      "lateral_bias_per_side_nm": 54.59553513993035,
+      "bottom_void_survival_pct": 91.03956089329128,
+      "closed_void_components_at_bottom": 2
+    }
+  },
+  "output_npz": "D:\\Desktop\\AdjointDiffusion\\results\\wdm4_64x36_top70_drc220_300\\wdm4_64x36_top70_drc220_300_trimmed.npz",
+  "gds": {
+    "output_gds": "D:\\Desktop\\AdjointDiffusion\\results\\wdm4_64x36_top70_drc220_300\\wdm4_64x36_top70_drc220_300_trimmed.gds",
+    "preview_png": "D:\\Desktop\\AdjointDiffusion\\results\\wdm4_64x36_top70_drc220_300\\gds_preview.png",
+    "cell_name": "WDM4_64X36_TOP70",
+    "layer": 1,
+    "datatype": 0,
+    "units": [
+      0.001,
+      1e-09
+    ],
+    "polygon_count": 268,
+    "hole_polygons": 0,
+    "max_vertices_per_polygon": 1245,
+    "bounds_um": [
+      -37.0,
+      -18.0,
+      37.0,
+      18.0
+    ],
+    "merged_area_um2": 1106.9681697639367,
+    "split_area_diff_um2": 2.0463630789890885e-12,
+    "readback_area_um2": 1106.960151999999,
+    "readback_area_diff_um2": 0.00801776393768705,
+    "file_size_bytes": 262746
+  },
+  "elapsed_s": 69.74342220000108
+}
