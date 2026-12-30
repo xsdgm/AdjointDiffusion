@@ -1,0 +1,17 @@
+{
+  "npz": "/home/zhangqiling/AdjointDiffusion/results/wdm_12x12_top70_drc220_300/top70_drc220_300_init_phi.npz",
+  "out": "/home/zhangqiling/AdjointDiffusion/reports/top12x12_70deg_drc220_300_pilot_20261231_000122",
+  "platform": "tfln_xcut_300_150_wdm_top12x12_128_1310_1550_70_3d",
+  "resolution": 20,
+  "run_time": 120.0,
+  "steps": 0,
+  "self_test": false,
+  "structure_sha256": "22295108fefae0cc2d0f97bd279e2a1c14c1e153ae183c2ee42cc9501f5b9755",
+  "step_px": 0.1,
+  "max_total_shift_px": 0.25,
+  "sidewall_angle_deg": 20.0,
+  "sidewall_from_horizontal_deg": 70.0,
+  "initialized_from_phi": true,
+  "minimum_linewidth_guaranteed": false,
+  "objective": "softmin(Tdesired - 0.5*Tcross), tau=0.03"
+}

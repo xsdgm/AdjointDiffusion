@@ -1,0 +1,572 @@
+[
+  {
+    "iteration": 1,
+    "trial": 0,
+    "step_nm": 25.0,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        300,
+        805
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.74264169719223,
+        99.3802877620305
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.02927808659738762
+    },
+    "accepted": false,
+    "score": 0.23481374661215654,
+    "gain": 0.013591617105826098,
+    "ports_ok": false
+  },
+  {
+    "iteration": 1,
+    "trial": 1,
+    "step_nm": 12.5,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        286,
+        784
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.75455068185134,
+        99.39667710682048
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.014090311492586771
+    },
+    "accepted": true,
+    "score": 0.22851709237174586,
+    "gain": 0.007294962865415422,
+    "ports_ok": true
+  },
+  {
+    "iteration": 2,
+    "trial": 0,
+    "step_nm": 15.625,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        302,
+        800
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.74093264248705,
+        99.38412268276159
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.027355416532811816
+    },
+    "accepted": true,
+    "score": 0.23491922444164337,
+    "gain": 0.006402132069897509,
+    "ports_ok": true
+  },
+  {
+    "iteration": 3,
+    "trial": 0,
+    "step_nm": 19.53125,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        289,
+        785
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.75218233891852,
+        99.39545629572584
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.04362384241138351
+    },
+    "accepted": true,
+    "score": 0.2404243828630354,
+    "gain": 0.005505158421392042,
+    "ports_ok": true
+  },
+  {
+    "iteration": 4,
+    "trial": 0,
+    "step_nm": 24.4140625,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        294,
+        806
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.74800287996709,
+        99.37904468412943
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.04362384241138351
+    },
+    "accepted": true,
+    "score": 0.24555202979179805,
+    "gain": 0.005127646928762636,
+    "ports_ok": true
+  },
+  {
+    "iteration": 5,
+    "trial": 0,
+    "step_nm": 30.517578125,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        289,
+        827
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.75236920124073,
+        99.36267936684084
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.053641148704897036
+    },
+    "accepted": true,
+    "score": 0.2502575455214488,
+    "gain": 0.00470551572965075,
+    "ports_ok": true
+  },
+  {
+    "iteration": 6,
+    "trial": 0,
+    "step_nm": 38.14697265625,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        286,
+        824
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.75507197972064,
+        99.36468284258167
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.06696463453463497
+    },
+    "accepted": true,
+    "score": 0.2551405891114917,
+    "gain": 0.004883043590042879,
+    "ports_ok": true
+  },
+  {
+    "iteration": 7,
+    "trial": 0,
+    "step_nm": 40.0,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        289,
+        831
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.752634146759,
+        99.35897930374816
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.1498947031029294
+    },
+    "accepted": true,
+    "score": 0.2599493333101328,
+    "gain": 0.004808744198641135,
+    "ports_ok": true
+  },
+  {
+    "iteration": 8,
+    "trial": 0,
+    "step_nm": 40.0,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        302,
+        856
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.74171477442805,
+        99.33921555004902
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.15151461996541116
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 8,
+    "trial": 1,
+    "step_nm": 20.0,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        307,
+        855
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.73735766410869,
+        99.34017086101915
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.1507171823445601
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 8,
+    "trial": 2,
+    "step_nm": 10.0,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        299,
+        840
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.74413609563662,
+        99.35189685901442
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.15044348717487122
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 8,
+    "trial": 3,
+    "step_nm": 5.0,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        292,
+        836
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.75010911331525,
+        99.35502287508584
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.15032702921603835
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 8,
+    "trial": 4,
+    "step_nm": 2.5,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        293,
+        829
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.7492318621032,
+        99.36047274101846
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.15027303304302553
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 8,
+    "trial": 5,
+    "step_nm": 1.25,
+    "geometry": {
+      "topology_preserved_sampled": true,
+      "feature_defect_pixels_4x": [
+        291,
+        832
+      ],
+      "initial_feature_defect_pixels_4x": [
+        285,
+        796
+      ],
+      "retention_pct": [
+        99.75093719509064,
+        99.3581732623621
+      ],
+      "initial_retention_pct": [
+        99.75546555925455,
+        99.38731527093596
+      ],
+      "clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "initial_clusters_ge_64subpx": [
+        0,
+        2
+      ],
+      "retention_drop_tol_pct": 0.2,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "strict_zero_drc": false,
+      "sampled_boundary_distance_um": 0.15024700448859196
+    },
+    "accepted": false
+  }
+]

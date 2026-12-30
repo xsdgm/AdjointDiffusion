@@ -17,8 +17,8 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-GP_ENV="${GP_ENV:-/home/zhangqiling/miniconda3/envs/gpmeep}"
-PY_BIN="${GP_ENV}/bin/python"
+MEEP_ENV="${MEEP_ENV:-/home/zhangqiling/miniconda3/envs/adjdiff}"
+PY_BIN="${MEEP_ENV}/bin/python"
 GPU_ID="${GPU_ID:-1}"
 RESUME="${RESUME:-0}"
 PIPELINE_STAMP="${PIPELINE_STAMP:-$(date +%Y%m%d_%H%M%S)}"
@@ -30,13 +30,15 @@ mkdir -p "${PIPELINE_DIR}" "${REPO_ROOT}/logs/pipelines"
 ln -sfn "${PIPELINE_DIR}" "${REPO_ROOT}/logs/pipelines/latest_wdm4_300_150_48x48_3d_gpmeep"
 
 export CUDA_VISIBLE_DEVICES="${GPU_ID}"
-export MEEP_GPU_BACKEND=cuda
+export MEEP_BACKEND=cuda
+export MEEP_ALLOW_CPU_FALLBACK=0
+export MEEP_PRECISION="${MEEP_PRECISION:-single}"
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 export MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/matplotlib-codex}"
 export PYTHONPATH="${REPO_ROOT}"
-export LD_LIBRARY_PATH="${GP_ENV}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+export LD_LIBRARY_PATH="${MEEP_ENV}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 
 cd "${REPO_ROOT}"
 
@@ -119,6 +121,9 @@ else
         "${RESUME_ARGS[@]}" \
         2>&1 | tee -a "${PIPELINE_DIR}/stage2.log"
 fi
+if [[ -f "${STAGE2_DIR}/status.txt" && "$(cat "${STAGE2_DIR}/status.txt")" == "completed" ]]; then
+    rm -f "${STAGE1_DIR}/refine_state.npz" "${STAGE1_DIR}/best_structure.npz"
+fi
 
 if [[ "${RESUME}" == "1" && -f "${STAGE3_DIR}/status.txt" && "$(cat "${STAGE3_DIR}/status.txt")" == "completed" ]]; then
     echo "=== [Stage 3] already completed, skipping ===" | tee -a "${PIPELINE_DIR}/pipeline.log"
@@ -148,6 +153,9 @@ else
         --eta-d 0.22 \
         "${RESUME_ARGS[@]}" \
         2>&1 | tee -a "${PIPELINE_DIR}/stage3.log"
+fi
+if [[ -f "${STAGE3_DIR}/status.txt" && "$(cat "${STAGE3_DIR}/status.txt")" == "completed" ]]; then
+    rm -f "${STAGE2_DIR}/refine_state.npz" "${STAGE2_DIR}/best_structure.npz"
 fi
 
 if [[ "${RESUME}" == "1" && -f "${STAGE4_DIR}/status.txt" && "$(cat "${STAGE4_DIR}/status.txt")" == "completed" ]]; then
@@ -184,6 +192,9 @@ else
         --prefer-hard-drc \
         "${RESUME_ARGS[@]}" \
         2>&1 | tee -a "${PIPELINE_DIR}/stage4.log"
+fi
+if [[ -f "${STAGE4_DIR}/status.txt" && "$(cat "${STAGE4_DIR}/status.txt")" == "completed" ]]; then
+    rm -f "${STAGE3_DIR}/refine_state.npz" "${STAGE3_DIR}/best_structure.npz"
 fi
 
 echo "=== [Stage 5] Exact 4-band 3D gpmeep verification (res=10, +/-15nm) + 6-face audit + 220/300nm EDT + plots ===" | tee -a "${PIPELINE_DIR}/pipeline.log"

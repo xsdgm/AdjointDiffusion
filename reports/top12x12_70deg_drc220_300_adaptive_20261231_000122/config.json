@@ -1,0 +1,41 @@
+{
+  "pilot": "/home/zhangqiling/AdjointDiffusion/reports/top12x12_70deg_drc220_300_pilot_20261231_000122",
+  "npz": "/home/zhangqiling/AdjointDiffusion/results/wdm_12x12_top70_drc220_300/top70_drc220_300_init_phi.npz",
+  "out": "/home/zhangqiling/AdjointDiffusion/reports/top12x12_70deg_drc220_300_adaptive_20261231_000122",
+  "platform": "tfln_xcut_300_150_wdm_top12x12_128_1310_1550_70_3d",
+  "resolution": 20,
+  "run_time": 120.0,
+  "steps": 20,
+  "initial_step_nm": 25.0,
+  "max_step_nm": 40.0,
+  "max_displacement_nm": 150.0,
+  "min_line_nm": 220.0,
+  "min_gap_nm": 300.0,
+  "strict_zero_drc": false,
+  "drc_project_velocity": true,
+  "drc_margin_nm": 15.0,
+  "drc_retention_drop_tol_pct": 0.2,
+  "resume_dir": null,
+  "validate_resume_only": false,
+  "self_test": false,
+  "mpi_ranks": 1,
+  "structure_sha256": "22295108fefae0cc2d0f97bd279e2a1c14c1e153ae183c2ee42cc9501f5b9755",
+  "gradient_check": {
+    "adjoint": 0.11569165389152372,
+    "central_difference": 0.11582384832789089,
+    "relative_error": 0.0011413403912545856,
+    "passed": true,
+    "step_px": 0.01
+  },
+  "sidewall_angle_deg": 20.0,
+  "sidewall_from_horizontal_deg": 70.0,
+  "initialized_from_phi": true,
+  "bottom_min_gap_nm": 190.8089297201393,
+  "minimum_linewidth_guaranteed": false,
+  "manufacturing_guard": "4x sampled solid>=220.0nm / void>=300.0nm (non-worsening vs baseline); topology preserved",
+  "initial_feature_defect_pixels_4x": [
+    285,
+    796
+  ],
+  "objective": "softmin(Tdesired - 0.5*Tcross), tau=0.03"
+}

@@ -8,18 +8,19 @@ __pycache__/
 /.vscode/
 .codex
 
-# Experiment artifacts (keep final & best result .npz; exclude logs, checkpoints & optimizer states)
+# Experiment artifacts (keep only final best result .npz; exclude logs, checkpoints & intermediate states)
 /logs/**
 !/logs/**/
 /logs/train/
-!/logs/**/best*.npz
-!/logs/**/final*.npz
+!/logs/**/best_binary_verified.npz
+!/logs/**/best_structure_bin.npz
+!/logs/**/hybrid_amzi_wdm4_binary.npz
 !/logs/**/samples_*.npz
 /figures/
 /results/**
 !/results/**/
-!/results/**/best*.npz
-!/results/**/final*.npz
+!/results/**/best_binary_verified.npz
+!/results/**/best_structure_bin.npz
 !/results/**/optimized*.npz
 !/results/**/polished*.npz
 !/results/**/*.gds

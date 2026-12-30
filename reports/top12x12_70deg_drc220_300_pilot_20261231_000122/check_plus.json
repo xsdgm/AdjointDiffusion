@@ -1,0 +1,26 @@
+{
+  "label": "check_plus",
+  "score": 0.2223755269804637,
+  "channels": [
+    {
+      "wavelength_um": 1.31,
+      "desired_port": "bottom",
+      "desired": 0.2650489016770019,
+      "cross": 0.08086152396141191,
+      "margin": 0.224618139696296,
+      "dt_s": 139.56080448802095,
+      "backend": "cuda",
+      "fallback_steps": 0
+    },
+    {
+      "wavelength_um": 1.55,
+      "desired_port": "top",
+      "desired": 0.322430735258593,
+      "cross": 0.04226842523020672,
+      "margin": 0.30129652264348966,
+      "dt_s": 150.82501965004485,
+      "backend": "cuda",
+      "fallback_steps": 0
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Single-GPU broadband 4-channel 3D gpmeep adjoint optimizer for 48x48 TFLN WDM.
+"""Single-GPU broadband 4-channel 3D Meep 1.37+ CUDA adjoint optimizer for 48x48 TFLN WDM.
 
 Optimizes the 400 nm film / 200 nm etch / 200 nm slab X-cut TFLN 4-channel WDM
 (1530 / 1550 / 1570 / 1590 nm, TE0, 70-deg sidewall) directly in full-vector 3D
-FDTD using gpmeep CUDA backend with:
+FDTD using Meep's native CUDA backend with:
   - Single-pulse broadband 4-channel (3 sub-band freqs/ch at +/-band_half_nm)
   - Conic filter + tanh projection + exact 70-deg 3D sidewall pullback
   - Staged L-BFGS-B (beta=1->4->8->16->32->64) with last-stage DRC constraints
@@ -28,7 +28,6 @@ import time
 import autograd.numpy as anp
 from autograd import grad, tensor_jacobian_product
 import meep as mp
-from meep import backend_policy
 import meep.adjoint as mpa
 import numpy as np
 from scipy import ndimage
@@ -244,34 +243,22 @@ def _query_pid_vram_mib(pid: int) -> int:
         return -1
 
 
-def _call_with_guard(fn):
+def _extract_gpu_telemetry(sim=None) -> tuple[dict | None, int]:
+    if sim is None or getattr(sim, "fields", None) is None:
+        return None, -1
     try:
-        return fn()
-    except backend_policy.BackendRecommendationMismatch as mismatch:
-        print(f"[gpmeep] acknowledging recommendation mismatch: {mismatch}", flush=True)
-        mp.gpu.acknowledge_backend_mismatch(
-            mismatch.challenge,
-            reason="3D broadband WDM4 gpmeep optimization",
-            scope="process",
-        )
-        return fn()
-
-
-def _extract_gpu_telemetry() -> tuple[dict | None, int]:
-    try:
-        stats = mp.gpu.statistics()
+        st = sim.fields.backend_stats
+        stats = {
+            "backend": str(sim.fields.backend_name()),
+            "precision": os.environ.get("MEEP_PRECISION", "double"),
+            "backend_steps": int(st.backend_steps),
+            "fallback_steps": int(st.fallback_steps),
+            "downloads": int(st.downloads),
+            "uploads": int(st.uploads),
+        }
+        return stats, int(st.fallback_steps)
     except Exception:
         return None, -1
-    if not isinstance(stats, dict):
-        return None, -1
-    cpu_fallback = int(
-        stats.get("dispatch", {}).get("cpu_curl_calls", 0)
-        + stats.get("field_updates", {}).get("cpu_update_eh_calls", 0)
-        + stats.get("sources", {}).get("cpu_source_calls", 0)
-        + stats.get("boundaries", {}).get("cpu_boundary_calls", 0)
-        + stats.get("dfts", {}).get("cpu_dft_calls", 0)
-    )
-    return stats, cpu_fallback
 
 
 def _build_frequency_grid(band_half_nm: float):
@@ -654,7 +641,8 @@ def main() -> None:
         return
 
     # Live CUDA execution.
-    mp.gpu.set_backend("cuda")
+    os.environ["MEEP_BACKEND"] = "cuda"
+    os.environ.setdefault("MEEP_ALLOW_CPU_FALLBACK", "0")
 
     saved_stage_idx = 0
     saved_stage_evals = 0
@@ -838,10 +826,10 @@ def main() -> None:
             )
             opt.update_design([flatten_design_weights(phys0, cfg)])
             t0 = time.perf_counter()
-            _call_with_guard(opt.forward_run)
+            opt.forward_run()
             fom0 = float(np.asarray(opt.f0).reshape(-1)[0])
             t_fwd = time.perf_counter()
-            _, grad_raw0 = _call_with_guard(lambda: opt(need_value=False, need_gradient=True))
+            _, grad_raw0 = opt(need_value=False, need_gradient=True)
             t_adj = time.perf_counter()
             _, grad_lat0 = _pullback_3d_to_latent(grad_raw0, phys0, initial_latent.ravel(), beta0)
 
@@ -869,19 +857,19 @@ def main() -> None:
 
             opt.update_design([flatten_design_weights(phys_p, cfg)])
             tp0 = time.perf_counter()
-            _call_with_guard(opt.forward_run)
+            opt.forward_run()
             fom_p = float(np.asarray(opt.f0).reshape(-1)[0])
             tp1 = time.perf_counter()
 
             opt.update_design([flatten_design_weights(phys_m, cfg)])
             tm0 = time.perf_counter()
-            _call_with_guard(opt.forward_run)
+            opt.forward_run()
             fom_m = float(np.asarray(opt.f0).reshape(-1)[0])
             tm1 = time.perf_counter()
 
             fd_dir = (fom_p - fom_m) / (2.0 * h)
             rel_err = abs(adj_dir - fd_dir) / max(abs(adj_dir), abs(fd_dir), 1e-12)
-            stats_gc, cpu_fb_gc = _extract_gpu_telemetry()
+            stats_gc, cpu_fb_gc = _extract_gpu_telemetry(opt.sim)
             pid_vram = _query_pid_vram_mib(os.getpid())
             gpu_used, gpu_free = _query_gpu_mem_mib(args.physical_gpu)
 
@@ -1011,10 +999,10 @@ def main() -> None:
                 opt.update_design([flatten_design_weights(physical, cfg)])
 
                 t0 = time.perf_counter()
-                _call_with_guard(opt.forward_run)
+                opt.forward_run()
                 fom = float(np.asarray(opt.f0).reshape(-1)[0])
                 t_fwd = time.perf_counter()
-                _, grad_raw = _call_with_guard(lambda: opt(need_value=False, need_gradient=True))
+                _, grad_raw = opt(need_value=False, need_gradient=True)
                 t_adj = time.perf_counter()
 
                 coeffs = opt.get_objective_arguments()
@@ -1077,7 +1065,7 @@ def main() -> None:
                 binarization = float(np.mean(4.0 * physical * (1.0 - physical)))
                 pid_vram = _query_pid_vram_mib(os.getpid())
                 gpu_used, gpu_free = _query_gpu_mem_mib(args.physical_gpu)
-                stats_now, cpu_fb = _extract_gpu_telemetry()
+                stats_now, cpu_fb = _extract_gpu_telemetry(opt.sim)
 
                 if loss < stage_best_loss:
                     stage_best_loss = loss
@@ -1087,8 +1075,6 @@ def main() -> None:
                         final_drc_fom = fom
                         final_drc_latent = x_2d.copy()
                         final_drc_physical = physical.copy()
-                        _save_structure(args.out_dir / "final_drc_structure.npz", physical)
-                        _save_structure(args.out_dir / "final_drc_structure_bin.npz", physical, True)
 
                 j_vals = metrics["j_vals"]
                 row = {
@@ -1132,15 +1118,14 @@ def main() -> None:
                     best_any_fom = fom
                     best_any_latent = x_2d.copy()
                     best_any_physical = physical.copy()
-                    _save_structure(args.out_dir / "best_any_structure.npz", physical)
-                    _save_structure(args.out_dir / "best_any_structure_bin.npz", physical, True)
+                    if not np.isfinite(best_high_beta_fom):
+                        _save_structure(args.out_dir / "best_structure.npz", physical)
 
                 if beta_val >= args.min_selection_beta and fom > best_high_beta_fom:
                     best_high_beta_fom = fom
                     best_high_beta_latent = x_2d.copy()
                     best_high_beta_physical = physical.copy()
                     _save_structure(args.out_dir / "best_structure.npz", physical)
-                    _save_structure(args.out_dir / "best_structure_bin.npz", physical, True)
                     meta = dict(row)
                     meta["trans_matrix"] = metrics["trans_matrix"]
                     _atomic_json(args.out_dir / "best_meta.json", meta)
@@ -1248,7 +1233,7 @@ def main() -> None:
                     bin_mask = apply_fixed_port_mask((phys_arr > thr).astype(np.float64), cfg)
                     opt.update_design([flatten_design_weights(bin_mask, cfg)])
                     tb0 = time.perf_counter()
-                    _call_with_guard(opt.forward_run)
+                    opt.forward_run()
                     fom_b = float(np.asarray(opt.f0).reshape(-1)[0])
                     dt_b = time.perf_counter() - tb0
                     m_b = _summarize_from_coeffs(
@@ -1291,7 +1276,6 @@ def main() -> None:
                 )
 
             assert best_bin_mask is not None and best_bin_meta is not None
-            _save_structure(args.out_dir / "best_binary_raw.npz", best_bin_mask, binary=True)
             chosen_mask = best_bin_mask
             best_bin_payload = dict(best_bin_meta)
             best_bin_payload["all_thresholds"] = gate_results
@@ -1311,13 +1295,12 @@ def main() -> None:
                 if clean_stats["changed_pixels"] > 0:
                     opt.update_design([flatten_design_weights(cleaned_mask, cfg)])
                     tc0 = time.perf_counter()
-                    _call_with_guard(opt.forward_run)
+                    opt.forward_run()
                     fom_clean = float(np.asarray(opt.f0).reshape(-1)[0])
                     dt_clean = time.perf_counter() - tc0
                     m_clean = _summarize_from_coeffs(
                         opt.get_objective_arguments(), ch_freq_indices, ch_center_fi, args.cross_weight
                     )
-                    _save_structure(args.out_dir / "best_binary_cleaned.npz", cleaned_mask, binary=True)
                     adopted = bool(fom_clean >= float(best_bin_meta["fom"]) - args.clean_fom_tol)
                     cleanup_info.update({
                         "cleaned_fom": fom_clean,
@@ -1365,13 +1348,12 @@ def main() -> None:
                 )
                 opt.update_design([flatten_design_weights(drc_mask, cfg)])
                 td0 = time.perf_counter()
-                _call_with_guard(opt.forward_run)
+                opt.forward_run()
                 fom_drc = float(np.asarray(opt.f0).reshape(-1)[0])
                 dt_drc = time.perf_counter() - td0
                 m_drc = _summarize_from_coeffs(
                     opt.get_objective_arguments(), ch_freq_indices, ch_center_fi, args.cross_weight
                 )
-                _save_structure(args.out_dir / "best_binary_drc_repaired.npz", drc_mask, binary=True)
                 hard_drc_info = {
                     **drc_stats,
                     "fom": fom_drc,
@@ -1403,6 +1385,7 @@ def main() -> None:
                     })
 
             _save_structure(args.out_dir / "best_binary_verified.npz", chosen_mask, binary=True)
+            (args.out_dir / "best_structure.npz").unlink(missing_ok=True)
             _atomic_json(args.out_dir / "best_binary_verified_meta.json", best_bin_payload)
 
         status_path.write_text("completed\n", encoding="utf-8")

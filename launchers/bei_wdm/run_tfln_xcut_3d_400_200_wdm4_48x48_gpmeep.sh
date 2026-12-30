@@ -12,8 +12,8 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-GP_ENV="${GP_ENV:-/home/zhangqiling/miniconda3/envs/gpmeep}"
-PY_BIN="${GP_ENV}/bin/python"
+MEEP_ENV="${MEEP_ENV:-/home/zhangqiling/miniconda3/envs/adjdiff}"
+PY_BIN="${MEEP_ENV}/bin/python"
 GPU_ID="${GPU_ID:-1}"
 RESUME="${RESUME:-0}"
 PIPELINE_STAMP="${PIPELINE_STAMP:-$(date +%Y%m%d_%H%M%S)}"
@@ -25,13 +25,15 @@ mkdir -p "${PIPELINE_DIR}" "${REPO_ROOT}/logs/pipelines"
 ln -sfn "${PIPELINE_DIR}" "${REPO_ROOT}/logs/pipelines/latest_wdm4_400_200_48x48_3d_gpmeep"
 
 export CUDA_VISIBLE_DEVICES="${GPU_ID}"
-export MEEP_GPU_BACKEND=cuda
+export MEEP_BACKEND=cuda
+export MEEP_ALLOW_CPU_FALLBACK=0
+export MEEP_PRECISION="${MEEP_PRECISION:-single}"
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 export MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/matplotlib-codex}"
 export PYTHONPATH="${REPO_ROOT}"
-export LD_LIBRARY_PATH="${GP_ENV}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+export LD_LIBRARY_PATH="${MEEP_ENV}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 
 cd "${REPO_ROOT}"
 
@@ -43,7 +45,7 @@ fi
 {
     echo "=== Direct 3D gpmeep WDM4 48x48 HYBRID pipeline ($(date -Iseconds)) ==="
     echo "PIPELINE_DIR=${PIPELINE_DIR}"
-    echo "GPU_ID=${GPU_ID} RESUME=${RESUME} GP_ENV=${GP_ENV}"
+    echo "GPU_ID=${GPU_ID} RESUME=${RESUME} MEEP_ENV=${MEEP_ENV} MEEP_PRECISION=${MEEP_PRECISION}"
     echo "INIT_NPZ=${INIT_NPZ}"
     nvidia-smi --query-gpu=index,name,memory.used,memory.free,memory.total,utilization.gpu --format=csv
     nvidia-smi --query-compute-apps=gpu_bus_id,pid,process_name,used_memory --format=csv
@@ -114,6 +116,9 @@ else
         --run-binary-gate \
         "${RESUME_ARGS[@]}" \
         2>&1 | tee -a "${PIPELINE_DIR}/stage2.log"
+fi
+if [[ -f "${STAGE2_DIR}/status.txt" && "$(cat "${STAGE2_DIR}/status.txt")" == "completed" ]]; then
+    rm -f "${STAGE1_DIR}/refine_state.npz" "${STAGE1_DIR}/best_structure.npz"
 fi
 
 echo "=== [Stage 3] Exact 4-band 3D gpmeep verification (res=10, +/-15nm) + 6-face power audit + plots ===" | tee -a "${PIPELINE_DIR}/pipeline.log"

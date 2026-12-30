@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact 4-band 3D gpmeep verification + 6-face closed-box power audit + plots.
+"""Exact 4-band 3D Meep 1.37+ CUDA verification + 6-face closed-box power audit + plots.
 
 For a strict binary {0, 1} 48x48 um2 400/200 nm X-cut TFLN 4-ch WDM mask:
   1. Geometry / DRC audit with 4x-upsampled (25 nm/px) Euclidean EDT (70 & 63 deg).
@@ -28,7 +28,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 import meep as mp
-from meep import backend_policy
 import numpy as np
 from scipy import ndimage
 
@@ -75,19 +74,6 @@ def _atomic_json(path: Path, payload: dict) -> None:
     tmp = path.with_name(path.name + ".tmp.json")
     tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, path)
-
-
-def _call_with_guard(fn):
-    try:
-        return fn()
-    except backend_policy.BackendRecommendationMismatch as mismatch:
-        print(f"[gpmeep] acknowledging recommendation mismatch: {mismatch}", flush=True)
-        mp.gpu.acknowledge_backend_mismatch(
-            mismatch.challenge,
-            reason="3D exact 4-band verification & power audit",
-            scope="process",
-        )
-        return fn()
 
 
 def _geom_bounds(cfg) -> dict:
@@ -321,13 +307,11 @@ def _run_channel_3d_verify_and_audit(
         )
 
         t0 = time.perf_counter()
-        _call_with_guard(
-            lambda: sim.run(
-                until_after_sources=mp.stop_when_dft_decayed(
-                    tol=1e-7,
-                    minimum_run_time=20.0,
-                    maximum_run_time=max_run_time,
-                )
+        sim.run(
+            until_after_sources=mp.stop_when_dft_decayed(
+                tol=1e-7,
+                minimum_run_time=20.0,
+                maximum_run_time=max_run_time,
             )
         )
         elapsed_s = time.perf_counter() - t0
@@ -768,7 +752,8 @@ def main() -> None:
         print(json.dumps(summary, indent=2), flush=True)
         return
 
-    mp.gpu.set_backend("cuda")
+    os.environ["MEEP_BACKEND"] = "cuda"
+    os.environ.setdefault("MEEP_ALLOW_CPU_FALLBACK", "0")
     binary_meta = None
     if args.binary_meta is not None and args.binary_meta.is_file():
         binary_meta = json.loads(args.binary_meta.read_text(encoding="utf-8"))

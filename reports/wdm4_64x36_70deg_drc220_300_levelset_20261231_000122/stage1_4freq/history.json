@@ -1,0 +1,207 @@
+[
+  {
+    "iteration": 1,
+    "trial": 0,
+    "step_nm": 25.0,
+    "geometry": {
+      "valid": false,
+      "disp_ok": true,
+      "ports_ok": true,
+      "topology_ok": true,
+      "drc_ok": false,
+      "max_displacement_nm": 25.0,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "metrics": {
+        "solid_fraction": 0.47200819227430557,
+        "line_retention_pct": 99.77718531664455,
+        "line_defect_25nm_px": 3877,
+        "line_full_100nm_px_lost": 0,
+        "gap_retention_pct": 99.8597402677471,
+        "gap_defect_25nm_px": 2730,
+        "gap_full_100nm_px_lost": 1,
+        "bot_void_survival_pct": 91.04146190715217,
+        "closed_void_components_at_bottom": 1,
+        "void_components": 61
+      },
+      "budget": {
+        "solid_fraction": 0.4717106119791667,
+        "line_retention_pct": 99.76813114392085,
+        "line_defect_25nm_px": 4032,
+        "line_full_100nm_px_lost": 0,
+        "gap_retention_pct": 99.8636190452717,
+        "gap_defect_25nm_px": 2656,
+        "gap_full_100nm_px_lost": 0,
+        "bot_void_survival_pct": 91.04758647815697,
+        "closed_void_components_at_bottom": 1,
+        "void_components": 61
+      }
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 1,
+    "trial": 1,
+    "step_nm": 12.5,
+    "geometry": {
+      "valid": false,
+      "disp_ok": true,
+      "ports_ok": true,
+      "topology_ok": true,
+      "drc_ok": false,
+      "max_displacement_nm": 12.5,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "metrics": {
+        "solid_fraction": 0.47180013020833333,
+        "line_retention_pct": 99.7727748378031,
+        "line_defect_25nm_px": 3952,
+        "line_full_100nm_px_lost": 0,
+        "gap_retention_pct": 99.86174708138434,
+        "gap_defect_25nm_px": 2692,
+        "gap_full_100nm_px_lost": 0,
+        "bot_void_survival_pct": 91.04493938852357,
+        "closed_void_components_at_bottom": 1,
+        "void_components": 61
+      },
+      "budget": {
+        "solid_fraction": 0.4717106119791667,
+        "line_retention_pct": 99.76813114392085,
+        "line_defect_25nm_px": 4032,
+        "line_full_100nm_px_lost": 0,
+        "gap_retention_pct": 99.8636190452717,
+        "gap_defect_25nm_px": 2656,
+        "gap_full_100nm_px_lost": 0,
+        "bot_void_survival_pct": 91.04758647815697,
+        "closed_void_components_at_bottom": 1,
+        "void_components": 61
+      }
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 1,
+    "trial": 2,
+    "step_nm": 6.25,
+    "geometry": {
+      "valid": false,
+      "disp_ok": true,
+      "ports_ok": true,
+      "topology_ok": true,
+      "drc_ok": false,
+      "max_displacement_nm": 6.25,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "metrics": {
+        "solid_fraction": 0.4717258029513889,
+        "line_retention_pct": 99.7690011903598,
+        "line_defect_25nm_px": 4017,
+        "line_full_100nm_px_lost": 0,
+        "gap_retention_pct": 99.86320432570105,
+        "gap_defect_25nm_px": 2664,
+        "gap_full_100nm_px_lost": 0,
+        "bot_void_survival_pct": 91.04686689637111,
+        "closed_void_components_at_bottom": 1,
+        "void_components": 61
+      },
+      "budget": {
+        "solid_fraction": 0.4717106119791667,
+        "line_retention_pct": 99.76813114392085,
+        "line_defect_25nm_px": 4032,
+        "line_full_100nm_px_lost": 0,
+        "gap_retention_pct": 99.8636190452717,
+        "gap_defect_25nm_px": 2656,
+        "gap_full_100nm_px_lost": 0,
+        "bot_void_survival_pct": 91.04758647815697,
+        "closed_void_components_at_bottom": 1,
+        "void_components": 61
+      }
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 1,
+    "trial": 3,
+    "step_nm": 3.125,
+    "geometry": {
+      "valid": false,
+      "disp_ok": true,
+      "ports_ok": true,
+      "topology_ok": true,
+      "drc_ok": false,
+      "max_displacement_nm": 3.125,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "metrics": {
+        "solid_fraction": 0.47171251085069443,
+        "line_retention_pct": 99.76749950112742,
+        "line_defect_25nm_px": 4043,
+        "line_full_100nm_px_lost": 0,
+        "gap_retention_pct": 99.86336181288733,
+        "gap_defect_25nm_px": 2661,
+        "gap_full_100nm_px_lost": 0,
+        "bot_void_survival_pct": 91.04724620907336,
+        "closed_void_components_at_bottom": 1,
+        "void_components": 61
+      },
+      "budget": {
+        "solid_fraction": 0.4717106119791667,
+        "line_retention_pct": 99.76813114392085,
+        "line_defect_25nm_px": 4032,
+        "line_full_100nm_px_lost": 0,
+        "gap_retention_pct": 99.8636190452717,
+        "gap_defect_25nm_px": 2656,
+        "gap_full_100nm_px_lost": 0,
+        "bot_void_survival_pct": 91.04758647815697,
+        "closed_void_components_at_bottom": 1,
+        "void_components": 61
+      }
+    },
+    "accepted": false
+  },
+  {
+    "iteration": 1,
+    "trial": 4,
+    "step_nm": 1.5625,
+    "geometry": {
+      "valid": false,
+      "disp_ok": true,
+      "ports_ok": true,
+      "topology_ok": true,
+      "drc_ok": false,
+      "max_displacement_nm": 1.5625,
+      "min_line_nm": 220.0,
+      "min_gap_nm": 300.0,
+      "bottom_min_gap_nm": 190.8089297201393,
+      "metrics": {
+        "solid_fraction": 0.47171088324652777,
+        "line_retention_pct": 99.76795875589089,
+        "line_defect_25nm_px": 4035,
+        "line_full_100nm_px_lost": 0,
+        "gap_retention_pct": 99.86346493041025,
+        "gap_defect_25nm_px": 2659,
+        "gap_full_100nm_px_lost": 0,
+        "bot_void_survival_pct": 91.04737648813726,
+        "closed_void_components_at_bottom": 1,
+        "void_components": 61
+      },
+      "budget": {
+        "solid_fraction": 0.4717106119791667,
+        "line_retention_pct": 99.76813114392085,
+        "line_defect_25nm_px": 4032,
+        "line_full_100nm_px_lost": 0,
+        "gap_retention_pct": 99.8636190452717,
+        "gap_defect_25nm_px": 2656,
+        "gap_full_100nm_px_lost": 0,
+        "bot_void_survival_pct": 91.04758647815697,
+        "closed_void_components_at_bottom": 1,
+        "void_components": 61
+      }
+    },
+    "accepted": false
+  }
+]

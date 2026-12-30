@@ -1,0 +1,25 @@
+{
+  "input_npz": "/home/zhangqiling/AdjointDiffusion/reports/top12x12_70deg_drc220_300_adaptive_20261231_000122/best.npz",
+  "output_gds": "/home/zhangqiling/AdjointDiffusion/reports/top12x12_70deg_drc220_300_adaptive_20261231_000122/top70_drc220_300_optimized.gds",
+  "cell_name": "WDM_1310_1550_TOP70",
+  "layer": 1,
+  "datatype": 0,
+  "units": [
+    0.001,
+    1e-09
+  ],
+  "polygon_count": 25,
+  "max_vertices_per_polygon": 734,
+  "bounds_um": [
+    -11.0,
+    -5.9350000000000005,
+    11.0,
+    5.9350000000000005
+  ],
+  "merged_area_um2": 82.27863030838844,
+  "split_area_um2": 82.27863030838841,
+  "readback_area_um2": 82.27698949999998,
+  "split_area_diff_um2": 2.842170943040401e-14,
+  "readback_area_diff_um2": 0.0016408083884584812,
+  "file_size_bytes": 18910
+}

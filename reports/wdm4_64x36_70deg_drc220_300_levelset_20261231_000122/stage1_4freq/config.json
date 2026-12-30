@@ -1,0 +1,41 @@
+{
+  "platform": "tfln_xcut_300_150_wdm4_64x36_3d",
+  "npz": "/home/zhangqiling/AdjointDiffusion/results/wdm4_64x36_top70_drc220_300/wdm4_64x36_top70_drc220_300_trimmed.npz",
+  "npz_sha256": "30f3bdb884a38b8f28de7fcd05efcf0b1d830e4bd82761b875ec434c085c15bc",
+  "init_delta_npz": null,
+  "physical_gpu": 3,
+  "resolution": 10,
+  "max_run_time": 300.0,
+  "decay_by": 1e-06,
+  "band_half_nm": 0.0,
+  "n_freqs": 4,
+  "wavelengths_nm": [
+    1590.0,
+    1570.0,
+    1550.0,
+    1530.0
+  ],
+  "cross_weight": 5.0,
+  "steps": 25,
+  "initial_step_nm": 25.0,
+  "max_step_nm": 40.0,
+  "max_displacement_nm": 150.0,
+  "min_line_nm": 220.0,
+  "min_gap_nm": 300.0,
+  "drc_margin_nm": 20.0,
+  "smooth_sigma_px": 1.5,
+  "strict_zero_drc": false,
+  "bottom_min_gap_nm": 190.8089297201393,
+  "baseline_budget": {
+    "solid_fraction": 0.4717106119791667,
+    "line_retention_pct": 99.76813114392085,
+    "line_defect_25nm_px": 4032,
+    "line_full_100nm_px_lost": 0,
+    "gap_retention_pct": 99.8636190452717,
+    "gap_defect_25nm_px": 2656,
+    "gap_full_100nm_px_lost": 0,
+    "bot_void_survival_pct": 91.04758647815697,
+    "closed_void_components_at_bottom": 1,
+    "void_components": 61
+  }
+}

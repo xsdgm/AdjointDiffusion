@@ -1,0 +1,26 @@
+{
+  "label": "adjoint_06",
+  "score": 0.2502575455214488,
+  "channels": [
+    {
+      "wavelength_um": 1.31,
+      "desired_port": "bottom",
+      "desired": 0.29908158894526626,
+      "cross": 0.06727034285377069,
+      "margin": 0.265446417518381,
+      "dt_s": 247.03013745706994,
+      "backend": "cuda",
+      "fallback_steps": 0
+    },
+    {
+      "wavelength_um": 1.55,
+      "desired_port": "top",
+      "desired": 0.30730393179957893,
+      "cross": 0.05870531596961953,
+      "margin": 0.27795127381476914,
+      "dt_s": 190.17282567499205,
+      "backend": "cuda",
+      "fallback_steps": 0
+    }
+  ]
+}

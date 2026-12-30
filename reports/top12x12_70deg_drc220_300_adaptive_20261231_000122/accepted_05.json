@@ -1,0 +1,60 @@
+{
+  "label": "iter_05_trial_0",
+  "score": 0.2502575455214488,
+  "channels": [
+    {
+      "wavelength_um": 1.31,
+      "desired_port": "bottom",
+      "desired": 0.29908158894526626,
+      "cross": 0.06727034285377069,
+      "margin": 0.265446417518381,
+      "dt_s": 161.2868347360054,
+      "backend": "cuda",
+      "fallback_steps": 0
+    },
+    {
+      "wavelength_um": 1.55,
+      "desired_port": "top",
+      "desired": 0.30730393179957893,
+      "cross": 0.05870531596961953,
+      "margin": 0.27795127381476914,
+      "dt_s": 110.1544700890081,
+      "backend": "cuda",
+      "fallback_steps": 0
+    }
+  ],
+  "geometry": {
+    "topology_preserved_sampled": true,
+    "feature_defect_pixels_4x": [
+      289,
+      827
+    ],
+    "initial_feature_defect_pixels_4x": [
+      285,
+      796
+    ],
+    "retention_pct": [
+      99.75236920124073,
+      99.36267936684084
+    ],
+    "initial_retention_pct": [
+      99.75546555925455,
+      99.38731527093596
+    ],
+    "clusters_ge_64subpx": [
+      0,
+      2
+    ],
+    "initial_clusters_ge_64subpx": [
+      0,
+      2
+    ],
+    "retention_drop_tol_pct": 0.2,
+    "min_line_nm": 220.0,
+    "min_gap_nm": 300.0,
+    "bottom_min_gap_nm": 190.8089297201393,
+    "strict_zero_drc": false,
+    "sampled_boundary_distance_um": 0.053641148704897036
+  },
+  "step_nm": 30.517578125
+}

@@ -1,0 +1,73 @@
+{
+  "input_npz": "/home/zhangqiling/AdjointDiffusion/reports/wdm4_64x36_70deg_drc220_300_levelset_20261231_001641/stage2_12freq_polish/best.npz",
+  "platform": "tfln_xcut_300_150_wdm4_64x36_3d",
+  "min_line_nm": 220.0,
+  "min_gap_nm": 300.0,
+  "sidewall_from_horiz_deg": 70.0,
+  "etch_depth_nm": 150.0,
+  "continuous_shapely_drc_inner_box": {
+    "inner_box_um": [
+      -31.75,
+      -17.75,
+      31.75,
+      17.75
+    ],
+    "interior_line_220nm_err_um2": 0.42099281004863554,
+    "interior_gap_300nm_err_um2": 1.3304785153442469
+  },
+  "audit_25nm": {
+    "solid_fraction": 0.47292371961805557,
+    "solid_components": 149,
+    "void_components": 58,
+    "min_solid_island_area_um2": 0.05812500000000001,
+    "min_void_hole_area_um2": 0.11187500000000002,
+    "solid_ge_220nm": {
+      "retention_pct": 99.80101939558996,
+      "defect_25nm_px": 3469,
+      "full_100nm_px_lost": 0,
+      "clusters_ge_24subpx": 0,
+      "clusters_ge_64subpx": 0,
+      "max_cluster_subpx": 8
+    },
+    "gap_ge_300nm": {
+      "retention_pct": 99.85182813916936,
+      "defect_25nm_px": 2879,
+      "full_100nm_px_lost": 0,
+      "clusters_ge_24subpx": 18,
+      "clusters_ge_64subpx": 0,
+      "max_cluster_subpx": 32
+    },
+    "sidewall_70deg": {
+      "etch_nm": 150.0,
+      "lateral_bias_per_side_nm": 54.59553513993035,
+      "bottom_void_survival_pct": 90.91591722962367,
+      "closed_void_components_at_bottom": 0
+    }
+  },
+  "gds": {
+    "output_gds": "/home/zhangqiling/AdjointDiffusion/reports/wdm4_64x36_70deg_drc220_300_levelset_20261231_001641/gds_export/wdm4_64x36_top70_drc220_300_optimized.gds",
+    "preview_png": "/home/zhangqiling/AdjointDiffusion/reports/wdm4_64x36_70deg_drc220_300_levelset_20261231_001641/gds_export/gds_preview.png",
+    "cell_name": "WDM4_64X36_TOP70_OPT",
+    "layer": 1,
+    "datatype": 0,
+    "units": [
+      0.001,
+      1e-09
+    ],
+    "polygon_count": 259,
+    "hole_polygons": 0,
+    "max_vertices_per_polygon": 903,
+    "bounds_um": [
+      -37.0,
+      -18.0,
+      37.0,
+      18.0
+    ],
+    "merged_area_um2": 1109.8208354615733,
+    "split_area_diff_um2": 1.5916157281026244e-12,
+    "readback_area_um2": 1109.8191300000003,
+    "readback_area_diff_um2": 0.001705461573010325,
+    "readback_area_rel_diff": 1.536699905531171e-06,
+    "file_size_bytes": 228942
+  }
+}
