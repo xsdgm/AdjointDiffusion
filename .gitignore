@@ -8,10 +8,20 @@ __pycache__/
 /.vscode/
 .codex
 
-# Experiment artifacts
-/logs/
+# Experiment artifacts (keep final & best result .npz; exclude logs, checkpoints & optimizer states)
+/logs/**
+!/logs/**/
+/logs/train/
+!/logs/**/best*.npz
+!/logs/**/final*.npz
+!/logs/**/samples_*.npz
 /figures/
-/results/
+/results/**
+!/results/**/
+!/results/**/best*.npz
+!/results/**/final*.npz
+!/results/**/optimized*.npz
+!/results/**/polished*.npz
 
 # Generated datasets
 /datasets/
