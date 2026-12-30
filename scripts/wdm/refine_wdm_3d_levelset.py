@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 import traceback
 from pathlib import Path
 
@@ -145,8 +146,10 @@ def evaluate(phi, mapping, structure, args, label, need_gradient):
     if mp is None or mpa is None:
         raise RuntimeError('Meep and meep.adjoint are required to run 3D FDTD evaluation')
     import autograd.numpy as npa
+    mp.verbosity(0)
     channels, gradients = [], []
     for wl, desired_name in [(1.31, 'bottom'), (1.55, 'top')]:
+        t0 = time.perf_counter()
         save_json(args.out / 'status.json', {'status': 'running', 'phase': label,
                   'wavelength_um': wl, 'adjoint_requested': need_gradient})
         data = b.build_pbs_simulation(mp, mpa, structure, 'TE',
@@ -169,9 +172,17 @@ def evaluate(phi, mapping, structure, args, label, need_gradient):
                 minimum_run_time=end_time, maximum_run_time=end_time)
         value, gradient = opt([mapping.weights(phi).ravel()], need_gradient=need_gradient)
         s, d, c = [np.asarray(v).reshape(-1)[0] for v in opt.get_objective_arguments()]
+        dt_s = float(time.perf_counter() - t0)
         channel = {'wavelength_um': wl, 'desired_port': desired_name,
                    'desired': float(abs(d / s) ** 2), 'cross': float(abs(c / s) ** 2),
-                   'margin': float(np.real(np.asarray(value).reshape(-1)[0]))}
+                   'margin': float(np.real(np.asarray(value).reshape(-1)[0])),
+                   'dt_s': dt_s}
+        try:
+            st = sim.fields.backend_stats
+            channel['backend'] = str(sim.fields.backend_name())
+            channel['fallback_steps'] = int(st.fallback_steps)
+        except Exception:
+            pass
         if not all(np.isfinite(channel[k]) for k in ['desired', 'cross', 'margin']):
             raise ValueError('Nonfinite forward result')
         channels.append(channel)

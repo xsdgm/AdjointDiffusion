@@ -14,8 +14,8 @@ import sys
 import traceback
 
 import numpy as np
-from scipy.ndimage import (binary_opening, distance_transform_edt, gaussian_filter,
-                           label, zoom)
+from scipy.ndimage import (binary_dilation, binary_opening, distance_transform_edt,
+                           gaussian_filter, label, zoom)
 from scipy.spatial import cKDTree
 try:
     from skimage.measure import find_contours
@@ -77,12 +77,21 @@ def component_correspondence(old, new):
             and len(np.unique(pairs[:, 1])) == nn)
 
 
+def _count_large_clusters(def_mask, min_size=64):
+    lbl, n = label(def_mask)
+    if n == 0:
+        return 0
+    sizes = np.bincount(lbl.ravel())[1:]
+    return int(np.sum(sizes >= int(min_size)))
+
+
 class GeometryGuard:
     def __init__(self, mapping, min_line_nm=None, min_gap_nm=None, upsample=4,
-                 strict_zero_drc=False):
+                 strict_zero_drc=False, retention_drop_tol_pct=0.0):
         self.mapping = mapping
         self.upsample = int(upsample)
         self.strict_zero_drc = bool(strict_zero_drc)
+        self.retention_drop_tol_pct = float(retention_drop_tol_pct)
         pitch_nm = float(mapping.pitch) * 1000.0
         self.min_line_nm = float(2.0 * pitch_nm if min_line_nm is None else min_line_nm)
         self.min_gap_nm = float(self.min_line_nm if min_gap_nm is None else min_gap_nm)
@@ -99,7 +108,13 @@ class GeometryGuard:
         # Sample at upsample x along each axis; do not claim this is a continuous DRC.
         self.initial = zoom(mapping.phi0, self.upsample, order=1) > 0
         self.roi = zoom(mapping.allowed.astype(float), self.upsample, order=0) > .5
-        self.budget = self.defects(self.initial)
+        self.roi_solid_px = max(int(np.count_nonzero(self.initial & self.roi)), 1)
+        self.roi_void_px = max(int(np.count_nonzero((~self.initial) & self.roi)), 1)
+        self.budget, self.init_clusters_ge_64 = self._defect_stats(self.initial)
+        self.init_ret_pct = [
+            float(100.0 * (1.0 - self.budget[0] / self.roi_solid_px)),
+            float(100.0 * (1.0 - self.budget[1] / self.roi_void_px)),
+        ]
         self.points0 = self.contours(mapping.phi0)
         self.tree0 = cKDTree(self.points0)
 
@@ -109,15 +124,25 @@ class GeometryGuard:
             raise ValueError('No boundary in level set')
         return points * self.mapping.pitch
 
+    def _defect_stats(self, solid):
+        def_s = solid & ~binary_opening(solid, self.disk_line) & self.roi
+        def_v = (~solid) & ~binary_opening(~solid, self.disk_gap) & self.roi
+        counts = [int(np.count_nonzero(def_s)), int(np.count_nonzero(def_v))]
+        clusters = [_count_large_clusters(def_s, 64), _count_large_clusters(def_v, 64)]
+        return counts, clusters
+
     def defects(self, solid):
-        return [
-            int(np.count_nonzero(solid & ~binary_opening(solid, self.disk_line) & self.roi)),
-            int(np.count_nonzero((~solid) & ~binary_opening(~solid, self.disk_gap) & self.roi)),
-        ]
+        return self._defect_stats(solid)[0]
 
     def check(self, phi, limit_um):
         current = zoom(phi, self.upsample, order=1) > 0
-        defects = self.defects(current)
+        defects, clusters64 = self._defect_stats(current)
+        cur_solid_px = max(int(np.count_nonzero(current & self.roi)), 1)
+        cur_void_px = max(int(np.count_nonzero((~current) & self.roi)), 1)
+        ret_pct = [
+            float(100.0 * (1.0 - defects[0] / cur_solid_px)),
+            float(100.0 * (1.0 - defects[1] / cur_void_px)),
+        ]
         topology_ok = (component_correspondence(self.initial, current)
                        and component_correspondence(~self.initial, ~current))
         points = self.contours(phi)
@@ -125,6 +150,15 @@ class GeometryGuard:
                                  cKDTree(points).query(self.points0)[0].max()))
         if self.strict_zero_drc:
             drc_ok = (defects[0] == 0 and defects[1] == 0)
+        elif self.retention_drop_tol_pct > 0.0:
+            line_floor = max(99.0, self.init_ret_pct[0] - self.retention_drop_tol_pct)
+            gap_floor = max(99.0, self.init_ret_pct[1] - self.retention_drop_tol_pct)
+            drc_ok = (
+                ret_pct[0] >= line_floor
+                and ret_pct[1] >= gap_floor
+                and clusters64[0] <= self.init_clusters_ge_64[0]
+                and clusters64[1] <= self.init_clusters_ge_64[1]
+            )
         else:
             drc_ok = all(n <= o for n, o in zip(defects, self.budget))
         # Sparse contour samples give a conservative sampled-distance check.
@@ -133,6 +167,11 @@ class GeometryGuard:
             'topology_preserved_sampled': bool(topology_ok),
             'feature_defect_pixels_4x': defects,
             'initial_feature_defect_pixels_4x': self.budget,
+            'retention_pct': ret_pct,
+            'initial_retention_pct': self.init_ret_pct,
+            'clusters_ge_64subpx': clusters64,
+            'initial_clusters_ge_64subpx': self.init_clusters_ge_64,
+            'retention_drop_tol_pct': self.retention_drop_tol_pct,
             'min_line_nm': self.min_line_nm,
             'min_gap_nm': self.min_gap_nm,
             'bottom_min_gap_nm': self.bottom_min_gap_nm,
@@ -151,6 +190,48 @@ def prepare_mapping(mapping):
 
 def update_band(mapping, phi):
     mapping.free = mapping.allowed & (np.abs(phi) <= 3)
+
+
+def _open_euclid_padded(mask_hi, radius_nm, dx_hi_nm):
+    pad = int(math.ceil(radius_nm / dx_hi_nm)) + 2
+    mp_arr = np.pad(mask_hi, pad, mode='edge')
+    edt_in = distance_transform_edt(mp_arr, sampling=(dx_hi_nm, dx_hi_nm))
+    eroded = edt_in >= (radius_nm - 1e-9)
+    if not np.any(eroded):
+        return np.zeros_like(mask_hi, dtype=bool)
+    dist_out = distance_transform_edt(~eroded, sampling=(dx_hi_nm, dx_hi_nm))
+    return (dist_out <= (radius_nm + 1e-9))[pad:-pad, pad:-pad]
+
+
+def project_drc_velocity(mapping, phi, velocity, min_line_nm, min_gap_nm,
+                         margin_nm=15.0, upsample=4):
+    """Zero velocity components that would erode thin solid necks or pinch narrow gaps."""
+    pitch_nm = float(mapping.pitch) * 1000.0
+    dx_hi_nm = pitch_nm / int(upsample)
+    solid_hi = zoom(phi, int(upsample), order=1) > 0.0
+    eff_margin = max(float(margin_nm), 25.0)
+    r_line_nm = 0.5 * float(min_line_nm) + eff_margin
+    r_gap_nm = 0.5 * float(min_gap_nm) + eff_margin
+
+    near_thin_solid = solid_hi & ~_open_euclid_padded(solid_hi, r_line_nm, dx_hi_nm)
+    near_narrow_void = (~solid_hi) & ~_open_euclid_padded(~solid_hi, r_gap_nm, dx_hi_nm)
+
+    # Dilate across coarse cells straddling near-limit features so both sides of phi=0 are guarded.
+    dil_iters = max(2, int(upsample) // 2 + 1)
+    near_thin_solid = binary_dilation(near_thin_solid, iterations=dil_iters)
+    near_narrow_void = binary_dilation(near_narrow_void, iterations=dil_iters)
+
+    nx, ny = phi.shape
+    block_erode = near_thin_solid.reshape(nx, int(upsample), ny, int(upsample)).any(axis=(1, 3))
+    block_dilate = near_narrow_void.reshape(nx, int(upsample), ny, int(upsample)).any(axis=(1, 3))
+
+    proj = np.array(velocity, dtype=float, copy=True) * mapping.free
+    proj[(proj < 0.0) & block_erode] = 0.0
+    proj[(proj > 0.0) & block_dilate] = 0.0
+    scale = float(np.max(np.abs(proj)))
+    if np.isfinite(scale) and scale > 1e-15:
+        proj /= scale
+    return proj
 
 
 def boundary_direction(mapping, phi, gradient):
@@ -224,6 +305,9 @@ def main():
     p.add_argument('--min-line-nm', type=float, default=None)
     p.add_argument('--min-gap-nm', type=float, default=None)
     p.add_argument('--strict-zero-drc', action='store_true')
+    p.add_argument('--drc-project-velocity', action='store_true')
+    p.add_argument('--drc-margin-nm', type=float, default=15.0)
+    p.add_argument('--drc-retention-drop-tol-pct', type=float, default=None)
     p.add_argument('--resume-dir', type=Path)
     p.add_argument('--validate-resume-only', action='store_true')
     p.add_argument('--self-test', action='store_true')
@@ -234,11 +318,17 @@ def main():
     mapping = TopLevelSet(structure, cfg, initial_phi=initial_phi)
     prepare_mapping(mapping)
     update_band(mapping, mapping.phi0)
+    ret_drop_tol = (
+        (0.20 if args.drc_project_velocity else 0.0)
+        if args.drc_retention_drop_tol_pct is None
+        else float(args.drc_retention_drop_tol_pct)
+    )
     guard = GeometryGuard(
         mapping,
         min_line_nm=args.min_line_nm,
         min_gap_nm=args.min_gap_nm,
         strict_zero_drc=args.strict_zero_drc,
+        retention_drop_tol_pct=ret_drop_tol,
     )
     if args.self_test:
         assert guard.check(mapping.phi0, .1)[0]
@@ -264,7 +354,24 @@ def main():
         assert np.any(before != mapping.free)
         velocity = boundary_direction(mapping, phi, np.ones_like(phi))
         assert np.all(velocity[~mapping.allowed] == 0)
-        print('PASS baseline guard, split rejection, asymmetric DRC disks, moving band, frozen ports')
+        # Verify DRC velocity projection blocks thinning/pinching while keeping ascent.
+        syn_phi = np.full(mapping.phi0.shape, -3.0, dtype=float)
+        syn_phi[10:70, 20:22] = 0.6   # ~187 nm thin ridge (<220 nm)
+        syn_phi[10:70, 40:60] = 0.6   # ~1.87 um wide solid ridge (safe left wall at col 40)
+        syn_phi[10:70, 60:62] = -0.6  # ~187 nm narrow gap (<300 nm)
+        syn_phi[10:70, 62:82] = 0.6   # ~1.87 um wide solid ridge
+        syn_grad = -np.ones_like(syn_phi)
+        syn_grad[10:70, 58:64] = 1.0  # tries to pinch the narrow gap
+        raw_v = syn_grad * mapping.free
+        proj_v = project_drc_velocity(
+            mapping, syn_phi, raw_v, guard.min_line_nm, guard.min_gap_nm,
+            margin_nm=args.drc_margin_nm,
+        )
+        assert not np.any(proj_v[10:70, 20:22] < 0.0), 'Expected thin ridge erosion to be blocked'
+        assert not np.any(proj_v[10:70, 60:62] > 0.0), 'Expected narrow gap pinching to be blocked'
+        if np.any(proj_v != 0.0):
+            assert float(np.sum(proj_v * syn_grad)) >= 0.0
+        print('PASS baseline guard, split rejection, asymmetric DRC disks, moving band, frozen ports, DRC projection')
         print(
             f'DRC rule: min_line_nm={guard.min_line_nm:.2f}, min_gap_nm={guard.min_gap_nm:.2f}, '
             f'bottom_min_gap_nm={guard.bottom_min_gap_nm:.2f}, strict_zero_drc={guard.strict_zero_drc}'
@@ -300,6 +407,9 @@ def main():
         'min_gap_nm': guard.min_gap_nm,
         'bottom_min_gap_nm': guard.bottom_min_gap_nm,
         'strict_zero_drc': guard.strict_zero_drc,
+        'drc_project_velocity': bool(args.drc_project_velocity),
+        'drc_margin_nm': float(args.drc_margin_nm),
+        'drc_retention_drop_tol_pct': float(guard.retention_drop_tol_pct),
         'minimum_linewidth_guaranteed': False,
         'manufacturing_guard': guard_desc,
         'initial_feature_defect_pixels_4x': guard.budget,
@@ -325,6 +435,20 @@ def main():
                         raise ValueError('Resumed forward metrics differ by more than 0.5 percentage point')
             checkpoint(args, 'best', phi, mapping, current)
             direction = boundary_direction(mapping, phi, grad)
+            if args.drc_project_velocity:
+                proj_dir = project_drc_velocity(
+                    mapping, phi, direction, guard.min_line_nm, guard.min_gap_nm,
+                    margin_nm=args.drc_margin_nm,
+                )
+                if float(np.sum(proj_dir * grad)) > 0:
+                    direction = proj_dir
+                else:
+                    proj_raw = project_drc_velocity(
+                        mapping, phi, grad * mapping.free, guard.min_line_nm, guard.min_gap_nm,
+                        margin_nm=args.drc_margin_nm,
+                    )
+                    if float(np.sum(proj_raw * grad)) > 0:
+                        direction = proj_raw
             # A filtered/extended direction must still be an ascent direction.
             if float(np.sum(direction * grad)) <= 0:
                 direction = grad * mapping.free
