@@ -117,7 +117,9 @@ def _run_pbs_adjoint(
         fom, g = opt([flattened_weights])
 
         total_fom += fom[0]
-        grad = project_design_gradient_to_structure(g, cfg, struct.shape)
+        grad = project_design_gradient_to_structure(
+            g, cfg, struct.shape, struct=struct
+        )
         total_grad += grad.flatten()
 
     return total_fom, total_grad

@@ -10,9 +10,18 @@ from .pbs_builder import (
     build_pbs_simulation,
 )
 from .pbs_builder import get_monitor_volume, get_transverse_port_layout, select_pol_band
-from .pbs_builder import get_objective_wavelengths, project_design_gradient_to_structure
+from .pbs_builder import (
+    get_fixed_port_mask,
+    get_objective_wavelengths,
+    project_design_gradient_to_structure,
+)
 from .pbs_platform import get_pbs_platform_config
-from .guidance_utils import WDM_SELECTION_METRIC, wdm_worst_margin
+from .guidance_utils import (
+    PBS_SELECTION_METRIC,
+    WDM_SELECTION_METRIC,
+    pbs_worst_margin,
+    wdm_worst_margin,
+)
 
 # Per-step PBS metric breakdown (TE/TM desired/cross), populated by pbs_sim each
 # call so the sampling loop can log it without changing pbs_sim's return signature.
@@ -290,6 +299,27 @@ def _combine_wdm_channel_gradients(short_grad, long_grad, mode="sum"):
         "short_progress_dot": float(np.dot(combined_flat, short_flat)),
         "long_progress_dot": float(np.dot(combined_flat, long_flat)),
     }
+
+
+def _parse_pbs_band_wavelengths(env_value):
+    """Parse comma-separated wavelengths in um and return descending wavelengths + ascending frequencies."""
+    text = (env_value or "").strip()
+    if not text:
+        return (), ()
+    wavelengths = []
+    for part in text.split(","):
+        token = part.strip()
+        if not token:
+            continue
+        wl = float(token)
+        if wl <= 0.0:
+            raise ValueError(f"PBS_BAND_WAVELENGTHS_UM entries must be positive, got {wl}.")
+        wavelengths.append(wl)
+    if not wavelengths:
+        return (), ()
+    wavelengths = sorted(wavelengths, reverse=True)
+    frequencies = tuple(1.0 / wl for wl in wavelengths)
+    return tuple(wavelengths), frequencies
 
 
 def _sum_wdm_frequency_gradients(gradient, frequency_count):
@@ -774,7 +804,8 @@ def waveguide_sim(struct_np, t, exp_name, prop_dir='top',
 
 
 def pbs_sim(struct_np, t, exp_name, prop_dir='top',
-            save_inter=False, interval=1, flag_last=False, platform='soi'):
+            save_inter=False, interval=1, flag_last=False, platform='soi',
+            grad_blur_sigma_px=None, need_gradient=True):
     import numpy as np
     import meep as mp
     import meep.adjoint as mpa
@@ -787,6 +818,7 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
     struct_np = np.squeeze(struct_np)
 
     cfg = get_pbs_platform_config(platform)
+    transpose_model_image = bool(getattr(cfg, "model_image_transpose", False))
     if struct_np.ndim == 1:
         expected_size = cfg.grid_nx * cfg.grid_ny
         if struct_np.size != expected_size:
@@ -794,11 +826,56 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
                 f"pbs_sim expected {expected_size} design values for platform '{platform}', "
                 f"got {struct_np.size}."
             )
-        struct_np = struct_np.reshape(cfg.grid_nx, cfg.grid_ny)
+        model_shape = (
+            (cfg.grid_ny, cfg.grid_nx)
+            if transpose_model_image
+            else (cfg.grid_nx, cfg.grid_ny)
+        )
+        struct_np = struct_np.reshape(model_shape)
     elif struct_np.ndim != 2:
         raise ValueError(
             f"pbs_sim expected a 2D structure grid after squeeze, got shape {struct_np.shape}."
         )
+    if transpose_model_image:
+        expected_model_shape = (cfg.grid_ny, cfg.grid_nx)
+        if struct_np.shape != expected_model_shape:
+            raise ValueError(
+                f"pbs_sim expected model-image shape {expected_model_shape} for "
+                f"transposed platform '{platform}', got {struct_np.shape}."
+            )
+        struct_np = struct_np.T
+
+    bei_reference_plane = str(
+        getattr(cfg, "bei_design_reference_plane", "midplane")
+    ).strip().lower()
+    if bei_reference_plane not in {"midplane", "top"}:
+        raise ValueError(
+            f"Unsupported design reference plane {bei_reference_plane!r}."
+        )
+    use_top_to_midplane = (
+        cfg.simulation_dim == 2
+        and bei_reference_plane == "top"
+        and float(cfg.etch_depth_um) > 0.0
+        and float(cfg.sidewall_angle_deg) > 0.0
+    )
+    simulation_struct = struct_np
+    if use_top_to_midplane:
+        from autograd import tensor_jacobian_product
+        from .process_mapping import offset_density
+
+        size_x = float(cfg.design_region_size_x_um or cfg.design_region_size_um)
+        size_y = float(cfg.design_region_size_y_um or cfg.design_region_size_um)
+        dx = size_x / cfg.grid_nx
+        dy = size_y / cfg.grid_ny
+        half_run_um = 0.5 * float(cfg.etch_depth_um) * np.tan(
+            np.deg2rad(float(cfg.sidewall_angle_deg))
+        )
+
+        def _top_to_midplane(values):
+            x = npa.reshape(values, (cfg.grid_nx, cfg.grid_ny))
+            return offset_density(x, half_run_um, dx, dy)
+
+        simulation_struct = np.asarray(_top_to_midplane(struct_np), dtype=float)
 
     objective_wavelengths_um, objective_weights = get_objective_wavelengths(cfg)
 
@@ -812,23 +889,166 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
     if prop_dir not in allowed_props:
         raise ValueError(f"prop_dir must be one of {sorted(allowed_props)}")
 
-    cross_weight = cfg.cross_weight
+    _env_cross_weight = os.environ.get("PBS_CROSS_WEIGHT", "").strip()
+    cross_weight = float(_env_cross_weight) if _env_cross_weight else float(cfg.cross_weight)
+    pbs_objective = os.environ.get("PBS_OBJECTIVE", "softmin").strip().lower()
+    if pbs_objective not in {"softmin", "linear", "paper_minimax"}:
+        raise ValueError(
+            "PBS_OBJECTIVE must be 'softmin', 'linear', or 'paper_minimax', "
+            f"got {pbs_objective!r}."
+        )
+    softmin_tau = float(os.environ.get("PBS_SOFTMIN_TAU", "0.05"))
+    softmin_sum_weight = float(os.environ.get("PBS_SOFTMIN_SUM_WEIGHT", "0.1"))
+    paper_target_error_scale = float(os.environ.get("PBS_PAPER_TARGET_ERROR_SCALE", "0.5"))
+    paper_crosstalk_scale = float(os.environ.get("PBS_PAPER_CROSSTALK_SCALE", "0.15"))
+    paper_tau = float(os.environ.get("PBS_PAPER_SMOOTHMAX_TAU", "0.10"))
+    paper_sum_weight = float(os.environ.get("PBS_PAPER_SUM_WEIGHT", "0.25"))
 
     # Cap each forward/adjoint run so slowly-decaying slab modes (partial etch)
     # cannot make stop_when_dft_decayed run nearly forever. Read from
     # PBS_MAX_RUN_TIME env (plumbed by 01-sample.sh); default 200 meep units.
     _env_max_run_time = os.environ.get("PBS_MAX_RUN_TIME", "").strip()
-    pbs_maximum_run_time = float(_env_max_run_time) if _env_max_run_time else 200.0
+    pbs_maximum_run_time = float(_env_max_run_time) if _env_max_run_time else float(cfg.default_max_run_time)
+    _env_fwd_rt = os.environ.get("PBS_FORWARD_MAX_RUN_TIME", "").strip()
+    pbs_forward_max_run_time = float(_env_fwd_rt) if _env_fwd_rt else pbs_maximum_run_time
+    _env_decay = os.environ.get("PBS_DECAY_BY", "").strip()
+    pbs_decay_by = float(_env_decay) if _env_decay else 1e-11
+    band_wavelengths_um, band_frequencies = _parse_pbs_band_wavelengths(
+        os.environ.get("PBS_BAND_WAVELENGTHS_UM", "")
+    )
+    if grad_blur_sigma_px is None:
+        _env_blur = os.environ.get("PBS_GRAD_BLUR_SIGMA_PX", "").strip()
+        blur_sigma = float(_env_blur) if _env_blur else 0.0
+    else:
+        blur_sigma = float(grad_blur_sigma_px)
+    if blur_sigma < 0.0:
+        raise ValueError(f"PBS_GRAD_BLUR_SIGMA_PX must be non-negative, got {blur_sigma}.")
 
     def _run_pol(pol):
         fom_acc = 0.0
         grad_acc = np.zeros_like(struct_np, dtype=float)
         desired_acc = 0.0
         cross_acc = 0.0
+        center_desired = 0.0
+        center_cross = 0.0
+
+        if band_frequencies:
+            _safe_reset()
+            fcen = 0.5 * (band_frequencies[0] + band_frequencies[-1])
+            fwidth = (
+                max(0.25 * fcen, 2.5 * (band_frequencies[-1] - band_frequencies[0]))
+                if len(band_frequencies) > 1
+                else None
+            )
+            sim_data = build_pbs_simulation(
+                mp,
+                mpa,
+                simulation_struct,
+                pol,
+                platform=cfg.name,
+                fcen=fcen,
+                fwidth=fwidth,
+            )
+            sim = sim_data["sim"]
+            design_region = sim_data["design_region"]
+            parity = sim_data["parity"]
+            flattened_array = sim_data["flattened_weights"]
+            port_source, port_top, port_bottom = build_pbs_ports(
+                mp,
+                mpa,
+                sim,
+                cfg,
+                parity,
+                pol,
+                fcen,
+            )
+
+            if prop_dir == "top":
+                ob_list = [port_source, port_top]
+
+                def J(source_coef, top_coef):
+                    denom = source_coef + 1e-12
+                    return npa.mean(npa.abs(top_coef / denom) ** 2)
+
+            elif prop_dir == "bottom":
+                ob_list = [port_source, port_bottom]
+
+                def J(source_coef, bottom_coef):
+                    denom = source_coef + 1e-12
+                    return npa.mean(npa.abs(bottom_coef / denom) ** 2)
+
+            else:
+                desired_port = port_top if pol == "TE" else port_bottom
+                cross_port = port_bottom if pol == "TE" else port_top
+                ob_list = [port_source, desired_port, cross_port]
+
+                def J(source_coef, desired_coef, cross_coef):
+                    denom = source_coef + 1e-12
+                    desired = npa.abs(desired_coef / denom) ** 2
+                    cross = npa.abs(cross_coef / denom) ** 2
+                    if pbs_objective == "paper_minimax":
+                        return _paper_minimax_channel_score(
+                            npa,
+                            desired,
+                            cross,
+                            paper_target_error_scale,
+                            paper_crosstalk_scale,
+                            paper_tau,
+                        )
+                    return npa.mean(desired - cross_weight * cross)
+
+            opt = mpa.OptimizationProblem(
+                simulation=sim,
+                objective_functions=J,
+                objective_arguments=ob_list,
+                design_regions=[design_region],
+                frequencies=list(band_frequencies),
+                decay_by=pbs_decay_by,
+                maximum_run_time=pbs_forward_max_run_time,
+            )
+
+            opt.forward_run()
+            fom_acc = float(np.asarray(opt.f0).reshape(-1)[0])
+            if need_gradient:
+                opt.maximum_run_time = pbs_maximum_run_time
+                _, g = opt(need_value=False, need_gradient=True)
+                g_collapsed = _sum_wdm_frequency_gradients(g, len(band_frequencies))
+                grad = project_design_gradient_to_structure(
+                    g_collapsed, cfg, simulation_struct.shape, struct=simulation_struct
+                )
+                grad = np.asarray(grad, dtype=float).reshape(simulation_struct.shape)
+                if use_top_to_midplane:
+                    grad = np.asarray(
+                        tensor_jacobian_product(_top_to_midplane, 0)(struct_np, grad),
+                        dtype=float,
+                    ).reshape(struct_np.shape)
+                grad_acc = grad
+            else:
+                grad_acc = np.zeros_like(struct_np, dtype=float)
+            if prop_dir not in ("top", "bottom"):
+                try:
+                    coeffs = opt.get_objective_arguments()
+                    s = np.abs(np.asarray(coeffs[0]).reshape(-1))
+                    d = np.abs(np.asarray(coeffs[1]).reshape(-1))
+                    c = np.abs(np.asarray(coeffs[2]).reshape(-1))
+                    denom = s + 1e-12
+                    d_trans = (d / denom) ** 2
+                    c_trans = (c / denom) ** 2
+                    desired_acc = float(np.mean(d_trans))
+                    cross_acc = float(np.mean(c_trans))
+                    center_idx = len(band_frequencies) // 2
+                    center_desired = float(d_trans[center_idx])
+                    center_cross = float(c_trans[center_idx])
+                except Exception:
+                    pass
+            return fom_acc, grad_acc, desired_acc, cross_acc, center_desired, center_cross
+
         for wavelength_um, weight in zip(objective_wavelengths_um, objective_weights):
             _safe_reset()
             fcen = 1 / wavelength_um
-            sim_data = build_pbs_simulation(mp, mpa, struct_np, pol, platform=cfg.name, fcen=fcen)
+            sim_data = build_pbs_simulation(
+                mp, mpa, simulation_struct, pol, platform=cfg.name, fcen=fcen
+            )
             sim = sim_data["sim"]
             design_region = sim_data["design_region"]
             parity = sim_data["parity"]
@@ -866,6 +1086,15 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
                     denom = source_coef + 1e-12
                     desired = npa.abs(desired_coef / denom) ** 2
                     cross = npa.abs(cross_coef / denom) ** 2
+                    if pbs_objective == "paper_minimax":
+                        return _paper_minimax_channel_score(
+                            npa,
+                            desired,
+                            cross,
+                            paper_target_error_scale,
+                            paper_crosstalk_scale,
+                            paper_tau,
+                        )
                     return desired - cross_weight * cross
 
             opt = mpa.OptimizationProblem(
@@ -876,15 +1105,25 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
                 fcen=fcen,
                 df=0,
                 nf=1,
-                maximum_run_time=pbs_maximum_run_time,
+                decay_by=pbs_decay_by,
+                maximum_run_time=pbs_forward_max_run_time,
             )
 
-            opt.update_design([flattened_array])
-            fom, g = opt([flattened_array])
-            grad = project_design_gradient_to_structure(g, cfg, struct_np.shape)
-            grad = np.asarray(grad, dtype=float).reshape(struct_np.shape)
-            fom_acc += weight * float(fom[0])
-            grad_acc += weight * grad
+            opt.forward_run()
+            fom_acc += weight * float(np.asarray(opt.f0).reshape(-1)[0])
+            if need_gradient:
+                opt.maximum_run_time = pbs_maximum_run_time
+                _, g = opt(need_value=False, need_gradient=True)
+                grad = project_design_gradient_to_structure(
+                    g, cfg, simulation_struct.shape, struct=simulation_struct
+                )
+                grad = np.asarray(grad, dtype=float).reshape(simulation_struct.shape)
+                if use_top_to_midplane:
+                    grad = np.asarray(
+                        tensor_jacobian_product(_top_to_midplane, 0)(struct_np, grad),
+                        dtype=float,
+                    ).reshape(struct_np.shape)
+                grad_acc += weight * grad
             # Capture desired/cross transmission for monitoring (pbs branch only).
             if prop_dir not in ("top", "bottom"):
                 try:
@@ -897,19 +1136,57 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
                     cross_acc += weight * (c / denom) ** 2
                 except Exception:
                     pass
-        return fom_acc, grad_acc, desired_acc, cross_acc
+        center_desired = desired_acc
+        center_cross = cross_acc
+        return fom_acc, grad_acc, desired_acc, cross_acc, center_desired, center_cross
 
     _safe_reset()
-    fom_te, g_te, te_desired, te_cross = _run_pol("TE")
+    fom_te, g_te, te_desired, te_cross, te_center_desired, te_center_cross = _run_pol("TE")
     _safe_reset()
-    fom_tm, g_tm, tm_desired, tm_cross = _run_pol("TM")
+    fom_tm, g_tm, tm_desired, tm_cross, tm_center_desired, tm_center_cross = _run_pol("TM")
 
     # Optional TE weighting (PBS_TE_WEIGHT env, default 1.0 = equal weight).
-    # The gradient must be weighted the same way so the optimization direction
-    # matches the weighted objective.
     te_weight = float(os.environ.get("PBS_TE_WEIGHT", "1.0"))
-    fom = te_weight * fom_te + fom_tm
-    g = te_weight * g_te + g_tm
+    weighted_fom_te = te_weight * fom_te
+    if pbs_objective == "paper_minimax" and prop_dir not in ("top", "bottom"):
+        fom, branch_te_weight, branch_tm_weight = _softmin_two(
+            weighted_fom_te, fom_tm, paper_tau, sum_weight=paper_sum_weight
+        )
+        g = (branch_te_weight * te_weight) * g_te + branch_tm_weight * g_tm
+    elif pbs_objective == "softmin" and prop_dir not in ("top", "bottom"):
+        fom, branch_te_weight, branch_tm_weight = _softmin_two(
+            weighted_fom_te, fom_tm, softmin_tau, sum_weight=softmin_sum_weight
+        )
+        g = (branch_te_weight * te_weight) * g_te + branch_tm_weight * g_tm
+    else:
+        branch_te_weight = te_weight
+        branch_tm_weight = 1.0
+        fom = weighted_fom_te + fom_tm
+        g = te_weight * g_te + g_tm
+
+    if blur_sigma > 0.0:
+        from scipy.ndimage import gaussian_filter
+
+        g = gaussian_filter(np.asarray(g, dtype=float), sigma=blur_sigma, mode="nearest")
+        fixed_mask = get_fixed_port_mask(cfg)
+        if fixed_mask.any() and fixed_mask.shape == g.shape:
+            g = np.array(g, copy=True)
+            g[fixed_mask] = 0.0
+
+    worst_margin = pbs_worst_margin(
+        te_weight * (te_desired - cross_weight * te_cross),
+        tm_desired - cross_weight * tm_cross,
+    )
+    if prop_dir not in ("top", "bottom"):
+        if pbs_objective == "paper_minimax":
+            selection_fom = float(fom)
+            selection_metric = "pbs_paper_normalized_minimax_v1"
+        else:
+            selection_fom = pbs_worst_margin(weighted_fom_te, fom_tm)
+            selection_metric = PBS_SELECTION_METRIC
+    else:
+        selection_fom = float(fom)
+        selection_metric = ""
 
     # Expose per-pol breakdown so the sampling loop can log it every step.
     LAST_PBS_METRICS.clear()
@@ -920,8 +1197,37 @@ def pbs_sim(struct_np, t, exp_name, prop_dir='top',
         "te_cross": float(te_cross),
         "tm_desired": float(tm_desired),
         "tm_cross": float(tm_cross),
+        "te_center_desired": float(te_center_desired),
+        "te_center_cross": float(te_center_cross),
+        "tm_center_desired": float(tm_center_desired),
+        "tm_center_cross": float(tm_center_cross),
+        "pbs_band_wavelengths_um": ",".join(f"{w:g}" for w in band_wavelengths_um),
+        "pbs_grad_blur_sigma_px": float(blur_sigma),
+        "pbs_objective": pbs_objective,
+        "pbs_cross_weight": float(cross_weight),
+        "pbs_paper_target_error_scale": (
+            float(paper_target_error_scale) if pbs_objective == "paper_minimax" else ""
+        ),
+        "pbs_paper_crosstalk_scale": (
+            float(paper_crosstalk_scale) if pbs_objective == "paper_minimax" else ""
+        ),
+        "pbs_paper_smoothmax_tau": (
+            float(paper_tau) if pbs_objective == "paper_minimax" else ""
+        ),
+        "pbs_paper_sum_weight": (
+            float(paper_sum_weight) if pbs_objective == "paper_minimax" else ""
+        ),
+        "softmin_tau": float(softmin_tau) if pbs_objective == "softmin" else "",
+        "softmin_sum_weight": float(softmin_sum_weight) if pbs_objective == "softmin" else "",
+        "softmin_te_branch_weight": float(branch_te_weight),
+        "softmin_tm_branch_weight": float(branch_tm_weight),
+        "worst_margin_fom": float(worst_margin),
+        "selection_fom": float(selection_fom),
+        "selection_metric": selection_metric,
     })
 
+    if transpose_model_image:
+        g = np.ascontiguousarray(np.asarray(g).T)
     return fom, g
 
 
@@ -1023,7 +1329,9 @@ def splitter_sim(struct_np, t, exp_name, prop_dir='split',
 
         opt.update_design([flattened_array])
         fom, g = opt([flattened_array])
-        grad = project_design_gradient_to_structure(g, cfg, struct_np.shape)
+        grad = project_design_gradient_to_structure(
+            g, cfg, struct_np.shape, struct=struct_np
+        )
         grad = np.asarray(grad, dtype=float).reshape(struct_np.shape)
         fom_acc += weight * float(fom[0])
         grad_acc += weight * grad
@@ -1555,7 +1863,7 @@ def wdm_sim(struct_np, t, exp_name, prop_dir='wdm',
             channel_grad, len(context["wavelengths_um"])
         )
         grad = project_design_gradient_to_structure(
-            channel_grad, cfg, simulation_struct.shape
+            channel_grad, cfg, simulation_struct.shape, struct=simulation_struct
         )
         grad = np.asarray(grad, dtype=float).reshape(simulation_struct.shape)
         if bei_reference_plane == "top":
@@ -2010,7 +2318,9 @@ def polarizer_sim(struct_np, t, exp_name, prop_dir='te',
 
             opt.update_design([flattened_array])
             fom, g = opt([flattened_array])
-            grad = project_design_gradient_to_structure(g, cfg, struct_np.shape)
+            grad = project_design_gradient_to_structure(
+                g, cfg, struct_np.shape, struct=struct_np
+            )
             grad = np.asarray(grad, dtype=float).reshape(struct_np.shape)
             fom_acc += weight * float(fom[0])
             grad_acc += weight * grad

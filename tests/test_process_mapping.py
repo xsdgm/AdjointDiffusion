@@ -5,7 +5,13 @@ from autograd import grad
 import autograd.numpy as anp
 from guided_diffusion.process_mapping import offset_density
 from guided_diffusion.pbs_platform import get_pbs_platform_config
-from guided_diffusion.pbs_builder import build_3d_process_weights, get_design_flare_margin_px
+from guided_diffusion.pbs_builder import (
+    apply_fixed_port_mask,
+    build_3d_process_weights,
+    get_design_flare_margin_px,
+    get_sim_design_grid,
+    project_design_gradient_to_structure,
+)
 
 
 class ProcessMappingTests(unittest.TestCase):
@@ -39,6 +45,44 @@ class ProcessMappingTests(unittest.TestCase):
         # Port bridges are outside this central comparison window.
         np.testing.assert_allclose(w[m+10:m+182, m+10:m+118, 4], expected[10:182,10:118])
         self.assertTrue(np.all(np.diff(w, axis=2) <= 1e-12))
+
+    def test_slanted_3d_extrusion_has_exact_gradient_map(self):
+        base = get_pbs_platform_config('tfln_xcut_zprop_600_pbs_3d_12x12_128')
+        cfg = replace(
+            base,
+            grid_nx=8,
+            grid_ny=8,
+            grid_nz=4,
+            design_region_size_um=1.6,
+            design_region_size_x_um=1.6,
+            design_region_size_y_um=1.6,
+            fixed_port_extension_um=0.2,
+        )
+        rng = np.random.default_rng(123)
+        density = rng.uniform(0.1, 0.9, (cfg.grid_nx, cfg.grid_ny))
+        density = density + 1e-3 * np.arange(density.size).reshape(density.shape)
+        material_grad = rng.normal(size=get_sim_design_grid(cfg))
+
+        projected = project_design_gradient_to_structure(
+            material_grad, cfg, density.shape, struct=density
+        )
+
+        eps = 1e-7
+        numerical = np.zeros_like(density)
+        for idx in np.ndindex(density.shape):
+            plus = density.copy()
+            minus = density.copy()
+            plus[idx] += eps
+            minus[idx] -= eps
+            loss_plus = np.sum(
+                build_3d_process_weights(apply_fixed_port_mask(plus, cfg), cfg) * material_grad
+            )
+            loss_minus = np.sum(
+                build_3d_process_weights(apply_fixed_port_mask(minus, cfg), cfg) * material_grad
+            )
+            numerical[idx] = (loss_plus - loss_minus) / (2.0 * eps)
+
+        np.testing.assert_allclose(projected, numerical, rtol=1e-6, atol=1e-7)
 
 
 if __name__ == '__main__':

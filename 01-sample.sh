@@ -41,6 +41,7 @@ IMAGE_SIZE=${IMAGE_SIZE:-64}
 IMAGE_HEIGHT=${IMAGE_HEIGHT:-${IMAGE_SIZE}}
 IMAGE_WIDTH=${IMAGE_WIDTH:-${IMAGE_SIZE}}
 CLASS_COND=${CLASS_COND:-False}
+MANUAL_CLASS_LIST=${MANUAL_CLASS_LIST:-0}
 GUIDANCE_TYPE=${GUIDANCE_TYPE:-dps}
 TSR_LIST=${TSR_LIST:-100}
 ETA_LIST=${ETA_LIST:-1}
@@ -120,7 +121,7 @@ if [ -n "${INIT_NPZ_PATH}" ]; then
     fi
 fi
 
-for manual_class_id in 0
+for manual_class_id in ${MANUAL_CLASS_LIST}
 do
     for tsr in ${TSR_LIST}
     do

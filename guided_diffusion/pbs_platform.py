@@ -48,6 +48,8 @@ class PBSPlatformConfig:
     monitor_span_y_out: float = 1.0
     monitor_span_y_out_top_um: Optional[float] = None
     monitor_span_y_out_bottom_um: Optional[float] = None
+    output_port_ys_um: Optional[Tuple[float, ...]] = None
+    output_port_monitor_spans_y_um: Optional[Tuple[float, ...]] = None
     monitor_span_z: float = 0.0
     cross_weight: float = 0.5
     dominant_field_te: str = "Ez"
@@ -120,6 +122,11 @@ class PBSPlatformConfig:
     # arrays use (propagation x, transverse y).  Rectangular short-edge-port
     # models therefore enter/leave the simulator transposed.
     model_image_transpose: bool = False
+    # Default Meep maximum_run_time used by diagnostic/refinement helpers.
+    default_max_run_time: float = 100.0
+    # 2-D effective-index reduction supporting both in-plane TE0 (Ex, Ey) and
+    # out-of-plane TM0 (Ez) on any axis-aligned crystal orientation.
+    effective_index_2d_enabled: bool = False
 
 
 PBS_PLATFORM_CONFIGS = {
@@ -1059,6 +1066,85 @@ PBS_PLATFORM_CONFIGS["tfln_xcut_600_pbs"] = replace(
     pml_z=1.0,
 )
 
+# 600-nm X-cut TFLN Z-propagating (optic_axis=(1,0,0)) PBS family.  Rotating
+# propagation 90 deg from Y-prop to Z-prop on the same 600-nm X-cut wafer
+# avoids cancellation between geometric and material birefringence: unetched
+# |n_TE - n_TM| grows 7.3x (0.0114 -> 0.0827, beat length L_pi ~ 9.4 um) while
+# preserving a +0.253 TM0 confinement margin over the 200-nm residual slab TE0.
+PBS_PLATFORM_CONFIGS["tfln_xcut_zprop_600_pbs_3d_6x6"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_600_pbs"],
+    name="tfln_xcut_zprop_600_pbs_3d_6x6",
+    crystal_cut="x-cut-z-prop",
+    optic_axis=(1.0, 0.0, 0.0),
+    sidewall_reference_plane="top",
+    cross_weight=1.2,
+    default_max_run_time=80.0,
+)
+
+PBS_PLATFORM_CONFIGS["tfln_xcut_zprop_600_pbs_2d_6x6"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_zprop_600_pbs_3d_6x6"],
+    name="tfln_xcut_zprop_600_pbs_2d_6x6",
+    simulation_dim=2,
+    cell_size_z=0.0,
+    grid_nz=1,
+    design_region_thickness_um=0.0,
+    waveguide_thickness_um=0.0,
+    source_span_z=0.0,
+    monitor_span_z=0.0,
+    pml_z=None,
+    slab_confinement_width_um=None,
+    snap_padded_design_extent_to_fdtd_grid=False,
+    effective_index_2d_enabled=True,
+    two_dimensional_te_in_plane=True,
+    bei_design_reference_plane="top",
+    default_max_run_time=80.0,
+)
+
+# Primary 12x12-um (128x128, 93.75 nm/px) 600-nm X-cut Z-prop PBS pair: the
+# 12-um interaction length exceeds one polarization beat length (9.4 um) and
+# matches the cross-scale 128x128 diffusion prior pitch.
+PBS_PLATFORM_CONFIGS["tfln_xcut_zprop_600_pbs_3d_12x12_128"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_zprop_600_pbs_3d_6x6"],
+    name="tfln_xcut_zprop_600_pbs_3d_12x12_128",
+    cell_size_x=24.0,
+    cell_size_y=18.0,
+    cell_size_z=4.6,
+    source_x=-8.0,
+    monitor_x_in=-7.0,
+    monitor_x_out=7.0,
+    grid_nx=128,
+    grid_ny=128,
+    grid_nz=8,
+    design_region_size_um=12.0,
+    design_region_size_x_um=12.0,
+    design_region_size_y_um=12.0,
+    input_wg_width=1.0,
+    output_wg_width=1.2,
+    output_offset_y=1.6,
+    fixed_port_extension_um=0.5,
+    slab_confinement_width_um=14.0,
+    default_max_run_time=100.0,
+)
+
+PBS_PLATFORM_CONFIGS["tfln_xcut_zprop_600_pbs_2d_12x12_128"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_zprop_600_pbs_3d_12x12_128"],
+    name="tfln_xcut_zprop_600_pbs_2d_12x12_128",
+    simulation_dim=2,
+    cell_size_z=0.0,
+    grid_nz=1,
+    design_region_thickness_um=0.0,
+    waveguide_thickness_um=0.0,
+    source_span_z=0.0,
+    monitor_span_z=0.0,
+    pml_z=None,
+    slab_confinement_width_um=None,
+    snap_padded_design_extent_to_fdtd_grid=False,
+    effective_index_2d_enabled=True,
+    two_dimensional_te_in_plane=True,
+    bei_design_reference_plane="top",
+    default_max_run_time=100.0,
+)
+
 # 1550-nm single-wavelength X-cut TFLN 50:50 power-splitter platforms (2-D BEI
 # fast topology generation and matching 3-D full-vector FDTD counterpart).
 PBS_PLATFORM_CONFIGS["tfln_xcut_bei_300_150_splitter_6x6_1550"] = replace(
@@ -1075,6 +1161,146 @@ PBS_PLATFORM_CONFIGS["tfln_xcut_300_150_splitter_6x6_3d"] = replace(
     objective_wavelength_weights=(1.0,),
     slab_confinement_width_um=8.0,
     snap_padded_design_extent_to_fdtd_grid=True,
+)
+
+# 48x48-um 4-channel X-cut TFLN WDM (400 nm film / 200 nm etch / 200 nm slab,
+# 70-deg sidewall, TE0, 1530 / 1550 / 1570 / 1590 nm).  Stays strictly below
+# the vertical TE1 cutoff (~456.6 nm for SiO2 cladding at 1530 nm).
+PBS_PLATFORM_CONFIGS["tfln_xcut_bei_400_200_wdm4_48x48"] = PBSPlatformConfig(
+    name="tfln_xcut_bei_400_200_wdm4_48x48",
+    simulation_dim=2,
+    cladding_index=1.0,
+    resolution=15,
+    cell_size_x=58.0,
+    cell_size_y=56.0,
+    cell_size_z=0.0,
+    pml_thickness=2.0,
+    pml_x=2.0,
+    pml_y=2.0,
+    source_x=-26.0,
+    source_span_y=2.4,
+    source_span_z=0.0,
+    grid_nx=480,
+    grid_ny=480,
+    grid_nz=1,
+    design_region_size_um=48.0,
+    design_region_size_x_um=48.0,
+    design_region_size_y_um=48.0,
+    design_region_thickness_um=0.0,
+    film_thickness_um=0.40,
+    etch_depth_um=0.20,
+    slab_thickness_um=0.20,
+    input_wg_width=0.80,
+    output_wg_width=0.80,
+    waveguide_thickness_um=0.0,
+    output_offset_y=9.0,
+    output_port_ys_um=(9.0, 3.0, -3.0, -9.0),
+    monitor_x_in=-25.0,
+    monitor_x_out=25.0,
+    monitor_span_y_in=2.4,
+    monitor_span_y_out=2.4,
+    monitor_span_z=0.0,
+    fixed_port_extension_um=0.6,
+    dominant_field_te="Ey",
+    dominant_field_tm="Ez",
+    crystal_cut="x-cut-bei",
+    sidewall_angle_deg=20.0,  # 70 deg from horizontal == 20 deg from vertical
+    optic_axis=(0.0, 1.0, 0.0),
+    objective_wavelengths_um=(1.53, 1.55, 1.57, 1.59),
+    objective_wavelength_weights=(0.25, 0.25, 0.25, 0.25),
+    bei_enabled=True,
+    bei_band_wavelengths_um=(1.53, 1.55, 1.57, 1.59),
+    bei_ordinary_epsilon=(4.89201, 4.88906, 4.88608, 4.88306),
+    bei_extraordinary_epsilon=(4.57154, 4.56925, 4.56693, 4.56459),
+    bei_cladding_epsilon=2.085,
+    bei_sidewall_angle_from_horizontal_deg=70.0,
+    bei_design_reference_plane="top",
+    sidewall_reference_plane="top",
+    two_dimensional_te_in_plane=True,
+    default_max_run_time=280.0,
+)
+
+PBS_PLATFORM_CONFIGS["tfln_xcut_400_200_wdm4_48x48_3d"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_bei_400_200_wdm4_48x48"],
+    name="tfln_xcut_400_200_wdm4_48x48_3d",
+    simulation_dim=3,
+    cladding_index=1.44395,
+    resolution=10,
+    cell_size_z=4.0,
+    grid_nz=8,
+    design_region_thickness_um=0.20,
+    waveguide_thickness_um=0.20,
+    top_cladding_thickness_um=1.6,
+    bottom_cladding_thickness_um=1.6,
+    source_span_z=2.0,
+    monitor_span_z=2.0,
+    pml_z=1.0,
+    slab_confinement_width_um=50.0,
+    snap_padded_design_extent_to_fdtd_grid=True,
+    bei_enabled=False,
+    two_dimensional_te_in_plane=False,
+    banded_bulk_material_enabled=True,
+    crystal_cut="x-cut",
+    loss_db_per_cm=0.2,
+)
+
+# 48x48-um 4-channel X-cut TFLN WDM (300 nm film / 150 nm etch / 150 nm slab,
+# 70-deg sidewall, TE0, 1530 / 1550 / 1570 / 1590 nm) — apples-to-apples twin of
+# the 400/200 nm platforms for direct 3D gpmeep optimization.
+PBS_PLATFORM_CONFIGS["tfln_xcut_bei_300_150_wdm4_48x48"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_bei_400_200_wdm4_48x48"],
+    name="tfln_xcut_bei_300_150_wdm4_48x48",
+    film_thickness_um=0.30,
+    etch_depth_um=0.15,
+    slab_thickness_um=0.15,
+)
+
+PBS_PLATFORM_CONFIGS["tfln_xcut_300_150_wdm4_48x48_3d"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_400_200_wdm4_48x48_3d"],
+    name="tfln_xcut_300_150_wdm4_48x48_3d",
+    film_thickness_um=0.30,
+    etch_depth_um=0.15,
+    slab_thickness_um=0.15,
+    design_region_thickness_um=0.15,
+    waveguide_thickness_um=0.15,
+    top_cladding_thickness_um=1.85,
+    bottom_cladding_thickness_um=1.85,
+)
+
+# Same-area (2304 um2) rectangular 64x36-um X-cut TFLN WDM (300/150/150 nm,
+# 70-deg sidewall, TE0, 1530 / 1550 / 1570 / 1590 nm) for longer dispersive
+# path length and gentler S-bend curvature under 220/300 nm DRC.
+PBS_PLATFORM_CONFIGS["tfln_xcut_bei_300_150_wdm4_64x36"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_bei_300_150_wdm4_48x48"],
+    name="tfln_xcut_bei_300_150_wdm4_64x36",
+    cell_size_x=74.0,
+    cell_size_y=44.0,
+    source_x=-34.0,
+    monitor_x_in=-33.0,
+    monitor_x_out=33.0,
+    grid_nx=640,
+    grid_ny=360,
+    design_region_size_um=64.0,
+    design_region_size_x_um=64.0,
+    design_region_size_y_um=36.0,
+    default_max_run_time=340.0,
+)
+
+PBS_PLATFORM_CONFIGS["tfln_xcut_300_150_wdm4_64x36_3d"] = replace(
+    PBS_PLATFORM_CONFIGS["tfln_xcut_300_150_wdm4_48x48_3d"],
+    name="tfln_xcut_300_150_wdm4_64x36_3d",
+    cell_size_x=74.0,
+    cell_size_y=44.0,
+    source_x=-34.0,
+    monitor_x_in=-33.0,
+    monitor_x_out=33.0,
+    grid_nx=640,
+    grid_ny=360,
+    design_region_size_um=64.0,
+    design_region_size_x_um=64.0,
+    design_region_size_y_um=36.0,
+    slab_confinement_width_um=38.0,
+    default_max_run_time=300.0,
 )
 
 

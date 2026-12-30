@@ -104,7 +104,20 @@ def cmd_forward(args: argparse.Namespace) -> None:
     struct = _load_structure(Path(args.npz))
     cfg = get_pbs_platform_config(args.platform)
     fcen = 1.0 / cfg.wavelength_um
-    print(f"Structure shape={struct.shape} fill={struct.mean():.3f} platform={args.platform}", flush=True)
+    env_max_rt = os.environ.get("PBS_MAX_RUN_TIME", "").strip()
+    if args.max_run_time and args.max_run_time > 0:
+        max_run_time = float(args.max_run_time)
+    elif env_max_rt:
+        max_run_time = float(env_max_rt)
+    else:
+        max_run_time = float(getattr(cfg, "default_max_run_time", 100.0))
+
+    if mp.am_master():
+        print(
+            f"Structure shape={struct.shape} fill={struct.mean():.3f} "
+            f"platform={args.platform} max_run_time={max_run_time:g}",
+            flush=True,
+        )
 
     results = {}
     for pol in ("TE", "TM"):
@@ -133,20 +146,32 @@ def cmd_forward(args: argparse.Namespace) -> None:
             df=0,
             nf=1,
             decay_by=1e-3,
-            maximum_run_time=cfg.default_max_run_time,
+            maximum_run_time=max_run_time,
         )
         opt.update_design([sim_data["flattened_weights"]])
         opt.forward_run()
         top_fom = float(np.asarray(opt.f0[0]).item())
         bot_fom = float(np.asarray(opt.f0[1]).item())
         results[pol] = {"top": top_fom, "bottom": bot_fom}
-        print(f"[{pol}] top_port={top_fom:.4f}  bottom_port={bot_fom:.4f}", flush=True)
+        if mp.am_master():
+            print(f"[{pol}] top_port={top_fom:.4f}  bottom_port={bot_fom:.4f}", flush=True)
 
     te_top, te_bot = results["TE"]["top"], results["TE"]["bottom"]
     tm_top, tm_bot = results["TM"]["top"], results["TM"]["bottom"]
-    print(f"\nTE desired(top)={te_top * 100:.3f}%  cross(bottom)={te_bot * 100:.3f}%")
-    print(f"TM desired(bot)={tm_bot * 100:.3f}%  cross(top)={tm_top * 100:.3f}%")
-    print(f"TM total={(tm_top + tm_bot) * 100:.3f}%", flush=True)
+    if mp.am_master():
+        te_il_db = -10.0 * np.log10(max(te_top, 1e-12))
+        tm_il_db = -10.0 * np.log10(max(tm_bot, 1e-12))
+        te_er_db = 10.0 * np.log10(max(te_top, 1e-12) / max(te_bot, 1e-12))
+        tm_er_db = 10.0 * np.log10(max(tm_bot, 1e-12) / max(tm_top, 1e-12))
+        print(
+            f"\nTE desired(top)={te_top * 100:.3f}%  cross(bottom)={te_bot * 100:.3f}%  "
+            f"IL={te_il_db:.2f} dB  ER={te_er_db:.2f} dB"
+        )
+        print(
+            f"TM desired(bot)={tm_bot * 100:.3f}%  cross(top)={tm_top * 100:.3f}%  "
+            f"IL={tm_il_db:.2f} dB  ER={tm_er_db:.2f} dB"
+        )
+        print(f"TE total={(te_top + te_bot) * 100:.3f}%  TM total={(tm_top + tm_bot) * 100:.3f}%", flush=True)
 
 
 def cmd_eval_3d(args: argparse.Namespace) -> None:
@@ -179,6 +204,7 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     p_fwd.add_argument("--resolution", type=int, default=0)
+    p_fwd.add_argument("--max-run-time", type=float, default=0.0)
     p_fwd.set_defaults(func=cmd_forward)
 
     p_3d = sub.add_parser("eval-3d", help="Evaluate a 2D PBS structure on a 3D platform via pbs_sim.")

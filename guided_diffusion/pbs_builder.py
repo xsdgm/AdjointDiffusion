@@ -5,6 +5,7 @@ from scipy.ndimage import distance_transform_edt
 from skimage.transform import resize
 
 from .bei import (
+    extract_axis_aligned_2d_effective_epsilons,
     extract_birefringent_effective_indices,
     nearest_band_index,
 )
@@ -147,6 +148,38 @@ def get_banded_bulk_permittivities(cfg, wavelength_um):
 
 def create_pbs_mediums(mp, cfg, fcen):
     wavelength_um = wavelength_um_from_fcen(fcen)
+    if getattr(cfg, "effective_index_2d_enabled", False):
+        if cfg.simulation_dim != 2:
+            raise ValueError(
+                f"2-D effective-index platform '{cfg.name}' must use a two-dimensional simulation."
+            )
+        if cfg.film_thickness_um <= 0.0 or cfg.slab_thickness_um <= 0.0:
+            raise ValueError(
+                f"Platform '{cfg.name}' needs positive film and residual-slab thicknesses."
+            )
+        if cfg.ordinary_index_ref is not None and cfg.extraordinary_index_ref is not None:
+            no, ne, clad = get_tfln_material_model(cfg, wavelength_um)
+            epsilon_tensor = uniaxial_epsilon_tensor(no, ne, get_optic_axis(cfg))
+        else:
+            core_index = float(cfg.core_index)
+            clad = float(cfg.cladding_index)
+            epsilon_tensor = np.diag([core_index**2, core_index**2, core_index**2])
+        off_diag = epsilon_tensor - np.diag(np.diag(epsilon_tensor))
+        if np.max(np.abs(off_diag)) > 1e-12:
+            raise ValueError(
+                f"Platform '{cfg.name}' optic_axis must be aligned with a coordinate axis "
+                "for 2-D TE/TM effective-index reduction."
+            )
+        struct_eps_diag, slab_eps_diag = extract_axis_aligned_2d_effective_epsilons(
+            wavelength_um=wavelength_um,
+            bulk_epsilon_diag=np.diag(epsilon_tensor),
+            cladding_epsilon=clad**2,
+            film_thickness_um=cfg.film_thickness_um,
+            slab_thickness_um=cfg.slab_thickness_um,
+        )
+        structure = mp.Medium(epsilon_diag=_vec3(mp, *struct_eps_diag))
+        residual_slab = mp.Medium(epsilon_diag=_vec3(mp, *slab_eps_diag))
+        return structure, residual_slab, residual_slab
     if cfg.bei_enabled:
         if cfg.simulation_dim != 2:
             raise ValueError(
@@ -289,6 +322,23 @@ def _mode_pol_fraction(mp, mode, cfg, volume, pol, n_samples=11):
     return (ey2 if pol == "TE" else ez2) / total
 
 
+def _pbs_band_cache_key(cfg, fcen, volume, pol, parity, max_bands=8):
+    return (
+        cfg.name,
+        round(float(get_resolution(cfg)), 4),
+        round(float(fcen), 6),
+        round(float(volume.center.x), 4),
+        round(float(volume.center.y), 4),
+        round(float(volume.center.z), 4),
+        round(float(volume.size.x), 4),
+        round(float(volume.size.y), 4),
+        round(float(volume.size.z), 4),
+        pol,
+        int(parity),
+        int(max_bands),
+    )
+
+
 def select_pol_band(mp, sim, cfg, fcen, volume, pol, parity, max_bands=8):
     """Resolve the eigenmode band index for the requested polarization.
 
@@ -301,19 +351,7 @@ def select_pol_band(mp, sim, cfg, fcen, volume, pol, parity, max_bands=8):
     if cfg.simulation_dim != 3:
         return 1
 
-    key = (
-        cfg.name,
-        round(float(fcen), 6),
-        round(float(volume.center.x), 4),
-        round(float(volume.center.y), 4),
-        round(float(volume.center.z), 4),
-        round(float(volume.size.x), 4),
-        round(float(volume.size.y), 4),
-        round(float(volume.size.z), 4),
-        pol,
-        int(parity),
-        int(max_bands),
-    )
+    key = _pbs_band_cache_key(cfg, fcen, volume, pol, parity, max_bands=max_bands)
     if key in _PBS_BAND_CACHE:
         return _PBS_BAND_CACHE[key]
 
@@ -561,6 +599,68 @@ def get_transverse_port_layout(cfg):
     return layout
 
 
+def get_output_port_specs(cfg):
+    """Return output port geometry specs for 1-, 2-, or multi-port layouts.
+
+    Preserves the exact legacy 1-port (offset_y == 0) and 2-port (+/-offset_y)
+    specifications when ``cfg.output_port_ys_um`` is ``None``.
+    """
+    layout = get_transverse_port_layout(cfg)
+    port_ys = getattr(cfg, "output_port_ys_um", None)
+    if port_ys is None:
+        y_offset = layout["output_center_y"]
+        specs = [
+            {
+                "center_y": y_offset,
+                "width_y": layout["output_top_width_y"],
+                "interface_width_y": layout["output_top_interface_width_y"],
+                "monitor_span_y": layout["output_top_monitor_span_y"],
+            }
+        ]
+        if abs(y_offset) > 1e-12:
+            specs.append(
+                {
+                    "center_y": -y_offset,
+                    "width_y": layout["output_bottom_width_y"],
+                    "interface_width_y": layout["output_bottom_interface_width_y"],
+                    "monitor_span_y": layout["output_bottom_monitor_span_y"],
+                }
+            )
+        return specs
+
+    spans = getattr(cfg, "output_port_monitor_spans_y_um", None)
+    if spans is not None and len(spans) != len(port_ys):
+        raise ValueError(
+            f"Platform '{cfg.name}' output_port_monitor_spans_y_um length "
+            f"({len(spans)}) must match output_port_ys_um length ({len(port_ys)})."
+        )
+    specs = []
+    for idx, raw_y in enumerate(port_ys):
+        center_y = (
+            snap_coordinate_to_design_grid(raw_y, cfg, location="center")
+            if cfg.align_waveguides_to_pixels
+            else float(raw_y)
+        )
+        monitor_span_y = (
+            layout["output_monitor_span_y"]
+            if spans is None
+            else (
+                snap_length_to_design_pixels(spans[idx], cfg, center_location="center")
+                if cfg.align_waveguides_to_pixels
+                else float(spans[idx])
+            )
+        )
+        specs.append(
+            {
+                "center_y": float(center_y),
+                "width_y": float(layout["output_width_y"]),
+                "interface_width_y": float(layout["output_interface_width_y"]),
+                "monitor_span_y": float(monitor_span_y),
+            }
+        )
+    return specs
+
+
 def flatten_design_weights(struct, cfg):
     struct = apply_fixed_port_mask(struct, cfg)
     if cfg.simulation_dim == 3:
@@ -608,14 +708,13 @@ def get_fixed_port_mask(cfg):
         input_y = np.abs(y - layout["input_center_y"]) <= (
             0.5 * layout["input_width_y"] + 1e-12
         )
-        top_y = np.abs(y - layout["output_center_y"]) <= (
-            0.5 * layout["output_top_interface_width_y"] + 1e-12
-        )
-        bottom_y = np.abs(y + layout["output_center_y"]) <= (
-            0.5 * layout["output_bottom_interface_width_y"] + 1e-12
-        )
+        output_y = np.zeros_like(input_y, dtype=bool)
+        for spec in get_output_port_specs(cfg):
+            output_y |= np.abs(y - spec["center_y"]) <= (
+                0.5 * spec["interface_width_y"] + 1e-12
+            )
         mask[np.ix_(left, input_y)] = True
-        mask[np.ix_(right, top_y | bottom_y)] = True
+        mask[np.ix_(right, output_y)] = True
 
     # A connected refinement can pin a small, candidate-specific material
     # skeleton without changing the physical platform for unrelated runs.  This
@@ -663,17 +762,29 @@ def resize_gradient_to_structure_grid(grad, target_shape):
     )
 
 
-def project_design_gradient_to_structure(grad, cfg, target_shape):
+def project_design_gradient_to_structure(grad, cfg, target_shape, struct=None):
     grad = np.asarray(grad, dtype=float)
     grad = np.squeeze(grad)
     if cfg.simulation_dim == 3:
         nx, ny, nz = get_sim_design_grid(cfg)
-        grad = grad.reshape(nx, ny, nz).sum(axis=2)
-        m = get_design_flare_margin_px(cfg)
-        if m > 0:
-            # Drop the margin ring: it is derived flare of the edge features, not
-            # an independent diffusion variable.
-            grad = grad[m:m + cfg.grid_nx, m:m + cfg.grid_ny]
+        grad_3d = grad.reshape(nx, ny, nz)
+        if struct is not None and cfg.sidewall_angle_deg > 0.0 and nz > 1:
+            from autograd import tensor_jacobian_product
+
+            struct_2d = apply_fixed_port_mask(struct, cfg)
+            grad = np.asarray(
+                tensor_jacobian_product(_slanted_3d_weights_from_core, 0)(
+                    struct_2d, cfg, grad_3d
+                ),
+                dtype=float,
+            )
+        else:
+            grad = grad_3d.sum(axis=2)
+            m = get_design_flare_margin_px(cfg)
+            if m > 0:
+                # Drop the margin ring: it is derived flare of the edge features, not
+                # an independent diffusion variable.
+                grad = grad[m:m + cfg.grid_nx, m:m + cfg.grid_ny]
     else:
         grad = grad.reshape(cfg.grid_nx, cfg.grid_ny)
     grad = resize_gradient_to_structure_grid(grad, target_shape)
@@ -758,38 +869,47 @@ def _bridge_fixed_ports_across_margin(padded, m, cfg):
         np.abs(y - layout["input_center_y"])
         <= 0.5 * layout["input_width_y"] + 1e-12
     )
-    top_y = (
-        np.abs(y - layout["output_center_y"])
-        <= 0.5 * layout["output_top_interface_width_y"] + 1e-12
-    )
-    bottom_y = (
-        np.abs(y + layout["output_center_y"])
-        <= 0.5 * layout["output_bottom_interface_width_y"] + 1e-12
-    )
-    port_y = input_y | top_y | bottom_y
-    padded[:m, port_y] = 1.0
-    padded[padded.shape[0] - m :, port_y] = 1.0
+    output_y = np.zeros_like(input_y, dtype=bool)
+    for spec in get_output_port_specs(cfg):
+        output_y |= (
+            np.abs(y - spec["center_y"])
+            <= 0.5 * spec["interface_width_y"] + 1e-12
+        )
+    if getattr(cfg, "output_port_ys_um", None) is not None:
+        # Multi-port layouts bridge input only on the left margin and outputs
+        # only on the right margin to avoid mirroring ports across sides.
+        padded[:m, input_y] = 1.0
+        padded[padded.shape[0] - m :, output_y] = 1.0
+    else:
+        port_y = input_y | output_y
+        padded[:m, port_y] = 1.0
+        padded[padded.shape[0] - m :, port_y] = 1.0
 
 
-def build_3d_process_weights(struct, cfg):
+def _slanted_3d_weights_from_core(struct_2d, cfg):
+    """Differentiable forward process map from core 2-D density to 3-D weights."""
+    import autograd.numpy as anp
     from .process_mapping import offset_density
-    struct_2d = resize_structure_to_design_grid(struct, cfg)
+
     m = get_design_flare_margin_px(cfg)
     nx, ny, nz = get_sim_design_grid(cfg)
-    weights = np.zeros((nx, ny, nz), dtype=float)
 
     # Place the diffusion design in the centre; the margin ring starts as cladding
     # and is the room the base flare expands into.
     if m > 0:
-        padded = np.zeros((nx, ny), dtype=float)
-        padded[m:m + cfg.grid_nx, m:m + cfg.grid_ny] = struct_2d
-        _bridge_fixed_ports_across_margin(padded, m, cfg)
+        z_x = anp.zeros((m, cfg.grid_ny), dtype=float)
+        padded_x = anp.concatenate((z_x, struct_2d, z_x), axis=0)
+        z_y = anp.zeros((nx, m), dtype=float)
+        padded = anp.concatenate((z_y, padded_x, z_y), axis=1)
+        if float(getattr(cfg, "fixed_port_extension_um", 0.0)) > 0.0:
+            bridge = np.zeros((nx, ny), dtype=bool)
+            _bridge_fixed_ports_across_margin(bridge, m, cfg)
+            padded = anp.where(bridge, 1.0, padded)
     else:
         padded = struct_2d
 
     if nz <= 1:
-        weights[:, :, 0] = padded
-        return weights
+        return padded[:, :, None]
 
     # A vertical sidewall (90 degrees from the wafer plane, represented here as
     # 0 degrees from vertical) is an exact linear extrusion of the continuous
@@ -797,8 +917,7 @@ def build_3d_process_weights(struct, cfg):
     # binary SDF path below.  The matching reverse map is then exactly the sum of
     # the MaterialGrid gradients over z.
     if cfg.sidewall_angle_deg <= 0.0:
-        weights[:] = padded[:, :, np.newaxis]
-        return weights
+        return anp.stack([padded for _ in range(nz)], axis=2)
 
     dx, dy = get_design_pixel_sizes_um(cfg)
     # Shared relaxed density morphology: match the BEI mid-plane transform,
@@ -811,25 +930,30 @@ def build_3d_process_weights(struct, cfg):
             f"Unsupported sidewall_reference_plane={reference_plane!r} "
             f"for platform '{cfg.name}'."
         )
+    if reference_plane == "midplane":
+        # Include both physical endpoints so the supplied mask occurs at
+        # zero offset halfway between top and bottom. Negative bias erodes
+        # the upper slices; positive bias dilates the lower slices.
+        reference_depth = 0.5 * cfg.design_region_thickness_um
+    else:
+        reference_depth = 0.0
+    tan_angle = float(np.tan(np.deg2rad(cfg.sidewall_angle_deg)))
+
+    slices = []
     for iz in range(nz):
         # MaterialGrid nodes run from the block's -z face to its +z face.
         # Thus iz=0 is the ridge bottom and iz=nz-1 is the physical top.
         # Include both endpoints: the bottom flare must cover the full etch
         # depth, while the supplied top mask has exactly zero top-face bias.
         depth_from_top = cfg.design_region_thickness_um * (1.0 - iz / (nz - 1))
-        if reference_plane == "midplane":
-            # Include both physical endpoints so the supplied mask occurs at
-            # zero offset halfway between top and bottom. Negative bias erodes
-            # the upper slices; positive bias dilates the lower slices.
-            reference_depth = 0.5 * cfg.design_region_thickness_um
-        else:
-            reference_depth = 0.0
-        lateral_bias_um = (
-            (depth_from_top - reference_depth)
-            * np.tan(np.deg2rad(cfg.sidewall_angle_deg))
-        )
-        weights[:, :, iz] = offset_density(padded, lateral_bias_um, dx, dy)
-    return weights
+        lateral_bias_um = (depth_from_top - reference_depth) * tan_angle
+        slices.append(offset_density(padded, lateral_bias_um, dx, dy))
+    return anp.stack(slices, axis=2)
+
+
+def build_3d_process_weights(struct, cfg):
+    struct_2d = resize_structure_to_design_grid(struct, cfg)
+    return np.asarray(_slanted_3d_weights_from_core(struct_2d, cfg), dtype=float)
 
 
 def get_cell_size(mp, cfg):
@@ -867,6 +991,8 @@ def get_ridge_bottom_z(cfg):
 
 
 def get_ridge_center_z(cfg):
+    if cfg.simulation_dim == 2:
+        return 0.0
     return get_ridge_bottom_z(cfg) + 0.5 * cfg.design_region_thickness_um
 
 
@@ -899,7 +1025,7 @@ def build_pbs_geometry(mp, design_material, cfg, core):
     sx = cfg.cell_size_x
     sy = cfg.cell_size_y
     layout = get_transverse_port_layout(cfg)
-    y_offset = layout["output_center_y"]
+    output_specs = get_output_port_specs(cfg)
     wg_thickness = cfg.waveguide_thickness_um
     geometry = []
     if cfg.simulation_dim == 3 and cfg.slab_thickness_um > 0:
@@ -937,22 +1063,10 @@ def build_pbs_geometry(mp, design_material, cfg, core):
                     f"Platform '{cfg.name}' output taper ends at x={taper_end_x:g} "
                     f"um, outside cell half-width {0.5 * sx:g} um."
                 )
-            output_ports = [
-                (
-                    y_offset,
-                    layout["output_top_width_y"],
-                    layout["output_top_interface_width_y"],
-                )
-            ]
-            if abs(y_offset) > 1e-12:
-                output_ports.append(
-                    (
-                        -y_offset,
-                        layout["output_bottom_width_y"],
-                        layout["output_bottom_interface_width_y"],
-                    )
-                )
-            for center_y, output_width, interface_width in output_ports:
+            for spec in output_specs:
+                center_y = spec["center_y"]
+                output_width = spec["width_y"]
+                interface_width = spec["interface_width_y"]
                 geometry.extend(
                     build_tapered_ridge_taper(
                         mp,
@@ -978,15 +1092,10 @@ def build_pbs_geometry(mp, design_material, cfg, core):
                     )
                 )
         else:
-            geometry.extend(
-                build_tapered_ridge_blocks(
-                    mp, cfg, core, center_x=sx / 4, center_y=y_offset, width=layout["output_top_width_y"], length=sx / 2
-                )
-            )
-            if abs(y_offset) > 1e-12:
+            for spec in output_specs:
                 geometry.extend(
                     build_tapered_ridge_blocks(
-                        mp, cfg, core, center_x=sx / 4, center_y=-y_offset, width=layout["output_bottom_width_y"], length=sx / 2
+                        mp, cfg, core, center_x=sx / 4, center_y=spec["center_y"], width=spec["width_y"], length=sx / 2
                     )
                 )
     elif cfg.simulation_dim == 3:
@@ -1005,50 +1114,32 @@ def build_pbs_geometry(mp, design_material, cfg, core):
                 length=sx / 2,
             )
         )
-        geometry.extend(
-            build_tapered_ridge_blocks(
-                mp,
-                cfg,
-                core,
-                center_x=sx / 4,
-                center_y=y_offset,
-                width=layout["output_top_width_y"],
-                length=sx / 2,
-            )
-        )
-        if abs(y_offset) > 1e-12:
+        for spec in output_specs:
             geometry.extend(
                 build_tapered_ridge_blocks(
                     mp,
                     cfg,
                     core,
                     center_x=sx / 4,
-                    center_y=-y_offset,
-                    width=layout["output_bottom_width_y"],
+                    center_y=spec["center_y"],
+                    width=spec["width_y"],
                     length=sx / 2,
                 )
             )
     else:
-        geometry.extend(
-            [
-                mp.Block(
-                    center=_vec3(mp, x=-sx / 4, y=layout["input_center_y"]),
-                    material=core,
-                    size=_vec3(mp, sx / 2, layout["input_width_y"], wg_thickness),
-                ),
-                mp.Block(
-                    center=_vec3(mp, x=sx / 4, y=y_offset),
-                    material=core,
-                    size=_vec3(mp, sx / 2, layout["output_top_width_y"], wg_thickness),
-                ),
-            ]
+        geometry.append(
+            mp.Block(
+                center=_vec3(mp, x=-sx / 4, y=layout["input_center_y"]),
+                material=core,
+                size=_vec3(mp, sx / 2, layout["input_width_y"], wg_thickness),
+            )
         )
-        if abs(y_offset) > 1e-12:
+        for spec in output_specs:
             geometry.append(
                 mp.Block(
-                    center=_vec3(mp, x=sx / 4, y=-y_offset),
+                    center=_vec3(mp, x=sx / 4, y=spec["center_y"]),
                     material=core,
-                    size=_vec3(mp, sx / 2, layout["output_bottom_width_y"], wg_thickness),
+                    size=_vec3(mp, sx / 2, spec["width_y"], wg_thickness),
                 )
             )
     design_extent_x, design_extent_y = get_design_extents_um(cfg)
@@ -1189,7 +1280,10 @@ def build_tapered_ridge_blocks(mp, cfg, core, center_x, center_y, width, length)
 def build_pbs_simulation(mp, mpa, struct, pol, platform="soi", fcen=None, fwidth=None):
     cfg = get_pbs_platform_config(platform)
     fcen = (1 / cfg.wavelength_um) if fcen is None else fcen
-    fwidth = (cfg.source_width * fcen) if fwidth is None else fwidth
+    if fwidth is None:
+        _env_sw = os.environ.get("PBS_SOURCE_WIDTH", "").strip()
+        source_width = float(_env_sw) if _env_sw else float(cfg.source_width)
+        fwidth = source_width * fcen
     core, top_cladding, bottom_cladding = create_pbs_mediums(mp, cfg, fcen)
     parity = get_pbs_mode_parity(mp, cfg, pol)
 
@@ -1220,43 +1314,57 @@ def build_pbs_simulation(mp, mpa, struct, pol, platform="soi", fcen=None, fwidth
             mp.PML(cfg.pml_y or cfg.pml_thickness, direction=mp.Y),
         ]
 
-    sim = mp.Simulation(
-        cell_size=get_cell_size(mp, cfg),
-        boundary_layers=boundary_layers,
-        geometry=build_stack_geometry(mp, cfg, core, top_cladding, bottom_cladding)
-        + build_pbs_geometry(mp, design_variables, cfg, core),
-        sources=[],
-        eps_averaging=True,
-        subpixel_tol=1e-4,
-        resolution=get_resolution(cfg),
-        default_material=top_cladding,
-    )
-
-    # Resolve the band index for this polarization at the source plane (no longer
-    # implied by a z-parity), then inject that mode. Built after the Simulation
-    # exists because the band search runs the eigenmode solver on the structure.
     layout = get_transverse_port_layout(cfg)
     source_volume = mp.Volume(
         center=_vec3(mp, cfg.source_x, layout["input_center_y"], 0),
         size=get_source_size(mp, cfg),
     )
-    source_band = select_pol_band(mp, sim, cfg, fcen, source_volume, pol, parity)
-    sim.change_sources(
-        [
-            mp.EigenModeSource(
-                mp.GaussianSource(
-                    frequency=fcen,
-                    fwidth=fwidth,
-                ),
-                eig_parity=parity,
-                eig_band=source_band,
-                direction=mp.NO_DIRECTION,
-                eig_kpoint=_vec3(mp, cfg.kpoint_x, 0, 0),
-                size=get_source_size(mp, cfg),
-                center=_vec3(mp, cfg.source_x, layout["input_center_y"], 0),
-            )
-        ]
+
+    def _make_source(band_index):
+        return mp.EigenModeSource(
+            mp.GaussianSource(
+                frequency=fcen,
+                fwidth=fwidth,
+            ),
+            eig_parity=parity,
+            eig_band=band_index,
+            direction=mp.NO_DIRECTION,
+            eig_kpoint=_vec3(mp, cfg.kpoint_x, 0, 0),
+            size=get_source_size(mp, cfg),
+            center=_vec3(mp, cfg.source_x, layout["input_center_y"], 0),
+        )
+
+    if cfg.simulation_dim != 3:
+        cached_source_band = 1
+    else:
+        cached_source_band = _PBS_BAND_CACHE.get(
+            _pbs_band_cache_key(cfg, fcen, source_volume, pol, parity)
+        )
+
+    _env_tol = os.environ.get("PBS_SUBPIXEL_TOL", "").strip()
+    subpixel_tol = float(_env_tol) if _env_tol else 1e-4
+    _env_maxeval = os.environ.get("PBS_SUBPIXEL_MAXEVAL", "").strip()
+    subpixel_maxeval = int(_env_maxeval) if _env_maxeval else 100000
+
+    sim = mp.Simulation(
+        cell_size=get_cell_size(mp, cfg),
+        boundary_layers=boundary_layers,
+        geometry=build_stack_geometry(mp, cfg, core, top_cladding, bottom_cladding)
+        + build_pbs_geometry(mp, design_variables, cfg, core),
+        sources=[_make_source(cached_source_band)] if cached_source_band is not None else [],
+        eps_averaging=True,
+        subpixel_tol=subpixel_tol,
+        subpixel_maxeval=subpixel_maxeval,
+        resolution=get_resolution(cfg),
+        default_material=top_cladding,
     )
+
+    # On the first cold 3-D call, resolve the polarization band via MPB and
+    # populate the cache; subsequent calls pass the source directly to mp.Simulation
+    # so init_sim() and 3-D subpixel averaging only execute once per polarization.
+    if cached_source_band is None:
+        source_band = select_pol_band(mp, sim, cfg, fcen, source_volume, pol, parity)
+        sim.change_sources([_make_source(source_band)])
 
     return {
         "cfg": cfg,
@@ -1352,6 +1460,44 @@ def build_pbs_ports(mp, mpa, sim, cfg, parity, pol, fcen):
         eig_parity=parity,
     )
     return port_source, port_top, port_bottom
+
+
+def build_multi_output_ports(mp, mpa, sim, cfg, parity, pol, fcen):
+    """Build input and arbitrary-count output EigenmodeCoefficient monitors."""
+    layout = get_transverse_port_layout(cfg)
+    source_volume = get_monitor_volume(
+        mp,
+        cfg,
+        cfg.monitor_x_in,
+        layout["input_center_y"],
+        layout["input_monitor_span_y"],
+    )
+    source_band = select_pol_band(mp, sim, cfg, fcen, source_volume, pol, parity)
+    port_source = mpa.EigenmodeCoefficient(
+        sim,
+        source_volume,
+        mode=source_band,
+        eig_parity=parity,
+    )
+    output_ports = []
+    for spec in get_output_port_specs(cfg):
+        out_volume = get_monitor_volume(
+            mp,
+            cfg,
+            cfg.monitor_x_out,
+            spec["center_y"],
+            spec["monitor_span_y"],
+        )
+        out_band = select_pol_band(mp, sim, cfg, fcen, out_volume, pol, parity)
+        output_ports.append(
+            mpa.EigenmodeCoefficient(
+                sim,
+                out_volume,
+                mode=out_band,
+                eig_parity=parity,
+            )
+        )
+    return port_source, output_ports
 
 
 def build_pbs_input_reflection_ports(

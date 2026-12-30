@@ -86,6 +86,86 @@ def symmetric_slab_te0_neff(
     return math.sqrt(max(neff_squared, cladding_epsilon))
 
 
+def symmetric_slab_tm0_neff(
+    core_epsilon: float,
+    cladding_epsilon: float,
+    thickness_um: float,
+    wavelength_um: float,
+) -> float:
+    """Return the fundamental TM index of a symmetric dielectric slab.
+
+    For an electric field normal to the slab interfaces (out-of-plane Ez), the
+    even-mode equation is ``u*tan(u) = (eps_core/eps_clad)*sqrt(V**2-u**2)``
+    with the half-thickness convention and a unique root on
+    ``0 < u < min(V, pi/2)``.
+    """
+
+    core_epsilon = float(core_epsilon)
+    cladding_epsilon = float(cladding_epsilon)
+    thickness_um = float(thickness_um)
+    wavelength_um = float(wavelength_um)
+    if core_epsilon <= cladding_epsilon:
+        raise ValueError("Slab core epsilon must exceed cladding epsilon.")
+    if thickness_um <= 0.0 or wavelength_um <= 0.0:
+        raise ValueError("Slab thickness and wavelength must be positive.")
+
+    half_thickness = 0.5 * thickness_um
+    k0 = 2.0 * math.pi / wavelength_um
+    v_number = (
+        k0
+        * half_thickness
+        * math.sqrt(core_epsilon - cladding_epsilon)
+    )
+    eps_ratio = core_epsilon / cladding_epsilon
+
+    def residual(u_value: float) -> float:
+        w_value = math.sqrt(max(v_number * v_number - u_value * u_value, 0.0))
+        return u_value * math.tan(u_value) - eps_ratio * w_value
+
+    lower = 0.0
+    upper = min(v_number, 0.5 * math.pi) * (1.0 - 1.0e-12)
+    for _ in range(100):
+        midpoint = 0.5 * (lower + upper)
+        if residual(midpoint) > 0.0:
+            upper = midpoint
+        else:
+            lower = midpoint
+    u_root = 0.5 * (lower + upper)
+    neff_squared = core_epsilon - (u_root / (k0 * half_thickness)) ** 2
+    return math.sqrt(max(neff_squared, cladding_epsilon))
+
+
+def extract_axis_aligned_2d_effective_epsilons(
+    wavelength_um: float,
+    bulk_epsilon_diag: Sequence[float],
+    cladding_epsilon: float,
+    film_thickness_um: float,
+    slab_thickness_um: float,
+) -> Tuple[Tuple[float, float, float], Tuple[float, float, float]]:
+    """Extract 2-D ridge and slab diagonal epsilons for TE (Ex,Ey) and TM (Ez).
+
+    In 2-D Meep simulations with ``two_dimensional_te_in_plane=True``, the
+    quasi-TE branch (``mp.EVEN_Z``) samples only ``(eps_x, eps_y)`` while the
+    quasi-TM branch (``mp.ODD_Z``) samples only ``eps_z``.  Mapping ``(x, y)``
+    with the symmetric slab TE0 solver and ``z`` with the symmetric slab TM0
+    solver provides a single self-consistent anisotropic 2-D medium for both
+    polarizations on any axis-aligned crystal orientation.
+    """
+
+    eps_x, eps_y, eps_z = (float(v) for v in bulk_epsilon_diag)
+    structure_diag = (
+        symmetric_slab_te0_neff(eps_x, cladding_epsilon, film_thickness_um, wavelength_um) ** 2,
+        symmetric_slab_te0_neff(eps_y, cladding_epsilon, film_thickness_um, wavelength_um) ** 2,
+        symmetric_slab_tm0_neff(eps_z, cladding_epsilon, film_thickness_um, wavelength_um) ** 2,
+    )
+    slab_diag = (
+        symmetric_slab_te0_neff(eps_x, cladding_epsilon, slab_thickness_um, wavelength_um) ** 2,
+        symmetric_slab_te0_neff(eps_y, cladding_epsilon, slab_thickness_um, wavelength_um) ** 2,
+        symmetric_slab_tm0_neff(eps_z, cladding_epsilon, slab_thickness_um, wavelength_um) ** 2,
+    )
+    return structure_diag, slab_diag
+
+
 def extract_birefringent_effective_indices(
     wavelength_um: float,
     ordinary_epsilon: float,

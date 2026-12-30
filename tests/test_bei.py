@@ -4,8 +4,11 @@ import unittest
 import numpy as np
 
 from guided_diffusion.bei import (
+    extract_axis_aligned_2d_effective_epsilons,
     extract_birefringent_effective_indices,
     midplane_minimum_length_um,
+    symmetric_slab_te0_neff,
+    symmetric_slab_tm0_neff,
 )
 from guided_diffusion import pbs_builder
 from guided_diffusion.pbs_platform import get_pbs_platform_config
@@ -168,6 +171,45 @@ class BEITests(unittest.TestCase):
         self.assertEqual(cfg.objective_wavelengths_um, (1.31, 1.55))
         self.assertEqual(cfg.wdm_short_output_port, "top")
         self.assertEqual(cfg.sidewall_reference_plane, "midplane")
+
+    def test_slab_tm0_solver_and_2d_zprop_600_pbs_medium(self):
+        no, ne, nclad = 2.211, 2.138, 1.444
+        te_600 = symmetric_slab_te0_neff(no**2, nclad**2, 0.60, 1.55)
+        tm_600 = symmetric_slab_tm0_neff(no**2, nclad**2, 0.60, 1.55)
+        te_200 = symmetric_slab_te0_neff(no**2, nclad**2, 0.20, 1.55)
+        tm_200 = symmetric_slab_tm0_neff(no**2, nclad**2, 0.20, 1.55)
+        self.assertLess(tm_600, te_600)
+        self.assertAlmostEqual(te_600, 2.0401, delta=0.001)
+        self.assertAlmostEqual(tm_600, 1.9574, delta=0.001)
+        self.assertAlmostEqual(te_200, 1.7041, delta=0.001)
+        self.assertAlmostEqual(tm_200, 1.5323, delta=0.001)
+
+        cfg_2d = get_pbs_platform_config("tfln_xcut_zprop_600_pbs_2d_12x12_128")
+        cfg_3d = get_pbs_platform_config("tfln_xcut_zprop_600_pbs_3d_12x12_128")
+        structure, slab, background = pbs_builder.create_pbs_mediums(
+            _FakeMP, cfg_2d, 1.0 / 1.55
+        )
+        self.assertIs(slab, background)
+        n_te_ridge = math.sqrt(structure.epsilon_diag.y)
+        n_tm_ridge = math.sqrt(structure.epsilon_diag.z)
+        n_te_slab = math.sqrt(slab.epsilon_diag.y)
+        n_tm_slab = math.sqrt(slab.epsilon_diag.z)
+        # X-cut Z-prop lifts |n_TE - n_TM| above 0.08 while keeping TM0 strongly
+        # above the 200-nm residual slab TE0 mode.
+        self.assertGreater(n_te_ridge - n_tm_ridge, 0.08)
+        self.assertGreater(n_tm_ridge - n_te_slab, 0.25)
+        self.assertAlmostEqual(n_tm_slab, tm_200, places=6)
+        self.assertEqual(pbs_builder.get_pbs_mode_parity(_FakeMP, cfg_2d, "TE"), 2)
+        self.assertEqual(pbs_builder.get_pbs_mode_parity(_FakeMP, cfg_2d, "TM"), 1)
+        # In 2-D Meep simulations (z=0 plane), non-50% partial-etch stacks must
+        # still place the MaterialGrid and DesignRegion centered at z=0.0.
+        self.assertEqual(pbs_builder.get_ridge_center_z(cfg_2d), 0.0)
+        # Lateral geometry and fixed port mask must match between 2-D and 3-D.
+        self.assertEqual((cfg_2d.grid_nx, cfg_2d.grid_ny), (cfg_3d.grid_nx, cfg_3d.grid_ny))
+        np.testing.assert_array_equal(
+            pbs_builder.get_fixed_port_mask(cfg_2d),
+            pbs_builder.get_fixed_port_mask(cfg_3d),
+        )
 
 
 if __name__ == "__main__":

@@ -14,17 +14,29 @@ WDM_SELECTION_METRIC = (
     or "wdm_worst_margin_hom_v2"
 )
 
+PBS_SELECTION_METRIC = (
+    os.environ.get("PBS_SELECTION_METRIC", "pbs_worst_margin_v1").strip()
+    or "pbs_worst_margin_v1"
+)
+
 
 def selection_metric_for_sim_type(sim_type):
     """Return the versioned best-structure metric for a simulation type."""
     if sim_type == "wdm":
         return WDM_SELECTION_METRIC
+    if sim_type == "pbs":
+        return PBS_SELECTION_METRIC
     return None
 
 
 def wdm_worst_margin(short_margin, long_margin):
     """Score a WDM candidate by its weaker wavelength margin."""
     return min(float(short_margin), float(long_margin))
+
+
+def pbs_worst_margin(te_margin, tm_margin):
+    """Score a PBS candidate by its weaker polarization margin."""
+    return min(float(te_margin), float(tm_margin))
 
 
 def exact_vjp(outputs, inputs, cotangent):

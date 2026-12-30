@@ -166,8 +166,14 @@ def _write_best_structure_artifacts(
         "softmin_sum_weight",
         "softmin_te_branch_weight",
         "softmin_tm_branch_weight",
+        "pbs_objective",
+        "pbs_cross_weight",
         "fom_te",
         "fom_tm",
+        "te_desired",
+        "te_cross",
+        "tm_desired",
+        "tm_cross",
         "wdm_objective",
         "wdm_short_wavelength_um",
         "wdm_long_wavelength_um",
@@ -1136,10 +1142,10 @@ class GaussianDiffusion:
 
             island_deleted = delete_islands_with_size_1(x_image.copy())
             
-            # The first one-pixel cleanup is only a morphology diagnostic for WDM;
+            # The first one-pixel cleanup is only a morphology diagnostic for WDM/PBS;
             # evaluating both intermediate cleanups adds an unnecessary multi-hour
             # 3D adjoint solve. The final two-polarity cleanup is still evaluated.
-            if my_kwargs.get('sim_type') == 'wdm':
+            if my_kwargs.get('sim_type') in {'wdm', 'pbs'}:
                 fom_island = float('nan')
             else:
                 fom_island, _ = my_kwargs['simulation_'](
@@ -1416,6 +1422,19 @@ class GaussianDiffusion:
                         _log_sampling_status(
                             f"[resume] WDM selection metric changed from "
                             f"{checkpoint_metric!r} to {expected_selection_metric!r}; {action}"
+                        )
+                elif my_kwargs.get('sim_type') == 'pbs':
+                    checkpoint_metric = ckpt.get('selection_metric')
+                    if checkpoint_metric == expected_selection_metric:
+                        my_kwargs['_best_selection_fom'] = ckpt.get(
+                            'best_selection_fom', float('-inf')
+                        )
+                    else:
+                        my_kwargs['_best_selection_fom'] = float('-inf')
+                        _log_sampling_status(
+                            f"[resume] PBS selection metric changed from "
+                            f"{checkpoint_metric!r} to {expected_selection_metric!r}; "
+                            "reset strict selection baseline"
                         )
                 elif my_kwargs.get('sim_type') == 'polarizer':
                     # Old checkpoints only contain the schedule-dependent raw
